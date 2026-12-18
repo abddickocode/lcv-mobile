@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JAGO - Confiez-nous la vente de vos biens - Le Coin Ventes">
+    <meta name="keywords" content="JAGO, vente, mandat, terrain, maison, véhicule">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>JAGO - Confiez-nous vos biens à vendre - Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#003153">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- font link -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" type="text/css" id="rtl-link" href="assets/css/vendors/bootstrap.css">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/swiper-bundle.min.css">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" id="change-link" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link href="https://iconsax.gitlab.io/i/icons.css" rel="stylesheet">
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+    <script src="https://unpkg.com/iconsax-icon@latest/dist/iconsax-icon.js"></script>
+
+    <!-- Styles spécifiques création d'annonce (design aligné sur l'enrôlement agent) -->
+    <style>
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 90, 98, 104;
+            --primary-color: 0, 49, 83;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 255, 107, 107;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+
+            --border-radius-sm: 4px;
+            --border-radius-md: 6px;
+            --border-radius-lg: 8px;
+            --border-radius-xl: 10px;
+            --border-radius-2xl: 12px;
+            --transition-speed: 0.2s;
+
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+            --gradient-primary: linear-gradient(135deg, rgba(0, 49, 83, 1) 0%, rgba(0, 70, 117, 1) 100%);
+            --gradient-success: linear-gradient(135deg, rgba(40, 167, 69, 1) 0%, rgba(32, 201, 151, 1) 100%);
+            --gradient-danger: linear-gradient(135deg, rgba(255, 107, 107, 1) 0%, rgba(255, 135, 135, 1) 100%);
+            --gradient-warning: linear-gradient(135deg, rgba(255, 193, 7, 1) 0%, rgba(255, 217, 102, 1) 100%);
+            --gradient-purple: linear-gradient(135deg, rgba(111, 66, 193, 1) 0%, rgba(156, 77, 204, 1) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8edf3 100%);
+            min-height: 100vh;
+        }
+
+        .create-listing-container {
+            padding: 8px 0 90px 0;
+        }
+
+        .custom-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        /* ===== Header aligné ===== */
+
+        /* ===== Page header banner ===== */
+        .page-header-banner {
+            margin: 12px 0 15px 0;
+            padding: 18px 20px;
+        }
+
+        .page-header-banner h4 {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+        }
+
+        .page-header-banner p {
+            margin: 0;
+            font-size: 13px;
+            color: rgb(var(--content-color));
+        }
+
+        /* ===== Coupon design (solde / abonnement / images / formulaire) ===== */
+        .coupon-section {
+            padding: 8px 0;
+        }
+
+        .coupon-box {
+            position: relative;
+            display: flex;
+            height: auto;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: white;
+            border: 1px solid rgba(var(--border-color), 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .coupon-box:hover {
+            box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .coupon-box .coupon-discount {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 20px 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 50px;
+        }
+
+        .coupon-box .coupon-discount::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .coupon-box.wallet .coupon-discount {
+            background: linear-gradient(135deg, rgba(var(--success-color), 1), rgb(46, 125, 50));
+        }
+
+        .coupon-box.subscription .coupon-discount {
+            background: var(--gradient-primary);
+        }
+
+        .coupon-box.images .coupon-discount {
+            background: linear-gradient(135deg, rgba(156, 77, 204, 1), rgba(111, 66, 193, 1));
+        }
+
+        .coupon-box.form .coupon-discount {
+            background: linear-gradient(135deg, rgba(253, 126, 20, 1), rgba(230, 81, 0, 1));
+        }
+
+        .coupon-box .coupon-details {
+            width: calc(100% - 50px);
+            padding: 20px;
+        }
+
+        .coupon-box .coupon-details .coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .coupon-box .coupon-details .coupon-content {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .coupon-box .coupon-details .coupon-content .coupon-name {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .coupon-box .coupon-details .coupon-content .coupon-name .coupon-img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            padding: 10px;
+            background: rgba(var(--light-color), 1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .coupon-box.wallet .coupon-name .coupon-img {
+            background: linear-gradient(135deg, rgba(var(--success-color), 0.1), rgba(var(--success-color), 0.05));
+            border: 2px solid rgba(var(--success-color), 0.2);
+            color: rgb(var(--success-color));
+        }
+
+        .coupon-box.subscription .coupon-name .coupon-img {
+            background: linear-gradient(135deg, rgba(var(--theme-color), 0.1), rgba(var(--theme-color), 0.05));
+            border: 2px solid rgba(var(--theme-color), 0.2);
+            color: rgb(var(--theme-color));
+        }
+
+        .coupon-box.images .coupon-name .coupon-img {
+            background: linear-gradient(135deg, rgba(156, 77, 204, 0.1), rgba(111, 66, 193, 0.05));
+            border: 2px solid rgba(111, 66, 193, 0.2);
+            color: rgb(111, 66, 193);
+        }
+
+        .coupon-box.form .coupon-name .coupon-img {
+            background: linear-gradient(135deg, rgba(253, 126, 20, 0.1), rgba(230, 81, 0, 0.05));
+            border: 2px solid rgba(253, 126, 20, 0.2);
+            color: rgb(230, 81, 0);
+        }
+
+        .coupon-box .coupon-details .coupon-content .coupon-name h5 {
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .coupon-box .coupon-details .coupon-content .coupon-name h6 {
+            color: rgb(var(--content-color));
+            font-size: 12px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .wallet-balance-display {
+            text-align: right;
+        }
+
+        .wallet-balance-display h3 {
+            color: rgb(var(--success-color));
+            font-weight: 800;
+            font-size: 22px;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .wallet-balance-display p {
+            color: rgb(var(--content-color));
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .wallet-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(var(--border-color), 1);
+        }
+
+        .wallet-details .balance-item {
+            text-align: center;
+        }
+
+        .wallet-details .balance-item-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 3px;
+        }
+
+        .wallet-details .balance-item-label {
+            font-size: 10px;
+            color: rgb(var(--content-color));
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subscription-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .subscription-stat {
+            text-align: center;
+            padding: 12px 8px;
+            background: rgba(var(--theme-color), 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(var(--theme-color), 0.1);
+        }
+
+        .subscription-stat-value {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .subscription-stat-label {
+            font-size: 10px;
+            color: rgb(var(--content-color));
+            text-transform: uppercase;
+        }
+
+        .subscription-progress {
+            background: rgba(var(--border-color), 0.5);
+            border-radius: 4px;
+            height: 4px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .subscription-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, rgba(var(--success-color), 1), rgba(32, 201, 151, 1));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .subscription-features {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(var(--border-color), 1);
+        }
+
+        .subscription-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .subscription-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: rgb(var(--title-color));
+        }
+
+        .subscription-features li i {
+            color: rgb(var(--theme-color));
+            font-size: 14px;
+        }
+
+        /* ===== Upload d'images ===== */
+        .image-upload-coupon {
+            margin-top: 15px;
+        }
+
+        .image-upload-box {
+            border: 2px dashed rgba(var(--border-color), 0.5);
+            border-radius: 10px;
+            padding: 25px 15px;
+            text-align: center;
+            background: rgba(var(--light-color), 0.5);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            margin-bottom: 15px;
+        }
+
+        .image-upload-box:hover {
+            border-color: rgba(var(--theme-color), 0.5);
+            background: rgba(var(--theme-color), 0.02);
+        }
+
+        .image-upload-box i {
+            font-size: 32px;
+            color: rgba(var(--theme-color), 1);
+            margin-bottom: 12px;
+            opacity: 0.8;
+        }
+
+        .image-upload-box h5 {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 14px;
+        }
+
+        .image-upload-box p {
+            color: rgb(var(--content-color));
+            margin-bottom: 15px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .image-preview-item {
+            width: 100%;
+            height: 70px;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-remove-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(255, 107, 107, 0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            transition: all var(--transition-speed);
+        }
+
+        .image-remove-btn:hover {
+            background: rgb(var(--danger-color));
+            transform: scale(1.1);
+        }
+
+        .image-upload-note {
+            background: rgba(var(--theme-color), 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 12px;
+            border-left: 3px solid rgba(var(--theme-color), 0.5);
+            font-size: 11px;
+            color: rgb(var(--content-color));
+        }
+
+        /* ===== Sections du formulaire ===== */
+        .form-coupon {
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 12px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: rgb(var(--title-color));
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .section-title i {
+            color: rgb(var(--theme-color));
+            font-size: 18px;
+            background: rgba(var(--theme-color), 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .form-label .required {
+            color: rgb(var(--danger-color));
+            font-size: 16px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid rgba(var(--border-color), 1);
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all var(--transition-speed);
+            background: rgba(var(--light-color), 1);
+            color: rgb(var(--title-color));
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: rgba(var(--theme-color), 1);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(var(--theme-color), 0.1);
+        }
+
+        .form-control.is-invalid {
+            border-color: rgb(var(--danger-color));
+            background: rgba(var(--danger-color), 0.02);
+        }
+
+        .invalid-feedback {
+            display: none;
+            color: rgb(var(--danger-color));
+            font-size: 12px;
+            margin-top: 6px;
+            font-weight: 500;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .invalid-feedback.show {
+            display: flex;
+        }
+
+        .invalid-feedback.show::before {
+            content: "!";
+        }
+
+        .category-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 10px;
+            background: rgba(var(--theme-color), 0.05);
+            border-radius: 8px;
+            border-left: 3px solid rgba(var(--theme-color), 0.5);
+            font-size: 12px;
+            color: rgb(var(--content-color));
+        }
+
+        .category-hint i {
+            color: rgba(var(--theme-color), 1);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .delivery-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: rgb(var(--content-color));
+        }
+
+        /* ===== Attributs dynamiques ===== */
+        .attributes-section {
+            background: rgba(var(--theme-color), 0.02);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 10px;
+            border: 1px solid rgba(var(--theme-color), 0.1);
+        }
+
+        .attributes-section h5 {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: rgb(var(--theme-color));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .attribute-group {
+            margin-bottom: 15px;
+        }
+
+        .attribute-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 13px;
+        }
+
+        .attribute-group .form-control {
+            background: white;
+        }
+
+        .attribute-group select.form-control {
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23003153' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 15px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .attribute-group .unit {
+            position: absolute;
+            right: 12px;
+            top: 40px;
+            color: rgb(var(--content-color));
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .enum-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .enum-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .enum-option input[type="checkbox"],
+        .enum-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+
+        .enum-option label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* ===== Mini coupons: catégorie ===== */
+        .category-coupons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 480px) {
+            .category-coupons-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .category-coupon {
+            background: white;
+            border-radius: 10px;
+            padding: 14px 10px;
+            border: 2px solid rgba(var(--border-color), 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-coupon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border-color: rgba(var(--theme-color), 0.3);
+        }
+
+        .category-coupon.selected {
+            border-color: rgb(var(--theme-color));
+            background: rgba(var(--theme-color), 0.05);
+            box-shadow: 0 6px 15px rgba(var(--theme-color), 0.15);
+        }
+
+        .category-coupon .category-icon {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: rgba(var(--theme-color), 0.7);
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-coupon.selected .category-icon {
+            color: rgb(var(--theme-color));
+        }
+
+        .category-coupon .category-name {
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 12px;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .category-coupon .category-count {
+            font-size: 10px;
+            color: rgb(var(--content-color));
+            background: rgba(var(--border-color), 0.3);
+            padding: 2px 7px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .category-coupon.selected .category-count {
+            background: rgba(var(--theme-color), 0.2);
+            color: rgb(var(--theme-color));
+        }
+
+        /* ===== Mini coupons: type d'annonce ===== */
+        .ad-type-coupons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (min-width: 480px) {
+            .ad-type-coupons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .ad-type-coupon {
+            background: white;
+            border-radius: 10px;
+            padding: 16px 10px;
+            border: 2px solid rgba(var(--border-color), 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-type-coupon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .ad-type-coupon.selected {
+            border-color: transparent;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            color: white !important;
+        }
+
+        .ad-type-coupon .type-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-type-coupon .type-name {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .ad-type-coupon .type-desc {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .ad-type-coupon[data-type="SELL"] {
+            border-color: rgba(var(--success-color), 0.3);
+        }
+
+        .ad-type-coupon[data-type="SELL"]:hover {
+            border-color: rgba(var(--success-color), 0.6);
+        }
+
+        .ad-type-coupon[data-type="SELL"].selected {
+            background: var(--gradient-success);
+        }
+
+        .ad-type-coupon[data-type="RENT"] {
+            border-color: rgba(var(--warning-color), 0.3);
+        }
+
+        .ad-type-coupon[data-type="RENT"]:hover {
+            border-color: rgba(var(--warning-color), 0.6);
+        }
+
+        .ad-type-coupon[data-type="RENT"].selected {
+            background: var(--gradient-warning);
+        }
+
+        .ad-type-coupon[data-type="EXCHANGE"] {
+            border-color: rgba(111, 66, 193, 0.3);
+        }
+
+        .ad-type-coupon[data-type="EXCHANGE"]:hover {
+            border-color: rgba(111, 66, 193, 0.6);
+        }
+
+        .ad-type-coupon[data-type="EXCHANGE"].selected {
+            background: var(--gradient-purple);
+        }
+
+        .ad-type-coupon[data-type="SERVICE"] {
+            border-color: rgba(253, 126, 20, 0.3);
+        }
+
+        .ad-type-coupon[data-type="SERVICE"]:hover {
+            border-color: rgba(253, 126, 20, 0.6);
+        }
+
+        .ad-type-coupon[data-type="SERVICE"].selected {
+            background: linear-gradient(135deg, rgba(253, 126, 20, 1), rgba(230, 81, 0, 1));
+        }
+
+        /* ===== Mini coupons: livraison ===== */
+        .delivery-coupons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        @media (min-width: 480px) {
+            .delivery-coupons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .delivery-coupon {
+            background: white;
+            border-radius: 10px;
+            padding: 14px 8px;
+            border: 2px solid rgba(var(--border-color), 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .delivery-coupon:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border-color: rgba(var(--theme-color), 0.3);
+        }
+
+        .delivery-coupon.selected {
+            border-color: rgb(var(--theme-color));
+            background: rgba(var(--theme-color), 0.05);
+            box-shadow: 0 6px 15px rgba(var(--theme-color), 0.15);
+        }
+
+        .delivery-coupon .delivery-icon {
+            font-size: 22px;
+            margin-bottom: 6px;
+            color: rgba(var(--theme-color), 0.8);
+        }
+
+        .delivery-coupon.selected .delivery-icon {
+            color: rgb(var(--theme-color));
+        }
+
+        .delivery-coupon .delivery-name {
+            font-weight: 600;
+            font-size: 11px;
+            color: rgb(var(--title-color));
+            line-height: 1.3;
+        }
+
+        .delivery-coupon .delivery-desc {
+            font-size: 9px;
+            color: rgb(var(--content-color));
+            margin-top: 2px;
+        }
+
+        .delivery-coupon.selected .delivery-desc {
+            color: rgb(var(--theme-color));
+        }
+
+        /* ===== Prix : séparateur et fourchette ===== */
+        .price-separator {
+            display: flex;
+            align-items: center;
+            margin: 18px 0;
+            position: relative;
+        }
+
+        .price-separator::before,
+        .price-separator::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(var(--border-color), 0.5), transparent);
+        }
+
+        .separator-text {
+            padding: 0 18px;
+            color: rgb(var(--content-color));
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: white;
+        }
+
+        .price-option-indicator {
+            background: rgba(var(--theme-color), 0.05);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-left: 3px solid rgba(var(--theme-color), 0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: rgb(var(--theme-color));
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .price-option-indicator i {
+            font-size: 14px;
+        }
+
+        .price-option-active {
+            border-color: rgba(var(--theme-color), 0.5) !important;
+            background: rgba(var(--theme-color), 0.02) !important;
+            box-shadow: 0 0 0 2px rgba(var(--theme-color), 0.1) !important;
+        }
+
+        /* ===== Boutons d'action ===== */
+        .action-buttons-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 160px;
+            text-decoration: none;
+            line-height: 1.3;
+        }
+
+        .btn-back {
+            background: rgba(var(--content-color), 1);
+            color: white;
+        }
+
+        .btn-back:hover {
+            background: rgba(var(--content-color), 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--content-color), 0.3);
+        }
+
+        .btn-submit {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(var(--theme-color), 0.4);
+        }
+
+        .btn-submit:disabled {
+            background: rgba(var(--content-color), 0.4);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ===== Modals ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 14px;
+            max-width: 450px;
+            width: 100%;
+            max-height: 70vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(var(--light-color), 1);
+            border-radius: 14px 14px 0 0;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(var(--title-color), 1);
+        }
+
+        .modal-body {
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(var(--light-color), 1);
+            border-radius: 0 0 14px 14px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: rgba(var(--content-color), 1);
+            transition: all var(--transition-speed);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: rgba(var(--border-color), 0.3);
+            color: rgb(var(--danger-color));
+        }
+
+        /* ===== Squelettes de chargement ===== */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 10px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-coupon {
+            height: 180px;
+        }
+
+        .skeleton-form {
+            height: 400px;
+        }
+
+        /* ===== Animations ===== */
+        .fade-in {
+            animation: fadeInUp 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(var(--border-color), 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(var(--content-color), 0.3);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--content-color), 0.5);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .wallet-balance-display {
+                text-align: left;
+                width: 100%;
+            }
+
+            .subscription-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-action {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .coupon-box .coupon-discount {
+                min-width: 45px;
+                padding: 18px 10px;
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 14px;
+            }
+
+            .section-title i {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+
+            .btn-action {
+                padding: 12px 20px;
+                min-width: 120px;
+                font-size: 13px;
+            }
+
+            .coupon-box .coupon-details {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-group > div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+
+            .separator-text {
+                padding: 0 15px;
+                font-size: 12px;
+            }
+        }
+
+        /* ===== Mode annonce / demande DEME ===== */
+        .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+        .mode-btn { border: 2px solid rgba(var(--theme-color), 0.2); background: #fff; border-radius: 12px; padding: 12px 10px;
+            text-align: center; cursor: pointer; font-weight: 600; font-size: 13px; color: rgb(var(--title-color)); transition: all .2s ease; }
+        .mode-btn i { display: block; font-size: 20px; margin-bottom: 6px; color: rgb(var(--theme-color)); }
+        .mode-btn small { display: block; font-weight: 400; font-size: 11px; color: rgb(var(--content-color)); margin-top: 2px; }
+        .mode-btn.active { border-color: rgb(var(--theme-color)); background: rgba(var(--theme-color), 0.06); }
+        .sr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .sr-chip { padding: 7px 14px; border: 1px dashed rgba(var(--theme-color), .4); border-radius: 999px; font-size: 13px; cursor: pointer; user-select: none; }
+        .sr-chip.selected { background: rgb(var(--theme-color)); color: #fff; border-style: solid; }
+        .sr-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .sr-note { background: rgba(var(--theme-color), .06); border-left: 4px solid rgb(var(--theme-color)); border-radius: 8px; padding: 10px 12px; font-size: 12px; margin-bottom: 14px; }
+        .sr-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+        .sr-check input { width: 18px; height: 18px; }
+        @media (max-width: 480px) { .sr-grid-2 { grid-template-columns: 1fr; } }
+    
+        /* ===== JAGO : complements propres a cette page (le reste reprend le style de create.html) ===== */
+        .jago-logo-title { height: 40px; width: auto; display: block; margin-bottom: 14px; }
+        .jago-headline { text-transform: uppercase; letter-spacing: .2px; border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; line-height: 1.25; }
+        .jago-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+        .jago-point { text-align: left; padding: 12px; border-radius: 8px; background: rgba(var(--theme-color), 0.05); border: 1px solid rgba(var(--theme-color), 0.1); }
+        .jago-point i { color: rgb(var(--theme-color)); font-size: 18px; margin-bottom: 6px; display: block; }
+        .jago-point b { display: block; font-size: 13px; color: rgb(var(--title-color)); line-height: 1.3; }
+        .jago-point span { display: block; font-size: 11px; color: rgb(var(--content-color)); margin-top: 3px; line-height: 1.4; }
+        .jago-call { text-align: center; }
+        .jago-call-number { font-size: 28px; font-weight: 800; letter-spacing: .5px; color: rgb(var(--theme-color)); margin: 2px 0 8px; }
+        .jago-call p { font-size: 13px; color: rgb(var(--content-color)); line-height: 1.5; margin: 0 0 14px; }
+        .jago-login-note { margin: 12px 0; font-size: 13px; }
+        .jago-accord { padding-left: 20px; margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: rgb(var(--title-color)); }
+        .jago-accord li + li { margin-top: 6px; }
+        .jago-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+        .jago-steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; font-size: 13px; line-height: 1.5; color: rgb(var(--title-color)); }
+        .jago-steps li + li { border-top: 1px dashed rgba(var(--border-color), 1); }
+        .jago-steps li::before { content: counter(s); flex: 0 0 26px; height: 26px; border-radius: 50%; background: rgb(var(--theme-color)); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .jago-mine { list-style: none; padding: 0; margin: 0; }
+        .jago-mine li { padding: 12px 0; border-top: 1px solid rgba(var(--border-color), 0.5); }
+        .jago-mine li:first-child { border-top: 0; padding-top: 0; }
+        .jago-mine .t { font-size: 14px; font-weight: 700; color: rgb(var(--title-color)); line-height: 1.3; word-break: break-word; }
+        .jago-mine .m { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 12px; color: rgb(var(--content-color)); }
+        .jago-badge { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; background: rgba(var(--theme-color), 0.1); color: rgb(var(--theme-color)); white-space: nowrap; }
+        .jago-badge.ok { background: rgba(var(--success-color), 0.12); color: rgb(var(--success-color)); }
+        .jago-badge.ko { background: rgba(var(--danger-color), 0.12); color: rgb(var(--danger-color)); }
+        .jago-empty { font-size: 13px; color: rgb(var(--content-color)); }
+        .jago-done { text-align: center; }
+        .jago-done h4 { font-size: 19px; font-weight: 800; margin: 12px 0 8px; color: rgb(var(--title-color)); }
+        .jago-done p { font-size: 14px; line-height: 1.55; color: rgb(var(--content-color)); margin: 0 auto 6px; max-width: 440px; }
+        .jago-done-ring { width: 64px; height: 64px; border-radius: 50%; background: rgba(var(--success-color), 0.12); color: rgb(var(--success-color)); display: flex; align-items: center; justify-content: center; margin: 0 auto; font-size: 28px; }
+        .jago-done-ref { display: inline-block; margin: 10px 0 12px; padding: 8px 16px; border-radius: 10px; background: rgba(var(--theme-color), 0.08); color: rgb(var(--theme-color)); font-weight: 800; letter-spacing: .5px; }
+        .jago-done .buttons-container { margin-top: 10px; }
+        .jago-toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); background: rgb(var(--dark-color)); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 14px; max-width: calc(100% - 32px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 2000; box-shadow: var(--shadow-lg); }
+        .jago-toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .jago-toast.error { background: rgb(var(--danger-color)); }
+        .form-group.has-error .form-control { border-color: rgb(var(--danger-color)); background: rgba(var(--danger-color), 0.02); }
+        .form-group.has-error .invalid-feedback { display: flex; }
+        .form-group.has-error .invalid-feedback::before { content: "!"; }
+        .form-group.has-error .category-coupon, .form-group.has-error .delivery-coupon { border-color: rgba(var(--danger-color), 0.5); }
+        .form-group.has-error .sr-check { color: rgb(var(--danger-color)); }
+        .category-coupon .category-icon i, .delivery-coupon .delivery-icon i { pointer-events: none; }
+        .attribute-group .enum-option label { cursor: pointer; }
+        .image-upload-box:focus-visible { outline: 2px solid rgb(var(--theme-color)); outline-offset: 2px; }
+        .jago-price-hint { font-size: 12px; color: rgb(var(--content-color)); }
+        @media (max-width: 640px) {
+            .jago-points { grid-template-columns: 1fr; }
+            .jago-call-number { font-size: 24px; }
+        }
+</style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- header start -->
+    <header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li class="active">
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+    <!-- header end -->
+
+    <!-- Main Content -->
+    <main class="create-listing-container">
+        <div class="custom-container">
+            <!-- Page Header -->
+            <div class="form-section page-header-banner">
+                <h4 class="section-title">
+                    <i class="fas fa-handshake"></i> JAGO : confiez-nous la vente de vos biens
+                </h4>
+                <p>Terrains, maisons, véhicules et tout autre article : l'administration de Le Coin Ventes s'occupe de la promotion et de la vente. Aucun frais d'annonce, 5 % seulement à la vente effective.</p>
+            </div>
+
+            <div class="image-upload-note jago-login-note" id="loginNote" style="display:none">
+                <i class="fas fa-info-circle" style="margin-right:5px;"></i>
+                Connectez-vous pour confier un bien. <a href="login.html" style="font-weight:700;color:rgb(var(--theme-color));">Se connecter</a>
+            </div>
+
+            <!-- Section JAGO (meme gabarit que le coupon Abonnement) -->
+            <section class="coupon-section" id="jagoSection">
+                <div class="coupon-box subscription">
+                    <div class="coupon-discount">JAGO</div>
+                    <div class="coupon-details">
+                        <div class="coupon-content">
+                            <div class="coupon-name">
+                                <div class="coupon-img" style="padding:6px;">
+                                    <img src="assets/images/jago.png" alt="JAGO" style="width:100%;height:100%;object-fit:contain;">
+                                </div>
+                                <div>
+                                    <h5>Confiez-nous directement vos biens et articles à vendre</h5>
+                                    <h6>Terrains, maisons, véhicules et tout autre article</h6>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="badge" style="background: rgba(var(--theme-color), 0.1); color: rgb(var(--theme-color)); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">
+                                    SANS FRAIS D'ANNONCE
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="subscription-stats">
+                            <div class="subscription-stat">
+                                <div class="subscription-stat-value">0 FCFA</div>
+                                <div class="subscription-stat-label">Frais d'annonce</div>
+                            </div>
+                            <div class="subscription-stat">
+                                <div class="subscription-stat-value">5 %</div>
+                                <div class="subscription-stat-label">À la vente effective</div>
+                            </div>
+                            <div class="subscription-stat">
+                                <div class="subscription-stat-value" style="color: rgb(var(--success-color));">71 00 71 59</div>
+                                <div class="subscription-stat-label">Contact acheteurs</div>
+                            </div>
+                        </div>
+
+                        <div class="subscription-features">
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> L'administration de Le Coin Ventes gère la promotion et la vente</li>
+                                <li><i class="fas fa-check-circle"></i> Commission de 5 % du prix de vente, payable seulement à la vente effective</li>
+                                <li><i class="fas fa-check-circle"></i> Les personnes intéressées appellent le 71 00 71 59 pour négocier</li>
+                            </ul>
+                        </div>
+
+                        <div class="buttons-container" style="margin-top: 16px;">
+                            <a class="btn-action btn-submit" href="tel:+22371007159" id="callBtn">
+                                <i class="fas fa-phone"></i> Un bien JAGO vous intéresse ? Appelez
+                            </a>
+                            <a class="btn-action btn-submit" href="#" data-lcv-whatsapp="jago" hidden><i class="fab fa-whatsapp"></i> Écrire sur WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Images -->
+            <section class="coupon-section">
+                <div class="coupon-box images">
+                    <div class="coupon-discount">IMAGES</div>
+                    <div class="coupon-details">
+                        <div class="coupon-content">
+                            <div class="coupon-name">
+                                <div class="coupon-img">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                                <div>
+                                    <h5>Photos du bien</h5>
+                                    <h6>Ajoutez jusqu'à 10 images</h6>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="badge" style="background: rgba(156, 77, 204, 0.1); color: rgb(111, 66, 193); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">
+                                    <span id="imageCount">0</span>/10
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="image-upload-coupon">
+                            <div class="image-upload-box" id="photoBox" role="button" tabindex="0">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h5>Ajoutez vos photos</h5>
+                                <p>Glissez-déposez vos images ici ou cliquez pour parcourir</p>
+                                <input type="file" id="photoInput" accept="image/*" multiple style="display: none;">
+                                <button type="button" class="btn-action btn-back" style="padding: 10px 20px; min-width: auto;">
+                                    <i class="fas fa-folder-open"></i> Parcourir les fichiers
+                                </button>
+                            </div>
+
+                            <div id="photoGrid" class="image-preview-grid"></div>
+
+                            <div class="image-upload-note">
+                                <i class="fas fa-info-circle" style="font-size: 10px; margin-right: 5px;"></i>
+                                Formats acceptés: JPG, PNG, GIF, WebP (max 10MB par image)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Formulaire -->
+            <section class="coupon-section">
+                <div id="formWrap">
+                    <div class="coupon-box form">
+                        <div class="coupon-discount">FORMULAIRE</div>
+                        <div class="coupon-details">
+                            <div class="coupon-content">
+                                <div class="coupon-name">
+                                    <div class="coupon-img">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Détails du bien</h5>
+                                        <h6>Remplissez tous les champs requis</h6>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form id="jagoForm" novalidate autocomplete="off">
+                                <!-- Informations de base -->
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-info-circle"></i>
+                                        Informations de base
+                                    </h4>
+
+                                    <div class="form-group" id="f-title">
+                                        <label class="form-label" for="title">
+                                            Titre de l'annonce
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input type="text" id="title" class="form-control"
+                                               placeholder="Ex: Toyota Corolla 2016 automatique en parfait état" maxlength="150">
+                                        <div class="invalid-feedback">Indiquez un titre (5 caractères minimum).</div>
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Soyez précis et descriptif pour attirer plus d'acheteurs
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group" id="f-description">
+                                        <label class="form-label" for="description">
+                                            Description détaillée
+                                            <span class="required">*</span>
+                                        </label>
+                                        <textarea id="description" class="form-control" rows="5" maxlength="2000"
+                                                  placeholder="Décrivez votre bien en détail..."></textarea>
+                                        <div class="invalid-feedback">Décrivez brièvement le bien (10 caractères minimum).</div>
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Détails importants: état, papiers (titre foncier, carte grise), caractéristiques, accessoires inclus
+                                        </small>
+                                    </div>
+
+                                    <!-- Catégorie -->
+                                    <div class="form-group" id="f-category_id">
+                                        <label class="form-label">
+                                            Catégorie
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div id="catParents" class="category-coupons-container"><span style="font-size:13px">Chargement des catégories...</span></div>
+                                        <div id="catSubsWrap" style="display:none">
+                                            <label class="form-label" style="margin-top:6px">Sous-catégorie</label>
+                                            <div id="catSubs" class="category-coupons-container"></div>
+                                        </div>
+                                        <div class="invalid-feedback">Choisissez la catégorie du bien.</div>
+                                        <div class="category-hint">
+                                            <i class="fas fa-info-circle"></i>
+                                            Choisissez la catégorie qui correspond le mieux à votre bien
+                                        </div>
+                                    </div>
+
+                                    <!-- Attributs dynamiques -->
+                                    <div id="attrSection" class="attributes-section" style="display: none;">
+                                        <h5>
+                                            <i class="fas fa-list"></i>
+                                            Attributs spécifiques
+                                        </h5>
+                                        <div id="attrContainer"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Prix et conditions -->
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-tag"></i>
+                                        Prix et conditions
+                                    </h4>
+
+                                    <div class="form-group" id="f-price">
+                                        <label class="form-label" for="price">Prix de vente souhaité (FCFA) <span class="required">*</span></label>
+                                        <input type="number" id="price" class="form-control"
+                                            placeholder="Ex: 12000000" min="0" step="100">
+                                        <div class="price-option-indicator" id="commissionBox" style="display: none;"></div>
+                                        <div class="invalid-feedback">Indiquez un prix de vente valide (1 000 FCFA minimum).</div>
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 12px;">
+                                            Prix de vente souhaité. Commission JAGO de 5 % uniquement à la vente effective
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group" id="f-quantity_available">
+                                        <label class="form-label" for="quantity_available">Quantité disponible</label>
+                                        <input type="number" id="quantity_available" class="form-control" value="1" min="1" max="100">
+                                        <div class="invalid-feedback">Quantité : entre 1 et 100.</div>
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Nombre d'unités disponibles
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group" id="f-condition">
+                                        <label class="form-label" for="condition">État du produit</label>
+                                        <select id="condition" class="form-control">
+                                            <option value="NOT_APPLICABLE">Non applicable (terrain, maison, etc.)</option>
+                                            <option value="NEW">Neuf - Jamais utilisé</option>
+                                            <option value="USED">Occasion - En bon état</option>
+                                            <option value="REFURBISHED">Reconditionné - Comme neuf</option>
+                                        </select>
+                                        <div class="invalid-feedback">Choisissez l'état du bien.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Livraison et localisation -->
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-truck"></i>
+                                        Livraison et localisation
+                                    </h4>
+
+                                    <div class="form-group" id="f-delivery_status">
+                                        <label class="form-label">
+                                            Mode de livraison
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div class="delivery-coupons" id="deliveryCoupons">
+                                            <div class="delivery-coupon" data-value="PICKUP_ONLY">
+                                                <div class="delivery-icon"><i class="fas fa-home"></i></div>
+                                                <div class="delivery-name">Retrait uniquement</div>
+                                                <div class="delivery-desc">Venez chercher sur place</div>
+                                            </div>
+                                            <div class="delivery-coupon" data-value="DELIVERY_AVAILABLE">
+                                                <div class="delivery-icon"><i class="fas fa-truck"></i></div>
+                                                <div class="delivery-name">Livraison possible</div>
+                                                <div class="delivery-desc">Option de livraison</div>
+                                            </div>
+                                            <div class="delivery-coupon" data-value="DELIVERY_ONLY">
+                                                <div class="delivery-icon"><i class="fas fa-shipping-fast"></i></div>
+                                                <div class="delivery-name">Livraison uniquement</div>
+                                                <div class="delivery-desc">Livraison obligatoire</div>
+                                            </div>
+                                            <div class="delivery-coupon" data-value="NOT_APPLICABLE">
+                                                <div class="delivery-icon"><i class="fas fa-ban"></i></div>
+                                                <div class="delivery-name">Non applicable</div>
+                                                <div class="delivery-desc">Terrain, maison, etc.</div>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="delivery_status">
+                                        <div class="invalid-feedback">Choisissez le mode de livraison.</div>
+                                        <small class="delivery-hint">
+                                            <i class="fas fa-info-circle" style="font-size: 10px;"></i>
+                                            Sélectionnez comment vous souhaitez que l'article soit livré
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group" id="f-location_region">
+                                        <label class="form-label" for="location_region">
+                                            Région
+                                            <span class="required">*</span>
+                                        </label>
+                                        <select id="location_region" class="form-control">
+                                            <option value="">Sélectionnez votre région</option>
+                                            <option value="Bamako">Bamako</option>
+                                            <option value="Kayes">Kayes</option>
+                                            <option value="Koulikoro">Koulikoro</option>
+                                            <option value="Sikasso">Sikasso</option>
+                                            <option value="Ségou">Ségou</option>
+                                            <option value="Mopti">Mopti</option>
+                                            <option value="Tombouctou">Tombouctou</option>
+                                            <option value="Gao">Gao</option>
+                                            <option value="Kidal">Kidal</option>
+                                            <option value="Ménaka">Ménaka</option>
+                                            <option value="Taoudénit">Taoudénit</option>
+                                        </select>
+                                        <div class="invalid-feedback">Choisissez la région.</div>
+                                    </div>
+
+                                    <div class="form-group" id="f-location_city">
+                                        <label class="form-label" for="location_city">Ville / Commune</label>
+                                        <input type="text" id="location_city" class="form-control" maxlength="100"
+                                               placeholder="Ex: Bamako, Commune III">
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Localisation précise
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group" id="f-tags">
+                                        <label class="form-label" for="tags">Mots-clés</label>
+                                        <input type="text" id="tags" class="form-control" maxlength="300"
+                                               placeholder="Ex: toyota, corolla, berline, automatique">
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Séparez par des virgules pour améliorer la visibilité
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Coordonnees du proprietaire -->
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-user"></i>
+                                        Vos coordonnées
+                                    </h4>
+
+                                    <div class="form-group" id="f-owner_name">
+                                        <label class="form-label" for="owner_name">
+                                            Nom complet
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input type="text" id="owner_name" class="form-control" maxlength="120" autocomplete="name"
+                                               placeholder="Ex: Moussa Traoré">
+                                        <div class="invalid-feedback">Indiquez votre nom complet.</div>
+                                    </div>
+
+                                    <div class="form-group" id="f-owner_phone">
+                                        <label class="form-label" for="owner_phone">
+                                            Téléphone (+223)
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input type="tel" id="owner_phone" class="form-control" inputmode="numeric" maxlength="8"
+                                               placeholder="8 chiffres" autocomplete="tel-national">
+                                        <div class="invalid-feedback">Numéro invalide : 8 chiffres attendus.</div>
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Nous vous appelons à ce numéro pour valider le bien
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Accord JAGO -->
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-file-signature"></i>
+                                        Accord JAGO
+                                    </h4>
+                                    <ol class="jago-accord">
+                                        <li>Je confie à Le Coin Ventes la promotion et la vente de ce bien ou article. L'administration gère la vente.</li>
+                                        <li>Je ne paie aucun frais d'annonce.</li>
+                                        <li>Je verse à Le Coin Ventes <strong>5 % du prix de vente effectif</strong>, uniquement si le bien est vendu. Sans vente, aucune commission n'est due.</li>
+                                        <li>Les personnes intéressées appellent le <strong>71 00 71 59</strong> pour poursuivre les négociations avec Le Coin Ventes.</li>
+                                    </ol>
+                                    <div class="form-group" id="f-accept_terms" style="margin-bottom:10px">
+                                        <label class="sr-check"><input type="checkbox" id="accept_terms"> J'ai lu et j'accepte l'accord JAGO.</label>
+                                        <div class="invalid-feedback">Vous devez accepter les conditions de l'accord.</div>
+                                    </div>
+                                    <div class="form-group" id="f-accept_ownership" style="margin-bottom:0">
+                                        <label class="sr-check"><input type="checkbox" id="accept_ownership"> Je confirme être propriétaire de ce bien ou autorisé à le vendre.</label>
+                                        <div class="invalid-feedback">Vous devez confirmer que vous pouvez vendre ce bien.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Boutons d'action -->
+                                <div class="action-buttons-section">
+                                    <div class="buttons-container">
+                                        <button type="button" class="btn-action btn-back" onclick="history.back()">
+                                            <i class="fas fa-arrow-left"></i> Retour
+                                        </button>
+                                        <button type="submit" class="btn-action btn-submit" id="submitBtn">
+                                            <i class="fas fa-paper-plane"></i>
+                                            <span id="btnText">Confier mon bien à JAGO</span>
+                                        </button>
+                                    </div>
+                                    <p style="text-align: center; margin-top: 15px; font-size: 11px; color: rgb(var(--content-color));">
+                                        <i class="fas fa-shield-alt" style="margin-right: 4px;"></i>
+                                        Votre bien sera examiné par l'équipe JAGO avant publication
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmation -->
+                <div id="done" style="display: none;" role="status">
+                    <div class="coupon-box wallet">
+                        <div class="coupon-discount">ENVOYÉ</div>
+                        <div class="coupon-details">
+                            <div class="coupon-content">
+                                <div class="coupon-name">
+                                    <div class="coupon-img">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Votre bien est confié à JAGO</h5>
+                                        <h6>Nous vous appelons très vite pour valider les détails</h6>
+                                    </div>
+                                </div>
+                                <div class="wallet-balance-display">
+                                    <h3 id="doneRef" style="font-size:18px"></h3>
+                                    <p>Référence du dossier</p>
+                                </div>
+                            </div>
+                            <div class="image-upload-note" id="doneNote" style="display:none"></div>
+                            <div class="buttons-container" style="margin-top: 16px;">
+                                <button type="button" class="btn-action btn-back" id="againBtn"><i class="fas fa-plus"></i> Confier un autre bien</button>
+                                <a class="btn-action btn-submit" href="home.html"><i class="fas fa-home"></i> Retour à l'accueil</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mes biens confies -->
+            <section class="coupon-section">
+                <div class="coupon-box subscription">
+                    <div class="coupon-discount">MES BIENS</div>
+                    <div class="coupon-details">
+                        <div class="coupon-content">
+                            <div class="coupon-name">
+                                <div class="coupon-img">
+                                    <i class="fas fa-folder-open"></i>
+                                </div>
+                                <div>
+                                    <h5>Mes biens confiés</h5>
+                                    <h6>Suivi de vos dossiers JAGO</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="jago-mine" id="mineList"><li class="jago-empty">Chargement...</li></ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    <div style="padding:0 16px"><div class="lcv-ad-slot" data-placement="JAGO_PAGE"></div></div>
+    </main>
+
+    <div class="jago-toast" id="toast" role="alert"></div>
+
+    <!-- Bottom Navigation -->
+    <ul class="bottom-menu">
+        <li>
+            <a href="home.html">
+                <i class="iconsax text-content" data-icon="home-2"></i>
+                <h6>Accueil</h6>
+            </a>
+        </li>
+        <li>
+            <a href="search.html">
+                <i class="iconsax text-content" data-icon="search-normal-1"></i>
+                <h6>Explore</h6>
+            </a>
+        </li>
+        <li>
+            <a href="create.html" class="active">
+                <i class="iconsax text-content" data-icon="add-square"></i>
+                <h6>Déposer</h6>
+            </a>
+        </li>
+        <li>
+            <a href="activity.html">
+                <i class="iconsax text-content" data-icon="driver-1"></i>
+                <h6>Suivi</h6>
+            </a>
+        </li>
+        <li>
+            <a href="account.html">
+                <i class="iconsax text-content" data-icon="user-2"></i>
+                <h6>Compte</h6>
+            </a>
+        </li>
+    </ul>
+
+    
+
+    <!-- add js -->
+    <script src="assets/js/connection.js"></script>
+    <script src="assets/js/internet.js"></script>
+    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- Scripts -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+
+
+<script>
+(function () {
+    'use strict';
+
+    var CONFIG = {
+        API_URL: 'https://api.lecoinventes.com/jago.php',
+        CREATE_URL: 'https://api.lecoinventes.com/create.php',
+        AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+        COMMISSION_RATE: 5,
+        MAX_IMAGES: 10,
+        MAX_IMAGE_SIZE: 10 * 1024 * 1024,
+        // Categories qui ne sont pas des ventes de biens (emploi, services)
+        EXCLUDED_CATEGORY: /emploi|travail|job|recrutement|service/i
+    };
+
+    var STATUS_LABELS = {
+        PENDING: ['En cours d\'examen', ''],
+        ACCEPTED: ['Accepté', 'ok'],
+        PUBLISHED: ['En vente', 'ok'],
+        SOLD: ['Vendu', 'ok'],
+        CANCELLED: ['Annulé', 'ko'],
+        REJECTED: ['Refusé', 'ko']
+    };
+
+    var state = {
+        userUuid: null,
+        submitting: false,
+        categories: [],
+        categoryId: null,
+        parentId: null,
+        attributes: [],
+        attrCache: {},
+        photos: []
+    };
+    var $ = function (id) { return document.getElementById(id); };
+
+    function readAuth() {
+        try {
+            var auth = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+            return auth && auth.user ? auth.user : null;
+        } catch (e) { return null; }
+    }
+
+    function toast(message, isError) {
+        var t = $('toast');
+        t.textContent = message;
+        t.className = 'jago-toast show' + (isError ? ' error' : '');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { t.className = 'jago-toast'; }, 4200);
+    }
+
+    function formatNumber(n) {
+        return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+    function digitsOf(value) { return String(value || '').replace(/\D+/g, ''); }
+
+    function setError(fieldId, on, message) {
+        var el = $(fieldId);
+        if (!el) return;
+        el.classList.toggle('has-error', !!on);
+        if (on && message) {
+            var err = el.querySelector('.invalid-feedback');
+            if (err) err.textContent = message;
+        }
+    }
+
+    async function post(url, payload) {
+        var response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        var data;
+        try { data = await response.json(); } catch (e) { data = { success: false, message: 'Réponse invalide du serveur.' }; }
+        return data;
+    }
+
+    // ---------------------------------------------------------------- Categories (memes que le depot classique)
+    var CATEGORY_ICONS = {
+        'Électronique': 'fas fa-tv', 'Mode': 'fas fa-tshirt', 'Maison': 'fas fa-home',
+        'Véhicules': 'fas fa-car', 'Immobilier': 'fas fa-building', 'Services': 'fas fa-tools',
+        'Emploi': 'fas fa-briefcase', 'Loisirs': 'fas fa-gamepad', 'Animaux': 'fas fa-paw',
+        'Autres': 'fas fa-ellipsis-h'
+    };
+
+    function categoryIcon(name) {
+        var lower = String(name || '').toLowerCase();
+        var keys = Object.keys(CATEGORY_ICONS);
+        for (var i = 0; i < keys.length; i++) {
+            if (lower.indexOf(keys[i].toLowerCase()) !== -1) return CATEGORY_ICONS[keys[i]];
+        }
+        return 'fas fa-folder';
+    }
+
+    function makeCoupon(name, count, selected, onClick) {
+        var coupon = document.createElement('div');
+        coupon.className = 'category-coupon' + (selected ? ' selected' : '');
+        coupon.setAttribute('role', 'radio');
+        coupon.setAttribute('tabindex', '0');
+        coupon.setAttribute('aria-checked', selected ? 'true' : 'false');
+
+        var icon = document.createElement('div');
+        icon.className = 'category-icon';
+        var i = document.createElement('i');
+        i.className = categoryIcon(name);
+        icon.appendChild(i);
+
+        var label = document.createElement('div');
+        label.className = 'category-name';
+        label.textContent = name;
+
+        coupon.appendChild(icon);
+        coupon.appendChild(label);
+        if (count > 0) {
+            var badge = document.createElement('div');
+            badge.className = 'category-count';
+            badge.textContent = count + ' sous-cat';
+            coupon.appendChild(badge);
+        }
+        coupon.addEventListener('click', onClick);
+        coupon.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); }
+        });
+        return coupon;
+    }
+
+    function isAllowedCategory(cat) {
+        return !CONFIG.EXCLUDED_CATEGORY.test(String(cat.name || ''));
+    }
+
+    async function loadCategories() {
+        var box = $('catParents');
+        try {
+            var data = await post(CONFIG.CREATE_URL, { action: 'get_categories' });
+            if (!data.success) throw new Error('categories');
+            state.categories = (data.data.categories || []).filter(isAllowedCategory);
+            renderParents();
+        } catch (e) {
+            box.innerHTML = '';
+            var span = document.createElement('span');
+            span.style.fontSize = '13px';
+            span.textContent = 'Impossible de charger les catégories. Rechargez la page.';
+            box.appendChild(span);
+        }
+    }
+
+    function renderParents() {
+        var box = $('catParents');
+        box.innerHTML = '';
+        state.categories.forEach(function (cat) {
+            var subCount = (cat.subcategories || []).filter(isAllowedCategory).length;
+            box.appendChild(makeCoupon(cat.name, subCount, state.parentId === cat.category_id, function () { selectParent(cat); }));
+        });
+        if (!state.categories.length) {
+            var span = document.createElement('span');
+            span.style.fontSize = '13px';
+            span.textContent = 'Aucune catégorie disponible.';
+            box.appendChild(span);
+        }
+    }
+
+    function renderSubs(parent) {
+        var wrap = $('catSubsWrap');
+        var box = $('catSubs');
+        box.innerHTML = '';
+        var subs = (parent.subcategories || []).filter(isAllowedCategory);
+        if (!subs.length) { wrap.style.display = 'none'; return; }
+        subs.forEach(function (sub) {
+            box.appendChild(makeCoupon(sub.name, 0, state.categoryId === sub.category_id, function () { selectCategory(sub.category_id, sub.name, true); }));
+        });
+        wrap.style.display = 'block';
+    }
+
+    function selectParent(cat) {
+        state.parentId = cat.category_id;
+        renderParents();
+        renderSubs(cat);
+        selectCategory(cat.category_id, cat.name, false);
+    }
+
+    function selectCategory(id, name, isSub) {
+        state.categoryId = id;
+        setError('f-category_id', false);
+        if (isSub) {
+            Array.prototype.forEach.call($('catSubs').children, function (chip) {
+                var on = chip.querySelector('.category-name').textContent === name;
+                chip.classList.toggle('selected', on);
+                chip.setAttribute('aria-checked', on ? 'true' : 'false');
+            });
+        } else {
+            Array.prototype.forEach.call($('catSubs').children, function (chip) {
+                chip.classList.remove('selected');
+                chip.setAttribute('aria-checked', 'false');
+            });
+        }
+        loadAttributes(id);
+    }
+
+    // ---------------------------------------------------------------- Attributs (memes que le depot classique)
+    async function loadAttributes(categoryId) {
+        var section = $('attrSection');
+        try {
+            if (!state.attrCache[categoryId]) {
+                var data = await post(CONFIG.CREATE_URL, { action: 'get_category_attributes', category_id: categoryId });
+                state.attrCache[categoryId] = (data.success && data.data && data.data.attributes) || [];
+            }
+            if (state.categoryId !== categoryId) return;
+            state.attributes = state.attrCache[categoryId];
+        } catch (e) {
+            state.attributes = [];
+        }
+        var container = $('attrContainer');
+        container.innerHTML = '';
+        if (!state.attributes.length) { section.style.display = 'none'; return; }
+        state.attributes.forEach(function (attr) { container.appendChild(buildAttributeField(attr)); });
+        section.style.display = 'block';
+    }
+
+    function ruleNumber(rule, key) {
+        var m = String(rule || '').match(new RegExp(key + ':(\\d+)'));
+        return m ? m[1] : null;
+    }
+
+    function buildAttributeField(attr) {
+        var group = document.createElement('div');
+        group.className = 'form-group attribute-group';
+        group.id = 'f-attr_' + attr.attribute_id;
+        group.dataset.attributeId = attr.attribute_id;
+
+        var label = document.createElement('label');
+        label.className = 'form-label';
+        label.textContent = attr.attribute_name;
+        if (attr.is_required) {
+            var star = document.createElement('span');
+            star.className = 'required';
+            star.textContent = ' *';
+            label.appendChild(star);
+        }
+        group.appendChild(label);
+
+        var field;
+        var type = attr.attribute_type;
+        var lower = String(attr.attribute_name || '').toLowerCase();
+
+        if (type === 'ENUM') {
+            var values = Array.isArray(attr.possible_values) ? attr.possible_values
+                : (typeof attr.possible_values === 'string' ? attr.possible_values.split(',').map(function (v) { return v.trim(); }) : null);
+            if (values && values.length) {
+                field = document.createElement('div');
+                field.className = 'enum-options';
+                values.forEach(function (value) {
+                    var row = document.createElement('div');
+                    row.className = 'enum-option';
+                    var input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.id = 'attr_' + attr.attribute_id + '_' + value.replace(/\s+/g, '_');
+                    input.value = value;
+                    input.className = 'attr-input';
+                    var text = document.createElement('label');
+                    text.htmlFor = input.id;
+                    text.textContent = value;
+                    row.appendChild(input);
+                    row.appendChild(text);
+                    field.appendChild(row);
+                });
+            }
+        }
+        if (!field) {
+            if (type === 'BOOLEAN') {
+                field = document.createElement('select');
+                field.className = 'form-control attr-input';
+                [['', '-- Sélectionnez --'], ['true', 'Oui'], ['false', 'Non']].forEach(function (o) {
+                    var opt = document.createElement('option');
+                    opt.value = o[0];
+                    opt.textContent = o[1];
+                    field.appendChild(opt);
+                });
+            } else {
+                field = document.createElement('input');
+                field.className = 'form-control attr-input';
+                if (type === 'NUMBER') {
+                    field.type = 'number';
+                    field.inputMode = 'decimal';
+                    var min = ruleNumber(attr.validation_rule, 'min');
+                    var max = ruleNumber(attr.validation_rule, 'max');
+                    if (min !== null) field.min = min;
+                    if (max !== null) field.max = max;
+                } else if (type === 'DATE') {
+                    field.type = 'date';
+                } else {
+                    field.type = 'text';
+                    var smin = ruleNumber(attr.validation_rule, 'min');
+                    var smax = ruleNumber(attr.validation_rule, 'max');
+                    if (smin !== null) field.minLength = smin;
+                    field.maxLength = smax !== null ? smax : 255;
+                }
+                field.placeholder = 'Entrez ' + lower;
+            }
+        }
+        field.addEventListener('input', function () { setError(group.id, false); });
+        field.addEventListener('change', function () { setError(group.id, false); });
+        group.appendChild(field);
+
+        if (attr.unit) {
+            var unit = document.createElement('span');
+            unit.className = 'unit';
+            unit.textContent = attr.unit;
+            group.appendChild(unit);
+        }
+        var err = document.createElement('div');
+        err.className = 'invalid-feedback';
+        err.textContent = 'Ce champ est obligatoire.';
+        group.appendChild(err);
+        return group;
+    }
+
+    function collectAttributes() {
+        var out = {};
+        Array.prototype.forEach.call($('attrContainer').querySelectorAll('.attribute-group'), function (group) {
+            var id = group.dataset.attributeId;
+            var checks = group.querySelectorAll('input[type="checkbox"]');
+            if (checks.length) {
+                var vals = [];
+                Array.prototype.forEach.call(group.querySelectorAll('input[type="checkbox"]:checked'), function (c) { vals.push(c.value); });
+                if (vals.length) out[id] = vals.join(', ');
+                return;
+            }
+            var input = group.querySelector('.attr-input');
+            var v = input ? String(input.value || '').trim() : '';
+            if (v) out[id] = v;
+        });
+        return out;
+    }
+
+    // ---------------------------------------------------------------- Livraison (coupons comme create.html)
+    function initDelivery() {
+        Array.prototype.forEach.call(document.querySelectorAll('#deliveryCoupons .delivery-coupon'), function (coupon) {
+            coupon.addEventListener('click', function () {
+                Array.prototype.forEach.call(document.querySelectorAll('#deliveryCoupons .delivery-coupon'), function (c) { c.classList.remove('selected'); });
+                coupon.classList.add('selected');
+                $('delivery_status').value = coupon.dataset.value;
+                setError('f-delivery_status', false);
+            });
+        });
+    }
+
+    // ---------------------------------------------------------------- Photos
+    function renderPhotos() {
+        var grid = $('photoGrid');
+        grid.innerHTML = '';
+        state.photos.forEach(function (p, index) {
+            var item = document.createElement('div');
+            item.className = 'image-preview-item';
+            var img = document.createElement('img');
+            img.src = p.url;
+            img.alt = 'Photo ' + (index + 1);
+            var remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'image-remove-btn';
+            remove.setAttribute('aria-label', 'Retirer cette photo');
+            var x = document.createElement('i');
+            x.className = 'fas fa-times';
+            remove.appendChild(x);
+            remove.addEventListener('click', function () {
+                URL.revokeObjectURL(p.url);
+                state.photos.splice(index, 1);
+                renderPhotos();
+            });
+            item.appendChild(img);
+            item.appendChild(remove);
+            grid.appendChild(item);
+        });
+        $('imageCount').textContent = String(state.photos.length);
+    }
+
+    function onPhotosSelected(event) {
+        var files = Array.prototype.slice.call(event.target.files || []);
+        files.forEach(function (file) {
+            if (state.photos.length >= CONFIG.MAX_IMAGES) {
+                toast('Maximum ' + CONFIG.MAX_IMAGES + ' photos autorisées.', true);
+                return;
+            }
+            if (!/^image\//.test(file.type)) {
+                toast('Seules les images sont autorisées.', true);
+                return;
+            }
+            if (file.size > CONFIG.MAX_IMAGE_SIZE) {
+                toast('Photo trop lourde (10 Mo maximum).', true);
+                return;
+            }
+            state.photos.push({ file: file, url: URL.createObjectURL(file) });
+        });
+        event.target.value = '';
+        renderPhotos();
+    }
+
+    async function uploadPhotos(listingUuid) {
+        var failed = 0;
+        for (var i = 0; i < state.photos.length; i++) {
+            var fd = new FormData();
+            fd.append('action', 'upload_listing_image');
+            fd.append('listing_uuid', listingUuid);
+            fd.append('user_uuid', state.userUuid);
+            fd.append('image', state.photos[i].file);
+            try {
+                var res = await fetch(CONFIG.CREATE_URL, { method: 'POST', body: fd });
+                var data = await res.json();
+                if (!data.success) failed++;
+            } catch (e) { failed++; }
+        }
+        return failed;
+    }
+
+    // ---------------------------------------------------------------- Formulaire
+    function getValues() {
+        var priceNumber = Math.floor(Number($('price').value) || 0);
+        var priceDigits = priceNumber > 0 ? String(priceNumber) : '';
+        return {
+            category_id: state.categoryId,
+            title: $('title').value.trim(),
+            description: $('description').value.trim(),
+            price: priceDigits,
+            condition: $('condition').value,
+            quantity_available: parseInt($('quantity_available').value, 10) || 0,
+            delivery_status: $('delivery_status').value,
+            location_region: $('location_region').value,
+            location_city: $('location_city').value.trim(),
+            tags: $('tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean),
+            attributes: collectAttributes(),
+            owner_name: $('owner_name').value.trim(),
+            owner_phone: digitsOf($('owner_phone').value),
+            accept_terms: $('accept_terms').checked,
+            accept_ownership: $('accept_ownership').checked
+        };
+    }
+
+    function validate(v) {
+        var errors = {};
+        if (!v.category_id) errors.category_id = 'Choisissez la catégorie du bien.';
+        if (v.title.length < 5) errors.title = 'Indiquez un titre (5 caractères minimum).';
+        if (v.description.length < 10) errors.description = 'Décrivez brièvement le bien (10 caractères minimum).';
+        if (!v.price || Number(v.price) < 1000) errors.price = 'Indiquez un prix de vente valide (1 000 FCFA minimum).';
+        else if (Number(v.price) > 999999999999) errors.price = 'Prix maximum : 999 999 999 999 FCFA.';
+        if (!v.delivery_status) errors.delivery_status = 'Choisissez le mode de livraison.';
+        if (v.quantity_available < 1 || v.quantity_available > 100) errors.quantity_available = 'Quantité : entre 1 et 100.';
+        if (!v.location_region) errors.location_region = 'Choisissez la région.';
+        if (v.owner_name.length < 3) errors.owner_name = 'Indiquez votre nom complet.';
+        if (!/^[2-9]\d{7}$/.test(v.owner_phone)) errors.owner_phone = 'Numéro invalide : 8 chiffres attendus.';
+        if (!v.accept_terms) errors.accept_terms = true;
+        if (!v.accept_ownership) errors.accept_ownership = true;
+        state.attributes.forEach(function (attr) {
+            if (attr.is_required && !v.attributes[String(attr.attribute_id)]) {
+                errors['attr_' + attr.attribute_id] = 'Ce champ est obligatoire.';
+            }
+        });
+        return errors;
+    }
+
+    var FIELD_KEYS = ['category_id', 'title', 'description', 'price', 'condition', 'quantity_available', 'delivery_status',
+        'location_region', 'owner_name', 'owner_phone', 'accept_terms', 'accept_ownership'];
+
+    function clearErrors() {
+        Array.prototype.forEach.call(document.querySelectorAll('#jagoForm .has-error'), function (el) { el.classList.remove('has-error'); });
+    }
+
+    function showErrors(errors) {
+        clearErrors();
+        Object.keys(errors).forEach(function (key) {
+            var message = typeof errors[key] === 'string' ? errors[key] : null;
+            if (key === 'asking_price') key = 'price';
+            setError('f-' + key, true, message);
+        });
+    }
+
+    function updateCommission() {
+        var box = $('commissionBox');
+        var price = Math.floor(Number($('price').value) || 0);
+        if (price >= 1000) {
+            var fee = price * CONFIG.COMMISSION_RATE / 100;
+            box.textContent = 'Commission JAGO de ' + CONFIG.COMMISSION_RATE + ' % : ' + formatNumber(fee) + ' FCFA, payable uniquement à la vente effective. Aucun frais d\'annonce.';
+            box.style.display = 'flex';
+        } else {
+            box.style.display = 'none';
+        }
+    }
+
+    async function submitForm(event) {
+        event.preventDefault();
+        if (state.submitting) return;
+
+        if (!state.userUuid) {
+            toast('Connectez-vous pour confier un bien.', true);
+            setTimeout(function () { window.location.href = 'login.html'; }, 1200);
+            return;
+        }
+
+        var v = getValues();
+        var errors = validate(v);
+        showErrors(errors);
+        if (Object.keys(errors).length) {
+            var first = document.querySelector('#jagoForm .has-error');
+            if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            toast('Veuillez corriger les champs signalés.', true);
+            return;
+        }
+
+        state.submitting = true;
+        var btn = $('submitBtn');
+        var btnText = $('btnText');
+        btn.disabled = true;
+        btnText.textContent = 'Envoi en cours...';
+
+        try {
+            var payload = Object.assign({ action: 'submit_mandate', user_uuid: state.userUuid }, v);
+            var data = await post(CONFIG.API_URL, payload);
+
+            if (data.success) {
+                var listingUuid = data.data && data.data.listing_uuid;
+                var failed = 0;
+                if (listingUuid && state.photos.length) {
+                    btnText.textContent = 'Envoi des photos...';
+                    failed = await uploadPhotos(listingUuid);
+                }
+                $('doneRef').textContent = (data.data && data.data.reference) || '';
+                $('doneNote').textContent = failed
+                    ? failed + ' photo(s) n\'ont pas pu être envoyées. Nous vous appellerons pour les récupérer.'
+                    : '';
+                $('doneNote').style.display = failed ? 'block' : 'none';
+                $('formWrap').style.display = 'none';
+                $('done').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                loadMine();
+            } else {
+                if (data.data && data.data.errors) showErrors(data.data.errors);
+                if (/Session expir/i.test(data.message || '')) {
+                    setTimeout(function () { window.location.href = 'login.html'; }, 1500);
+                }
+                toast(data.message || 'Une erreur est survenue.', true);
+            }
+        } catch (e) {
+            toast('Connexion impossible. Vérifiez votre réseau et réessayez.', true);
+        } finally {
+            state.submitting = false;
+            btn.disabled = false;
+            btnText.textContent = 'Confier mon bien à JAGO';
+        }
+    }
+
+    function resetForm() {
+        $('jagoForm').reset();
+        clearErrors();
+        state.photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
+        state.photos = [];
+        renderPhotos();
+        state.categoryId = null;
+        state.parentId = null;
+        state.attributes = [];
+        $('attrContainer').innerHTML = '';
+        $('attrSection').style.display = 'none';
+        $('catSubsWrap').style.display = 'none';
+        Array.prototype.forEach.call(document.querySelectorAll('#deliveryCoupons .delivery-coupon'), function (c) { c.classList.remove('selected'); });
+        $('delivery_status').value = '';
+        renderParents();
+        updateCommission();
+        prefillOwner();
+        $('done').style.display = 'none';
+        $('formWrap').style.display = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prefillOwner() {
+        var user = readAuth();
+        if (!user) return;
+        var name = ((user.first_name || '') + ' ' + (user.last_name || '')).trim();
+        if (name && !$('owner_name').value) $('owner_name').value = name;
+        var phone = digitsOf(user.phone_number).replace(/^(00223|223)/, '').replace(/^0+/, '');
+        if (phone.length === 8 && !$('owner_phone').value) $('owner_phone').value = phone;
+    }
+
+    async function loadMine() {
+        var list = $('mineList');
+        list.innerHTML = '';
+        function note(text) {
+            var li = document.createElement('li');
+            li.className = 'jago-empty';
+            li.textContent = text;
+            list.appendChild(li);
+        }
+        if (!state.userUuid) { note('Connectez-vous pour voir vos biens confiés.'); return; }
+        try {
+            var data = await post(CONFIG.API_URL, { action: 'my_mandates', user_uuid: state.userUuid });
+            var items = (data.success && data.data && data.data.mandates) || [];
+            if (!items.length) { note('Aucun bien confié pour le moment.'); return; }
+            items.forEach(function (m) {
+                var li = document.createElement('li');
+                var t = document.createElement('div');
+                t.className = 't';
+                t.textContent = m.title;
+                var meta = document.createElement('div');
+                meta.className = 'm';
+                var left = document.createElement('span');
+                left.textContent = (m.reference || '') + ' · ' + (m.category_name || '') + ' · ' + formatNumber(Number(m.asking_price)) + ' FCFA';
+                var info = STATUS_LABELS[m.status] || [m.status, ''];
+                var badge = document.createElement('span');
+                badge.className = 'jago-badge ' + info[1];
+                badge.textContent = info[0];
+                meta.appendChild(left);
+                meta.appendChild(badge);
+                li.appendChild(t);
+                li.appendChild(meta);
+                var lu = m.listing_uuid || m.published_listing_uuid || '';
+                if (lu && (m.status === 'PUBLISHED' || m.status === 'ACCEPTED') && window.LCVSecurity && window.LCVSecurity.openBoost) {
+                    var bb = document.createElement('button');
+                    bb.type = 'button';
+                    bb.textContent = 'Référencer ce bien';
+                    bb.style.cssText = 'margin-top:8px;border:1px solid rgb(var(--theme-color));color:rgb(var(--theme-color));background:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit';
+                    bb.onclick = function () { window.LCVSecurity.openBoost({ target_type: 'LISTING', target_uuid: lu, title: m.title }); };
+                    li.appendChild(bb);
+                }
+                list.appendChild(li);
+            });
+        } catch (e) {
+            note('Impossible de charger vos biens.');
+        }
+    }
+
+    function init() {
+        var user = readAuth();
+        state.userUuid = user && user.uuid ? user.uuid : null;
+        if (!state.userUuid) { $('loginNote').style.display = 'block'; }
+
+        prefillOwner();
+        updateCommission();
+        loadCategories();
+
+        $('jagoForm').addEventListener('submit', submitForm);
+        $('againBtn').addEventListener('click', resetForm);
+        $('photoInput').addEventListener('change', onPhotosSelected);
+        $('photoBox').addEventListener('click', function () { $('photoInput').click(); });
+        $('photoBox').addEventListener('dragover', function (e) { e.preventDefault(); });
+        $('photoBox').addEventListener('drop', function (e) {
+            e.preventDefault();
+            onPhotosSelected({ target: { files: e.dataTransfer ? e.dataTransfer.files : [], value: '' } });
+        });
+        $('photoBox').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('photoInput').click(); }
+        });
+        initDelivery();
+        $('price').addEventListener('input', updateCommission);
+        $('owner_phone').addEventListener('input', function (e) {
+            e.target.value = digitsOf(e.target.value).slice(0, 8);
+        });
+        ['title', 'description', 'price', 'owner_name', 'owner_phone', 'location_region', 'quantity_available'].forEach(function (id) {
+            var el = $(id);
+            el.addEventListener('input', function () { setError('f-' + id, false); });
+            el.addEventListener('change', function () { setError('f-' + id, false); });
+        });
+        ['accept_terms', 'accept_ownership'].forEach(function (id) {
+            $(id).addEventListener('change', function () { $('f-' + id).classList.remove('has-error'); });
+        });
+
+        loadMine();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+    <script src="assets/js/sidebar-menu.js"></script>
+<script src="assets/js/lcv-security.js"></script>
+    <script src="assets/js/lcv-ads.js?v=1" defer></script>
+    <script src="assets/js/lcv-contacts.js?v=1" defer></script>
+</body>
+
+</html>

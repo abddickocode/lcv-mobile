@@ -1,0 +1,3601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link rel="stylesheet" href="assets/css/chat-style.css">
+
+    <style>
+    /* ============================================================================
+       STYLES POUR MODALS LÉGERS ET DISCRETS
+       ============================================================================ */
+    
+    /* Modal Overlay amélioré */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(3px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+        padding: 10px;
+    }
+
+    .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Modal Container léger */
+    .modal-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 450px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header de modal simplifié */
+    .modal-header {
+        padding: 15px 20px;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #f8f9fa;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .modal-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .modal-title i {
+        color: #667eea;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #6c757d;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+        background: #e9ecef;
+        color: #dc3545;
+    }
+
+    /* Body de modal léger */
+    .modal-body {
+        padding: 20px;
+        max-height: calc(90vh - 130px);
+        overflow-y: auto;
+    }
+
+    .modal-message {
+        color: #6c757d;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    /* Footer de modal compact */
+    .modal-footer {
+        padding: 15px 20px;
+        border-top: 1px solid #e9ecef;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        background: #f8f9fa;
+        border-radius: 0 0 12px 12px;
+    }
+
+    /* Boutons de modal simplifiés */
+    .modal-btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: none;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 80px;
+        justify-content: center;
+    }
+
+    .modal-btn.cancel {
+        background: #f8f9fa;
+        color: #6c757d;
+        border: 1px solid #dee2e6;
+    }
+
+    .modal-btn.cancel:hover {
+        background: #e9ecef;
+    }
+
+    .modal-btn.confirm {
+        background: #667eea;
+        color: white;
+    }
+
+    .modal-btn.confirm:hover {
+        background: #5a67d8;
+    }
+
+    .modal-btn.success {
+        background: #28a745;
+        color: white;
+    }
+
+    .modal-btn.success:hover {
+        background: #218838;
+    }
+
+    .modal-btn.error {
+        background: #dc3545;
+        color: white;
+    }
+
+    .modal-btn.error:hover {
+        background: #c82333;
+    }
+
+    /* Formulaires dans modals */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #495057;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .price-input-container {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .price-input {
+        flex: 1;
+        border: none;
+        padding: 10px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    .price-currency {
+        padding: 0 12px;
+        background: #f8f9fa;
+        color: #6c757d;
+        font-weight: 500;
+        border-left: 1px solid #ced4da;
+    }
+
+    .price-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 5px;
+    }
+
+    /* Options de négociation compactes */
+    .negotiation-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .negotiation-option {
+        padding: 12px 15px;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: white;
+    }
+
+    .negotiation-option:hover {
+        background: #f8f9fa;
+        border-color: #667eea;
+        transform: translateX(5px);
+    }
+
+    .negotiation-title {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 3px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .negotiation-description {
+        font-size: 12px;
+        color: #6c757d;
+    }
+
+    /* Options de signalement compactes */
+    .report-option {
+        padding: 10px 12px;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-bottom: 8px;
+        background: white;
+    }
+
+    .report-option.selected {
+        border-color: #dc3545;
+        background: #fff5f5;
+    }
+
+    .report-option:hover:not(.selected) {
+        background: #f8f9fa;
+    }
+
+    .report-title {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 3px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .report-description {
+        font-size: 12px;
+        color: #6c757d;
+        padding-left: 24px;
+    }
+
+    /* Notification toast légère */
+    .toast-notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 10000;
+        animation: slideInRight 0.3s ease;
+        max-width: 350px;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .toast-notification.success {
+        border-left: 4px solid #28a745;
+    }
+
+    .toast-notification.error {
+        border-left: 4px solid #dc3545;
+    }
+
+    .toast-notification.info {
+        border-left: 4px solid #17a2b8;
+    }
+
+    .toast-icon {
+        font-size: 20px;
+    }
+
+    .toast-success .toast-icon { color: #28a745; }
+    .toast-error .toast-icon { color: #dc3545; }
+    .toast-info .toast-icon { color: #17a2b8; }
+
+    .toast-content {
+        flex: 1;
+    }
+
+    .toast-title {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 2px;
+    }
+
+    .toast-message {
+        font-size: 13px;
+        color: #6c757d;
+    }
+
+    .toast-close {
+        background: none;
+        border: none;
+        color: #6c757d;
+        cursor: pointer;
+        padding: 4px;
+    }
+
+    /* Chargement discret */
+    .mini-loader {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #f3f3f3;
+        border-top: 2px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Modal de chargement léger */
+    #loadingModal .modal-container {
+        max-width: 200px;
+        padding: 20px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Améliorations pour les modals existants */
+    .modal-section {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .modal-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .section-title {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+    }
+
+    /* Optimisation pour mobile */
+    @media (max-width: 576px) {
+        .modal-container {
+            max-width: 95%;
+            margin: 10px;
+        }
+        
+        .modal-header {
+            padding: 12px 15px;
+        }
+        
+        .modal-body {
+            padding: 15px;
+            max-height: calc(90vh - 110px);
+        }
+        
+        .modal-footer {
+            padding: 12px 15px;
+        }
+        
+        .modal-btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            min-width: 70px;
+        }
+        
+        .toast-notification {
+            max-width: 90%;
+            left: 5%;
+            right: 5%;
+        }
+    }
+
+    /* Animation de sortie */
+    .modal-overlay.closing {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .modal-overlay.closing .modal-container {
+        animation: modalSlideOut 0.2s ease;
+    }
+
+    @keyframes modalSlideOut {
+        from {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    }
+
+    /* Scrollbar personnalisée pour modals */
+    .modal-body::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .modal-body::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+
+    .modal-body::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 3px;
+    }
+
+    .modal-body::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+    }
+
+    /* État de chargement discret dans les inputs */
+    .input-loading {
+        position: relative;
+    }
+
+    .input-loading::after {
+        content: '';
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        border: 2px solid #f3f3f3;
+        border-top: 2px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    .ad-type-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+
+.ad-type-badge.sell {
+    background-color: #28a745;
+    color: white;
+}
+
+.ad-type-badge.rent {
+    background-color: #007bff;
+    color: white;
+}
+
+.ad-type-badge.exchange {
+    background-color: #6f42c1;
+    color: white;
+}
+
+.ad-type-badge.service {
+    background-color: #fd7e14;
+    color: white;
+}
+
+.step-indicator {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.step-indicator i {
+    margin-right: 4px;
+    font-size: 10px;
+}
+
+.step-indicator.INITIATED { background-color: #e3f2fd; border-color: #90caf9; color: #1565c0; }
+.step-indicator.NEGOTIATING { background-color: #fff3e0; border-color: #ffcc80; color: #ef6c00; }
+.step-indicator.TERMS_AGREED { background-color: #e8f5e9; border-color: #a5d6a7; color: #2e7d32; }
+.step-indicator.PAYMENT_PENDING { background-color: #fff3e0; border-color: #ffcc80; color: #ef6c00; }
+.step-indicator.PAYMENT_CONFIRMED { background-color: #e8f5e9; border-color: #a5d6a7; color: #2e7d32; }
+.step-indicator.IN_PROGRESS { background-color: #e3f2fd; border-color: #90caf9; color: #1565c0; }
+.step-indicator.BUYER_CONFIRMED { background-color: #e8f5e9; border-color: #a5d6a7; color: #2e7d32; }
+.step-indicator.SELLER_CONFIRMED { background-color: #e8f5e9; border-color: #a5d6a7; color: #2e7d32; }
+.step-indicator.COMPLETED { background-color: #e8f5e9; border-color: #a5d6a7; color: #2e7d32; }
+.step-indicator.DISPUTED { background-color: #ffebee; border-color: #ef9a9a; color: #c62828; }
+.step-indicator.CANCELLED { background-color: #f5f5f5; border-color: #bdbdbd; color: #616161; }
+
+    
+    /* Messagerie : images, indicateur de frappe, offres */
+    .chat-preview-strip{display:flex;gap:8px;padding:8px 12px 0;overflow-x:auto}
+    .chat-preview-item{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;flex:0 0 auto;border:1px solid rgba(0,0,0,.12)}
+    .chat-preview-item img{width:100%;height:100%;object-fit:cover;display:block}
+    .chat-preview-item.uploading::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.65)}
+    .chat-preview-remove{position:absolute;top:2px;right:2px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:20px;padding:0;cursor:pointer;z-index:2}
+    .typing-indicator{padding:4px 16px 0;font-size:12px;color:#6c757d}
+    .offer-expiry{font-size:12px;color:#6c757d;margin-top:6px}
+    .msg-flag{margin-top:6px;font-size:12px;line-height:1.35;color:#b45309;display:flex;gap:6px;align-items:flex-start}
+    .offer-action-btn.counter-offer{background:transparent;color:inherit;border:1px solid currentColor}
+    .quick-actions.seller-replies .quick-action-btn{white-space:nowrap}
+    .chat-detail-page{padding-top:184px !important}
+    .chat-container{padding-top:0 !important}
+    .security-alert{display:flex;margin:0 0 12px !important;padding:10px 12px !important;text-align:left !important;animation:none !important;box-shadow:none !important;gap:10px;align-items:flex-start;font-size:12px;line-height:1.4}
+    .security-alert i{margin-top:2px}
+    </style>
+    <style id="lcv-opts-css">
+    /* Options de conversation */
+    #transactionOptionsModal .modal-container{max-width:480px}
+    #transactionOptionsModal .modal-body{padding:14px 16px}
+    #transactionOptionsList{display:grid;gap:10px}
+    .opt-section-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin:8px 2px 0}
+    .opt-card{border:1px solid rgb(var(--border-color));border-radius:14px;background:#fff;padding:14px;display:grid;gap:10px}
+    .opt-party,.opt-listing{display:flex;gap:12px;align-items:center}
+    .opt-party-main{min-width:0;flex:1}
+    .opt-avatar{width:54px;height:54px;border-radius:50%;overflow:hidden;flex:0 0 54px;background:rgba(var(--theme-color),.12);color:rgb(var(--theme-color));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+    .opt-avatar img{width:100%;height:100%;object-fit:cover}
+    .opt-name{font-weight:700;font-size:16px;color:rgb(var(--title-color));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .opt-meta{font-size:13px;color:#6b7280;margin-top:2px;line-height:1.35}
+    .opt-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(var(--theme-color),.1);color:rgb(var(--theme-color))}
+    .opt-chip.ok{background:rgba(22,163,74,.12);color:#15803d}
+    .opt-chip.warn{background:rgba(217,119,6,.14);color:#b45309}
+    .opt-chip.muted{background:#f1f3f5;color:#6b7280}
+    .opt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .opt-stat{background:#f8f9fa;border-radius:10px;padding:9px 6px;text-align:center}
+    .opt-stat b{display:block;font-size:15px;color:rgb(var(--title-color))}
+    .opt-stat span{font-size:11px;color:#6b7280}
+    .opt-thumb{width:58px;height:58px;flex:0 0 58px;border-radius:10px;overflow:hidden;background:#f1f3f5;display:flex;align-items:center;justify-content:center;color:#9ca3af}
+    .opt-thumb img{width:100%;height:100%;object-fit:cover}
+    .opt-listing-title{font-weight:600;font-size:14px;color:rgb(var(--title-color));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .opt-price{font-weight:700;font-size:15px;color:rgb(var(--theme-color));margin:2px 0 4px}
+    .opt-tx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .opt-tx-status{font-weight:700;font-size:15px;color:rgb(var(--title-color))}
+    .opt-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .opt-seg{height:6px;border-radius:3px;background:#e5e7eb}
+    .opt-seg.done{background:rgb(var(--theme-color))}
+    .opt-seg.current{background:rgba(var(--theme-color),.45)}
+    .opt-steps-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:10px;color:#6b7280;text-align:center;margin-top:-4px}
+    .opt-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgb(var(--border-color));background:#fff;font-weight:600;font-size:14px;color:rgb(var(--title-color));cursor:pointer;transition:background .15s,border-color .15s}
+    .opt-btn:hover{background:rgba(var(--theme-color),.06);border-color:rgba(var(--theme-color),.5)}
+    .opt-btn.primary{background:rgb(var(--theme-color));border-color:rgb(var(--theme-color));color:#fff}
+    .opt-btn.primary:hover{filter:brightness(.94)}
+    .opt-note{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:#374151;background:rgba(var(--theme-color),.07);border-radius:12px;padding:10px 12px}
+    .opt-note i{margin-top:2px;color:rgb(var(--theme-color))}
+    .opt-rows{padding:4px;gap:0}
+    .opt-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px;background:none;border:none;border-radius:10px;text-align:left;cursor:pointer;color:rgb(var(--title-color))}
+    .opt-row:hover{background:#f8f9fa}
+    .opt-row+.opt-row{border-top:1px solid rgb(var(--border-color));border-radius:0}
+    .opt-row-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#f1f3f5;color:#4b5563;flex:0 0 36px}
+    .opt-row-ico.warn{background:rgba(217,119,6,.14);color:#b45309}
+    .opt-row-ico.danger{background:rgba(220,38,38,.12);color:#b91c1c}
+    .opt-row-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+    .opt-row-txt b{font-size:14px}
+    .opt-row-txt small{font-size:12px;color:#6b7280;line-height:1.3}
+    .opt-row>.fa-chevron-right{color:#9ca3af;font-size:12px}
+    /* Saisie : coordonnees interdites, blocage */
+    .compose-warn{display:none;gap:10px;align-items:flex-start;margin:0 12px 8px;padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12.5px;line-height:1.4}
+    .compose-warn i{margin-top:2px}
+    .blocked-bar{display:none;align-items:center;justify-content:space-between;gap:12px;margin:0 12px 10px;padding:12px 14px;border-radius:12px;background:#f3f4f6;color:#374151;font-size:13.5px}
+    .blocked-bar button{background:rgb(var(--theme-color));color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer}
+    .has-compose-warn #lcvs-fab{display:none}
+    .msg-masked{font-style:italic;opacity:.75}
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <script src="assets/js/lcv-stock.js?v=2"></script>
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    
+    <!-- Header -->
+    <div class="chat-header">
+        <button aria-label="Retour" class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        
+        <div class="user-info">
+            <div class="user-avatar" id="otherUserAvatar">
+                <div class="skeleton skeleton-avatar"></div>
+            </div>
+            <div class="user-details">
+                <div class="user-name" id="otherUserName">
+                    <span class="skeleton skeleton-text short"></span>
+                </div>
+                <div class="user-status" id="userStatus">
+                    <span class="skeleton skeleton-text medium"></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-actions">
+            <button class="header-action-btn" onclick="showUserProfile()" title="Profil">
+                <i class="fas fa-user-circle"></i>
+            </button>
+            <button class="header-action-btn" onclick="showOptions()" title="Options">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+        </div>
+    </div>
+    
+    
+    <!-- Barre du produit -->
+    <div class="product-bar">
+        <div class="product-info" onclick="viewListing()">
+            <div class="product-image" id="productImage">
+                <div class="skeleton" style="width:100%;height:100%"></div>
+            </div>
+            <div class="product-details">
+                <div class="product-title" id="productTitle">
+                    <div class="skeleton skeleton-text medium"></div>
+                </div>
+                <div class="product-price" id="productPrice">
+                    <div class="skeleton skeleton-text short"></div>
+                </div>
+            </div>
+        </div>
+        <div class="product-actions">
+            <button class="offer-btn" id="offerButton" onclick="showNegotiationOptions()" style="display: none;">
+                <i class="fas fa-handshake"></i>
+                <span id="offerButtonText">Faire une offre</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Zone de chat -->
+    <main class="chat-detail-page">
+        <div class="custom-container">
+            <!-- Message de sécurité -->
+            <div class="security-alert" id="securityAlert" style="display: flex;">
+                <i class="fas fa-shield-alt"></i>
+                <span>Gardez la discussion et le paiement sur l'application : seuls les paiements effectués ici sont protégés. Ne communiquez pas votre numéro ni de lien externe.</span>
+            </div>
+             
+            <!-- Messages -->
+            <div class="chat-container" id="chatContainer">
+                <div class="date-separator">
+                    <span class="date-label">Aujourd'hui</span>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Zone de saisie -->
+    <div class="input-container">
+        <div class="quick-actions" id="quickActions" style="display: none;"></div>
+        <div class="typing-indicator" id="typingIndicator" style="display:none">En train d'écrire...</div>
+        <div class="compose-warn" id="composeWarn" role="alert"></div>
+        <div class="blocked-bar" id="blockedBar"></div>
+        <div class="chat-preview-strip" id="chatPreviewStrip" style="display:none"></div>
+        <input type="file" id="chatImageInput" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="onChatImageSelected(event)">
+
+        <div class="input-wrapper">
+            <button class="attachment-btn" onclick="showAttachmentOptions()" title="Envoyer une photo">
+                <i class="fas fa-paperclip"></i>
+            </button>
+            
+            <textarea class="message-input" id="messageInput" 
+                placeholder="Écrivez votre message..." 
+                
+                oninput="autoResize(this)"
+                onkeydown="handleKeyPress(event)"></textarea>
+            
+            <button class="send-btn" id="sendButton" onclick="sendMessage()" disabled title="Envoyer">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Modal d'offre -->
+    <div id="offerModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-handshake"></i>
+                    Faire une offre
+                </h3>
+                <button class="modal-close" onclick="closeModal('offerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <div class="section-title">
+                        <i class="fas fa-shopping-bag"></i>
+                        Produit
+                    </div>
+                    <div class="product-info">
+                        <div class="product-image" id="modalProductImage">
+                            <div class="skeleton" style="width:100%;height:100%"></div>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-title" id="modalProductTitle">
+                                <div class="skeleton skeleton-text medium"></div>
+                            </div>
+                            <div class="product-price" id="modalProductPrice">
+                                <div class="skeleton skeleton-text short"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="offer-form" id="offerForm">
+                    <div id="offerQtyBox"></div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-tag"></i>
+                            Votre offre (FCFA)
+                        </label>
+                        <div class="price-input-container">
+                            <input type="number" class="price-input" id="offerPrice" min="0" step="100" required>
+                            <div class="price-currency">FCFA</div>
+                        </div>
+                        <div class="price-info">
+                            <span>Prix initial: <span id="originalPrice">0 FCFA</span></span>
+                            <span>Économie: <span id="savings" style="color:#28a745;font-weight:600">0 FCFA</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-comment"></i>
+                            Message (optionnel)
+                        </label>
+                        <textarea class="offer-message" id="offerMessage" 
+                            placeholder="Ex: Bonjour, je suis intéressé par votre article..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('offerModal')">
+                    <i class="fas fa-times"></i>
+                    Annuler
+                </button>
+                <button class="modal-btn confirm" onclick="submitOffer()">
+                    <i class="fas fa-paper-plane"></i>
+                    Envoyer l'offre
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de négociation -->
+    <div id="negotiationOptionsModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-balance-scale"></i>
+                    Options de négociation
+                </h3>
+                <button class="modal-close" onclick="closeModal('negotiationOptionsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        Choisissez une option
+                    </div>
+                    <div class="negotiation-options" id="negotiationOptionsList">
+                        <!-- Les options seront ajoutées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('negotiationOptionsModal')">
+                    <i class="fas fa-times"></i>
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal d'options de conversation -->
+    <div id="transactionOptionsModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-cogs"></i>
+                    Options de conversation
+                </h3>
+                <button class="modal-close" onclick="closeModal('transactionOptionsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="transaction-options" id="transactionOptionsList">
+                    <!-- Les options seront ajoutées dynamiquement -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('transactionOptionsModal')">
+                    <i class="fas fa-times"></i>
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de statut de l'offre -->
+    <div id="offerStatusModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header" id="offerStatusHeader">
+                <h3 class="modal-title">
+                    <i class="fas fa-chart-line"></i>
+                    Statut de l'offre
+                </h3>
+                <button class="modal-close" onclick="closeModal('offerStatusModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="offer-timeline" id="offerTimeline">
+                    <!-- Les étapes seront ajoutées dynamiquement -->
+                </div>
+                <div class="current-offer-details" id="currentOfferDetails">
+                    <!-- Détails de l'offre actuelle -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('offerStatusModal')">
+                    <i class="fas fa-times"></i>
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmation finale -->
+    <div id="finalDecisionModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="finalDecisionTitle">
+                    <i class="fas fa-check-circle"></i>
+                    Processus d'offre
+                </h3>
+                <button class="modal-close" onclick="closeModal('finalDecisionModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="confirmation-steps">
+                    <div class="step active" id="step1">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Vérification des conditions</h4>
+                            <p id="step1Text">Vérification des conditions de l'offre...</p>
+                        </div>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Acceptation des termes</h4>
+                            <p id="step2Text">En attente d'acceptation...</p>
+                        </div>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Création de transaction</h4>
+                            <p id="step3Text">Préparation de la transaction...</p>
+                        </div>
+                    </div>
+                    <div class="step" id="step4">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Finalisation</h4>
+                            <p id="step4Text">Finalisation en cours...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="cancelFinalDecision()">
+                    <i class="fas fa-times"></i>
+                    Annuler
+                </button>
+                <button class="modal-btn confirm" onclick="proceedWithFinalDecision()" id="finalDecisionBtn">
+                    <i class="fas fa-check"></i>
+                    Continuer
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de signalement -->
+    <div id="reportModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header" style="background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);">
+                <h3 class="modal-title">
+                    <i class="fas fa-flag"></i>
+                    Signaler
+                </h3>
+                <button class="modal-close" onclick="closeModal('reportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message">
+                    Veuillez sélectionner la raison de votre signalement. Notre équipe examinera rapidement votre demande.
+                </p>
+                
+                <div class="report-options" id="reportOptions">
+                    <div class="report-option" onclick="selectReportOption('fraud')">
+                        <div class="report-title">
+                            <i class="fas fa-user-secret"></i>
+                            Fraude ou arnaque
+                        </div>
+                        <div class="report-description">
+                            L'utilisateur tente de vous escroquer
+                        </div>
+                    </div>
+                    
+                    <div class="report-option" onclick="selectReportOption('inappropriate')">
+                        <div class="report-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Contenu inapproprié
+                        </div>
+                        <div class="report-description">
+                            Messages offensants ou inappropriés
+                        </div>
+                    </div>
+                    
+                    <div class="report-option" onclick="selectReportOption('spam')">
+                        <div class="report-title">
+                            <i class="fas fa-ban"></i>
+                            Spam ou publicité
+                        </div>
+                        <div class="report-description">
+                            Messages répétitifs ou publicitaires non sollicités
+                        </div>
+                    </div>
+                    
+                    <div class="report-option" onclick="selectReportOption('off_platform')">
+                        <div class="report-title">
+                            <i class="fas fa-external-link-alt"></i>
+                            Paiement hors plateforme
+                        </div>
+                        <div class="report-description">
+                            Proposition de paiement en dehors de la plateforme
+                        </div>
+                    </div>
+                    
+                    <div class="report-option" onclick="selectReportOption('other')">
+                        <div class="report-title">
+                            <i class="fas fa-ellipsis-h"></i>
+                            Autre raison
+                        </div>
+                        <div class="report-description">
+                            Autre problème à signaler
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 20px; display: none;" id="reportDetailsContainer">
+                    <label class="form-label">
+                        <i class="fas fa-file-alt"></i>
+                        Détails supplémentaires
+                    </label>
+                    <textarea class="report-textarea" id="reportDetails" 
+                        placeholder="Veuillez fournir plus de détails sur le problème..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('reportModal')">
+                    <i class="fas fa-times"></i>
+                    Annuler
+                </button>
+                <button class="modal-btn error" onclick="submitReport()" disabled id="submitReportBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    Envoyer le signalement
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmation d'offre -->
+    <div id="offerConfirmationModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-check-circle"></i>
+                    Confirmer l'offre
+                </h3>
+                <button class="modal-close" onclick="closeModal('offerConfirmationModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message" id="offerConfirmationMessage">
+                    Êtes-vous sûr de vouloir faire une offre de <strong id="offerAmount">0 FCFA</strong> pour cet article ?
+                </p>
+                <div class="modal-section">
+                    <div class="transaction-info">
+                        <div class="info-item">
+                            <span class="info-label">Article</span>
+                            <span class="info-value" id="confirmationProductTitle"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Prix initial</span>
+                            <span class="info-value" id="confirmationOriginalPrice"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Votre offre</span>
+                            <span class="info-value" id="confirmationOfferPrice" style="color:#dc3545;font-weight:700"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Économie</span>
+                            <span class="info-value" id="confirmationSavings" style="color:#28a745;font-weight:600"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('offerConfirmationModal')">
+                    <i class="fas fa-times"></i>
+                    Annuler
+                </button>
+                <button class="modal-btn confirm" onclick="confirmOffer()">
+                    <i class="fas fa-check"></i>
+                    Confirmer l'offre
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de résultat -->
+    <div id="resultModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header" id="resultHeader">
+                <h3 class="modal-title" id="resultTitle">Résultat</h3>
+                <button class="modal-close" onclick="closeModal('resultModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <i class="fas fa-check-circle" id="resultIcon" style="font-size: 48px; color: #28a745;"></i>
+                </div>
+                <p class="modal-message" id="resultMessage" style="text-align: center;"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn success" onclick="closeModal('resultModal')">
+                    <i class="fas fa-check"></i>
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de chargement -->
+    <div id="loadingModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container" style="max-width: 300px; text-align: center;">
+            <div class="modal-body">
+                <i class="fas fa-spinner fa-spin" style="font-size: 48px; color: #082c88; margin-bottom: 20px;"></i>
+                <p class="modal-message" id="loadingMessage">Chargement...</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Scripts -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+    <script src="assets/js/chat.js"></script>
+<script src="assets/js/iconsax-icon.js"></script>
+
+<script>
+    // ============================================================================
+    // CONFIGURATION
+    // ============================================================================
+    const CONFIG = {
+        API_URL: 'https://api.lecoinventes.com/chat_api.php',
+        AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+        BASE_URL: 'https://api.lecoinventes.com/images/',
+        MESSAGES_PER_PAGE: 50,
+        POLLING_INTERVAL: 3000,
+        UPLOAD_URL: 'https://api.lecoinventes.com/chat_upload.php',
+        API_ROOT: 'https://api.lecoinventes.com/',
+        MAX_RETRIES: 3,
+        RETRY_DELAY: 1000,
+        BACKGROUND_RELOAD_INTERVAL: 30000,
+        SMART_RELOAD_THRESHOLD: 10000
+    };
+
+    // ============================================================================
+    // ÉTAT DE L'APPLICATION
+    // ============================================================================
+    const AppState = {
+        userUuid: null,
+        conversationUuid: null,
+        transactionUuid: null,
+        otherUser: null,
+        listing: null,
+        transaction: null,
+        messages: [],
+        isLoading: false,
+        isSending: false,
+        currentPage: 1,
+        hasMoreMessages: true,
+        lastMessageId: null,
+        pendingImages: [],
+        lastTypingSent: 0,
+        pollingInterval: null,
+        backgroundReloadInterval: null,
+        pendingOffer: null,
+        selectedReportOption: null,
+        currentOffer: null,
+        retryCount: 0,
+        activeModal: null,
+        lastReloadTime: null,
+        processedMessageIds: new Set(),
+        isBackgroundReloading: false,
+        optimisticMessages: new Map()
+    };
+
+    // ============================================================================
+    // GESTION DES MODALS
+    // ============================================================================
+    
+    function openModal(modalId) {
+        if (AppState.activeModal && AppState.activeModal !== modalId) {
+            closeModal(AppState.activeModal);
+        }
+        
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            if (modal.classList.contains('active')) return;
+            
+            modal.classList.add('active');
+            AppState.activeModal = modalId;
+            
+            document.body.classList.add('modal-open');
+            
+            setTimeout(() => {
+                const focusable = modal.querySelector('button, input, textarea, select');
+                if (focusable) focusable.focus();
+            }, 100);
+        }
+    }
+    
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.add('closing');
+            
+            setTimeout(() => {
+                modal.classList.remove('active', 'closing');
+                if (AppState.activeModal === modalId) {
+                    AppState.activeModal = null;
+                }
+                
+                if (!AppState.activeModal) {
+                    document.body.classList.remove('modal-open');
+                }
+            }, 200);
+        }
+    }
+    
+    function closeAllModals() {
+        document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+            modal.classList.add('closing');
+            setTimeout(() => {
+                modal.classList.remove('active', 'closing');
+            }, 200);
+        });
+        AppState.activeModal = null;
+        document.body.classList.remove('modal-open');
+    }
+    
+    document.addEventListener('click', (e) => {
+        if (AppState.activeModal && e.target.classList.contains('modal-overlay')) {
+            closeModal(AppState.activeModal);
+        }
+    });
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && AppState.activeModal) {
+            closeModal(AppState.activeModal);
+        }
+    });
+
+    // ============================================================================
+    // NOTIFICATIONS TOAST LÉGÈRES
+    // ============================================================================
+    function showToast(title, message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast-notification ${type}`;
+        toast.innerHTML = `
+            <div class="toast-content">
+                <div class="toast-title">${title}</div>
+                <div class="toast-message">${message}</div>
+            </div>
+            <button aria-label="Fermer" class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.remove();
+            }
+        }, 3000);
+    }
+    
+    function showSuccess(title, message) {
+        showToast(title, message, 'success');
+    }
+    
+    function showError(title, message) {
+        showToast(title, message, 'error');
+    }
+    
+    function showInfo(title, message) {
+        showToast(title, message, 'info');
+    }
+
+    // ============================================================================
+    // INITIALISATION
+    // ============================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        initApplication();
+    });
+    
+    function initApplication() {
+        try {
+            const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+            if (!authData.user || !authData.user.uuid) {
+                showError('Session expirée', 'Veuillez vous reconnecter.');
+                setTimeout(() => window.location.href = 'login.html', 3000);
+                return;
+            }
+            
+            AppState.userUuid = authData.user.uuid;
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            AppState.conversationUuid = urlParams.get('conversation');
+            AppState.transactionUuid = urlParams.get('transaction');
+            
+            if (!AppState.conversationUuid && !AppState.transactionUuid) {
+                const hash = window.location.hash.substring(1);
+                const hashParams = new URLSearchParams(hash);
+                AppState.conversationUuid = hashParams.get('conversation') || AppState.conversationUuid;
+                AppState.transactionUuid = hashParams.get('transaction') || AppState.transactionUuid;
+                
+                if (!AppState.conversationUuid && !AppState.transactionUuid) {
+                    showError('Erreur', 'Paramètres de conversation manquants.');
+                    setTimeout(() => window.location.href = 'inbox.html', 2000);
+                    return;
+                }
+            }
+            
+            initEventListeners();
+            loadChatData();
+            startPolling();
+            startBackgroundReload();
+            
+        } catch (error) {
+            showError('Erreur', 'Impossible de charger la conversation.');
+        }
+    }
+    
+    function initEventListeners() {
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        
+        messageInput.addEventListener('input', () => {
+            sendButton.disabled = messageInput.value.trim() === '';
+        });
+        
+        const offerPriceInput = document.getElementById('offerPrice');
+        if (offerPriceInput) {
+            offerPriceInput.addEventListener('input', updateOfferSavings);
+        }
+        
+        window.addEventListener('scroll', handleScroll);
+        
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                performSilentReload();
+            }
+        });
+    }
+    
+    function autoResize(textarea) {
+        textarea.style.height = 'auto';
+        textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+    }
+    
+    document.addEventListener('input', (e) => {
+        if (e.target && e.target.id === 'messageInput') {
+            updateContactWarning();
+            if (e.target.value.trim() && !AppState.contactBlocked) notifyTyping();
+        }
+    });
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            sendMessage();
+        }
+    }
+
+    // ============================================================================
+    // CHARGEMENT DES DONNÉES
+    // ============================================================================
+    async function loadChatData() {
+        try {
+            AppState.isLoading = true;
+            showLoading('Chargement de la conversation...');
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'get_chat_details',
+                    user_uuid: AppState.userUuid,
+                    conversation_uuid: AppState.conversationUuid,
+                    transaction_uuid: AppState.transactionUuid
+                })
+            });
+            
+            hideLoading();
+            
+            if (responseData.success) {
+                AppState.otherUser = responseData.data.other_user;
+                AppState.listing = responseData.data.listing;
+                AppState.transaction = normalizeTransaction(responseData.data.transaction);
+                AppState.blockedByMe = !!responseData.data.blocked_by_me;
+                AppState.blockedMe = !!responseData.data.blocked_me;
+                
+                const newMessages = responseData.data.messages || [];
+                AppState.messages = removeDuplicateMessages(newMessages);
+                
+                AppState.retryCount = 0;
+                
+                updateUserInterface();
+                displayMessages();
+                updateQuickActions();
+                applyBlockState();
+                updateModalContents();
+                
+                if (!AppState.transaction && AppState.listing) {
+                    document.getElementById('securityAlert').style.display = 'flex';
+                }
+                
+                if (AppState.messages.length > 0) {
+                    const lastMsg = AppState.messages[AppState.messages.length - 1];
+                    AppState.lastMessageId = lastMsg.message_id || lastMsg.uuid;
+                }
+                
+                markMessagesAsRead();
+                AppState.lastReloadTime = Date.now();
+                
+            } else {
+                throw new Error(responseData.message || 'Erreur de chargement');
+            }
+        } catch (error) {
+            if (AppState.retryCount < CONFIG.MAX_RETRIES) {
+                AppState.retryCount++;
+                setTimeout(() => {
+                    loadChatData();
+                }, CONFIG.RETRY_DELAY * AppState.retryCount);
+            } else {
+                showError('Erreur', 'Impossible de charger la conversation. Veuillez réessayer plus tard.');
+                setTimeout(() => window.location.href = 'inbox.html', 3000);
+            }
+        } finally {
+            AppState.isLoading = false;
+            hideLoading();
+            const messageInput = document.getElementById('messageInput');
+            if (messageInput) {
+                messageInput.disabled = false;
+            }
+        }
+    }
+    
+    // MÉTHODE RADICALE : Rechargement complet sans doublons
+    async function performSilentReload() {
+        if (AppState.isLoading || AppState.isSending || AppState.activeModal) {
+            return;
+        }
+        
+        try {
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'get_chat_updates',
+                    user_uuid: AppState.userUuid,
+                    conversation_uuid: AppState.conversationUuid,
+                    last_update: AppState.lastReloadTime || Date.now() - 60000
+                })
+            });
+            
+            if (responseData.success && responseData.data.has_updates) {
+                // MÉTHODE RADICALE : Remplacer tous les messages
+                if (responseData.data.messages && responseData.data.messages.length > 0) {
+                    AppState.messages = removeDuplicateMessages(responseData.data.messages);
+                    displayMessages(); // Réafficher tous les messages
+                }
+                
+                if (responseData.data.transaction_update) {
+                    AppState.transaction = normalizeTransaction(responseData.data.transaction_update);
+                }
+                
+                AppState.lastReloadTime = Date.now();
+            }
+        } catch (error) {
+            // Ignorer silencieusement
+        }
+    }
+    
+    function removeDuplicateMessages(messages) {
+        const uniqueMessages = [];
+        const seenIds = new Set();
+        
+        for (const message of messages) {
+            const messageId = message.message_id || message.uuid;
+            if (messageId && !seenIds.has(messageId)) {
+                seenIds.add(messageId);
+                uniqueMessages.push(message);
+            }
+        }
+        
+        return uniqueMessages;
+    }
+    
+    function updateUserInterface() {
+        const otherUser = AppState.otherUser;
+        if (otherUser) {
+            const avatarElement = document.getElementById('otherUserAvatar');
+            const nameElement = document.getElementById('otherUserName');
+            const statusElement = document.getElementById('userStatus');
+            
+            if (otherUser.profile_picture_url) {
+                const avatarUrl = otherUser.profile_picture_url.startsWith('http') 
+                    ? otherUser.profile_picture_url 
+                    : CONFIG.BASE_URL + otherUser.profile_picture_url;
+                
+                avatarElement.innerHTML = `<img src="${avatarUrl}" alt="${otherUser.username}" onerror="this.onerror=null; this.src='assets/images/user/default-avatar.png'">`;
+            } else {
+                const initials = getInitials(otherUser.first_name, otherUser.last_name);
+                avatarElement.innerHTML = `<div class="avatar-initials">${initials}</div>`;
+            }
+            
+            const displayName = `${escapeHtml(otherUser.first_name || otherUser.username || 'Utilisateur')} ${escapeHtml(otherUser.last_name || '')}`;
+            if (otherUser.is_certified) {
+                nameElement.innerHTML = `${displayName} <span class="certified-badge"><i class="fas fa-badge-check"></i> Certifié</span>`;
+            } else {
+                nameElement.innerHTML = displayName;
+            }
+            
+            const lastLogin = formatTimeAgo(otherUser.last_login_at);
+            statusElement.innerHTML = `<i class="fas fa-circle online-indicator"></i> ${lastLogin}`;
+        }
+        
+        const listing = AppState.listing;
+        if (listing) {
+            const imageElement = document.getElementById('productImage');
+            const titleElement = document.getElementById('productTitle');
+            const priceElement = document.getElementById('productPrice');
+            const modalImageElement = document.getElementById('modalProductImage');
+            const modalTitleElement = document.getElementById('modalProductTitle');
+            const modalPriceElement = document.getElementById('modalProductPrice');
+            
+            if (listing.listing_image) {
+                const imageUrl = listing.listing_image.startsWith('http') 
+                    ? listing.listing_image 
+                    : CONFIG.BASE_URL + listing.listing_image;
+                
+                imageElement.innerHTML = `<img src="${imageUrl}" alt="${listing.title}" onerror="this.onerror=null; this.src='assets/images/placeholder.png'">`;
+                modalImageElement.innerHTML = `<img src="${imageUrl}" alt="${listing.title}" onerror="this.onerror=null; this.src='assets/images/placeholder.png'">`;
+            }
+            
+            titleElement.textContent = listing.title;
+            modalTitleElement.textContent = listing.title;
+            
+            let priceText = '';
+            let adTypeText = '';
+            
+            switch(listing.ad_type) {
+                case 'SELL':
+                    adTypeText = 'À vendre';
+                    break;
+                case 'RENT':
+                    adTypeText = 'Location';
+                    break;
+                case 'EXCHANGE':
+                    adTypeText = 'Échange';
+                    break;
+                case 'SERVICE':
+                    adTypeText = 'Service';
+                    break;
+                default:
+                    adTypeText = 'Annonce';
+            }
+            
+            if (listing.ad_type === 'RENT') {
+                priceText = `${formatPrice(listing.price)}/mois`;
+            } else if (listing.ad_type === 'EXCHANGE') {
+                priceText = 'Échange';
+            } else {
+                priceText = formatPrice(listing.price);
+            }
+            
+            priceElement.innerHTML = `
+                ${priceText}
+                <span class="ad-type-badge ${listing.ad_type.toLowerCase()}">
+                    ${adTypeText}
+                </span>
+            `;
+            
+            modalPriceElement.innerHTML = `
+                ${priceText}
+                <span class="ad-type-badge ${listing.ad_type.toLowerCase()}">
+                    ${adTypeText}
+                </span>
+            `;
+            
+            initOfferQuantity(listing);
+            
+            updateActionButtons();
+        }
+    }
+    
+    function updateActionButtons() {
+        const offerButton = document.getElementById('offerButton');
+        const actionsContainer = document.getElementById('quickActionsContainer');
+        
+        if (!AppState.listing || AppState.listing.status !== 'ACTIVE') {
+            if (offerButton) offerButton.style.display = 'none';
+            if (actionsContainer) actionsContainer.style.display = 'none';
+            return;
+        }
+        
+        const isSeller = AppState.userUuid === AppState.listing.user_uuid;
+        
+        if (isSeller) {
+            if (offerButton) offerButton.style.display = 'none';
+            if (actionsContainer) actionsContainer.style.display = 'none';
+            return;
+        }
+        
+        if (AppState.transaction) {
+            switch (AppState.transaction.transaction_status) {
+                case 'ACCEPTED':
+                case 'COMPLETED':
+                case 'AWAITING_CONFIRMATION':
+                case 'DISPUTED':
+                case 'SUSPENDED':
+                    if (offerButton) offerButton.style.display = 'none';
+                    if (actionsContainer) actionsContainer.style.display = 'none';
+                    break;
+                case 'PENDING':
+                case 'NEGOTIATING':
+                    if (offerButton) offerButton.style.display = 'flex';
+                    if (actionsContainer) actionsContainer.style.display = 'flex';
+                    break;
+                default:
+                    if (offerButton) offerButton.style.display = 'flex';
+                    if (actionsContainer) actionsContainer.style.display = 'flex';
+            }
+        } else {
+            if (offerButton) offerButton.style.display = 'flex';
+            if (actionsContainer) actionsContainer.style.display = 'flex';
+        }
+    }
+    
+    function updateModalContents() {
+        updateNegotiationOptionsModal();
+        updateTransactionOptionsModal();
+    }
+    
+    function updateNegotiationOptionsModal() {
+        const optionsList = document.getElementById('negotiationOptionsList');
+        if (!optionsList) return;
+        
+        optionsList.innerHTML = '';
+        
+        if (!AppState.listing) return;
+        
+        const makeOfferOption = document.createElement('div');
+        makeOfferOption.className = 'negotiation-option';
+        makeOfferOption.onclick = () => {
+            closeModal('negotiationOptionsModal');
+            showOfferModal();
+        };
+        makeOfferOption.innerHTML = `
+            <div class="negotiation-title">
+                <i class="fas fa-handshake text-primary"></i>
+                Faire une offre
+            </div>
+            <div class="negotiation-description">
+                Proposer un prix pour cet article
+            </div>
+        `;
+        optionsList.appendChild(makeOfferOption);
+    }
+    
+    // Libelles et progression des etapes d'une transaction
+    const TX_STEP_LABELS = {
+        NEGOTIATING: 'Négociation en cours', INITIATED: 'Transaction débutée', TERMS_AGREED: 'Accord conclu : paiement attendu',
+        PAYMENT_PENDING: 'Paiement en attente', PAYMENT_CONFIRMED: 'Paiement confirmé', IN_PROGRESS: 'Livraison en cours',
+        SELLER_CONFIRMED: 'Livré : réception à confirmer', BUYER_CONFIRMED: 'Réception confirmée', COMPLETED: 'Transaction terminée',
+        DISPUTED: 'En litige', CANCELLED: 'Annulée', SUSPENDED: 'Suspendue', PENDING: 'En attente', ACCEPTED: 'Accord conclu',
+        AWAITING_CONFIRMATION: 'En attente de confirmation'
+    };
+    const TX_STEP_INDEX = { NEGOTIATING: 0, INITIATED: 0, PENDING: 0, ACCEPTED: 1, TERMS_AGREED: 1, PAYMENT_PENDING: 1, AWAITING_CONFIRMATION: 2,
+        PAYMENT_CONFIRMED: 2, IN_PROGRESS: 2, SELLER_CONFIRMED: 3, BUYER_CONFIRMED: 3, COMPLETED: 4 };
+
+    function optAction(kind) {
+        closeModal('transactionOptionsModal');
+        const tx = AppState.transaction;
+        if (kind === 'tx') viewTransactionDetails(tx && tx.transaction_uuid);
+        else if (kind === 'listing') viewListing();
+        else if (kind === 'profile') showUserProfile();
+        else if (kind === 'start') initiateTransaction();
+        else if (kind === 'offer') showNegotiationOptionsModal();
+        else if (kind === 'report') showReportModal();
+        else if (kind === 'block') blockUser();
+        else if (kind === 'unblock') unblockUser();
+    }
+
+    function updateTransactionOptionsModal() {
+        const box = document.getElementById('transactionOptionsList');
+        if (!box) return;
+
+        const ou = AppState.otherUser || {};
+        const li = AppState.listing;
+        const tx = AppState.transaction;
+        const step = tx ? (tx.current_step || tx.status) : null;
+        const txOpen = !!tx && tx.status !== 'CANCELLED' && step !== 'CANCELLED';
+        const iAmOwner = !!li && AppState.userUuid === li.user_uuid;
+        const otherIsOwner = !!li && ou.uuid === li.user_uuid;
+
+        // --- Interlocuteur
+        const fullName = ((ou.first_name || '') + ' ' + (ou.last_name || '')).trim();
+        const name = escapeHtml(ou.business_name || fullName || ou.username || 'Utilisateur');
+        let avatar;
+        if (ou.profile_picture_url) {
+            const u = ou.profile_picture_url.startsWith('http') ? ou.profile_picture_url : CONFIG.BASE_URL + ou.profile_picture_url;
+            avatar = '<img src="' + escapeHtml(u) + '" alt="" onerror="this.parentNode.textContent=\'' + escapeHtml(getInitials(ou.first_name, ou.last_name)) + '\'">';
+        } else {
+            avatar = escapeHtml(getInitials(ou.first_name, ou.last_name));
+        }
+        const place = [ou.city, ou.region || ou.country].filter(Boolean).join(', ');
+        let since = '';
+        if (ou.created_at) {
+            const dt = new Date(String(ou.created_at).replace(' ', 'T'));
+            if (!isNaN(dt)) since = 'Membre depuis ' + dt.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+        }
+        const role = li ? (otherIsOwner ? 'Vendeur' : 'Acheteur') : '';
+        const meta = [role, place, since].filter(Boolean).map(escapeHtml).join(' · ');
+        const rep = parseFloat(ou.reputation_score) || 0;
+        const verified = !!(ou.is_verified || ou.is_certified || ou.verified_business);
+        const lastSeen = ou.last_login_at ? formatTimeAgo(ou.last_login_at) : '';
+
+        let html = '<div class="opt-section-title">Interlocuteur</div>' +
+            '<div class="opt-card"><div class="opt-party"><div class="opt-avatar">' + avatar + '</div><div class="opt-party-main">' +
+            '<div class="opt-name">' + name + (verified ? '<span class="opt-chip ok"><i class="fas fa-circle-check"></i>Vérifié</span>' : '') + '</div>' +
+            (meta ? '<div class="opt-meta">' + meta + '</div>' : '') +
+            (lastSeen ? '<div class="opt-meta">Dernière connexion : ' + escapeHtml(lastSeen) + '</div>' : '') +
+            '</div></div>' +
+            '<div class="opt-stats">' +
+            '<div class="opt-stat"><b>' + (rep > 0 ? rep.toFixed(1).replace('.', ',') + '/5' : '-') + '</b><span>Réputation</span></div>' +
+            '<div class="opt-stat"><b>' + (parseInt(ou.completed_deals, 10) || 0) + '</b><span>Ventes conclues</span></div>' +
+            '<div class="opt-stat"><b>' + (parseInt(ou.active_listings, 10) || 0) + '</b><span>Annonces</span></div></div>' +
+            '<button class="opt-btn" onclick="optAction(\'profile\')"><i class="fas fa-user"></i>Voir le profil</button></div>';
+
+        // --- Annonce
+        if (li) {
+            const img = li.listing_image ? (li.listing_image.startsWith('http') ? li.listing_image : CONFIG.BASE_URL + li.listing_image) : '';
+            const statusMap = { ACTIVE: ['Disponible', 'ok'], SOLD: ['Vendue', 'muted'], PENDING: ['En attente', 'warn'], EXPIRED: ['Expirée', 'muted'], SUSPENDED: ['Suspendue', 'warn'] };
+            const st = statusMap[li.status] || [li.status || '', 'muted'];
+            html += '<div class="opt-section-title">Annonce</div><div class="opt-card"><div class="opt-listing">' +
+                '<div class="opt-thumb">' + (img ? '<img src="' + escapeHtml(img) + '" alt="" onerror="this.remove()">' : '<i class="fas fa-image"></i>') + '</div>' +
+                '<div class="opt-party-main"><div class="opt-listing-title">' + escapeHtml(li.title || '') + '</div>' +
+                '<div class="opt-price">' + escapeHtml(formatPrice(li.price)) + '</div>' +
+                (st[0] ? '<span class="opt-chip ' + st[1] + '">' + escapeHtml(st[0]) + '</span>' : '') + '</div></div>' +
+                '<button class="opt-btn" onclick="optAction(\'listing\')"><i class="fas fa-tag"></i>Voir l\'annonce</button></div>';
+        }
+
+        // --- Transaction
+        html += '<div class="opt-section-title">Transaction</div><div class="opt-card">';
+        if (txOpen) {
+            const label = tx.status === 'DISPUTED' ? TX_STEP_LABELS.DISPUTED : (TX_STEP_LABELS[step] || getTransactionStatusText(step));
+            const idx = TX_STEP_INDEX[step] !== undefined ? TX_STEP_INDEX[step] : 0;
+            const segs = ['Accord', 'Paiement', 'Livraison', 'Réception'];
+            let bar = '<div class="opt-steps">';
+            segs.forEach(function (s, i) { bar += '<span class="opt-seg ' + (i < idx ? 'done' : (i === idx ? 'current' : '')) + '"></span>'; });
+            bar += '</div><div class="opt-steps-labels">' + segs.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div>';
+            const escrow = tx.escrow_status === 'HELD' ? '<span class="opt-chip ok"><i class="fas fa-lock"></i>Fonds sécurisés</span>' :
+                (tx.escrow_status === 'RELEASED' ? '<span class="opt-chip muted">Fonds libérés</span>' : '');
+            html += '<div class="opt-tx-head"><div><div class="opt-tx-status">' + escapeHtml(label) + '</div>' +
+                '<div class="opt-meta">' + escapeHtml(formatPrice(tx.amount)) + '</div></div>' + escrow + '</div>' + bar +
+                '<button class="opt-btn primary" onclick="optAction(\'tx\')"><i class="fas fa-receipt"></i>Voir la transaction</button>';
+        } else {
+            html += '<div class="opt-meta" style="margin:0 0 10px">Aucune transaction en cours pour cette annonce.</div>';
+            const canTrade = li && li.status === 'ACTIVE';
+            if (canTrade) html += '<button class="opt-btn primary" onclick="optAction(\'start\')"><i class="fas fa-shield-halved"></i>Démarrer une transaction sécurisée</button>';
+            if (canTrade && !iAmOwner) html += '<button class="opt-btn" onclick="optAction(\'offer\')"><i class="fas fa-handshake"></i>Faire une offre</button>';
+            if (!canTrade) html += '<div class="opt-meta">Cette annonce n\'est plus disponible.</div>';
+        }
+        html += '</div>';
+
+        // --- Securite
+        html += '<div class="opt-section-title">Sécurité</div>' +
+            '<div class="opt-note"><i class="fas fa-lock"></i><span>Vos coordonnées restent privées. Discutez et payez dans l\'application : seul le paiement par séquestre vous protège.</span></div>' +
+            '<div class="opt-card opt-rows">' +
+            '<button class="opt-row" onclick="optAction(\'report\')"><span class="opt-row-ico warn"><i class="fas fa-flag"></i></span><span class="opt-row-txt"><b>Signaler</b><small>Arnaque, contenu inapproprié, faux article</small></span><i class="fas fa-chevron-right"></i></button>' +
+            (AppState.blockedByMe
+                ? '<button class="opt-row" onclick="optAction(\'unblock\')"><span class="opt-row-ico"><i class="fas fa-lock-open"></i></span><span class="opt-row-txt"><b>Débloquer</b><small>Reprendre la discussion avec ce membre</small></span><i class="fas fa-chevron-right"></i></button>'
+                : '<button class="opt-row" onclick="optAction(\'block\')"><span class="opt-row-ico danger"><i class="fas fa-ban"></i></span><span class="opt-row-txt"><b>Bloquer</b><small>Plus aucun message, offre ou achat entre vous</small></span><i class="fas fa-chevron-right"></i></button>') +
+            '</div>';
+
+        box.innerHTML = html;
+    }
+
+    // ============================================================================
+    // GESTION DES MESSAGES - MÉTHODE RADICALE
+    // ============================================================================
+    function displayMessages() {
+        const container = document.getElementById('chatContainer');
+        
+        // Vider complètement le conteneur
+        container.innerHTML = '';
+        
+        if (AppState.messages.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-comments empty-chat-icon"></i>
+                    <p class="text-muted">Aucun message pour le moment</p>
+                    <p class="text-muted small">Envoyez le premier message !</p>
+                </div>`;
+            return;
+        }
+
+        // MÉTHODE RADICALE : Dédoublonnage strict avant affichage
+        const uniqueMessages = [];
+        const seenIds = new Set();
+        
+        for (const message of AppState.messages) {
+            const msgId = message.message_id || message.uuid;
+            if (msgId && !seenIds.has(msgId)) {
+                seenIds.add(msgId);
+                uniqueMessages.push(message);
+            }
+        }
+        
+        // Mettre à jour l'état avec les messages dédupliqués
+        if (uniqueMessages.length !== AppState.messages.length) {
+            AppState.messages = uniqueMessages;
+        }
+
+        const groupedMessages = groupMessagesByDate(uniqueMessages);
+        
+        for (const [date, messages] of Object.entries(groupedMessages)) {
+            const dateElement = document.createElement('div');
+            dateElement.className = 'date-separator';
+            dateElement.innerHTML = `<span class="date-label">${formatDateLabel(date)}</span>`;
+            container.appendChild(dateElement);
+
+            messages.forEach(message => {
+                const messageElement = createMessageElement(message);
+                container.appendChild(messageElement);
+            });
+        }
+
+        setTimeout(() => {
+            scrollToBottom();
+        }, 100);
+    }
+    
+    // MÉTHODE RADICALE : Pas d'append, on réaffiche tout
+    function appendNewMessages(newMessages) {
+        if (newMessages.length === 0) return;
+        
+        // Fusionner les nouveaux messages avec les existants
+        const allMessages = [...AppState.messages, ...newMessages];
+        const uniqueMessages = [];
+        const seenIds = new Set();
+        
+        for (const message of allMessages) {
+            const msgId = message.message_id || message.uuid;
+            if (msgId && !seenIds.has(msgId)) {
+                seenIds.add(msgId);
+                uniqueMessages.push(message);
+            }
+        }
+        
+        // Mettre à jour et réafficher
+        AppState.messages = uniqueMessages;
+        displayMessages();
+        
+        if (shouldScrollToBottom()) {
+            scrollToBottom();
+        }
+    }
+    
+    function shouldScrollToBottom() {
+        const scrollPosition = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        
+        return (documentHeight - (scrollPosition + windowHeight) < 200);
+    }
+    
+    function groupMessagesByDate(messages) {
+        const groups = {};
+        
+        messages.forEach(message => {
+            const date = new Date(message.created_at).toDateString();
+            if (!groups[date]) {
+                groups[date] = [];
+            }
+            groups[date].push(message);
+        });
+        
+        return groups;
+    }
+    
+    function createMessageElement(message) {
+        const isSender = message.sender_id === AppState.userUuid;
+        const messageType = message.message_type || 'TEXT';
+        
+        if (messageType === 'OFFER' || messageType === 'TRANSACTION_UPDATE' || messageType === 'SYSTEM') {
+            return createSystemMessageElement(message);
+        }
+        
+        const container = document.createElement('div');
+        container.className = `message-container ${isSender ? 'sender' : 'receiver'}`;
+        container.dataset.messageId = message.uuid || message.message_id;
+        
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        
+        if (message.content) {
+            bubble.innerHTML = escapeHtml(message.content).replace(/\n/g, '<br>');
+            if (String(message.content).indexOf('Message masqué') === 0) bubble.classList.add('msg-masked');
+        }
+        
+        if (message.attachments && message.attachments.length > 0) {
+            const attachmentsContainer = document.createElement('div');
+            attachmentsContainer.className = 'message-attachments';
+            attachmentsContainer.style.marginTop = '8px';
+            
+            message.attachments.forEach(attachment => {
+                if (attachment.type === 'IMAGE') {
+                    const img = document.createElement('img');
+                    img.src = attachment.url.startsWith('http') ? attachment.url : (attachment.url.startsWith('images/') ? CONFIG.API_ROOT + attachment.url : CONFIG.BASE_URL + attachment.url);
+                    img.alt = 'Image jointe';
+                    img.style.maxWidth = '200px';
+                    img.style.borderRadius = '8px';
+                    img.style.marginBottom = '4px';
+                    img.style.cursor = 'pointer';
+                    img.onclick = () => window.open(img.src, '_blank');
+                    attachmentsContainer.appendChild(img);
+                }
+            });
+            
+            bubble.appendChild(attachmentsContainer);
+        }
+        
+        if (message.is_suspicious && !isSender) {
+            const flag = document.createElement('div');
+            flag.className = 'msg-flag';
+            flag.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>Ce message pourrait vous éloigner de l\'application. Ne payez jamais en dehors : vous ne seriez pas protégé.</span>';
+            bubble.appendChild(flag);
+        }
+
+        const time = document.createElement('div');
+        time.className = 'message-time';
+        time.innerHTML = `
+            <i class="far fa-clock"></i>
+            ${formatMessageTime(message.created_at)}
+            ${isSender ? `<span class="message-read"><i class="fas fa-check${message.is_read ? '-double' : ''}"></i></span>` : ''}
+        `;
+        
+        if (isSender) {
+            bubble.style.cursor = 'pointer';
+            bubble.oncontextmenu = (e) => {
+                e.preventDefault();
+                showMessageContextMenu(message.uuid, e);
+                return false;
+            };
+        }
+        
+        container.appendChild(bubble);
+        container.appendChild(time);
+        
+        return container;
+    }
+
+    function createSystemMessageElement(message) {
+        const container = document.createElement('div');
+        container.className = 'system-message';
+        container.dataset.messageId = message.uuid || message.message_id;
+        
+        let metadata = {};
+        try {
+            metadata = message.metadata ? JSON.parse(message.metadata) : {};
+        } catch (e) {
+            // Ignorer l'erreur de parsing
+        }
+        
+        const isSender = message.sender_id === AppState.userUuid;
+        const userRole = determineUserRole();
+        
+        let content = '';
+        let actions = '';
+        let progress = '';
+        
+        switch (message.message_type) {
+            case 'OFFER':
+                const offerStatus = metadata.status || 'PENDING';
+                const amount = metadata.amount || 0;
+                const originalPrice = metadata.original_price || amount;
+                const discount = originalPrice - amount;
+                const discountPercent = originalPrice > 0 ? Math.round((discount / originalPrice) * 100) : 0;
+                
+                content = `
+                    <div class="system-header">
+                        <h4 class="system-title">
+                            <i class="fas fa-handshake"></i>
+                            ${isSender ? 'Vous avez fait une offre' : 'Offre reçue'}
+                        </h4>
+                        <span class="system-status status-${offerStatus.toLowerCase()}">
+                            ${getOfferStatusText(offerStatus)}
+                        </span>
+                    </div>
+                    <div class="system-content">
+                        <p>${escapeHtml(message.content || 'Offre de prix')}</p>
+                        ${Number(metadata.quantity) > 1 ? `<div class="original-price">Quantité : ${Number(metadata.quantity)}</div>` : ''}
+                        <div class="offer-price">
+                            ${formatPrice(amount)}
+                            ${discount > 0 ? `<span class="discount-badge">-${discountPercent}%</span>` : ''}
+                        </div>
+                        ${originalPrice > amount ? `
+                            <div class="original-price">
+                                Prix initial: ${formatPrice(originalPrice)}
+                            </div>
+                        ` : ''}
+                        ${offerStatus === 'PENDING' && metadata.expires_at ? `<div class="offer-expiry">${formatOfferExpiry(metadata.expires_ts || metadata.expires_at)}</div>` : ''}
+                    </div>
+                `;
+                
+                if (offerStatus === 'PENDING') {
+                    if (!isSender) {
+                        actions = `
+                            <div class="offer-actions">
+                                <button class="offer-action-btn accept-offer" onclick="acceptOffer('${message.uuid}')">
+                                    <i class="fas fa-check"></i>
+                                    Accepter
+                                </button>
+                                <button class="offer-action-btn counter-offer" onclick="counterOffer('${message.uuid}', ${Number(amount) || 0})">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    Contre-proposer
+                                </button>
+                                <button class="offer-action-btn reject-offer" onclick="rejectOffer('${message.uuid}')">
+                                    <i class="fas fa-times"></i>
+                                    Refuser
+                                </button>
+                            </div>
+                        `;
+                    }
+                } else if (offerStatus === 'ACCEPTED' && metadata.transaction_uuid) {
+                    progress = createTransactionProgressHTML(metadata.transaction_uuid, userRole);
+                    
+                    if (!isSender && metadata.transaction_status === 'TERMS_AGREED') {
+                        const shouldShowButton = !(userRole === 'seller' && AppState.transaction?.seller_accepted_terms);
+                        
+                        if (shouldShowButton) {
+                            actions = `
+                                <div class="offer-actions">
+                                    <button class="offer-action-btn view-details" onclick="viewTransactionDetails('${metadata.transaction_uuid}')">
+                                        <i class="fas fa-eye"></i>
+                                        Voir la transaction
+                                    </button>
+                                    <button aria-label="Accepter les conditions" class="offer-action-btn accept-terms" onclick="acceptTerms('${metadata.transaction_uuid}')" 
+                                            style="${userRole === 'seller' && AppState.transaction?.seller_accepted_terms ? 'display:none' : ''}">
+                                        <i class="fas fa-check-double"></i>
+                                        ${userRole === 'buyer' ? 'Accepter les termes' : 'Confirmer la vente'}
+                                    </button>
+                                </div>
+                            `;
+                        } else {
+                            actions = `
+                                <div class="offer-actions">
+                                    <button class="offer-action-btn view-details" onclick="viewTransactionDetails('${metadata.transaction_uuid}')">
+                                        <i class="fas fa-eye"></i>
+                                        Voir la transaction
+                                    </button>
+                                </div>
+                            `;
+                        }
+                    }
+                }
+                break;
+                
+            case 'TRANSACTION_UPDATE':
+                const transactionStatus = metadata.status || 'PENDING';
+                
+                if (metadata.transaction_uuid) {
+                    progress = createTransactionProgressHTML(metadata.transaction_uuid, userRole);
+                }
+                
+                let stepIndicator = '';
+                if (metadata.step || AppState.transaction?.current_step) {
+                    const step = metadata.step || AppState.transaction?.current_step;
+                    const stepText = getTransactionStatusText(step);
+                    stepIndicator = `<span class="step-indicator ${step}">${stepText}</span>`;
+                }
+                
+                content = `
+                    <div class="system-header">
+                        <h4 class="system-title">
+                            <i class="fas fa-sync-alt"></i>
+                            Mise à jour de transaction
+                        </h4>
+                        <div class="status-container">
+                            <span class="system-status status-${transactionStatus.toLowerCase()}">
+                                ${getTransactionStatusText(transactionStatus)}
+                            </span>
+                            ${stepIndicator}
+                        </div>
+                    </div>
+                    <div class="system-content">
+                        <p>${escapeHtml(message.content)}</p>
+                        ${metadata.amount ? `<div class="offer-price">${formatPrice(metadata.amount)}</div>` : ''}
+                    </div>
+                `;
+                
+                actions = determineTransactionActions(metadata, userRole);
+                break;
+        }
+        
+        const time = document.createElement('div');
+        time.className = 'message-time';
+        time.innerHTML = `<i class="far fa-clock"></i> ${formatMessageTime(message.created_at)}`;
+        
+        container.innerHTML = content + (progress || '') + (actions || '');
+        container.appendChild(time);
+        
+        return container;
+    }
+    
+    // Fonction utilitaire pour créer le HTML de progression
+    function createTransactionProgressHTML(transactionUuid, userRole) {
+        return `
+            <div class="transaction-progress">
+                <div class="progress-steps">
+                    <div class="progress-step active">
+                        <div class="step-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="step-label">Offre acceptée</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-icon"><i class="fas fa-file-contract"></i></div>
+                        <div class="step-label">Termes</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-icon"><i class="fas fa-money-check-alt"></i></div>
+                        <div class="step-label">Paiement</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-icon"><i class="fas fa-shipping-fast"></i></div>
+                        <div class="step-label">Livraison</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="step-label">Terminé</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // Fonction utilitaire pour déterminer les actions de transaction
+    function determineTransactionActions(metadata, userRole) {
+        let actions = '';
+        
+        if (metadata.transaction_uuid) {
+            actions = `
+                <div class="offer-actions">
+                    <button class="offer-action-btn view-details" onclick="viewTransactionDetails('${metadata.transaction_uuid}')">
+                        <i class="fas fa-eye"></i>
+                        Voir la transaction
+                    </button>
+                </div>
+            `;
+        }
+        
+        return actions;
+    }
+    
+    // ============================================================================
+    // ENVOI DE MESSAGE OPTIMISÉ
+    // ============================================================================
+    // ============================================================================
+    // COORDONNEES INTERDITES (meme logique que le serveur : lcv_contact_block_reason)
+    // ============================================================================
+    function lcvNorm(s) {
+        s = String(s || '');
+        try { s = s.normalize('NFKC'); } catch (e) {}
+        s = s.replace(/[​-‏‪-‮⁠﻿­]/g, '');
+        s = s.replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+             .replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+        s = s.toLowerCase();
+        try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
+        return s.replace(/’/g, "'");
+    }
+
+    function lcvContactReason(text) {
+        const t = lcvNorm(text);
+        if (!t.trim()) return null;
+
+        if (/(https?\s*:\s*\/\s*\/|\bwww\s*\.|\b(wa|t|bit|tinyurl|goo)\s*\.\s*(me|ly|gl)\b)/.test(t) ||
+            /\b[a-z0-9][a-z0-9\-]{1,}\s?(?:\.|\(dot\)|\[dot\]|\bpoint\b|\bdot\b)\s?(?:com|net|org|info|biz|ml|ga|fr|me|io|co|cm|sn|ci|bf|cd|cg|ma|dz|tn|app|link|ly|gl|be|ch|xyz|shop|site|online)\b/.test(t)) return 'lien externe';
+        if (/[a-z0-9._%+\-]{2,}\s*(?:@|\(at\)|\[at\]|\barobase\b|\bat\b)\s*[a-z0-9\-]{2,}\s*(?:\.|\(dot\)|\[dot\]|\bpoint\b|\bdot\b)\s*[a-z]{2,}/.test(t)) return 'adresse email';
+        if (/(^|[^a-z0-9])@[a-z0-9._]{3,}/.test(t)) return 'identifiant de réseau social';
+
+        if (/\b(whats?\s?app|wh?atsa?p+|watsap|ouatsap|telegram|telegrame|viber|messenger|snap\s?chat|instagram|insta|tiktok|facebook|imo)\b/.test(t)) return 'messagerie externe';
+        if (/\b(mon|ton|votre|ta|ma|son|leur)\s+(num|numero|n°|no|tel|telephone|portable|mobile|mail|email|e-?mail|whats\w*)\b/.test(t)) return 'échange de coordonnées';
+        if (/\b(appel\w*|contact\w*|joign\w*|joins|ecri\w*|texto\w*|sms|message\w*)\s*-?\s*(moi|nous|me|lui)\b.{0,20}\b(au|sur|par|a|hors|en dehors)\b/.test(t)) return 'échange de coordonnées';
+        if (/\b(hors|en dehors)\s+(de\s+)?(l'?\s?)?(appli\w*|application|plateforme|site)\b/.test(t)) return 'sortie de la plateforme';
+
+        let d = t
+            .replace(/(^|[^\d+])(?:0?[1-9]|[12]\d|3[01])\s?[\/.\-]\s?(?:0?[1-9]|1[0-2])\s?[\/.\-]\s?(?:(?:20\d{2}|19\d{2})(?!\d)|\d{2}(?!\d|[\s.\-\/]?\d))/g, '$1 x ')
+            .replace(/(^|\D)20\d{2}-\d{2}-\d{2}(?!\d)/g, '$1 x ')
+            .replace(/(^|[^\d+])(?:[01]?\d|2[0-3])\s?(?::|h)\s?(?:[0-5]\d)?(?!\d)/g, '$1 x ');
+        const map = { zero: '0', un: '1', une: '1', deux: '2', trois: '3', quatre: '4', cinq: '5', six: '6', sept: '7', huit: '8', neuf: '9' };
+        d = d.replace(/(^|[^a-z])((?:(?:zero|une?|deux|trois|quatre|cinq|six|sept|huit|neuf)(?![a-z])[\s,.\-]*){3,})/g, function (m, p, run) {
+            return p + ' ' + run.replace(/[a-z]+/g, function (w) { return map[w] || ''; }) + ' ';
+        });
+        d = d.replace(/(\d)o(?=\d|[\s.\-]\d)/g, function (m, a) { return a + '0'; })
+             .replace(/(\d[\s.\-])o(?=\d)/g, function (m, a) { return a + '0'; });
+
+        const re = /\+?\(?\d[\d\s.,\-_\/()*·•]*/g;
+        let r;
+        while ((r = re.exec(d)) !== null) {
+            const raw = r[0].replace(/[\s.,\-_\/()*·•]+$/, '');
+            const parts = raw.split(/[\s.,\-_\/()*·•]{3,}/);
+            for (let i = 0; i < parts.length; i++) {
+                const part = parts[i];
+                if (!part) continue;
+                const digits = part.replace(/\D/g, '');
+                const n = digits.length;
+                if (n < 6) continue;
+                const tokens = part.replace(/^[+() ]+|[+() ]+$/g, '').split(/\D+/).filter(Boolean);
+                let maxTok = 0; tokens.forEach(function (tk) { maxTok = Math.max(maxTok, tk.length); });
+                let phoneLike = false;
+                if (part.charAt(0) === '+' && n >= 7) phoneLike = true;
+                else if (maxTok >= 8) phoneLike = true;
+                else if (n >= 8 && maxTok <= 4 && tokens.length >= 2) phoneLike = true;
+                else if ((n === 6 || n === 7) && maxTok <= 2 && tokens.length >= 3) phoneLike = true;
+                if (!phoneLike) continue;
+                const after = d.substr(r.index + r[0].length, 14);
+                const isMoney = /^\s*(fcfa|cfa|xaf|xof|francs?|f\b|€|eur\b|euros?|\$|usd\b|dollars?)/.test(after) &&
+                    digits.charAt(0) !== '0' && digits.slice(-2) === '00' && n <= 12;
+                if (isMoney) continue;
+                return 'numéro de téléphone';
+            }
+        }
+        return null;
+    }
+
+    const CONTACT_WARNING = 'Les numéros de téléphone, adresses email, liens et messageries externes sont interdits. Gardez la discussion et le paiement dans l\'application : c\'est ce qui vous protège. Pour un montant, ajoutez la devise (ex. 150 000 FCFA).';
+
+    function updateContactWarning() {
+        const input = document.getElementById('messageInput');
+        const box = document.getElementById('composeWarn');
+        if (!input || !box) return;
+        const reason = lcvContactReason(input.value);
+        AppState.contactBlocked = !!reason;
+        document.body.classList.toggle('has-compose-warn', !!reason);
+        if (reason) {
+            box.innerHTML = '<i class="fas fa-shield-halved"></i><span>' + escapeHtml(CONTACT_WARNING) + '</span>';
+            box.style.display = 'flex';
+        } else {
+            box.style.display = 'none';
+        }
+        refreshSendState();
+    }
+
+    async function sendMessage() {
+        if (AppState.isSending) return;
+        
+        const input = document.getElementById('messageInput');
+        const content = input.value.trim();
+        const images = AppState.pendingImages.filter(i => i.url);
+        
+        if (AppState.pendingImages.some(i => i.uploading)) { showInfo('Patientez', 'L\'image est en cours d\'envoi.'); return; }
+        if (!content && images.length === 0) return;
+        if (AppState.blockedByMe || AppState.blockedMe) { showInfo('Conversation indisponible', 'Vous ne pouvez plus écrire dans cette conversation.'); return; }
+        if (lcvContactReason(content)) { updateContactWarning(); showError('Message non envoyé', CONTACT_WARNING); return; }
+        
+        try {
+            AppState.isSending = true;
+            const sendButton = document.getElementById('sendButton');
+            sendButton.disabled = true;
+            sendButton.innerHTML = '<div class="mini-loader"></div>';
+            
+            // Créer un message optimiste
+            const tempId = 'temp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            const optimisticMessage = {
+                uuid: tempId,
+                sender_id: AppState.userUuid,
+                content: content,
+                message_type: 'TEXT',
+                attachments: images.map(i => ({ type: 'IMAGE', url: i.url })),
+                created_at: new Date().toISOString(),
+                is_sender: true,
+                is_read: false,
+                isOptimistic: true
+            };
+            
+            // Ajouter à l'état
+            AppState.messages.push(optimisticMessage);
+            AppState.optimisticMessages.set(tempId, optimisticMessage);
+            
+            // Réafficher tous les messages
+            displayMessages();
+            
+            // Vider l'input immédiatement
+            input.value = '';
+            input.style.height = 'auto';
+            AppState.pendingImages = [];
+            renderPreviewStrip();
+            
+            // Envoyer le message en arrière-plan
+            setTimeout(async () => {
+                try {
+                    const responseData = await safeFetch(CONFIG.API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'send_message',
+                            user_uuid: AppState.userUuid,
+                            conversation_uuid: AppState.conversationUuid,
+                            content: content,
+                            message_type: 'TEXT',
+                            attachments: images.map(i => ({ type: 'IMAGE', url: i.url }))
+                        })
+                    });
+                    
+                    if (responseData.success) {
+                        const realMessage = {
+                            uuid: responseData.data.message_uuid,
+                            sender_id: AppState.userUuid,
+                            message_id: responseData.data.message_id,
+                            content: content,
+                            message_type: 'TEXT',
+                            attachments: images.map(i => ({ type: 'IMAGE', url: i.url })),
+                            is_suspicious: !!responseData.data.is_suspicious,
+                            created_at: new Date().toISOString(),
+                            is_sender: true,
+                            is_read: false
+                        };
+
+                        // Supprimer le message optimiste
+                        AppState.messages = AppState.messages.filter(m => m.uuid !== tempId);
+                        AppState.optimisticMessages.delete(tempId);
+                        
+                        // Ajouter le vrai message
+                        AppState.messages.push(realMessage);
+                        
+                        // Réafficher
+                        displayMessages();
+
+                        // Marquer comme lu
+                        markMessagesAsRead();
+
+                        // Mettre à jour les collections
+                        AppState.processedMessageIds.add(responseData.data.message_uuid);
+                        AppState.lastMessageId = parseInt(responseData.data.message_id, 10) || AppState.lastMessageId;
+                        if (responseData.data.warning) {
+                            showInfo('Pour votre sécurité', responseData.data.warning);
+                        }
+                        
+                    } else {
+                        throw new Error(responseData.message);
+                    }
+                } catch (error) {
+                    // Si erreur, marquer le message optimiste en erreur
+                    showMessageError(tempId);
+                    showError('Erreur', (error && error.message && !/^HTTP \d+$/.test(error.message)) ? error.message : 'Impossible d\'envoyer le message.');
+                    // Remettre le contenu dans l'input pour réessayer
+                    input.value = content;
+                    autoResize(input);
+                    AppState.pendingImages = images.map(i => ({ url: i.url, preview: i.preview }));
+                    renderPreviewStrip();
+                } finally {
+                    AppState.isSending = false;
+                    sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                    sendButton.disabled = !input.value.trim() && AppState.pendingImages.length === 0;
+                }
+            }, 100);
+            
+        } catch (error) {
+            AppState.isSending = false;
+            const sendButton = document.getElementById('sendButton');
+            sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
+            sendButton.disabled = false;
+        }
+    }
+    
+    function showMessageError(messageId) {
+        const container = document.querySelector(`[data-message-id="${messageId}"]`);
+        if (!container) return;
+        
+        const bubble = container.querySelector('.message-bubble');
+        if (bubble) {
+            bubble.style.opacity = '0.6';
+            bubble.style.border = '1px solid #ffcccc';
+        }
+        
+        const errorIcon = document.createElement('span');
+        errorIcon.innerHTML = ' <i class="fas fa-exclamation-circle text-danger"></i>';
+        errorIcon.title = 'Erreur d\'envoi';
+        
+        const timeElement = container.querySelector('.message-time');
+        if (timeElement) {
+            timeElement.appendChild(errorIcon);
+        }
+    }
+    
+    function updateQuickActions() {
+        const container = document.getElementById('quickActions');
+        container.innerHTML = '';
+        
+        if (AppState.listing && !AppState.transaction) {
+            container.style.display = 'flex';
+            const iAmSeller = AppState.listing.user_uuid && AppState.userUuid === AppState.listing.user_uuid;
+            container.classList.toggle('seller-replies', !!iAmSeller);
+            
+            const actions = iAmSeller ? [
+                { text: 'Bonjour, oui il est disponible', icon: 'fas fa-check-circle', color: '#28a745' },
+                { text: 'Quand pouvez-vous passer ?', icon: 'fas fa-calendar-alt', color: '#17a2b8' },
+                { text: 'Vous pouvez faire une offre', icon: 'fas fa-handshake', color: '#6f42c1' },
+                { text: 'Le prix est ferme', icon: 'fas fa-tag', color: '#dc3545' },
+                { text: 'Je peux vous envoyer des photos', icon: 'fas fa-camera', color: '#fd7e14' }
+            ] : [
+                { text: 'Bonjour', icon: 'fas fa-smile', color: '#28a745' },
+                { text: 'Disponible ?', icon: 'fas fa-question-circle', color: '#17a2b8' },
+                { text: 'Dernier prix ?', icon: 'fas fa-tag', color: '#dc3545' },
+                { text: 'Peux faire une offre ?', icon: 'fas fa-handshake', color: '#6f42c1' },
+                { text: 'Peux voir ?', icon: 'fas fa-eye', color: '#6f42c1' },
+                { text: 'Adresse ?', icon: 'fas fa-map-marker-alt', color: '#fd7e14' }
+            ];
+            
+            actions.forEach(action => {
+                const button = document.createElement('button');
+                button.className = 'quick-action-btn';
+                button.innerHTML = `<i class="${action.icon}" style="color:${action.color}"></i> ${action.text}`;
+                if (action.action) {
+                    button.onclick = action.action;
+                } else {
+                    button.onclick = () => sendQuickAction(action.text);
+                }
+                container.appendChild(button);
+            });
+        } else {
+            container.style.display = 'none';
+        }
+    }
+    
+    function sendQuickAction(text) {
+        const input = document.getElementById('messageInput');
+        input.value = text;
+        autoResize(input);
+        input.focus();
+        document.getElementById('sendButton').disabled = false;
+    }
+
+    // ============================================================================
+    // GESTION DES OFFRES
+    // ============================================================================
+    function showNegotiationOptions() {
+        openModal('negotiationOptionsModal');
+    }
+    
+    function showOptions() {
+        updateTransactionOptionsModal();
+        openModal('transactionOptionsModal');
+        refreshChatMeta();
+    }
+
+    // Recharge l'interlocuteur, l'annonce, la transaction et l'etat de blocage (la transaction a pu changer depuis l'ouverture)
+    async function refreshChatMeta() {
+        try {
+            const r = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'get_chat_details', user_uuid: AppState.userUuid, conversation_uuid: AppState.conversationUuid })
+            });
+            if (r.success && r.data) {
+                AppState.otherUser = r.data.other_user || AppState.otherUser;
+                AppState.listing = r.data.listing || AppState.listing;
+                AppState.transaction = normalizeTransaction(r.data.transaction);
+                AppState.blockedByMe = !!r.data.blocked_by_me;
+                AppState.blockedMe = !!r.data.blocked_me;
+                applyBlockState();
+                updateTransactionOptionsModal();
+            }
+        } catch (e) { /* l'affichage deja rendu reste valable */ }
+    }
+
+    // Zone de saisie remplacee par un bandeau quand l'un des deux a bloque l'autre
+    function applyBlockState() {
+        const bar = document.getElementById('blockedBar');
+        const wrap = document.querySelector('.input-container .input-wrapper');
+        if (!bar || !wrap) return;
+        if (AppState.blockedByMe) {
+            bar.innerHTML = '<span>Vous avez bloqué cet utilisateur.</span><button onclick="unblockUser()">Débloquer</button>';
+            bar.style.display = 'flex'; wrap.style.display = 'none';
+        } else if (AppState.blockedMe) {
+            bar.innerHTML = '<span>Cette conversation n\'est plus disponible.</span>';
+            bar.style.display = 'flex'; wrap.style.display = 'none';
+        } else {
+            bar.style.display = 'none'; wrap.style.display = '';
+        }
+    }
+    
+    function showOfferModal() {
+        if (!AppState.listing) {
+            showError('Erreur', 'Information produit manquante.');
+            return;
+        }
+        
+        if (AppState.listing.ad_type === 'RENT' || AppState.listing.ad_type === 'EXCHANGE') {
+            showError('Non disponible', `Les offres ne sont pas disponibles pour les ${AppState.listing.ad_type === 'RENT' ? 'locations' : 'échanges'}.`);
+            return;
+        }
+        
+        closeModal('negotiationOptionsModal');
+        openModal('offerModal');
+        
+        setTimeout(() => {
+            document.getElementById('offerPrice').focus();
+            document.getElementById('offerPrice').select();
+        }, 300);
+    }
+    
+    // ------------------------------------------------------------------ Quantité (annonces à plusieurs exemplaires)
+    function lcvUnitPrice(l) { return Number((l && (l.unit_price || l.price)) || 0); }
+    function refreshOfferTotals() {
+        const l = AppState.listing; if (!l) return;
+        const q = AppState.offerQty || 1, unit = lcvUnitPrice(l), total = unit * q;
+        document.getElementById('originalPrice').textContent = formatPrice(total) + (q > 1 ? ' (' + q + ' x ' + formatPrice(unit) + ')' : '');
+        document.getElementById('offerPrice').value = total;
+        updateOfferSavings();
+    }
+    function initOfferQuantity(listing) {
+        AppState.offerQty = 1;
+        const host = document.getElementById('offerQtyBox');
+        if (window.LCVStock && host) {
+            window.LCVStock.mount(host, { uuid: listing.uuid || listing.listing_uuid, adType: listing.ad_type, status: listing.status, state: listing.stock_state, maxSelectable: listing.max_selectable,
+                max: listing.max_per_order, unitPrice: lcvUnitPrice(listing), onChange: function (q) { AppState.offerQty = q; refreshOfferTotals(); } });
+        }
+        refreshOfferTotals();
+    }
+
+    function updateOfferSavings() {
+        const offerPrice = parseFloat(document.getElementById('offerPrice').value.replace(/\s/g, '')) || 0;
+        const originalPrice = lcvUnitPrice(AppState.listing) * (AppState.offerQty || 1);
+        
+        const savings = originalPrice - offerPrice;
+        const savingsElement = document.getElementById('savings');
+        
+        if (savings > 0) {
+            savingsElement.textContent = formatPrice(savings) + ` (${Math.round((savings / originalPrice) * 100)}%)`;
+            savingsElement.style.color = '#28a745';
+        } else if (savings < 0) {
+            savingsElement.textContent = formatPrice(Math.abs(savings)) + ` (+${Math.round((Math.abs(savings) / originalPrice) * 100)}%)`;
+            savingsElement.style.color = '#dc3545';
+        } else {
+            savingsElement.textContent = formatPrice(0);
+            savingsElement.style.color = '#6c757d';
+        }
+        
+    }
+    
+    async function submitOffer() {
+        const offerPrice = parseFloat(document.getElementById('offerPrice').value);
+        const message = document.getElementById('offerMessage').value;
+        if (lcvContactReason(message)) { showError('Message non autorisé', CONTACT_WARNING); return; }
+        
+        if (!offerPrice || offerPrice <= 0) {
+            showError('Erreur', 'Veuillez entrer un prix valide.');
+            return;
+        }
+        
+        const originalPrice = lcvUnitPrice(AppState.listing) * (AppState.offerQty || 1);
+        
+        if (offerPrice > originalPrice * 2) {
+            if (!confirm('Votre offre est plus du double du prix initial. Êtes-vous sûr de vouloir continuer ?')) {
+                return;
+            }
+        }
+        
+        if (AppState.transaction && AppState.transaction.transaction_status === 'ACCEPTED') {
+            showError('Erreur', 'Une transaction est déjà en cours pour cet article.');
+            return;
+        }
+        
+        const savings = originalPrice - offerPrice;
+        const discountPercent = originalPrice > 0 ? Math.round((savings / originalPrice) * 100) : 0;
+        
+        document.getElementById('offerAmount').textContent = formatPrice(offerPrice);
+        document.getElementById('confirmationProductTitle').textContent = AppState.listing.title + ((AppState.offerQty || 1) > 1 ? ' (x' + AppState.offerQty + ')' : '');
+        document.getElementById('confirmationOriginalPrice').textContent = formatPrice(originalPrice);
+        document.getElementById('confirmationOfferPrice').textContent = formatPrice(offerPrice);
+        document.getElementById('confirmationSavings').textContent = formatPrice(savings) + 
+            (savings > 0 ? ` (${discountPercent}%)` : '');
+        
+        closeModal('offerModal');
+        openModal('offerConfirmationModal');
+        
+        AppState.pendingOffer = { 
+            offerPrice, 
+            message,
+            originalPrice,
+            savings 
+        };
+    }
+    
+    async function confirmOffer() {
+        if (!AppState.pendingOffer) return;
+        
+        try {
+            closeModal('offerConfirmationModal');
+            showLoading('Envoi de l\'offre en cours...');
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'make_offer',
+                    user_uuid: AppState.userUuid,
+                    conversation_uuid: AppState.conversationUuid,
+                    listing_uuid: AppState.listing.uuid,
+                    amount: AppState.pendingOffer.offerPrice,
+                    quantity: AppState.offerQty || 1,
+                    message: AppState.pendingOffer.message
+                })
+            });
+            
+            if (responseData.success) {
+                showSuccess('Succès', 'Offre envoyée avec succès !');
+                
+                // Rechargement après 1 seconde
+                setTimeout(() => {
+                    performSilentReload();
+                }, 1000);
+                
+            } else {
+                throw new Error(responseData.message);
+            }
+        } catch (error) {
+            showError('Erreur', error.message || 'Impossible d\'envoyer l\'offre.');
+        } finally {
+            AppState.pendingOffer = null;
+            hideLoading();
+        }
+    }
+    
+    // ============================================================================
+    // ACCEPTATION/REJET D'OFFRE
+    // ============================================================================
+    async function acceptOffer(messageUuid) {
+        if (!confirm('Êtes-vous sûr de vouloir accepter cette offre ?')) {
+            return;
+        }
+        
+        try {
+            showLoading('Acceptation de l\'offre...');
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'accept_offer',
+                    user_uuid: AppState.userUuid,
+                    message_uuid: messageUuid
+                })
+            });
+            
+            if (responseData.success) {
+                showSuccess('Succès', 'Offre acceptée avec succès !');
+                
+                // Rechargement
+                setTimeout(() => {
+                    performSilentReload();
+                }, 1000);
+                
+                if (responseData.data.transaction_uuid) {
+                    setTimeout(() => {
+                        window.location.href = `deal.html?id=${responseData.data.transaction_uuid}`;
+                    }, 2000);
+                }
+            } else {
+                throw new Error(responseData.message);
+            }
+        } catch (error) {
+            showError('Erreur', error.message || 'Impossible d\'accepter l\'offre.');
+        } finally {
+            hideLoading();
+        }
+    }
+    
+    async function rejectOffer(messageUuid) {
+        const reason = prompt('Veuillez indiquer la raison du refus (optionnel):');
+        
+        try {
+            showLoading('Refus de l\'offre...');
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'reject_offer',
+                    user_uuid: AppState.userUuid,
+                    message_uuid: messageUuid,
+                    reason: reason
+                })
+            });
+            
+            if (responseData.success) {
+                showSuccess('Offre refusée', 'L\'offre a été refusée.');
+                
+                // Rechargement
+                setTimeout(() => {
+                    performSilentReload();
+                }, 1000);
+            } else {
+                throw new Error(responseData.message);
+            }
+        } catch (error) {
+            showError('Erreur', error.message || 'Impossible de refuser l\'offre.');
+        } finally {
+            hideLoading();
+        }
+    }
+    
+    // ============================================================================
+    // GESTION DES TRANSACTIONS
+    // ============================================================================
+    function initiateTransaction() {
+        if (!AppState.listing) {
+            showError('Erreur', 'Information produit manquante.');
+            return;
+        }
+        
+        closeModal('transactionOptionsModal');
+        
+        if (AppState.transaction) {
+            if (AppState.transaction.transaction_status === 'PENDING' || AppState.transaction.transaction_status === 'ACCEPTED') {
+                showInfo('Transaction existante', 'Une transaction existe déjà pour cet article. Redirection vers la page de transaction.');
+                setTimeout(() => {
+                    window.location.href = `deal.html?id=${AppState.transaction.transaction_uuid}`;
+                }, 2000);
+                return;
+            }
+        }
+        
+        window.location.href = `deal.html?listing=${AppState.listing.uuid}&conversation=${AppState.conversationUuid}`;
+    }
+    
+    async function acceptTerms(transactionUuid = null) {
+        const uuid = transactionUuid || (AppState.transaction ? AppState.transaction.transaction_uuid : null);
+        
+        if (!uuid) {
+            showError('Erreur', 'Aucune transaction trouvée.');
+            return;
+        }
+        
+        try {
+            showLoading('Acceptation des termes...');
+            
+            const userRole = determineUserRole();
+            
+            let action = 'update_buyer_decision';
+            if (userRole === 'seller') {
+                action = 'update_seller_decision';
+            }
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: action,
+                    user_uuid: AppState.userUuid,
+                    transaction_uuid: uuid,
+                    accepted: true
+                })
+            });
+            
+            if (responseData.success) {
+                closeAllModals();
+                hideAcceptTermsButtons();
+                
+                // Rechargement
+                setTimeout(() => {
+                    performSilentReload();
+                }, 1000);
+                
+                showInfo('Succès', 'Termes acceptés avec succès.');
+                
+            } else {
+                throw new Error(responseData.message);
+            }
+        } catch (error) {
+            if (error.message.includes('500') || error.message.includes('Internal Server Error')) {
+                try {
+                    const fallbackData = await safeFetch(CONFIG.API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'accept_terms',
+                            user_uuid: AppState.userUuid,
+                            transaction_uuid: uuid
+                        })
+                    });
+                    
+                    if (fallbackData.success) {
+                        closeAllModals();
+                        hideAcceptTermsButtons();
+                        
+                        setTimeout(() => {
+                            performSilentReload();
+                        }, 1000);
+                        
+                        showInfo('Succès', 'Termes acceptés avec succès.');
+                        return;
+                    }
+                } catch (fallbackError) {
+                    // Continuer avec l'erreur originale
+                }
+            }
+            
+            showError('Erreur', 'Impossible d\'accepter les termes. Veuillez réessayer.');
+        } finally {
+            hideLoading();
+        }
+    }
+
+    function determineUserRole() {
+        if (!AppState.transaction || !AppState.listing) return 'buyer';
+        
+        if (AppState.userUuid === AppState.listing.user_uuid) {
+            return 'seller';
+        }
+        return 'buyer';
+    }
+
+    function hideAcceptTermsButtons() {
+        document.querySelectorAll('.offer-action-btn.success, .offer-action-btn.accept-terms').forEach(btn => {
+            btn.style.display = 'none';
+        });
+    }
+    
+    // ============================================================================
+    // SIGNALEMENT
+    // ============================================================================
+    function selectReportOption(option) {
+        AppState.selectedReportOption = option;
+        
+        document.querySelectorAll('.report-option').forEach(el => {
+            el.classList.remove('selected');
+        });
+        event.currentTarget.classList.add('selected');
+        
+        document.getElementById('reportDetailsContainer').style.display = 'block';
+        document.getElementById('submitReportBtn').disabled = false;
+    }
+    
+    async function submitReport() {
+        if (!AppState.selectedReportOption) {
+            showError('Erreur', 'Veuillez sélectionner une raison.');
+            return;
+        }
+        
+        const details = document.getElementById('reportDetails').value.trim();
+        
+        try {
+            showLoading('Envoi du signalement...');
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'report_conversation',
+                    user_uuid: AppState.userUuid,
+                    conversation_uuid: AppState.conversationUuid,
+                    report_type: AppState.selectedReportOption,
+                    details: details,
+                    reported_user_uuid: AppState.otherUser.uuid
+                })
+            });
+            
+            if (responseData.success) {
+                showSuccess('Signalement envoyé', 'Merci. Notre équipe examinera rapidement votre signalement.');
+                closeModal('reportModal');
+                
+                if (responseData.data.conversation_locked) {
+                    setTimeout(() => {
+                        performSilentReload();
+                    }, 1000);
+                }
+            } else {
+                throw new Error(responseData.message);
+            }
+        } catch (error) {
+            showError('Erreur', error.message || 'Impossible d\'envoyer le signalement.');
+        } finally {
+            hideLoading();
+        }
+    }
+    
+    // ============================================================================
+    // BLOCAGE D'UTILISATEUR
+    // ============================================================================
+    async function unblockUser() {
+        try {
+            showLoading('Déblocage en cours...');
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'unblock_user', user_uuid: AppState.userUuid, block_user_uuid: AppState.otherUser.uuid })
+            });
+            if (!responseData.success) throw new Error(responseData.message);
+            AppState.blockedByMe = false;
+            applyBlockState();
+            showSuccess('Utilisateur débloqué', 'Vous pouvez de nouveau échanger avec ce membre.');
+        } catch (error) {
+            showError('Erreur', error.message || 'Impossible de débloquer l\'utilisateur.');
+        } finally {
+            hideLoading();
+        }
+    }
+
+    async function blockUser() {
+        if (!confirm('Bloquer cet utilisateur ? Plus aucun message, offre ou achat ne sera possible entre vous. Vous pourrez le débloquer à tout moment.')) {
+            return;
+        }
+        
+        try {
+            showLoading('Blocage en cours...');
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'block_user',
+                    user_uuid: AppState.userUuid,
+                    block_user_uuid: AppState.otherUser.uuid
+                })
+            });
+            
+            if (responseData.success) {
+                showSuccess('Utilisateur bloqué', 'Cet utilisateur a été bloqué avec succès.');
+                setTimeout(() => {
+                    window.location.href = 'inbox.html';
+                }, 2000);
+            } else {
+                throw new Error(responseData.message);
+            }
+        } catch (error) {
+            showError('Erreur', error.message || 'Impossible de bloquer l\'utilisateur.');
+        } finally {
+            hideLoading();
+        }
+    }
+
+    // ============================================================================
+    // FONCTIONS UTILITAIRES
+    // ============================================================================
+    function formatPrice(price) {
+        if (!price) return '0 FCFA';
+        return parseFloat(price).toLocaleString('fr-FR') + ' FCFA';
+    }
+    
+    function formatMessageTime(dateString) {
+        const date = new Date(dateString);
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        
+        if (diffMins < 1) return 'À l\'instant';
+        if (diffMins < 60) return `Il y a ${diffMins} min`;
+        if (diffHours < 24) return date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        
+        return date.toLocaleDateString('fr-FR', { 
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+    
+    function formatDateLabel(dateString) {
+        const date = new Date(dateString);
+        const today = new Date();
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
+        
+        if (date.toDateString() === today.toDateString()) {
+            return 'Aujourd\'hui';
+        } else if (date.toDateString() === yesterday.toDateString()) {
+            return 'Hier';
+        } else {
+            return date.toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+        }
+    }
+    
+    function formatTimeAgo(dateString) {
+        if (!dateString) return 'Jamais en ligne';
+        
+        const date = new Date(dateString);
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        
+        if (diffMins < 1) return 'En ligne maintenant';
+        if (diffMins < 60) return `En ligne il y a ${diffMins} min`;
+        if (diffHours < 2) return 'En ligne il y a 1 heure';
+        if (diffHours < 24) return `En ligne il y a ${diffHours} heures`;
+        if (diffDays === 1) return 'En ligne hier';
+        if (diffDays < 7) return `En ligne il y a ${diffDays} jours`;
+        return `En ligne le ${date.toLocaleDateString('fr-FR')}`;
+    }
+    
+    function getInitials(firstName, lastName) {
+        const first = firstName ? firstName.charAt(0).toUpperCase() : '';
+        const last = lastName ? lastName.charAt(0).toUpperCase() : '';
+        return (first + last) || 'U';
+    }
+    
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    
+    function getOfferStatusText(status) {
+        const statusMap = {
+            'PENDING': 'En attente',
+            'ACCEPTED': 'Acceptée',
+            'REJECTED': 'Refusée',
+            'NEGOTIATING': 'En négociation',
+            'COMPLETED': 'Terminée',
+            'EXPIRED': 'Expirée'
+        };
+        
+        return statusMap[status] || status;
+    }
+    
+    function getTransactionStatusText(status) {
+        if (!status) return 'En cours';
+        return TX_STEP_LABELS[status] || 'En cours';
+    }
+    
+    // Le serveur renvoie status (global) et current_step ; le front lit transaction_status
+    function normalizeTransaction(tx) {
+        if (tx && !tx.transaction_status) tx.transaction_status = tx.status || tx.current_step;
+        return tx;
+    }
+    
+    function goBack() {
+        window.history.back();
+    }
+    
+    function viewListing() {
+        if (!AppState.listing) return;
+        window.location.href = `view.html?id=${AppState.listing.listing_uuid}`;
+    }
+    
+    function showUserProfile() {
+        if (!AppState.otherUser) return;
+        window.location.href = `account.html?id=${AppState.otherUser.uuid}`;
+    }
+    
+    function viewTransactionDetails(transactionUuid) {
+        if (transactionUuid) {
+            window.location.href = `deal.html?id=${transactionUuid}`;
+        } else if (AppState.transaction && AppState.transaction.transaction_uuid) {
+            window.location.href = `deal.html?id=${AppState.transaction.transaction_uuid}`;
+        } else {
+            showError('Erreur', 'Aucune transaction disponible.');
+        }
+    }
+    
+    function goToChat(conversationUuid, transactionUuid = null) {
+        let url = `chat.html?conversation=${conversationUuid}`;
+        if (transactionUuid) {
+            url += `&transaction=${transactionUuid}`;
+        }
+        window.location.href = url;
+    }
+    
+    function viewOfferDetails(offerUuid) {
+        showInfo('Détails de l\'offre', 'Cette fonctionnalité sera disponible prochainement.');
+    }
+    
+    function showAttachmentOptions() {
+        if (AppState.pendingImages.length >= 3) { showInfo('Limite atteinte', 'Trois images au maximum par message.'); return; }
+        const picker = document.getElementById('chatImageInput');
+        picker.value = '';
+        picker.click();
+    }
+
+    function renderPreviewStrip() {
+        const strip = document.getElementById('chatPreviewStrip');
+        if (!strip) return;
+        strip.innerHTML = '';
+        AppState.pendingImages.forEach((img, idx) => {
+            const item = document.createElement('div');
+            item.className = 'chat-preview-item' + (img.uploading ? ' uploading' : '');
+            const el = document.createElement('img');
+            el.src = img.preview;
+            el.alt = 'Image à envoyer';
+            item.appendChild(el);
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'chat-preview-remove';
+            rm.setAttribute('aria-label', 'Retirer l\'image');
+            rm.textContent = '×';
+            rm.onclick = () => { AppState.pendingImages.splice(idx, 1); renderPreviewStrip(); refreshSendState(); };
+            item.appendChild(rm);
+            strip.appendChild(item);
+        });
+        strip.style.display = AppState.pendingImages.length ? 'flex' : 'none';
+    }
+
+    function refreshSendState() {
+        const input = document.getElementById('messageInput');
+        const btn = document.getElementById('sendButton');
+        if (input && btn && !AppState.isSending) {
+            btn.disabled = !!AppState.contactBlocked || (!input.value.trim() && AppState.pendingImages.filter(i => i.url).length === 0);
+        }
+    }
+
+    // Reduit l'image a 1600 px (JPEG) avant envoi : plus rapide, et le serveur accepte 5 Mo au maximum
+    function shrinkImage(file) {
+        return new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(file);
+            const im = new Image();
+            im.onload = () => {
+                const max = 1600;
+                const ratio = Math.min(1, max / Math.max(im.width, im.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(im.width * ratio));
+                canvas.height = Math.max(1, Math.round(im.height * ratio));
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+                URL.revokeObjectURL(url);
+                canvas.toBlob(b => b ? resolve({ blob: b, preview: canvas.toDataURL('image/jpeg', 0.5) }) : reject(new Error('Image illisible')), 'image/jpeg', 0.85);
+            };
+            im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image illisible')); };
+            im.src = url;
+        });
+    }
+
+    async function onChatImageSelected(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { showError('Format non pris en charge', 'Choisissez une image JPEG, PNG ou WebP.'); return; }
+        if (file.size > 20 * 1024 * 1024) { showError('Image trop lourde', 'Choisissez une image de moins de 20 Mo.'); return; }
+        const slot = { uploading: true, url: null, preview: '' };
+        try {
+            const shrunk = await shrinkImage(file);
+            slot.preview = shrunk.preview;
+            AppState.pendingImages.push(slot);
+            renderPreviewStrip();
+            const form = new FormData();
+            form.append('image', shrunk.blob, 'photo.jpg');
+            form.append('conversation_uuid', AppState.conversationUuid);
+            const resp = await fetch(CONFIG.UPLOAD_URL, { method: 'POST', body: form });
+            const json = await resp.json().catch(() => ({}));
+            if (!resp.ok || !json.success) { throw new Error(json.message || 'Envoi impossible'); }
+            slot.url = json.data.url;
+            slot.uploading = false;
+            renderPreviewStrip();
+            refreshSendState();
+        } catch (err) {
+            const idx = AppState.pendingImages.indexOf(slot);
+            if (idx >= 0) AppState.pendingImages.splice(idx, 1);
+            renderPreviewStrip();
+            showError('Image non envoyée', err.message || 'Réessayez dans un instant.');
+        }
+    }
+
+    function formatOfferExpiry(expiresAt) {
+        // expires_ts (secondes UNIX, UTC) evite tout decalage de fuseau horaire entre le serveur et l'appareil
+        const target = (typeof expiresAt === 'number' || /^\d{9,11}$/.test(String(expiresAt))) ? Number(expiresAt) * 1000 : new Date(String(expiresAt).replace(' ', 'T')).getTime();
+        const ms = target - Date.now();
+        if (isNaN(ms)) return '';
+        if (ms <= 0) return 'Offre expirée';
+        const h = ms >= 3600000 ? Math.ceil(ms / 3600000) : 0;
+        const m = Math.floor((ms % 3600000) / 60000);
+        return h >= 1 ? `Valable encore ${h} h` : `Valable encore ${Math.max(1, m)} min`;
+    }
+
+    // Contre-offre : fenetre de saisie du nouveau montant
+    function counterOffer(offerUuid, currentAmount) {
+        let modal = document.getElementById('counterOfferModal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'counterOfferModal';
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-container">
+                    <div class="modal-header">
+                        <h3 class="modal-title"><i class="fas fa-exchange-alt"></i> Contre-proposition</h3>
+                        <button class="modal-close" onclick="closeModal('counterOfferModal')">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-section">
+                            <div class="section-title">Votre montant (FCFA)</div>
+                            <input type="number" inputmode="numeric" id="counterOfferAmount" class="form-control" min="1" step="500" style="width:100%">
+                            <div class="offer-expiry" id="counterOfferHint"></div>
+                        </div>
+                        <div class="modal-actions" style="display:flex;gap:8px;margin-top:12px">
+                            <button class="btn btn-secondary" style="flex:1" onclick="closeModal('counterOfferModal')">Annuler</button>
+                            <button class="btn btn-primary" style="flex:1" id="counterOfferSubmit">Envoyer</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.appendChild(modal);
+        }
+        document.getElementById('counterOfferHint').textContent = 'Offre en cours : ' + formatPrice(currentAmount);
+        document.getElementById('counterOfferAmount').value = '';
+        document.getElementById('counterOfferSubmit').onclick = async () => {
+            const value = parseFloat(document.getElementById('counterOfferAmount').value);
+            if (!value || value <= 0) { showError('Montant invalide', 'Entrez un montant valide.'); return; }
+            closeModal('counterOfferModal');
+            try {
+                showLoading('Envoi de la contre-proposition...');
+                const res = await safeFetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'counter_offer', user_uuid: AppState.userUuid, original_offer_uuid: offerUuid, amount: value })
+                });
+                if (!res.success) throw new Error(res.message);
+                showSuccess('Envoyée', 'Votre contre-proposition a été envoyée.');
+                setTimeout(() => { performSilentReload(); }, 800);
+            } catch (e) {
+                showError('Contre-proposition refusée', e.message || 'Impossible d\'envoyer la contre-proposition.');
+            } finally {
+                hideLoading();
+            }
+        };
+        openModal('counterOfferModal');
+    }
+    
+    function showMessageContextMenu(messageUuid, event) {
+        const menu = document.createElement('div');
+        menu.style.position = 'absolute';
+        menu.style.left = event.clientX + 'px';
+        menu.style.top = event.clientY + 'px';
+        menu.style.background = 'white';
+        menu.style.border = '1px solid #ddd';
+        menu.style.borderRadius = '4px';
+        menu.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+        menu.style.zIndex = '10000';
+        
+        menu.innerHTML = `
+            <div class="context-menu-item" onclick="copyMessage('${messageUuid}')">
+                <i class="fas fa-copy"></i> Copier
+            </div>
+            <div class="context-menu-item delete" onclick="deleteMessage('${messageUuid}')">
+                <i class="fas fa-trash"></i> Supprimer
+            </div>
+        `;
+        
+        document.body.appendChild(menu);
+        
+        setTimeout(() => {
+            const closeMenu = (e) => {
+                if (!menu.contains(e.target)) {
+                    menu.remove();
+                    document.removeEventListener('click', closeMenu);
+                }
+            };
+            document.addEventListener('click', closeMenu);
+        }, 100);
+    }
+    
+    function copyMessage(messageUuid) {
+        const message = AppState.messages.find(m => m.uuid === messageUuid);
+        if (message && message.content) {
+            navigator.clipboard.writeText(message.content)
+                .then(() => showSuccess('Copié', 'Message copié dans le presse-papier.'))
+                .catch(err => showError('Erreur', 'Impossible de copier le message.'));
+        }
+    }
+    
+    async function deleteMessage(messageUuid) {
+        if (!confirm('Êtes-vous sûr de vouloir supprimer ce message ?')) {
+            return;
+        }
+        
+        try {
+            showLoading('Suppression du message...');
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'delete_message',
+                    user_uuid: AppState.userUuid,
+                    message_uuid: messageUuid
+                })
+            });
+            
+            if (responseData.success) {
+                showSuccess('Succès', 'Message supprimé avec succès.');
+                
+                // Rechargement
+                setTimeout(() => {
+                    performSilentReload();
+                }, 1000);
+            } else {
+                throw new Error(responseData.message);
+            }
+        } catch (error) {
+            showError('Erreur', error.message || 'Impossible de supprimer le message.');
+        } finally {
+            hideLoading();
+        }
+    }
+
+    // ============================================================================
+    // POLLING ET CHARGEMENT ASYNCHRONE
+    // ============================================================================
+    function startPolling() {
+        if (AppState.pollingInterval) {
+            clearInterval(AppState.pollingInterval);
+        }
+        
+        AppState.pollingInterval = setInterval(async () => {
+            await checkNewMessages();
+        }, CONFIG.POLLING_INTERVAL);
+    }
+    
+    function startBackgroundReload() {
+        if (AppState.backgroundReloadInterval) {
+            clearInterval(AppState.backgroundReloadInterval);
+        }
+        
+        AppState.backgroundReloadInterval = setInterval(async () => {
+            if (document.hidden) return;
+            await performSilentReload();
+        }, CONFIG.BACKGROUND_RELOAD_INTERVAL);
+    }
+    
+    async function checkNewMessages() {
+        if (document.hidden) return; // onglet ou application en arriere-plan : aucune requete
+        if (AppState.isLoading || !AppState.lastMessageId || AppState.isSending) return;
+        
+        try {
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'get_new_messages',
+                    user_uuid: AppState.userUuid,
+                    conversation_uuid: AppState.conversationUuid,
+                    last_message_id: AppState.lastMessageId,
+                    exclude_optimistic: true
+                })
+            });
+            
+            if (responseData.success && responseData.data) {
+                setTypingIndicator(!!responseData.data.other_typing);
+            }
+            
+            if (responseData.success && responseData.data.messages && responseData.data.messages.length > 0) {
+                // Fusion des nouveaux messages avec l'historique deja affiche (sans doublon)
+                const knownIds = new Set();
+                AppState.messages.forEach(m => { if (m.message_id) knownIds.add(String(m.message_id)); if (m.uuid) knownIds.add(String(m.uuid)); });
+                const fresh = responseData.data.messages.filter(m => !knownIds.has(String(m.message_id)) && !knownIds.has(String(m.uuid)));
+                AppState.messages = removeDuplicateMessages(AppState.messages.filter(m => !m.isOptimistic).concat(fresh));
+                displayMessages();
+                
+                // Mettre à jour le dernier ID
+                if (AppState.messages.length > 0) {
+                    const lastMsg = AppState.messages[AppState.messages.length - 1];
+                    AppState.lastMessageId = lastMsg.message_id || lastMsg.uuid;
+                }
+                
+                // Marquer comme lus
+                markMessagesAsRead();
+            }
+        } catch (error) {
+            // Ignorer silencieusement
+        }
+    }
+    
+    function setTypingIndicator(on) {
+        const el = document.getElementById('typingIndicator');
+        if (el) el.style.display = on ? 'block' : 'none';
+    }
+
+    // Indique a l'interlocuteur qu'on est en train d'ecrire (au plus une requete toutes les 3 secondes)
+    function notifyTyping() {
+        const now = Date.now();
+        if (now - AppState.lastTypingSent < 3000 || document.hidden) return;
+        AppState.lastTypingSent = now;
+        fetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'typing', user_uuid: AppState.userUuid, conversation_uuid: AppState.conversationUuid })
+        }).catch(() => {});
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && AppState.conversationUuid) {
+            checkNewMessages();
+        }
+    });
+
+    async function markMessagesAsRead() {
+        try {
+            await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'mark_messages_read',
+                    user_uuid: AppState.userUuid,
+                    conversation_uuid: AppState.conversationUuid
+                })
+            });
+        } catch (error) {
+            // Ignorer l'erreur
+        }
+    }
+    
+    function handleScroll() {
+        if (window.scrollY === 0 && AppState.hasMoreMessages && !AppState.isLoading) {
+            loadMoreMessages();
+        }
+    }
+    
+    async function loadMoreMessages() {
+        if (AppState.isLoading || !AppState.hasMoreMessages) return;
+        
+        try {
+            AppState.isLoading = true;
+            AppState.currentPage++;
+            
+            showLoading('Chargement des messages...');
+            
+            const responseData = await safeFetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'get_messages',
+                    user_uuid: AppState.userUuid,
+                    conversation_uuid: AppState.conversationUuid,
+                    page: AppState.currentPage,
+                    limit: CONFIG.MESSAGES_PER_PAGE
+                })
+            });
+            
+            hideLoading();
+            
+            if (responseData.success) {
+                const newMessages = responseData.data.messages || [];
+                
+                if (newMessages.length > 0) {
+                    // Fusionner et dédupliquer
+                    const allMessages = [...AppState.messages, ...newMessages];
+                    AppState.messages = removeDuplicateMessages(allMessages);
+                    
+                    // Réafficher
+                    displayMessages();
+                    
+                    AppState.hasMoreMessages = responseData.data.has_more;
+                } else {
+                    AppState.hasMoreMessages = false;
+                }
+            } else {
+                AppState.hasMoreMessages = false;
+                throw new Error(responseData.message || 'Erreur de chargement');
+            }
+        } catch (error) {
+            showError('Erreur', 'Impossible de charger plus de messages.');
+        } finally {
+            AppState.isLoading = false;
+            hideLoading();
+        }
+    }
+    
+    function scrollToBottom() {
+        window.scrollTo({
+            top: document.documentElement.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+    
+    async function safeFetch(url, options) {
+        try {
+            const response = await fetch(url, options);
+            
+            if (!response.ok) {
+                let detail = `HTTP ${response.status}`;
+                try {
+                    const errJson = await response.json();
+                    if (errJson && errJson.message) {
+                        detail = String(errJson.message).replace(/^Erreur serveur:\s*/, '').replace(/^Erreur [a-z_]+:\s*/, '');
+                    }
+                } catch (parseErr) { /* corps non JSON */ }
+                throw new Error(detail);
+            }
+            
+            return await response.json();
+        } catch (error) {
+            void ('Erreur fetch:', error);
+            throw error;
+        }
+    }
+    
+    // ============================================================================
+    // CHARGEMENT
+    // ============================================================================
+    function showLoading(message) {
+        const loadingModal = document.getElementById('loadingModal');
+        const loadingMessage = document.getElementById('loadingMessage');
+        
+        loadingMessage.textContent = message || 'Chargement...';
+        loadingModal.style.display = 'flex';
+    }
+    
+    function hideLoading() {
+        const loadingModal = document.getElementById('loadingModal');
+        loadingModal.style.display = 'none';
+    }
+    
+    // ============================================================================
+    // FONCTION DE NETTOYAGE DES DOUBLONS
+    // ============================================================================
+    function cleanupDuplicateMessages() {
+        const uniqueMessages = removeDuplicateMessages(AppState.messages);
+        
+        if (uniqueMessages.length !== AppState.messages.length) {
+            void (`Nettoyé ${AppState.messages.length - uniqueMessages.length} doublons`);
+            AppState.messages = uniqueMessages;
+            displayMessages();
+        }
+    }
+    
+    // Exécuter le nettoyage toutes les 30 secondes
+    setInterval(() => { if (!document.hidden) cleanupDuplicateMessages(); }, 30000);
+    
+    // ============================================================================
+    // NETTOYAGE
+    // ============================================================================
+    window.addEventListener('beforeunload', () => {
+        if (AppState.pollingInterval) {
+            clearInterval(AppState.pollingInterval);
+        }
+        if (AppState.backgroundReloadInterval) {
+            clearInterval(AppState.backgroundReloadInterval);
+        }
+        closeAllModals();
+    });
+    
+    // Initialiser les tooltips
+    document.addEventListener('DOMContentLoaded', function() {
+        const tooltips = document.querySelectorAll('[title]');
+        tooltips.forEach(el => {
+            el.setAttribute('data-bs-toggle', 'tooltip');
+            el.setAttribute('data-bs-placement', 'top');
+        });
+    });
+    
+    // Fonction pour mettre à jour les infos de transaction (si nécessaire)
+    function updateTransactionInfo() {
+        if (AppState.transaction) {
+            // Mettre à jour l'interface si nécessaire
+            void ('Transaction mise à jour:', AppState.transaction);
+        }
+    }
+    
+</script>
+<script src="assets/js/lcv-security.js"></script>
+</body>
+</html>

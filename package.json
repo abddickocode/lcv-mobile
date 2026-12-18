@@ -1,0 +1,27 @@
+{
+  "name": "lcv-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Le Coin Ventes - application mobile Capacitor (Android et iOS)",
+  "scripts": {
+    "sync:web": "node scripts/sync-web.js",
+    "sync": "npm run sync:web && npx cap sync",
+    "android": "npm run sync && npx cap open android",
+    "ios": "npm run sync && npx cap open ios",
+    "assets": "npx capacitor-assets generate"
+  },
+  "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/geolocation": "^9.0.0",
+    "@capacitor/push-notifications": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  }
+}

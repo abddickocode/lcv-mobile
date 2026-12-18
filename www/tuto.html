@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tutoriel Lecoinvente - Guide complet pour utiliser notre plateforme">
+    <meta name="keywords" content="tutoriel, guide, aide, comment utiliser, petites annonces">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Tutoriel - Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- font link -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" type="text/css" id="rtl-link" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- iconsax icon css (conservé pour header, sidebar et nav button) -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/iconsax.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" id="change-link" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    
+    <style>
+        :root {
+            --theme-color: 0, 49, 83;       /* Bleu foncé: rgb(0, 49, 83) */
+            --title-color: 32, 35, 38;      /* Gris très foncé: rgb(32, 35, 38) */
+            --content-color: 153, 153, 153; /* Gris moyen: rgb(153, 153, 153) */
+            --secondary-color: 124, 185, 232; /* Bleu clair: rgb(124, 185, 232) */
+            
+            --primary-color: rgb(var(--theme-color));
+            --primary-light: rgba(var(--theme-color), 0.8);
+            --primary-dark: rgba(var(--theme-color), 0.9);
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: rgb(var(--secondary-color));
+            --light-color: #f8f9fa;
+            --dark-color: rgb(var(--title-color));
+            --border-color: rgba(var(--theme-color), 0.2);
+            --shadow: 0 2px 10px rgba(var(--theme-color), 0.1);
+            
+            /* Coupons colors */
+            --coupon-color-1: 123, 51, 157; /* Purple */
+            --coupon-color-2: 30, 60, 110;  /* Blue dark */
+            --coupon-color-3: 173, 110, 51; /* Brown */
+            --coupon-color-4: 76, 175, 80;  /* Wallet green */
+            --coupon-color-5: 255, 152, 0;  /* Cash orange */
+            --coupon-color-6: 244, 67, 54;  /* Urgent red */
+            --dashed-line: 229, 229, 229;
+            --box-bg: 245, 246, 247;
+        }
+        
+        /* Styles généraux */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            color: rgb(var(--content-color));
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Navigation des étapes */
+        .steps-nav {
+            background: linear-gradient(135deg, rgba(var(--theme-color), 0.03), rgba(var(--secondary-color), 0.03));
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(var(--theme-color), 0.1);
+        }
+        
+        .steps-list {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            counter-reset: step-counter;
+        }
+        
+        .step-item {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            position: relative;
+            padding: 15px 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .step-item:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            display: block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            margin: 0 auto 10px;
+            background: rgba(var(--theme-color), 0.1);
+            color: rgb(var(--theme-color));
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .step-item.active:before {
+            background: rgb(var(--theme-color));
+            color: white;
+        }
+        
+        .step-item:hover {
+            background: rgba(var(--theme-color), 0.05);
+        }
+        
+        .step-item.active {
+            background: rgba(var(--theme-color), 0.08);
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .step-desc {
+            color: rgb(var(--content-color));
+            font-size: 12px;
+        }
+        
+        /* Design coupon pour les tutoriels */
+        .tutorial-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(var(--theme-color), 0.06);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            background-color: rgb(var(--box-bg));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(var(--dashed-line), 0.5);
+        }
+        
+        .tutorial-coupon-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 5px 20px rgba(var(--theme-color), 0.1);
+        }
+        
+        .tutorial-coupon-box .coupon-left {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .tutorial-coupon-box .coupon-right {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-tag {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 25px 12px;
+            color: rgb(255, 255, 255);
+            font-size: 16px;
+            font-weight: 600;
+            min-width: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-tag::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -7px;
+            width: 15px;
+            height: 15px;
+            border-radius: 100%;
+            background-color: rgb(var(--box-bg));
+            transform: translateY(-50%);
+        }
+        
+        /* Couleurs des coupons tutoriels */
+        .tutorial-coupon-box .tutorial-coupon-tag.color-register {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-1)), rgba(var(--coupon-color-1), 0.9));
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-tag.color-publish {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-2)), rgba(var(--coupon-color-2), 0.9));
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-tag.color-search {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-3)), rgba(var(--coupon-color-3), 0.9));
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-tag.color-contact {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-4)), rgba(var(--coupon-color-4), 0.9));
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-tag.color-security {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-5)), rgba(var(--coupon-color-5), 0.9));
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-tag.color-pro {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-6)), rgba(var(--coupon-color-6), 0.9));
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-content {
+            width: calc(100% - 70px);
+            padding: 25px;
+            z-index: 2;
+            background-color: rgb(var(--box-bg));
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-title {
+            font-weight: 700;
+            font-size: 22px;
+            color: rgb(var(--title-color));
+            margin-bottom: 8px;
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-subtitle {
+            font-size: 14px;
+            color: rgb(var(--content-color));
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-icon {
+            background-color: rgba(var(--theme-color), 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 24px;
+            color: rgb(var(--theme-color));
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-body {
+            color: rgb(var(--content-color));
+            font-size: 15px;
+            line-height: 1.7;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed rgba(var(--dashed-line), 0.8);
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-body strong {
+            color: rgb(var(--title-color));
+        }
+        
+        .tutorial-coupon-box .tutorial-steps {
+            margin: 20px 0;
+        }
+        
+        .tutorial-coupon-box .tutorial-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            transition: background-color 0.3s;
+        }
+        
+        .tutorial-coupon-box .tutorial-step:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        .tutorial-coupon-box .step-number {
+            background: rgba(var(--theme-color), 0.1);
+            color: rgb(var(--theme-color));
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .tutorial-coupon-box .step-content {
+            flex: 1;
+        }
+        
+        .tutorial-coupon-box .step-content h6 {
+            color: rgb(var(--title-color));
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .tutorial-coupon-box .step-content p {
+            margin: 0;
+            color: rgb(var(--content-color));
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-footer {
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-badge {
+            font-size: 13px;
+            color: rgb(var(--content-color));
+            background-color: rgba(var(--theme-color), 0.05);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-link {
+            color: rgb(var(--theme-color));
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+            border: 1px solid rgba(var(--theme-color), 0.2);
+        }
+        
+        .tutorial-coupon-box .tutorial-coupon-link:hover {
+            background-color: rgba(var(--theme-color), 0.1);
+            text-decoration: none;
+        }
+        
+        /* Conseils et astuces */
+        .tips-section {
+            background: linear-gradient(135deg, rgba(var(--coupon-color-4), 0.05), rgba(var(--coupon-color-5), 0.05));
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(var(--coupon-color-4), 0.1);
+        }
+        
+        .tips-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .tips-header h3 {
+            color: rgb(var(--title-color));
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .tips-header p {
+            color: rgb(var(--content-color));
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .tip-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(var(--theme-color), 0.05);
+            border-top: 4px solid rgb(var(--coupon-color-4));
+            transition: transform 0.3s ease;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(var(--theme-color), 0.1);
+        }
+        
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(var(--coupon-color-4), 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .tip-icon i {
+            color: rgb(var(--coupon-color-4));
+            font-size: 24px;
+        }
+        
+        .tip-title {
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            margin-bottom: 10px;
+        }
+        
+        .tip-content {
+            color: rgb(var(--content-color));
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Vidéo tutorielle */
+        .video-tutorial {
+            background: linear-gradient(135deg, rgba(var(--theme-color), 0.05), rgba(var(--secondary-color), 0.05));
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+            border: 1px solid rgba(var(--theme-color), 0.1);
+        }
+        
+        .video-header {
+            margin-bottom: 30px;
+        }
+        
+        .video-header h3 {
+            color: rgb(var(--title-color));
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .video-header p {
+            color: rgb(var(--content-color));
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .video-placeholder {
+            background: rgba(var(--theme-color), 0.1);
+            border-radius: 10px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-play-btn {
+            width: 80px;
+            height: 80px;
+            background: rgb(var(--theme-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border: none;
+        }
+        
+        .video-play-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .video-placeholder p {
+            color: rgb(var(--content-color));
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        /* Contact support */
+        .support-section {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+        
+        .support-section h3 {
+            color: rgb(var(--title-color));
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .support-section p {
+            color: rgb(var(--content-color));
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .support-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .support-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .support-btn.primary {
+            background: rgb(var(--theme-color));
+            color: white;
+            border: 2px solid rgb(var(--theme-color));
+        }
+        
+        .support-btn.secondary {
+            background: transparent;
+            color: rgb(var(--theme-color));
+            border: 2px solid rgb(var(--theme-color));
+        }
+        
+        .support-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(var(--theme-color), 0.2);
+        }
+        
+        .support-btn.primary:hover {
+            background: rgba(var(--theme-color), 0.9);
+        }
+        
+        .support-btn.secondary:hover {
+            background: rgba(var(--theme-color), 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .steps-list {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .step-item {
+                min-width: 100%;
+                text-align: left;
+                padding: 15px;
+                display: flex;
+                align-items: center;
+            }
+            
+            .step-item:before {
+                margin: 0 15px 0 0;
+                flex-shrink: 0;
+            }
+            
+            .step-content {
+                flex: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .tutorial-coupon-box .tutorial-coupon-tag {
+                min-width: 60px;
+                padding: 20px 10px;
+                font-size: 14px;
+            }
+            
+            .tutorial-coupon-box .tutorial-coupon-content {
+                width: calc(100% - 60px);
+                padding: 20px;
+            }
+            
+            .tutorial-coupon-box .tutorial-coupon-title {
+                font-size: 20px;
+            }
+            
+            .tips-section, .video-tutorial {
+                padding: 30px 20px;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-placeholder {
+                height: 200px;
+            }
+            
+            .support-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .support-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .tutorial-coupon-box .tutorial-step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tutorial-coupon-box .step-number {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- loader start-->
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+    <!-- loader end -->
+
+    <!-- header start (conservé avec Iconsax) -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Tutorial section start -->
+    <section class="section-lg-b-space">
+        <div class="custom-container">
+            <!-- Page header -->
+            <div class="page-header">
+                <h1>Tutoriel Lecoinvente</h1>
+                <p>Apprenez à utiliser notre plateforme efficacement. Ce guide pas à pas vous accompagne dans toutes les étapes, de l'inscription à la transaction réussie.</p>
+            </div>
+            
+            <!-- Navigation des étapes -->
+            <div class="steps-nav">
+                <div class="steps-list">
+                    <div class="step-item active" data-step="register">
+                        <div class="step-content">
+                            <div class="step-title">Créer un compte</div>
+                            <div class="step-desc">Inscription et paramétrage</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="publish">
+                        <div class="step-content">
+                            <div class="step-title">Publier une annonce</div>
+                            <div class="step-desc">Rédaction et publication</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="search">
+                        <div class="step-content">
+                            <div class="step-title">Rechercher un article</div>
+                            <div class="step-desc">Filtres et résultats</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="contact">
+                        <div class="step-content">
+                            <div class="step-title">Contacter un vendeur</div>
+                            <div class="step-desc">Messagerie et négociation</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="security">
+                        <div class="step-content">
+                            <div class="step-title">Sécurité des transactions</div>
+                            <div class="step-desc">Conseils et bonnes pratiques</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contenu des tutoriels -->
+            <div class="tutorial-content">
+                <!-- Étape 1: Créer un compte -->
+                <div class="tutorial-step-content active" id="step-register">
+                    <div class="tutorial-coupon-box">
+                        <div class="tutorial-coupon-tag color-register">ÉTAPE 1</div>
+                        <div class="tutorial-coupon-content">
+                            <div class="tutorial-coupon-header">
+                                <div>
+                                    <h5 class="tutorial-coupon-title">Créer votre compte Lecoinvente</h5>
+                                    <h6 class="tutorial-coupon-subtitle">Premiers pas sur notre plateforme</h6>
+                                </div>
+                                <div class="tutorial-coupon-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                            </div>
+                            <div class="tutorial-coupon-body">
+                                <p>Pour commencer à utiliser Lecoinvente, vous devez créer un compte personnel. Cette étape est simple, rapide et gratuite. Votre compte vous permettra de publier des annonces, contacter des vendeurs et gérer vos transactions.</p>
+                            </div>
+                            
+                            <div class="tutorial-steps">
+                                <div class="tutorial-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h6>Accédez à la page d'inscription</h6>
+                                        <p>Cliquez sur le bouton "S'inscrire" en haut à droite de la page d'accueil. Vous pouvez également utiliser votre compte Google ou Facebook pour une connexion plus rapide.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h6>Remplissez le formulaire</h6>
+                                        <p>Fournissez vos informations : nom complet, adresse email valide, numéro de téléphone et mot de passe sécurisé. Votre numéro de téléphone sera utilisé pour vérifier votre compte.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h6>Vérifiez votre compte</h6>
+                                        <p>Un code de vérification sera envoyé par SMS à votre numéro de téléphone. Entrez ce code dans le champ prévu pour activer votre compte.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h6>Complétez votre profil</h6>
+                                        <p>Ajoutez une photo de profil et renseignez vos informations de localisation. Un profil complet inspire davantage confiance aux autres utilisateurs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-coupon-footer">
+                                <div class="tutorial-coupon-badge">Durée estimée : 5 minutes</div>
+                                <a href="register.html" class="tutorial-coupon-link">Créer mon compte maintenant</a>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+                
+                <!-- Étape 2: Publier une annonce -->
+                <div class="tutorial-step-content" id="step-publish">
+                    <div class="tutorial-coupon-box">
+                        <div class="tutorial-coupon-tag color-publish">ÉTAPE 2</div>
+                        <div class="tutorial-coupon-content">
+                            <div class="tutorial-coupon-header">
+                                <div>
+                                    <h5 class="tutorial-coupon-title">Publier une annonce efficace</h5>
+                                    <h6 class="tutorial-coupon-subtitle">Vendez rapidement vos articles</h6>
+                                </div>
+                                <div class="tutorial-coupon-icon">
+                                    <i class="fas fa-plus-square"></i>
+                                </div>
+                            </div>
+                            <div class="tutorial-coupon-body">
+                                <p>Une annonce bien rédigée et bien présentée augmente considérablement vos chances de vente. Suivez ces étapes pour créer une annonce attractive qui attire l'attention des acheteurs.</p>
+                            </div>
+                            
+                            <div class="tutorial-steps">
+                                <div class="tutorial-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h6>Cliquez sur "Déposer une annonce"</h6>
+                                        <p>Depuis votre tableau de bord, cliquez sur le bouton vert "Déposer une annonce" pour commencer le processus.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h6>Sélectionnez la catégorie appropriée</h6>
+                                        <p>Choisissez la catégorie qui correspond le mieux à votre article (ex: Véhicules, Immobilier, Multimédia). Une catégorie précise attire les acheteurs intéressés.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h6>Rédigez un titre et une description attrayants</h6>
+                                        <p>• Titre : Soyez clair et concis (ex: "iPhone 13 Pro 256GB - État neuf")<br>
+                                           • Description : Détaillez l'état, les caractéristiques, les raisons de la vente<br>
+                                           • Prix : Fixez un prix réaliste (vous pouvez indiquer "Prix négociable")</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h6>Ajoutez des photos de qualité</h6>
+                                        <p>Prenez des photos nettes et bien éclairées sous différents angles. Montrez les éventuels défauts. Les annonces avec photos se vendent 10 fois plus vite !</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">5</div>
+                                    <div class="step-content">
+                                        <h6>Définissez votre localisation</h6>
+                                        <p>Sélectionnez votre ville ou quartier pour faciliter les rencontres. Vous pouvez choisir d'afficher une zone approximative pour préserver votre vie privée.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">6</div>
+                                    <div class="step-content">
+                                        <h6>Publiez et gélez votre annonce</h6>
+                                        <p>Cliquez sur "Publier". Votre annonce sera soumise à modération et apparaîtra en ligne sous 2 heures. Vous pouvez la gérer depuis votre tableau de bord.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-coupon-footer">
+                                <div class="tutorial-coupon-badge">Conseil : Ajoutez 3+ photos</div>
+                                <a href="create.html" class="tutorial-coupon-link">Publier une annonce maintenant</a>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+                
+                <!-- Étape 3: Rechercher un article -->
+                <div class="tutorial-step-content" id="step-search">
+                    <div class="tutorial-coupon-box">
+                        <div class="tutorial-coupon-tag color-search">ÉTAPE 3</div>
+                        <div class="tutorial-coupon-content">
+                            <div class="tutorial-coupon-header">
+                                <div>
+                                    <h5 class="tutorial-coupon-title">Rechercher et trouver des articles</h5>
+                                    <h6 class="tutorial-coupon-subtitle">Trouvez exactement ce que vous cherchez</h6>
+                                </div>
+                                <div class="tutorial-coupon-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                            <div class="tutorial-coupon-body">
+                                <p>Avec des milliers d'annonces disponibles, apprenez à utiliser nos outils de recherche pour trouver rapidement l'article parfait au meilleur prix.</p>
+                            </div>
+                            
+                            <div class="tutorial-steps">
+                                <div class="tutorial-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h6>Utilisez la barre de recherche principale</h6>
+                                        <p>Entrez des mots-clés précis dans la barre de recherche en haut de chaque page (ex: "iPhone 13", "voiture Toyota", "appartement 3 pièces").</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h6>Explorez par catégories</h6>
+                                        <p>Naviguez dans nos 10+ catégories principales pour découvrir les articles disponibles. Cliquez sur une catégorie pour voir les sous-catégories.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h6>Appliquez des filtres avancés</h6>
+                                        <p>Après une recherche, utilisez les filtres pour affiner les résultats :
+                                           • Prix : Définissez une fourchette de prix<br>
+                                           • Localisation : Recherchez près de chez vous<br>
+                                           • Date : Voir les annonces récentes<br>
+                                           • État : Neuf, occasion, comme neuf</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h6>Sauvegardez vos recherches</h6>
+                                        <p>Créez des alertes pour être notifié quand de nouvelles annonces correspondant à vos critères sont publiées.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">5</div>
+                                    <div class="step-content">
+                                        <h6>Comparez les annonces</h6>
+                                        <p>Utilisez la fonction "Ajouter aux favoris" pour comparer plusieurs articles avant de prendre une décision.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-coupon-footer">
+                                <div class="tutorial-coupon-badge">Astuce : Utilisez les alertes</div>
+                                <a href="search.html" class="tutorial-coupon-link">Commencer une recherche maintenant</a>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+                
+                <!-- Étape 4: Contacter un vendeur -->
+                <div class="tutorial-step-content" id="step-contact">
+                    <div class="tutorial-coupon-box">
+                        <div class="tutorial-coupon-tag color-contact">ÉTAPE 4</div>
+                        <div class="tutorial-coupon-content">
+                            <div class="tutorial-coupon-header">
+                                <div>
+                                    <h5 class="tutorial-coupon-title">Contacter un vendeur en toute sécurité</h5>
+                                    <h6 class="tutorial-coupon-subtitle">Communiquez efficacement avant d'acheter</h6>
+                                </div>
+                                <div class="tutorial-coupon-icon">
+                                    <i class="fas fa-comment"></i>
+                                </div>
+                            </div>
+                            <div class="tutorial-coupon-body">
+                                <p>Une communication claire et sécurisée est essentielle pour des transactions réussies. Apprenez à utiliser notre messagerie interne pour poser les bonnes questions et négocier en toute confiance.</p>
+                            </div>
+                            
+                            <div class="tutorial-steps">
+                                <div class="tutorial-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h6>Cliquez sur "Contacter le vendeur"</h6>
+                                        <p>Sur la page d'une annonce qui vous intéresse, cliquez sur le bouton "Contacter le vendeur". Vous devez être connecté à votre compte pour cette action.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h6>Rédigez un message clair et poli</h6>
+                                        <p>• Présentez-vous brièvement<br>
+                                           • Mentionnez l'article qui vous intéresse<br>
+                                           • Posez des questions précises (état réel, disponibilité, possibilité de voir l'article)<br>
+                                           • Évitez de partager vos coordonnées personnelles trop tôt</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h6>Négociez le prix (si applicable)</h6>
+                                        <p>Si le prix est négociable, proposez une offre raisonnable en justifiant votre proposition. Soyez respectueux dans vos échanges.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h6>Organisez la rencontre</h6>
+                                        <p>Une fois d'accord sur le prix et les conditions, organisez une rencontre dans un lieu public et sûr. Partagez l'heure et le lieu via notre messagerie sécurisée.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">5</div>
+                                    <div class="step-content">
+                                        <h6>Conservez l'historique des messages</h6>
+                                        <p>Tous vos échanges sont sauvegardés dans votre messagerie Lecoinvente. Cet historique peut être utile en cas de litige.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-coupon-footer">
+                                <div class="tutorial-coupon-badge">Messagerie sécurisée</div>
+                                <a href="inbox.html" class="tutorial-coupon-link">Accéder à ma messagerie</a>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+                
+                <!-- Étape 5: Sécurité des transactions -->
+                <div class="tutorial-step-content" id="step-security">
+                    <div class="tutorial-coupon-box">
+                        <div class="tutorial-coupon-tag color-security">ÉTAPE 5</div>
+                        <div class="tutorial-coupon-content">
+                            <div class="tutorial-coupon-header">
+                                <div>
+                                    <h5 class="tutorial-coupon-title">Sécurité des transactions</h5>
+                                    <h6 class="tutorial-coupon-subtitle">Protégez-vous lors de vos achats et ventes</h6>
+                                </div>
+                                <div class="tutorial-coupon-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                            <div class="tutorial-coupon-body">
+                                <p>La sécurité est notre priorité. Suivez ces conseils essentiels pour garantir des transactions en toute sérénité sur Lecoinvente.</p>
+                            </div>
+                            
+                            <div class="tutorial-steps">
+                                <div class="tutorial-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h6>Rencontrez-vous dans des lieux publics</h6>
+                                        <p>Privilégiez les rencontres dans des endroits fréquentés : centres commerciaux, cafés, devant les commissariats. Évitez les lieux isolés.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h6>Vérifiez l'article avant de payer</h6>
+                                        <p>Examinez minutieusement l'article, testez-le si possible. Pour les objets électroniques, vérifiez leur fonctionnement. Pour les véhicules, demandez les papiers.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h6>Méfiez-vous des offres trop alléchantes</h6>
+                                        <p>Si le prix est anormalement bas par rapport au marché, soyez vigilant. Demandez des explications et des preuves supplémentaires.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h6>Utilisez notre système de paiement sécurisé</h6>
+                                        <p>Pour les transactions à distance, utilisez notre intermédiaire de paiement qui retient les fonds jusqu'à réception satisfaisante de l'article.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">5</div>
+                                    <div class="step-content">
+                                        <h6>Signalez les comportements suspects</h6>
+                                        <p>Si un utilisateur vous semble suspect ou si une annonce vous paraît frauduleuse, signalez-la immédiatement à notre équipe de modération.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tutorial-step">
+                                    <div class="step-number">6</div>
+                                    <div class="step-content">
+                                        <h6>Protégez vos informations personnelles</h6>
+                                        <p>Ne partagez pas vos informations bancaires, mots de passe ou données personnelles sensibles via notre messagerie.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-coupon-footer">
+                                <div class="tutorial-coupon-badge">Sécurité prioritaire</div>
+                                <a href="terms.html" class="tutorial-coupon-link">En savoir plus sur la sécurité</a>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Conseils et astuces -->
+            <div class="tips-section">
+                <div class="tips-header">
+                    <h3>Conseils & Astuces pour réussir vos transactions</h3>
+                    <p>Appliquez ces bonnes pratiques pour optimiser votre expérience sur Lecoinvente</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="tip-title">Photos de qualité</div>
+                        <div class="tip-content">Prenez vos photos en lumière naturelle, sous différents angles. Montrez les éventuels défauts pour gagner en crédibilité.</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="tip-title">Descriptions détaillées</div>
+                        <div class="tip-content">Soyez précis dans vos descriptions : dimensions, état, marque, modèle, raisons de la vente. Plus il y a d'informations, mieux c'est.</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="tip-title">Disponibilité rapide</div>
+                        <div class="tip-content">Répondez rapidement aux messages des acheteurs potentiels. Les vendeurs réactifs vendent 3 fois plus vite.</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="tip-title">Prix réaliste</div>
+                        <div class="tip-content">Comparez les prix d'articles similaires sur Lecoinvente avant de fixer votre prix. Un prix réaliste attire plus d'acheteurs.</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div class="tip-title">Renouvelez vos annonces</div>
+                        <div class="tip-content">Renouvelez vos annonces tous les 7 jours pour qu'elles restent en tête des résultats de recherche.</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="tip-title">Profil complet</div>
+                        <div class="tip-content">Complétez votre profil avec photo et description. Les utilisateurs avec profil complet inspirent plus confiance.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vidéo tutorielle -->
+            <div class="video-tutorial">
+                <div class="video-header">
+                    <h3>Tutoriel Vidéo</h3>
+                    <p>Regardez notre vidéo explicative pour visualiser les étapes clés de l'utilisation de Lecoinvente</p>
+                </div>
+                
+                <div class="video-placeholder">
+                    <button aria-label="Lire la vidéo" class="video-play-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <p>Tutoriel complet - 8 minutes</p>
+                </div>
+                
+                <p style="color: rgb(var(--content-color)); font-size: 14px; margin-top: 10px;">
+                    Cette vidéo montre toutes les fonctionnalités principales de Lecoinvente, de l'inscription à la transaction réussie.
+                </p>
+            </div>
+            
+            <!-- Contact support -->
+            <div class="support-section">
+                <h3>Besoin d'aide supplémentaire ?</h3>
+                <p>Notre équipe de support est disponible pour répondre à toutes vos questions et vous accompagner dans l'utilisation de notre plateforme.</p>
+                
+                <div class="support-buttons">
+                    <a href="contact.html" class="support-btn primary">
+                        <i class="fas fa-question-circle"></i>
+                        Contacter le support
+                    </a>
+                    <a href="about.html" class="support-btn secondary">
+                        <i class="fas fa-comments"></i>
+                        Consulter la FAQ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Tutorial section end -->
+<!-- Footer -->
+<footer class="page-footer">
+    <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+    <p>Retrouvez toutes nos boutiques partenaires</p>
+</footer>
+
+<script>
+    // Mettre à jour l'année automatiquement
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+    <!-- bootstrap js -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- iconsax icon (conservé pour header, sidebar et nav button) -->
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- template-setting js -->
+    <script src="assets/js/template-setting.js"></script>
+
+    <!-- script js -->
+    <script src="assets/js/script.js"></script>
+    
+    <script>
+        // Script pour la page Tutoriel
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading completion
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 500);
+            
+            // Gestion des étapes du tutoriel
+            const stepItems = document.querySelectorAll('.step-item');
+            const stepContents = document.querySelectorAll('.tutorial-step-content');
+            
+            // Fonction pour afficher une étape spécifique
+            function showStep(stepId) {
+                // Masquer tous les contenus
+                stepContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Afficher le contenu correspondant
+                const targetContent = document.getElementById(`step-${stepId}`);
+                if (targetContent) {
+                    targetContent.classList.add('active');
+                }
+                
+                // Mettre à jour la navigation
+                stepItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.dataset.step === stepId) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+            
+            // Écouter les clics sur les éléments de navigation
+            stepItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const stepId = this.dataset.step;
+                    showStep(stepId);
+                    
+                    // Animation de défilement vers le contenu
+                    const firstCoupon = document.querySelector(`#step-${stepId} .tutorial-coupon-box`);
+                    if (firstCoupon) {
+                        window.scrollTo({
+                            top: firstCoupon.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animation pour les coupons tutoriels
+            const couponBoxes = document.querySelectorAll('.tutorial-coupon-box');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            couponBoxes.forEach(box => {
+                box.style.opacity = '0';
+                box.style.transform = 'translateY(20px)';
+                box.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(box);
+            });
+            
+            // Animation pour les cartes de conseils
+            const tipCards = document.querySelectorAll('.tip-card');
+            tipCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+            
+            // Bouton de lecture vidéo
+            const videoPlayBtn = document.querySelector('.video-play-btn');
+            if (videoPlayBtn) {
+                videoPlayBtn.addEventListener('click', function() {
+                    // Simuler l'ouverture d'une vidéo
+                    alert('Ouverture du tutoriel vidéo...\n\nFonctionnalité à intégrer avec votre lecteur vidéo préféré.');
+                });
+            }
+            
+            // Animation des étapes dans les coupons
+            const tutorialSteps = document.querySelectorAll('.tutorial-step');
+            tutorialSteps.forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateX(-10px)';
+                
+                setTimeout(() => {
+                    step.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateX(0)';
+                }, 200 + (index * 100));
+            });
+            
+            // Redirection des boutons de lien
+            document.querySelectorAll('.tutorial-coupon-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
+                        // Les liens réels sont gérés normalement
+                        return;
+                    }
+                    e.preventDefault();
+                    // Pour les liens "#", on pourrait ajouter du défilement
+                });
+            });
+            
+            // Initialiser avec la première étape
+            if (stepItems.length > 0) {
+                showStep(stepItems[0].dataset.step);
+            }
+        });
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+</body>
+
+</html>

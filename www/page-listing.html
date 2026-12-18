@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- font link -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" type="text/css" id="rtl-link" href="assets/css/vendors/bootstrap.css">
+
+    <!-- iconsax icon css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/iconsax.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" id="change-link" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- loader start-->
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+    <!-- loader end -->
+
+    <!-- header start -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- page listing start -->
+    <section class="section-b-space">
+        <div class="custom-container">
+            <div class="element-title mt-0">
+                <h3>Onboarding & Authentication Pages</h3>
+            </div>
+
+            <div class="element-menu">
+                <ul class="navigation">
+                    <li class="pages">
+                        <a href="index.html">Splash Screen<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="languages.html">Languages<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="login.html">Login<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="signup.html">Sign Up <i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="otp.html">Otp<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="forgot-password.html">Forgot Password <i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="reset-password.html">Reset Password <i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="password-successfully.html">Password Successfully<i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="element-title">
+                <h3>Main Pages</h3>
+            </div>
+            <div class="element-menu">
+                <ul class="navigation">
+                    <li class="pages">
+                        <a href="home.html">Home Page<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="notification.html">Notification <i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="category.html">Categories<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="search.html">Search<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="location.html">Location<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="deals.html"> Offer Page<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="sale.html"> Flash Sale<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="cart.html"> cart<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="wishlist.html"> Wishlist<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="shop.html">Shop Page<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="product-details.html">Product Details Page<i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="order.html"> Order<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="order-tracking.html"> Order Tracking<i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="reviews.html"> Reviews <i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="voucher.html"> Coupon<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="payment.html"> Payment<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="checkout.html"> Checkout Page<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="help.html">Help Center<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="element-title">
+                <h3>Profile, Settings Pages</h3>
+            </div>
+
+            <div class="element-menu">
+                <ul class="navigation">
+                    <li class="pages">
+                        <a href="account.html">Account<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="edit-profile.html">Edit Profile<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="settings.html">App Setting<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="notification-setting.html">Notification Setting <i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="password-manager.html">Password Manager<i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="manage-address.html"> My Address<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="payment-method.html">Payment Method<i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="add-card.html">Add Card<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="privacy-policy.html">Privacy Policy<i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="element-title">
+                <h3>Other Pages</h3>
+            </div>
+
+            <div class="element-menu">
+                <ul class="navigation">
+                    <li class="pages">
+                        <a href="empty-notification.html">Empty Notification<i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="empty-wishlist.html">Empty Location<i class="iconsax"
+                                data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="empty-search.html">Empty Search<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+
+                    <li class="pages">
+                        <a href="empty-cart.html">Empty Cart<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                    <li class="pages">
+                        <a href="no-connection.html">No Connection<i class="iconsax" data-icon="chevron-right"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- page listing start -->
+
+    <!-- bootstrap js -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- iconsax icon -->
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- template-setting js -->
+    <script src="assets/js/template-setting.js"></script>
+
+    <!-- script js -->
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/sidebar-menu.js"></script>
+</body>
+
+</html>

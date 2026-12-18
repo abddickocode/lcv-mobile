@@ -1,0 +1,701 @@
+/* ==========================================================================
+   LCV - Barre de filtres (category.html, search.html)
+   Variante APPLICATION : panneau qui monte depuis le bas a toutes les largeurs.
+   Couvre les deux vocabulaires de classes (filter-group-content / -body).
+   Charge apres la feuille de la page : doit rester le dernier lien CSS.
+   ========================================================================== */
+
+.filters-sidebar {
+  --lf-bg: #ffffff;
+  --lf-card: #ffffff;
+  --lf-head: #f4f6f9;
+  --lf-line: #e3e7ee;
+  --lf-line-strong: #c3cad6;
+  --lf-text: #1b2330;
+  --lf-muted: #667085;
+  --lf-accent: 0, 49, 83;
+  --lf-btn: #003153;
+  --lf-btn-ink: #ffffff;
+  --lf-hover: rgba(0, 49, 83, .06);
+  --lf-danger: #d92d20;
+  --lf-shadow: 0 8px 30px rgba(16, 24, 40, .08);
+  --lf-head-h: var(--header-total-height, 124px);
+}
+body.dark .filters-sidebar {
+  --lf-bg: #172030;
+  --lf-card: #1c2635;
+  --lf-head: #222e40;
+  --lf-line: #2f3c50;
+  --lf-line-strong: #4a5a72;
+  --lf-text: #eef2f8;
+  --lf-muted: #a9b5c6;
+  --lf-accent: 124, 185, 232;
+  --lf-btn: #2f6fe4;
+  --lf-btn-ink: #ffffff;
+  --lf-hover: rgba(124, 185, 232, .12);
+  --lf-danger: #ff8a80;
+  --lf-shadow: 0 8px 30px rgba(0, 0, 0, .45);
+}
+
+/* ---------- Structure commune ---------- */
+body .filters-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--lf-bg);
+  color: var(--lf-text);
+  border: 1px solid var(--lf-line);
+  padding: 0 !important;
+  margin: 0;
+  overflow: hidden;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-sizing: border-box;
+}
+body .filters-sidebar *,
+body .filters-sidebar *::before,
+body .filters-sidebar *::after { box-sizing: border-box; }
+
+body .filters-sidebar .filters-sidebar-header {
+  position: relative;
+  top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 16px 16px 14px;
+  background: var(--lf-bg);
+  border-bottom: 1px solid var(--lf-line);
+  z-index: 2;
+}
+body .filters-sidebar .filters-sidebar-header h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--lf-text);
+}
+body .filters-sidebar .filters-sidebar-header h4 > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: rgba(var(--lf-accent), .12);
+  color: rgb(var(--lf-accent));
+}
+body .filters-sidebar .close-filters-sidebar {
+  position: static !important;
+  transform: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lf-head);
+  color: var(--lf-muted);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+body .filters-sidebar .close-filters-sidebar:hover,
+body .filters-sidebar .close-filters-sidebar:focus-visible { background: var(--lf-hover); color: rgb(var(--lf-accent)); }
+
+body .filters-sidebar .filters-sidebar-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px 18px !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lf-line-strong) transparent;
+}
+body .filters-sidebar .filters-sidebar-content::-webkit-scrollbar { width: 6px; }
+body .filters-sidebar .filters-sidebar-content::-webkit-scrollbar-thumb { background: var(--lf-line-strong); border-radius: 3px; }
+body .filters-sidebar .filters-sidebar-content::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Groupes ---------- */
+body .filters-sidebar .filter-group {
+  margin: 0 0 12px;
+  background: var(--lf-card);
+  border: 1px solid var(--lf-line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: none;
+  transition: border-color .2s;
+}
+body .filters-sidebar .filter-group:last-child { margin-bottom: 0; }
+body .filters-sidebar .filter-group:hover { border-color: var(--lf-line-strong); box-shadow: none; }
+
+body .filters-sidebar .filter-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: var(--lf-card);
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body .filters-sidebar .filter-group-header:hover { background: var(--lf-hover); }
+body .filters-sidebar .filter-group-header:not(.collapsed) { border-bottom: 1px solid var(--lf-line); }
+body .filters-sidebar .filter-group-header h5 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lf-text);
+}
+body .filters-sidebar .filter-group-header h5 i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: rgba(var(--lf-accent), .12);
+  color: rgb(var(--lf-accent));
+  transform: none !important;
+}
+body .filters-sidebar .filter-group-header > i:last-child {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--lf-muted);
+  transition: transform .25s ease;
+  transform: rotate(0deg);
+}
+body .filters-sidebar .filter-group-header.collapsed > i:last-child { transform: rotate(-90deg); }
+body .filters-sidebar .filter-group-header.collapsed i:not(:last-child) { transform: none; }
+
+body .filters-sidebar .filter-group-content,
+body .filters-sidebar .filter-group-body {
+  display: block;
+  max-height: none;
+  overflow: visible;
+  padding: 8px 8px 10px;
+}
+body .filters-sidebar .filter-group-header.collapsed + .filter-group-content,
+body .filters-sidebar .filter-group-header.collapsed + .filter-group-body { display: none; }
+
+/* ---------- Cases a cocher et boutons radio ---------- */
+body .filters-sidebar .filter-checkbox-item,
+body .filters-sidebar .filter-radio-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--lf-text);
+  cursor: pointer;
+  transition: background .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+body .filters-sidebar .filter-checkbox-item:hover,
+body .filters-sidebar .filter-radio-item:hover { background: var(--lf-hover); }
+
+body .filters-sidebar .filter-checkbox-item .checkbox-custom,
+body .filters-sidebar .filter-radio-item .radio-custom { display: none !important; }
+
+body .filters-sidebar .filter-checkbox-item input[type="checkbox"],
+body .filters-sidebar .filter-radio-item input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block !important;
+  position: relative;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0 !important;
+  border: 1.5px solid var(--lf-line-strong);
+  background: var(--lf-card);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+body .filters-sidebar .filter-checkbox-item input[type="checkbox"] { border-radius: 6px; }
+body .filters-sidebar .filter-radio-item input[type="radio"] { border-radius: 50%; }
+body .filters-sidebar .filter-checkbox-item input[type="checkbox"]:checked {
+  background: rgb(var(--lf-accent));
+  border-color: rgb(var(--lf-accent));
+}
+body .filters-sidebar .filter-checkbox-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--lf-btn-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+body.dark .filters-sidebar .filter-checkbox-item input[type="checkbox"]:checked::after { border-color: #0f1620; }
+body .filters-sidebar .filter-radio-item input[type="radio"]:checked {
+  border-color: rgb(var(--lf-accent));
+  background: rgb(var(--lf-accent));
+  box-shadow: inset 0 0 0 4px var(--lf-card);
+}
+body .filters-sidebar .filter-checkbox-item input:focus-visible,
+body .filters-sidebar .filter-radio-item input:focus-visible { outline: 2px solid rgb(var(--lf-accent)); outline-offset: 2px; }
+
+body .filters-sidebar .filter-checkbox-item .checkbox-label,
+body .filters-sidebar .filter-radio-item .radio-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--lf-text);
+}
+body .filters-sidebar .filter-checkbox-item .count {
+  margin: 0 0 0 auto;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lf-head);
+  color: var(--lf-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---------- Prix ---------- */
+body .filters-sidebar .price-range-slider { padding: 6px 6px 2px; }
+body .filters-sidebar .price-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+body .filters-sidebar .price-input {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: none;
+}
+body .filters-sidebar .price-input .price-label {
+  position: static !important;
+  transform: none !important;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lf-muted) !important;
+}
+body .filters-sidebar .price-input .currency-sign { display: none !important; }
+body .filters-sidebar .price-input input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px !important;
+  border: 1px solid var(--lf-line-strong);
+  border-radius: 10px;
+  background: var(--lf-card);
+  color: var(--lf-text);
+  font-size: 14px;
+  font-weight: 600;
+  -moz-appearance: textfield;
+}
+body .filters-sidebar .price-input input::-webkit-outer-spin-button,
+body .filters-sidebar .price-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+body .filters-sidebar .price-input input:focus {
+  outline: none;
+  border-color: rgb(var(--lf-accent));
+  box-shadow: 0 0 0 3px rgba(var(--lf-accent), .18);
+}
+body .filters-sidebar .price-separator {
+  align-self: end;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--lf-muted) !important;
+  font-weight: 600;
+}
+
+body .filters-sidebar .slider-container {
+  background: none !important;
+  border: 0 !important;
+  position: relative;
+  display: block;
+  height: 28px;
+  margin: 0 10px 4px;
+}
+body .filters-sidebar .slider-track,
+body .filters-sidebar .slider-progress {
+  position: absolute;
+  top: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+body .filters-sidebar .slider-track { left: 0; right: 0; width: auto; background: var(--lf-line); }
+body .filters-sidebar .slider-progress { background: rgb(var(--lf-accent)); }
+body .filters-sidebar .slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  left: -10px;
+  top: 0;
+  width: calc(100% + 20px);
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  outline: none;
+}
+body .filters-sidebar .slider-input::-webkit-slider-runnable-track { height: 4px; background: transparent; border: 0; }
+body .filters-sidebar .slider-input::-moz-range-track { height: 4px; background: transparent; border: 0; }
+body .filters-sidebar .slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: all;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--lf-card);
+  border: 2px solid rgb(var(--lf-accent));
+  box-shadow: 0 2px 6px rgba(16, 24, 40, .25);
+  cursor: pointer;
+}
+body .filters-sidebar .slider-input::-moz-range-thumb {
+  pointer-events: all;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lf-card);
+  border: 2px solid rgb(var(--lf-accent));
+  box-shadow: 0 2px 6px rgba(16, 24, 40, .25);
+  cursor: pointer;
+}
+body .filters-sidebar .slider-input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(var(--lf-accent), .25); }
+
+/* ---------- Listes deroulantes et champs libres ---------- */
+body .filters-sidebar select,
+body .filters-sidebar .form-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--lf-line-strong) !important;
+  border-radius: 10px;
+  background-color: var(--lf-card) !important;
+  color: var(--lf-text) !important;
+  font-size: 14px;
+}
+body .filters-sidebar select:focus,
+body .filters-sidebar .form-select:focus {
+  outline: none;
+  border-color: rgb(var(--lf-accent)) !important;
+  box-shadow: 0 0 0 3px rgba(var(--lf-accent), .18);
+}
+body .filters-sidebar .filters-sidebar-content input[type="text"],
+body .filters-sidebar .filters-sidebar-content input[type="search"] {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--lf-line-strong);
+  border-radius: 10px;
+  background: var(--lf-card);
+  color: var(--lf-text);
+}
+
+/* ---------- Boutons du bas ---------- */
+body .filters-sidebar .filter-actions {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  display: flex !important;
+  gap: 10px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--lf-bg);
+  border-top: 1px solid var(--lf-line);
+  box-shadow: none;
+  z-index: 2;
+}
+body .filters-sidebar .filter-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transform: none;
+  transition: background .2s, border-color .2s, opacity .2s;
+}
+body .filters-sidebar .filter-actions .btn-outline {
+  flex: 1 1 0;
+  background: transparent;
+  border: 1px solid var(--lf-line-strong);
+  color: var(--lf-text);
+}
+body .filters-sidebar .filter-actions .btn-outline:hover { background: var(--lf-hover); }
+body .filters-sidebar .filter-actions .btn-primary {
+  flex: 1.4 1 0;
+  background: var(--lf-btn);
+  background-image: none;
+  border: 1px solid var(--lf-btn);
+  color: var(--lf-btn-ink);
+  box-shadow: none;
+}
+body .filters-sidebar .filter-actions .btn-primary:hover { opacity: .92; }
+body .filters-sidebar .filter-actions .btn i { color: inherit; }
+
+
+/* Variantes de balisage de search.html */
+body .filters-sidebar .filter-checkbox-item .checkmark,
+body .filters-sidebar .filter-radio-item .radio-dot { display: none !important; }
+body .filters-sidebar .filter-checkbox-item .label-text,
+body .filters-sidebar .filter-radio-item .label-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--lf-text);
+}
+body .filters-sidebar .form-control,
+body .filters-sidebar .filter-group-body select,
+body .filters-sidebar .filter-group-content select {
+  height: 44px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--lf-line-strong) !important;
+  border-radius: 10px !important;
+  background-color: var(--lf-card) !important;
+  color: var(--lf-text) !important;
+  font-size: 14px !important;
+}
+body .filters-sidebar select.form-select,
+body .filters-sidebar .filter-group-body select,
+body .filters-sidebar .filter-group-content select { padding-right: 34px !important; }
+body .filters-sidebar .form-control:focus,
+body .filters-sidebar .filter-group-body select:focus,
+body .filters-sidebar .filter-group-content select:focus {
+  outline: none;
+  border-color: rgb(var(--lf-accent)) !important;
+  box-shadow: 0 0 0 3px rgba(var(--lf-accent), .18);
+}
+body .filters-sidebar .filter-group-body > * + *,
+body .filters-sidebar .filter-group-content > div + div { margin-top: 10px; }
+body .filters-sidebar .filter-group-body small { color: var(--lf-muted) !important; font-size: 12px; }
+
+/* Statistiques de la page categorie : couleurs pleines, texte lisible clair et sombre */
+body .category-stats-coupon-discount { color: #ffffff !important; background-image: none !important; }
+body .category-stats-coupon-discount.color-listings { background-color: #1e3c6e !important; }
+body .category-stats-coupon-discount.color-active { background-color: #1e8e3e !important; }
+body .category-stats-coupon-discount.color-new { background-color: #ffc107 !important; color: #2b2100 !important; }
+body .category-stats-coupon-discount.color-promo { background-color: #d32f3f !important; }
+
+/* ---------- Bouton flottant "Filtres" ---------- */
+body .filter-toggle-btn {
+  position: fixed;
+  right: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #003153;
+  background-image: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+  transform: none;
+  transition: transform .2s, box-shadow .2s;
+}
+body.dark .filter-toggle-btn { background: #2f6fe4; }
+body .filter-toggle-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, .3); }
+body .filter-toggle-btn i { color: inherit; font-size: 15px; }
+body .filter-toggle-btn .badge {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 2px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #003153;
+  font-size: 11px;
+  font-weight: 700;
+}
+body.dark .filter-toggle-btn .badge { color: #1d4fb3; }
+body .filter-toggle-btn.is-zero .badge { display: none; }
+
+/* ---------- Voile ---------- */
+body .sidebar-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  background: rgba(10, 16, 26, .5);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+body .sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+/* ---------- Barre des filtres actifs ---------- */
+body .active-filters-bar {
+  position: sticky;
+  top: var(--header-total-height, 124px) !important;
+  z-index: 60;
+  padding: 10px 0;
+  margin-bottom: 14px;
+}
+body .active-filter-tag { border-radius: 999px; padding: 6px 12px; }
+body .sort-dropdown-toggle { height: 40px; border-radius: 999px; padding: 0 16px; }
+body .sort-dropdown-menu { border-radius: 14px; overflow: hidden; }
+
+/* ==========================================================================
+   Ordinateur : colonne collante
+   ========================================================================== */
+@media (min-width: 100000px) {
+  body .page-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 16px 20px 0;
+  }
+  body .filters-sidebar {
+    position: sticky !important;
+    top: calc(var(--header-total-height, 124px) + 16px) !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    flex: 0 0 288px;
+    width: 288px !important;
+    max-width: 288px;
+    height: auto !important;
+    max-height: calc(100vh - var(--header-total-height, 124px) - 32px);
+    transform: none !important;
+    visibility: visible !important;
+    border-radius: 18px;
+    box-shadow: var(--lf-shadow);
+    z-index: 20;
+    transition: none;
+  }
+  body .filters-sidebar .close-filters-sidebar { display: none; }
+  body .filters-sidebar .filters-sidebar-header::before { display: none; }
+  body .main-content {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0 !important;
+  }
+  body .category-info-section { padding-top: 0 !important; }
+  body .filter-toggle-btn { display: none !important; }
+  body .sidebar-overlay { display: none !important; }
+}
+
+/* ==========================================================================
+   Telephone et tablette : panneau depuis le bas
+   ========================================================================== */
+@media (max-width: 100000px) {
+  body .page-wrapper { display: block; width: 100%; }
+  body .main-content { padding-left: 0 !important; width: 100%; }
+  body .category-info-section { padding-top: 16px !important; }
+
+  body .filters-sidebar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 640px;
+    margin: 0 auto;
+    height: auto !important;
+    max-height: 88vh;
+    max-height: 88dvh;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -14px 44px rgba(0, 0, 0, .28);
+    z-index: 1100;
+    transform: translateY(105%) !important;
+    visibility: hidden;
+    transition: transform .34s cubic-bezier(.22, .8, .24, 1), visibility 0s linear .34s;
+    will-change: transform;
+  }
+  body .filters-sidebar.active {
+    transform: translateY(0) !important;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  body .filters-sidebar.is-dragging { transition: none; }
+  body .filters-sidebar .filters-sidebar-header { padding-top: 22px; cursor: grab; touch-action: none; }
+  body .filters-sidebar .filters-sidebar-header::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 42px;
+    height: 4px;
+    margin-left: -21px;
+    border-radius: 2px;
+    background: var(--lf-line-strong);
+  }
+  body .filters-sidebar .price-input input,
+  body .filters-sidebar select,
+  body .filters-sidebar .form-select { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .filters-sidebar,
+  body .sidebar-overlay { transition: none !important; }
+}
+
+/* search.html : etiquettes Min / Max au-dessus des champs de prix (comme category.html) */
+body .filters-sidebar .price-input:has(.currency-sign)::before {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lf-muted);
+}
+body .filters-sidebar .price-input:has(.currency-sign):first-of-type::before { content: "Min"; }
+body .filters-sidebar .price-input:has(.currency-sign):last-of-type::before { content: "Max"; }

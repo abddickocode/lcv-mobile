@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes - Catégories">
+    <meta name="keywords" content="catégories, annonces, achat, vente">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Catégories - Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Iconsax -->
+    <link href="https://iconsax.gitlab.io/i/icons.css" rel="stylesheet">
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+
+    <!-- Custom CSS -->
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --theme-color: 0, 49, 83;
+            --theme-color-rgb: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+
+            /* Variables de compatibilité */
+            --dark-text: var(--title-color);
+            --light-text: var(--content-color);
+            --white: 255, 255, 255;
+            --black: 0, 0, 0;
+            --accent-color: var(--secondary-color);
+            --dashed-line: var(--border-color);
+            --rate-color: var(--warning-color);
+            --border-radius: var(--radius-lg);
+            --card-shadow: var(--shadow-md);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: rgba(var(--light-color), 1);
+            color: rgba(var(--title-color), 1);
+            padding-top: 0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+
+        .custom-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+
+
+
+
+
+
+
+        .message-dot, .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(var(--danger-color), 1);
+            border: 2px solid rgba(var(--white), 1);
+        }
+
+        /* ===== CATEGORIES PAGE ===== */
+        .categories-page {
+            padding: 20px 0 40px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            color: rgba(var(--content-color), 1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== CATEGORIES GRID ===== */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .categories-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 22px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .categories-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 24px;
+            }
+        }
+
+        /* Category Card - Même design que les annonces */
+        .category-card {
+            position: relative;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(var(--border-color), 1);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(var(--theme-color), 0.2);
+        }
+
+        /* Image Container */
+        .category-image {
+            position: relative;
+            height: 140px;
+            overflow: hidden;
+            background: linear-gradient(135deg,
+                rgba(var(--theme-color), 0.1),
+                rgba(var(--secondary-color), 0.1));
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.05);
+        }
+
+        /* Icon Overlay */
+        .icon-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--theme-color), 0.1);
+            z-index: 1;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--white), 0.95);
+            border-radius: var(--radius-md);
+            color: rgba(var(--theme-color), 1);
+            font-size: 28px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* No Image Placeholder */
+        .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,
+                rgba(var(--theme-color), 0.1),
+                rgba(var(--secondary-color), 0.1));
+            color: rgba(var(--theme-color), 0.5);
+        }
+
+        .no-image i {
+            font-size: 40px;
+        }
+
+        /* Category Details */
+        .category-details {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Category Name */
+        .category-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 8px;
+            line-height: 1.3;
+            text-align: center;
+            height: 36px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        /* Category Stats */
+        .category-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(var(--border-color), 1);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: rgba(var(--content-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Subcategories */
+        .category-subcategories {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .subcategories-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(var(--content-color), 1);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subcategories-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .subcategory-tag {
+            padding: 2px 8px;
+            background: rgba(var(--theme-color), 0.08);
+            color: rgba(var(--theme-color), 1);
+            border-radius: 12px;
+            border: 1px solid rgba(var(--theme-color), 0.2);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        /* View Button */
+        .category-view-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            margin-top: 12px;
+            text-decoration: none;
+        }
+
+        .category-view-btn:hover {
+            background: rgba(var(--theme-color), 0.9);
+            transform: translateY(-1px);
+        }
+
+        /* Popular Badge */
+        .popular-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Skeleton Loading */
+        .skeleton-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .skeleton-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .skeleton-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .skeleton-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 22px;
+            }
+        }
+
+        .skeleton-card {
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .skeleton-img {
+            height: 140px;
+            background: linear-gradient(90deg,
+                rgba(var(--border-color), 0.6) 25%,
+                rgba(var(--border-color), 0.3) 50%,
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .skeleton-content {
+            padding: 15px;
+        }
+
+        .skeleton-text {
+            height: 10px;
+            background: linear-gradient(90deg,
+                rgba(var(--border-color), 0.6) 25%,
+                rgba(var(--border-color), 0.3) 50%,
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .skeleton-text.name {
+            width: 80%;
+            height: 16px;
+            margin: 0 auto 15px;
+        }
+
+        .skeleton-text.stats {
+            width: 40%;
+            height: 16px;
+            margin: 0 auto 10px;
+        }
+
+        .skeleton-text.button {
+            width: 100%;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            margin-top: 15px;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .empty-state i {
+            font-size: 50px;
+            color: rgba(var(--content-color), 0.5);
+            margin-bottom: 15px;
+        }
+
+        .empty-state h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: rgba(var(--content-color), 1);
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+
+        /* Filter Section */
+        .category-filter {
+            margin-bottom: 25px;
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .filter-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+        }
+
+        .filter-search {
+            position: relative;
+        }
+
+        .filter-search i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(var(--content-color), 0.7);
+            font-size: 16px;
+        }
+
+        .filter-search input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            color: rgba(var(--title-color), 1);
+            background: rgba(var(--white), 1);
+            transition: all 0.2s ease;
+        }
+
+        .filter-search input:focus {
+            outline: none;
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: 0 0 0 3px rgba(var(--theme-color), 0.1);
+        }
+
+        /* Loader */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(var(--white), 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(var(--theme-color), 0.2);
+            border-bottom-color: rgba(var(--theme-color), 1);
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 24px;
+            }
+            
+            .category-image {
+                height: 120px;
+            }
+            
+            .category-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .stat-value {
+                font-size: 14px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+
+    <!-- Main Content -->
+    <main class="categories-page">
+        <div class="custom-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Toutes les catégories</h1>
+                <p>Découvrez nos catégories d'annonces et trouvez ce que vous cherchez</p>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="category-filter">
+                <div class="filter-header">
+                    <h3>Rechercher une catégorie</h3>
+                </div>
+                <div class="filter-search">
+                    <i class="fas fa-search"></i>
+                    <input type="search" 
+                           id="category-search-input"
+                           placeholder="Rechercher une catégorie..."
+                           autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Skeleton Loading -->
+            <div id="categories-skeleton">
+                <div class="skeleton-grid">
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-text name"></div>
+                            <div class="skeleton-text stats"></div>
+                            <div class="skeleton-text button"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-text name"></div>
+                            <div class="skeleton-text stats"></div>
+                            <div class="skeleton-text button"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-text name"></div>
+                            <div class="skeleton-text stats"></div>
+                            <div class="skeleton-text button"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-text name"></div>
+                            <div class="skeleton-text stats"></div>
+                            <div class="skeleton-text button"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-text name"></div>
+                            <div class="skeleton-text stats"></div>
+                            <div class="skeleton-text button"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-text name"></div>
+                            <div class="skeleton-text stats"></div>
+                            <div class="skeleton-text button"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Container -->
+            <div id="categories-container" style="display: none;">
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Categories will be loaded here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="no-categories" style="display: none;">
+                    <div class="empty-state">
+                        <i class="fas fa-box-open"></i>
+                        <h4>Aucune catégorie trouvée</h4>
+                        <p>Il n'y a pas encore de catégories disponibles.</p>
+                        <button class="btn btn-primary" onclick="window.location.href='home.html'">
+                            Retour à l'accueil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script src="assets/js/script.js"></script>
+
+    <!-- Main Script -->
+    <script>
+        // Configuration
+        const CONFIG = {
+            BASE_URL: 'https://api.lecoinventes.com/images/',
+            API_URL: 'https://api.lecoinventes.com/'
+        };
+
+        // Fonctions utilitaires
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function formatNumber(num) {
+            if (!num) return '0';
+            return num.toLocaleString('fr-FR');
+        }
+
+        function showToast(message) {
+            // Créer un toast simple
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0, 0, 0, 0.8);
+                color: white;
+                padding: 10px 20px;
+                border-radius: 8px;
+                font-size: 13px;
+                z-index: 1001;
+                animation: slideUp 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Category Manager
+        class CategoryManager {
+            constructor() {
+                this.apiUrl = 'https://api.lecoinventes.com/get_categories.php';
+                this.categories = [];
+                this.filteredCategories = [];
+                this.searchTimeout = null;
+                
+                this.init();
+            }
+
+            async init() {
+                await this.loadCategories();
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                // Search input
+                const searchInput = document.getElementById('category-search-input');
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        const value = e.target.value;
+                        this.handleSearchInput(value);
+                    });
+                }
+            }
+
+            handleSearchInput(value) {
+                const query = value.trim().toLowerCase();
+                
+                clearTimeout(this.searchTimeout);
+                this.searchTimeout = setTimeout(() => {
+                    this.filterCategories(query);
+                }, 300);
+            }
+
+            filterCategories(query) {
+                if (!query) {
+                    this.filteredCategories = [...this.categories];
+                } else {
+                    this.filteredCategories = this.categories.filter(category => 
+                        category.name.toLowerCase().includes(query) ||
+                        (category.description && category.description.toLowerCase().includes(query))
+                    );
+                }
+                
+                this.displayCategories();
+            }
+
+            async loadCategories() {
+                try {
+                    const response = await fetch(this.apiUrl);
+                    const data = await response.json();
+                    
+                    // Hide skeleton
+                    document.getElementById('categories-skeleton').style.display = 'none';
+                    
+                    if (data.success && data.categories && data.categories.length > 0) {
+                        this.categories = data.categories;
+                        this.filteredCategories = [...this.categories];
+                        this.displayCategories();
+                        document.getElementById('categories-container').style.display = 'block';
+                    } else {
+                        document.getElementById('categories-container').style.display = 'block';
+                        document.getElementById('no-categories').style.display = 'block';
+                    }
+                    
+                } catch (error) {
+                    void ('Erreur chargement catégories:', error);
+                    document.getElementById('categories-skeleton').style.display = 'none';
+                    document.getElementById('categories-container').style.display = 'block';
+                    document.getElementById('no-categories').style.display = 'block';
+                }
+            }
+
+            createCategoryCard(category) {
+                // Vérifier si c'est une catégorie populaire (basé sur le nombre d'annonces)
+                const isPopular = category.listings_count > 50;
+                
+                // Image handling
+                let imageUrl = category.image_url;
+                let hasImage = false;
+
+                if (imageUrl && imageUrl !== 'null' && imageUrl.trim() !== '') {
+                    if (!imageUrl.startsWith('http') && !imageUrl.startsWith('data:')) {
+                        const cleanImagePath = imageUrl.startsWith('/') ? imageUrl.substring(1) : imageUrl;
+                        imageUrl = CONFIG.BASE_URL + cleanImagePath;
+                    }
+                    hasImage = true;
+                }
+
+                // Icone de la catégorie
+                const iconClass = category.icon_class || this.getCategoryIcon(category.name);
+                
+                // Nombre d'annonces formaté
+                const listingsCount = category.listings_count || 0;
+                
+                // Sous-catégories (limité à 3)
+                let subcategoriesHtml = '';
+                if (category.subcategories && category.subcategories.length > 0) {
+                    const subcategories = category.subcategories.slice(0, 3);
+                    subcategoriesHtml = subcategories.map(subcat => 
+                        `<span class="subcategory-tag" title="${escapeHtml(subcat.name)}">${escapeHtml(subcat.name)}</span>`
+                    ).join('');
+                }
+
+                // Créer l'élément de catégorie
+                const categoryCard = document.createElement('a');
+                categoryCard.className = 'category-card';
+                categoryCard.href = `category.html?category=${category.uuid}`;
+                
+                categoryCard.innerHTML = `
+                    <div class="category-image">
+                        ${hasImage ? `
+                            <img src="${imageUrl}"
+                                 alt="${escapeHtml(category.name)}"
+                                 loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=no-image><i class=${iconClass}></i></div>'">
+                        ` : `
+                            <div class="no-image">
+                                <i class="${iconClass}"></i>
+                            </div>
+                        `}
+                        
+                        <div class="icon-overlay">
+                            <div class="category-icon">
+                                <i class="${iconClass}"></i>
+                            </div>
+                        </div>
+                        
+                        ${isPopular ? '<span class="popular-badge">Populaire</span>' : ''}
+                    </div>
+
+                    <div class="category-details">
+                        <div class="category-name">${escapeHtml(category.name)}</div>
+                        
+                        
+                        
+                        ${subcategoriesHtml ? `
+                            <div class="category-subcategories">
+                                <div class="subcategories-title">Sous-catégories</div>
+                                <div class="subcategories-list">
+                                    ${subcategoriesHtml}
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="category-view-btn">
+                            <i class="fas fa-arrow-right"></i>
+                            Voir les annonces
+                        </div>
+                    </div>
+                `;
+
+                return categoryCard;
+            }
+
+            getCategoryIcon(categoryName) {
+                const iconMap = {
+                    'véhicule': 'fas fa-car',
+                    'voiture': 'fas fa-car',
+                    'moto': 'fas fa-motorcycle',
+                    'immobilier': 'fas fa-home',
+                    'maison': 'fas fa-home',
+                    'appartement': 'fas fa-building',
+                    'emploi': 'fas fa-briefcase',
+                    'service': 'fas fa-concierge-bell',
+                    'multimédia': 'fas fa-tv',
+                    'téléphone': 'fas fa-mobile-alt',
+                    'ordinateur': 'fas fa-laptop',
+                    'informatique': 'fas fa-laptop-code',
+                    'mode': 'fas fa-tshirt',
+                    'vêtement': 'fas fa-tshirt',
+                    'bijou': 'fas fa-gem',
+                    'loisir': 'fas fa-gamepad',
+                    'sport': 'fas fa-futbol',
+                    'livre': 'fas fa-book',
+                    'meuble': 'fas fa-couch',
+                    'matériel': 'fas fa-tools',
+                    'jardin': 'fas fa-leaf',
+                    'animal': 'fas fa-paw',
+                    'enfant': 'fas fa-baby',
+                    'maternité': 'fas fa-baby-carriage',
+                    'électroménager': 'fas fa-blender',
+                    'collection': 'fas fa-chess-queen'
+                };
+
+                const lowerName = categoryName.toLowerCase();
+                for (const [keyword, icon] of Object.entries(iconMap)) {
+                    if (lowerName.includes(keyword)) {
+                        return icon;
+                    }
+                }
+
+                return 'fas fa-box'; // Icône par défaut
+            }
+
+            displayCategories() {
+                const container = document.getElementById('categories-grid');
+                const noCategories = document.getElementById('no-categories');
+                
+                container.innerHTML = '';
+                
+                if (this.filteredCategories.length === 0) {
+                    container.style.display = 'none';
+                    noCategories.style.display = 'block';
+                    return;
+                }
+                
+                container.style.display = 'grid';
+                noCategories.style.display = 'none';
+                
+                this.filteredCategories.forEach((category, index) => {
+                    const card = this.createCategoryCard(category);
+                    container.appendChild(card);
+                    
+                    // Add fade-in animation
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 50);
+                });
+            }
+        }
+
+        // Initialiser quand la page est chargée
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cacher le loader
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.display = 'none';
+            }
+            
+            // Initialiser le CategoryManager
+            window.categoryManager = new CategoryManager();
+        });
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+    <script src="assets/js/lcv-contacts.js?v=1" defer></script>
+</body>
+</html>

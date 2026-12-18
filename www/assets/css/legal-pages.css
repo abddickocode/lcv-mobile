@@ -1,0 +1,46 @@
+/* Pages publiques : confidentialite, suppression de compte, protection des enfants */
+:root { --lp-accent: #003153; --lp-accent-soft: #e8f0f6; --lp-text: #1c2630; --lp-muted: #5b6773; --lp-line: #e3e8ed; --lp-danger: #c0302b; --lp-bg: #f5f7f9; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--lp-bg); color: var(--lp-text); font-family: "BR Hendrix", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.65; padding-top: env(safe-area-inset-top); }
+.lp-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--lp-line); padding-top: env(safe-area-inset-top); }
+.lp-header-in { max-width: 860px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lp-back { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--lp-line); background: #fff; color: var(--lp-accent); cursor: pointer; padding: 0; }
+.lp-back svg { width: 20px; height: 20px; }
+.lp-logo img { height: 44px; width: auto; display: block; }
+.lp-spacer { width: 44px; }
+.lp-wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
+.lp-hero { background: var(--lp-accent); color: #fff; border-radius: 18px; padding: 26px 22px; margin-bottom: 20px; }
+.lp-hero h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; font-weight: 700; }
+.lp-hero p { margin: 0; opacity: .88; font-size: 15px; }
+.lp-meta { margin-top: 12px; font-size: 13px; opacity: .8; }
+.lp-card { background: #fff; border: 1px solid var(--lp-line); border-radius: 16px; padding: 20px 20px; margin-bottom: 14px; }
+.lp-card h2 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; color: var(--lp-accent); font-weight: 700; }
+.lp-card h3 { margin: 16px 0 6px; font-size: 16px; font-weight: 700; }
+.lp-card p { margin: 0 0 10px; }
+.lp-card ul, .lp-card ol { margin: 0 0 10px; padding-left: 22px; }
+.lp-card li { margin-bottom: 6px; }
+.lp-card a { color: var(--lp-accent); text-decoration: underline; text-underline-offset: 2px; }
+.lp-note { background: var(--lp-accent-soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; margin: 10px 0 0; }
+.lp-table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 6px 0 10px; }
+.lp-table th, .lp-table td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--lp-line); }
+.lp-table th { background: var(--lp-bg); font-weight: 700; }
+.lp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; border: 0; background: var(--lp-accent); color: #fff !important; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none !important; }
+.lp-btn[disabled] { opacity: .55; cursor: not-allowed; }
+.lp-btn-danger { background: var(--lp-danger); }
+.lp-btn-light { background: #fff; color: var(--lp-accent) !important; border: 1px solid var(--lp-line); }
+.lp-field { margin: 12px 0; }
+.lp-field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+.lp-field input[type=password], .lp-field input[type=text] { width: 100%; min-height: 48px; border: 1px solid #c9d2da; border-radius: 12px; padding: 0 14px; font-size: 16px; font-family: inherit; background: #fff; }
+.lp-field input:focus { outline: 2px solid var(--lp-accent); outline-offset: 1px; }
+.lp-check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 15px; }
+.lp-check input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; }
+.lp-msg { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; display: none; }
+.lp-msg.show { display: block; }
+.lp-msg-err { background: #fdecea; color: #8a1f1b; border: 1px solid #f3c1be; }
+.lp-msg-ok { background: #e8f5ec; color: #1d5b32; border: 1px solid #bfe0c9; }
+.lp-hidden { display: none !important; }
+.lp-footer { max-width: 860px; margin: 0 auto; padding: 8px 16px calc(32px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; color: var(--lp-muted); }
+.lp-footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; margin-bottom: 10px; }
+.lp-footer a { color: var(--lp-accent); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 520px) { .lp-hero h1 { font-size: 22px; } .lp-card { padding: 16px; } .lp-table { font-size: 13.5px; } }

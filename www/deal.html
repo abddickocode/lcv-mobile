@@ -1,0 +1,3485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+
+    <!-- Iconsax CSS (pour header) -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+
+    <!-- Font Awesome (pour le contenu principal) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+
+    <style>
+    :root {
+      --theme-color: 0, 49, 83;
+      --title-color: 32, 35, 38;
+      --content-color: 153, 153, 153;
+      --secondary-color: 124, 185, 232;
+    }
+
+    /* Styles généraux */
+    .transaction-details-page {
+        padding: 15px 15px 100px;
+        min-height: 100vh;
+        background: #f8f9fa;
+    }
+
+    /* Squelette de chargement */
+    .skeleton-loading {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .skeleton-loading .skeleton-header {
+        height: 120px;
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+        border-radius: 16px;
+    }
+
+    .skeleton-loading .skeleton-section {
+        height: 180px;
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+        border-radius: 16px;
+    }
+
+    @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    /* Carte de transaction inspirée des coupons */
+    .transaction-coupon-card {
+        position: relative;
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 20px;
+        border: 1px solid #e9ecef;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .transaction-coupon-card::before,
+    .transaction-coupon-card::after {
+        content: "";
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+    }
+
+    .transaction-coupon-card::before {
+        left: -12px;
+    }
+
+    .transaction-coupon-card::after {
+        right: -12px;
+    }
+
+    .transaction-coupon-header {
+        position: relative;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 2px dashed #e9ecef;
+    }
+
+    .transaction-main-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .transaction-title-section {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .transaction-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: rgb(var(--title-color));
+        margin-bottom: 8px;
+        line-height: 1.3;
+    }
+
+    .transaction-subtitle {
+        font-size: 13px;
+        color: rgb(var(--content-color));
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .transaction-id-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        background: rgba(var(--theme-color), 0.1);
+        border-radius: 20px;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        color: rgb(var(--theme-color));
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .transaction-id-badge:hover {
+        background: rgba(var(--theme-color), 0.15);
+    }
+
+    .transaction-id-badge i {
+        font-size: 14px;
+    }
+
+    .transaction-amount-display {
+        background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.9) 100%);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 20px;
+        white-space: nowrap;
+        box-shadow: 0 6px 20px rgba(var(--theme-color), 0.25);
+        min-width: 160px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .transaction-amount-display::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+        animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .transaction-amount-label {
+        font-size: 12px;
+        opacity: 0.9;
+        margin-bottom: 5px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    .transaction-amount-value {
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    /* Barre de statut améliorée */
+    .transaction-status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 15px;
+        background: linear-gradient(135deg, rgba(var(--theme-color), 0.05) 0%, rgba(var(--theme-color), 0.02) 100%);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(var(--theme-color), 0.1);
+    }
+
+    .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .status-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgb(var(--theme-color));
+        position: relative;
+    }
+
+    .status-dot::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(var(--theme-color), 0.2);
+        top: -4px;
+        left: -4px;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(0.8); opacity: 0.7; }
+        70% { transform: scale(1.5); opacity: 0; }
+        100% { transform: scale(0.8); opacity: 0; }
+    }
+
+    .status-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: rgb(var(--title-color));
+    }
+
+    .step-indicator {
+        font-size: 13px;
+        font-weight: 500;
+        color: rgb(var(--theme-color));
+        background: rgba(var(--theme-color), 0.1);
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+
+    /* Barre de progression avec design coupon */
+    .coupon-progress {
+        margin: 25px 0;
+        padding: 20px;
+        background: rgba(var(--theme-color), 0.03);
+        border-radius: 15px;
+        border: 1px solid rgba(var(--theme-color), 0.1);
+    }
+
+    .progress-steps-coupon {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin-bottom: 15px;
+    }
+
+    .progress-steps-coupon::before {
+        content: "";
+        position: absolute;
+        top: 24px;
+        left: 50px;
+        right: 50px;
+        height: 3px;
+        background: rgba(var(--theme-color), 0.15);
+        z-index: 1;
+    }
+
+    .progress-step-coupon {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        width: 20%;
+    }
+
+    .step-dot-coupon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid rgba(var(--theme-color), 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-size: 18px;
+        font-weight: 700;
+        color: rgba(var(--theme-color), 0.5);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .step-dot-coupon.active {
+        background: rgb(var(--theme-color));
+        border-color: rgb(var(--theme-color));
+        color: white;
+        box-shadow: 0 8px 25px rgba(var(--theme-color), 0.3);
+        transform: scale(1.1);
+    }
+
+    .step-dot-coupon.completed {
+        background: #28a745;
+        border-color: #28a745;
+        color: white;
+    }
+
+    .step-dot-coupon.active::after {
+        content: '';
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 2px solid rgba(var(--theme-color), 0.2);
+        top: -12px;
+        left: -12px;
+        animation: ripple 2s infinite;
+    }
+
+    @keyframes ripple {
+        0% { transform: scale(0.8); opacity: 1; }
+        100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    .step-label-coupon {
+        font-size: 11px;
+        color: rgb(var(--content-color));
+        font-weight: 500;
+        line-height: 1.2;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .step-label-coupon.active {
+        color: rgb(var(--theme-color));
+        font-weight: 600;
+    }
+
+    .progress-info {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .progress-percentage {
+        font-size: 28px;
+        font-weight: 700;
+        color: rgb(var(--theme-color));
+        line-height: 1;
+    }
+
+    .progress-status {
+        font-size: 13px;
+        color: rgb(var(--content-color));
+        margin-top: 5px;
+    }
+
+    /* Sections avec design coupon */
+    .coupon-section {
+        position: relative;
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 20px;
+        border: 1px solid #e9ecef;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .coupon-section::before,
+    .coupon-section::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .coupon-section::before {
+        left: -10px;
+    }
+
+    .coupon-section::after {
+        right: -10px;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px dashed #e9ecef;
+    }
+
+    .section-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.8) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: rgb(var(--title-color));
+        flex: 1;
+    }
+
+    .section-subtitle {
+        font-size: 13px;
+        color: rgb(var(--content-color));
+        margin-top: 4px;
+    }
+
+    /* Grille d'informations */
+    .info-grid-coupon {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .info-item-coupon {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .info-label-coupon {
+        font-size: 11px;
+        color: rgb(var(--content-color));
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+    }
+
+    .info-value-coupon {
+        font-size: 15px;
+        color: rgb(var(--title-color));
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .info-value-coupon.highlight {
+        color: rgb(var(--theme-color));
+        font-weight: 600;
+    }
+
+    .info-extra {
+        font-size: 12px;
+        color: rgb(var(--content-color));
+        margin-top: 4px;
+    }
+
+    /* Section des parties */
+    .parties-coupon {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .party-card-coupon {
+        background: rgba(var(--theme-color), 0.03);
+        border-radius: 15px;
+        padding: 20px;
+        border: 1px solid rgba(var(--theme-color), 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .party-card-coupon::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, rgb(var(--theme-color)), rgba(var(--theme-color), 0.5));
+    }
+
+    .party-header-coupon {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .party-avatar-coupon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.8) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 20px;
+        flex-shrink: 0;
+        box-shadow: 0 6px 20px rgba(var(--theme-color), 0.2);
+        position: relative;
+    }
+
+    .party-avatar-coupon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .party-badge-coupon {
+        position: absolute;
+        bottom: -5px;
+        right: -5px;
+        background: #28a745;
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        border: 3px solid white;
+    }
+
+    .party-info-coupon {
+        flex: 1;
+    }
+
+    .party-name-coupon {
+        font-size: 16px;
+        font-weight: 600;
+        color: rgb(var(--title-color));
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .party-role-coupon {
+        font-size: 13px;
+        color: rgb(var(--content-color));
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .party-stats-coupon {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .party-stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 12px;
+        background: white;
+        border-radius: 10px;
+        border: 1px solid #e9ecef;
+        min-width: 70px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+        font-weight: 700;
+        color: rgb(var(--theme-color));
+    }
+
+    .stat-label {
+        font-size: 10px;
+        color: rgb(var(--content-color));
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .party-actions-coupon {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .party-action-btn {
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: white;
+        border: 1px solid #e9ecef;
+        color: rgb(var(--title-color));
+    }
+
+    .party-action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .party-action-btn.primary {
+        background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.9) 100%);
+        border-color: rgb(var(--theme-color));
+        color: white;
+    }
+
+    /* Décisions et confirmations */
+    .decisions-coupon {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .decision-card-coupon {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: 2px solid #e9ecef;
+        text-align: center;
+        transition: all 0.3s;
+    }
+
+    .decision-card-coupon.confirmed {
+        border-color: #28a745;
+        background: rgba(40, 167, 69, 0.05);
+    }
+
+    .decision-card-coupon.pending {
+        border-color: #ffc107;
+        background: rgba(255, 193, 7, 0.05);
+    }
+
+    .decision-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+
+    .decision-card-coupon.confirmed .decision-icon {
+        background: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+    }
+
+    .decision-card-coupon.pending .decision-icon {
+        background: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+    }
+
+    .decision-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: rgb(var(--title-color));
+        margin-bottom: 8px;
+    }
+
+    .decision-status {
+        font-size: 12px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .decision-card-coupon.confirmed .decision-status {
+        background: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+    }
+
+    .decision-card-coupon.pending .decision-status {
+        background: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+    }
+
+    .decision-time {
+        font-size: 11px;
+        color: rgb(var(--content-color));
+        margin-top: 10px;
+    }
+
+    /* Timeline améliorée */
+    .timeline-coupon {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .timeline-coupon::before {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(to bottom, rgba(var(--theme-color), 0.2), rgba(var(--theme-color), 0.05));
+        border-radius: 3px;
+    }
+
+    .timeline-item-coupon {
+        position: relative;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .timeline-item-coupon:last-child {
+        margin-bottom: 0;
+    }
+
+    .timeline-marker-coupon {
+        position: absolute;
+        left: -30px;
+        top: 20px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+        border: 3px solid rgb(var(--theme-color));
+        color: rgb(var(--theme-color));
+        font-size: 14px;
+    }
+
+    .timeline-content-coupon h5 {
+        font-size: 15px;
+        font-weight: 600;
+        color: rgb(var(--title-color));
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .timeline-time-coupon {
+        font-size: 12px;
+        color: rgb(var(--content-color));
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .timeline-description-coupon {
+        font-size: 14px;
+        color: rgb(var(--content-color));
+        line-height: 1.5;
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 10px;
+        border-left: 4px solid rgb(var(--theme-color));
+    }
+
+    /* Actions principales */
+    .actions-coupon {
+        position: fixed;
+        bottom: 70px;
+        left: 15px;
+        right: 15px;
+        background: white;
+        border-radius: 20px;
+        padding: 15px;
+        box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.15);
+        border: 1px solid #e9ecef;
+        z-index: 1000;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .action-btn-coupon {
+        padding: 5px;
+        border-radius: 12px;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-align: center;
+        background: white;
+        border: 2px solid #e9ecef;
+        color: rgb(var(--title-color));
+    }
+
+    .action-btn-coupon:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .action-btn-coupon.primary {
+        background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.9) 100%);
+        border-color: rgb(var(--theme-color));
+        color: white;
+    }
+
+    .action-btn-coupon.success {
+        background: linear-gradient(135deg, #28a745 0%, rgba(40, 167, 69, 0.9) 100%);
+        border-color: #28a745;
+        color: white;
+    }
+
+    .action-btn-coupon.warning {
+        background: linear-gradient(135deg, #ffc107 0%, rgba(255, 193, 7, 0.9) 100%);
+        border-color: #ffc107;
+        color: #212529;
+    }
+
+    .action-btn-coupon.danger {
+        background: linear-gradient(135deg, #dc3545 0%, rgba(220, 53, 69, 0.9) 100%);
+        border-color: #dc3545;
+        color: white;
+    }
+
+    .action-btn-coupon.info {
+        background: linear-gradient(135deg, #17a2b8 0%, rgba(23, 162, 184, 0.9) 100%);
+        border-color: #17a2b8;
+        color: white;
+    }
+
+    /* Badges d'état */
+    .status-badge-coupon {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .status-initiated {
+        background: rgba(var(--theme-color), 0.1);
+        color: rgb(var(--theme-color));
+        border: 1px solid rgba(var(--theme-color), 0.3);
+    }
+
+    .status-negotiating {
+        background: rgba(var(--secondary-color), 0.1);
+        color: rgb(var(--secondary-color));
+        border: 1px solid rgba(var(--secondary-color), 0.3);
+    }
+
+    .status-terms-agreed {
+        background: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+        border: 1px solid rgba(40, 167, 69, 0.3);
+    }
+
+    .status-payment-pending {
+        background: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+        border: 1px solid rgba(255, 193, 7, 0.3);
+    }
+
+    .status-payment-confirmed {
+        background: rgba(23, 162, 184, 0.1);
+        color: #17a2b8;
+        border: 1px solid rgba(23, 162, 184, 0.3);
+    }
+
+    .status-in-progress {
+        background: rgba(111, 66, 193, 0.1);
+        color: #6f42c1;
+        border: 1px solid rgba(111, 66, 193, 0.3);
+    }
+
+    .status-buyer-confirmed {
+        background: rgba(var(--secondary-color), 0.1);
+        color: rgb(var(--secondary-color));
+        border: 1px solid rgba(var(--secondary-color), 0.3);
+    }
+
+    .status-seller-confirmed {
+        background: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+        border: 1px solid rgba(40, 167, 69, 0.3);
+    }
+
+    .status-completed {
+        background: rgba(32, 201, 151, 0.1);
+        color: #20c997;
+        border: 1px solid rgba(32, 201, 151, 0.3);
+    }
+
+    .status-disputed {
+        background: rgba(253, 126, 20, 0.1);
+        color: #fd7e14;
+        border: 1px solid rgba(253, 126, 20, 0.3);
+    }
+
+    .status-cancelled {
+        background: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+        border: 1px solid rgba(220, 53, 69, 0.3);
+    }
+
+    /* État erreur */
+    .error-state-coupon {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .error-icon {
+        font-size: 64px;
+        color: #e9ecef;
+        margin-bottom: 25px;
+        opacity: 0.7;
+    }
+
+    .error-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: rgb(var(--title-color));
+        margin-bottom: 15px;
+    }
+
+    .error-message {
+        color: rgb(var(--content-color));
+        font-size: 15px;
+        margin-bottom: 30px;
+        line-height: 1.5;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .error-actions-coupon {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .btn-coupon {
+        padding: 16px 24px;
+        border-radius: 15px;
+        border: none;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .btn-primary-coupon {
+        background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.9) 100%);
+        color: white;
+        box-shadow: 0 6px 20px rgba(var(--theme-color), 0.25);
+    }
+
+    .btn-primary-coupon:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(var(--theme-color), 0.35);
+    }
+
+    .btn-secondary-coupon {
+        background: white;
+        color: rgb(var(--title-color));
+        border: 2px solid #e9ecef;
+    }
+
+    .btn-secondary-coupon:hover {
+        border-color: rgb(var(--theme-color));
+        color: rgb(var(--theme-color));
+    }
+
+    /* Modales */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        backdrop-filter: blur(5px);
+    }
+
+    .modal-overlay.active {
+        display: flex;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal-container {
+        background: white;
+        border-radius: 24px;
+        width: 100%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        animation: modalSlideUp 0.4s ease-out;
+    }
+
+    @keyframes modalSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .modal-header {
+        padding: 25px;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, rgba(var(--theme-color), 0.05) 0%, transparent 100%);
+        border-radius: 24px 24px 0 0;
+    }
+
+    .modal-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: rgb(var(--title-color));
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 28px;
+        color: rgb(var(--content-color));
+        cursor: pointer;
+        padding: 5px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+        background: #f8f9fa;
+        color: rgb(var(--title-color));
+        transform: rotate(90deg);
+    }
+
+    .modal-body {
+        padding: 25px;
+    }
+
+    .modal-content {
+        color: rgb(var(--content-color));
+        line-height: 1.6;
+        font-size: 15px;
+    }
+
+    .modal-footer {
+        padding: 25px;
+        border-top: 2px solid #f0f0f0;
+        display: flex;
+        gap: 15px;
+        justify-content: flex-end;
+        background: linear-gradient(135deg, transparent 0%, rgba(var(--theme-color), 0.02) 100%);
+        border-radius: 0 0 24px 24px;
+    }
+
+    .modal-btn {
+        padding: 14px 28px;
+        border-radius: 12px;
+        border: none;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        min-width: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .modal-btn.primary {
+        background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.9) 100%);
+        color: white;
+    }
+
+    .modal-btn.primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(var(--theme-color), 0.3);
+    }
+
+    .modal-btn.secondary {
+        background: white;
+        color: rgb(var(--title-color));
+        border: 2px solid #e9ecef;
+    }
+
+    .modal-btn.secondary:hover {
+        border-color: rgb(var(--theme-color));
+        color: rgb(var(--theme-color));
+    }
+
+    /* Modal litige */
+    .dispute-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: rgb(var(--title-color));
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-label i {
+        color: rgb(var(--theme-color));
+    }
+
+    .form-control {
+        padding: 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        font-size: 15px;
+        font-family: inherit;
+        background: white;
+        transition: all 0.3s;
+        color: rgb(var(--title-color));
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: rgb(var(--theme-color));
+        box-shadow: 0 0 0 4px rgba(var(--theme-color), 0.1);
+    }
+
+    .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    .form-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23003153' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+        background-size: 16px;
+        padding-right: 45px;
+    }
+
+    /* Animation d'apparition */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .transaction-coupon-card,
+    .coupon-section {
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    .transaction-coupon-card:nth-child(2),
+    .coupon-section:nth-child(2) {
+        animation-delay: 0.1s;
+    }
+
+    .transaction-coupon-card:nth-child(3),
+    .coupon-section:nth-child(3) {
+        animation-delay: 0.2s;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .transaction-details-page {
+            padding: 12px 12px 90px;
+        }
+        
+        .transaction-coupon-card {
+            padding: 20px;
+        }
+        
+        .transaction-main-info {
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .transaction-amount-display {
+            width: 100%;
+            min-width: 0;
+        }
+        
+        .coupon-section {
+            padding: 20px;
+        }
+        
+        .actions-coupon {
+            grid-template-columns: 1fr;
+            padding: 15px;
+            bottom: 60px;
+        }
+        
+        .info-grid-coupon {
+            grid-template-columns: 1fr;
+        }
+        
+        .party-stats-coupon {
+            flex-wrap: wrap;
+        }
+        
+        .decisions-coupon {
+            grid-template-columns: 1fr;
+        }
+        
+        .progress-steps-coupon::before {
+            left: 40px;
+            right: 40px;
+        }
+        
+        .step-dot-coupon {
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+        
+        .step-dot-coupon.active::after {
+            width: 60px;
+            height: 60px;
+            top: -10px;
+            left: -10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .transaction-title {
+            font-size: 18px;
+        }
+        
+        .transaction-amount-value {
+            font-size: 20px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+        }
+        
+        .modal-container {
+            padding: 0;
+            max-height: 95vh;
+        }
+        
+        .modal-header,
+        .modal-body,
+        .modal-footer {
+            padding: 20px;
+        }
+    }
+
+    /* Masquer les éléments par défaut */
+    .no-display {
+        display: none !important;
+    }
+
+    /* État vide */
+    .empty-state-coupon {
+        text-align: center;
+        padding: 40px 20px;
+        color: rgb(var(--content-color));
+    }
+
+    .empty-state-coupon i {
+        font-size: 48px;
+        opacity: 0.3;
+        margin-bottom: 15px;
+    }
+
+    .empty-state-coupon p {
+        font-size: 15px;
+        margin: 0;
+    }
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <script src="assets/js/lcv-trust.js?v=1"></script>
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- header start (Iconsax conservé) -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Main Content -->
+    <main class="transaction-details-page">
+        <div class="custom-container">
+            <!-- Squelette de chargement -->
+            <div id="loadingSkeleton" class="skeleton-loading">
+                <div class="skeleton-header"></div>
+                <div class="skeleton-section"></div>
+                <div class="skeleton-section"></div>
+                <div class="skeleton-section"></div>
+            </div>
+            
+            <!-- Contenu principal -->
+            <div id="contentContainer" class="no-display">
+                <!-- En-tête de transaction -->
+                <div class="transaction-coupon-card">
+                    <div class="transaction-coupon-header">
+                        <div class="transaction-main-info">
+                            <div class="transaction-title-section">
+                                <div class="transaction-title" id="transactionTitle">Chargement...</div>
+                                <div class="transaction-subtitle">
+                                    <span class="status-badge-coupon" id="transactionStatus">Chargement</span>
+                                    <button class="transaction-id-badge" onclick="copyTransactionUuid()">
+                                        <i class="fas fa-copy"></i>
+                                        <span id="shortTransactionUuid">ABCD1234</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="transaction-amount-display">
+                                <div class="transaction-amount-label">Montant total</div>
+                                <div class="transaction-amount-value" id="transactionAmount">0 FCFA</div>
+                            </div>
+                        </div>
+                        
+                        <div class="transaction-status-bar">
+                            <div class="status-indicator">
+                                <div class="status-dot"></div>
+                                <div class="status-text" id="statusText">Transaction active</div>
+                            </div>
+                            <div class="step-indicator" id="stepIndicator">Étape 1/5</div>
+                        </div>
+                        
+                        <!-- Barre de progression -->
+                        <div class="coupon-progress">
+                            <div class="progress-steps-coupon">
+                                <div class="progress-step-coupon">
+                                    <div class="step-dot-coupon" data-step="1">1</div>
+                                    <div class="step-label-coupon">Début</div>
+                                </div>
+                                <div class="progress-step-coupon">
+                                    <div class="step-dot-coupon" data-step="2">2</div>
+                                    <div class="step-label-coupon">Négociation</div>
+                                </div>
+                                <div class="progress-step-coupon">
+                                    <div class="step-dot-coupon" data-step="3">3</div>
+                                    <div class="step-label-coupon">Termes</div>
+                                </div>
+                                <div class="progress-step-coupon">
+                                    <div class="step-dot-coupon" data-step="4">4</div>
+                                    <div class="step-label-coupon">Paiement</div>
+                                </div>
+                                <div class="progress-step-coupon">
+                                    <div class="step-dot-coupon" data-step="5">5</div>
+                                    <div class="step-label-coupon">Fin</div>
+                                </div>
+                            </div>
+                            <div class="progress-info">
+                                <div class="progress-percentage" id="progressPercentage">0%</div>
+                                <div class="progress-status" id="progressStatus">En attente de démarrage</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Informations générales -->
+                <div class="coupon-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Informations générales</div>
+                            <div class="section-subtitle">Détails de la transaction</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-grid-coupon" id="generalInfo">
+                        <!-- Les informations seront chargées dynamiquement -->
+                    </div>
+                </div>
+                
+                <!-- Détails de l'annonce -->
+                <div class="coupon-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Annonce</div>
+                            <div class="section-subtitle">Produit ou service concerné</div>
+                        </div>
+                    </div>
+                    
+                    <div id="listingDetails">
+                        <!-- Les détails de l'annonce seront chargés dynamiquement -->
+                    </div>
+                </div>
+                
+                <!-- Conditions et termes -->
+                <div class="coupon-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Conditions</div>
+                            <div class="section-subtitle">Termes acceptés par les parties</div>
+                        </div>
+                    </div>
+                    
+                    <div id="termsSection">
+                        <!-- Les termes seront chargés dynamiquement -->
+                    </div>
+                </div>
+                
+                <!-- Paiement et confirmations -->
+                <div class="coupon-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Paiement & Confirmations</div>
+                            <div class="section-subtitle">État des paiements et validations</div>
+                        </div>
+                    </div>
+                    
+                    <div id="paymentConfirmationsSection">
+                        <!-- Les informations de paiement et confirmations seront chargées dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- Parties impliquées -->
+                <div class="coupon-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Parties impliquées</div>
+                            <div class="section-subtitle">Acheteur et vendeur</div>
+                        </div>
+                    </div>
+                    
+                    <div class="parties-coupon" id="partiesSection">
+                        <!-- Les informations des parties seront chargées dynamiquement -->
+                    </div>
+                    
+                    <!-- Décisions et confirmations -->
+                    <div class="decisions-coupon" id="decisionsSection">
+                        <!-- Les décisions seront chargées dynamiquement -->
+                    </div>
+                </div>
+                
+                <!-- Historique -->
+                <div class="coupon-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Historique</div>
+                            <div class="section-subtitle">Chronologie des événements</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-coupon" id="timelineSection">
+                        <!-- La timeline sera chargée dynamiquement -->
+                    </div>
+                </div>
+                
+                <!-- Litiges -->
+                <div class="coupon-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Litiges</div>
+                            <div class="section-subtitle">Problèmes signalés</div>
+                        </div>
+                    </div>
+                    
+                    <div id="disputesSection">
+                        <!-- Les litiges seront chargés dynamiquement -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- État erreur -->
+            <div id="errorState" class="error-state-coupon no-display">
+                <i class="fas fa-times-circle error-icon"></i>
+                <h3 class="error-title">Transaction non trouvée</h3>
+                <p class="error-message" id="errorMessage">La transaction que vous recherchez n'existe pas ou vous n'y avez pas accès.</p>
+                <div class="error-actions-coupon">
+                    <a href="activity.html" class="btn-coupon btn-primary-coupon">
+                        <i class="fas fa-arrow-left"></i>
+                        Retour aux transactions
+                    </a>
+                    <a href="home.html" class="btn-coupon btn-secondary-coupon">
+                        <i class="fas fa-home"></i>
+                        Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="actions-coupon no-display" id="actionsSection">
+            <!-- Les boutons d'action seront ajoutés dynamiquement -->
+        </div>
+    </main>
+
+    <!-- Modal de litige -->
+    <div id="disputeModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Ouvrir un litige
+                </h3>
+                <button class="modal-close" onclick="closeDisputeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="existingDisputeInfo" class="no-display">
+                    <!-- Information sur le litige existant -->
+                </div>
+                <form class="dispute-form" id="disputeForm">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-list"></i>
+                            Catégorie du litige
+                        </label>
+                        <select id="disputeCategory" class="form-control form-select" required>
+                            <option value="">Sélectionnez une catégorie</option>
+                            <option value="NON_DELIVERED">Produit non livré</option>
+                            <option value="DEFECTIVE">Produit défectueux</option>
+                            <option value="FRAUD">Fraude / Arnaque</option>
+                            <option value="MISREPRESENTATION">Mauvaise description</option>
+                            <option value="OTHER">Autre problème</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-file-alt"></i>
+                            Description détaillée
+                        </label>
+                        <textarea id="disputeReason" class="form-control form-textarea" 
+                                  placeholder="Décrivez en détail la raison du litige..." 
+                                  required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-images"></i>
+                            Preuves (liens, captures...)
+                        </label>
+                        <textarea id="disputeEvidence" class="form-control form-textarea" 
+                                  placeholder="Listez les preuves (URL d'images, captures d'écran...), une par ligne"></textarea>
+                        <small style="font-size: 12px; color: #666; margin-top: 5px;">Mettez chaque preuve sur une nouvelle ligne</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeDisputeModal()">
+                    <i class="fas fa-times-circle"></i>
+                    Annuler
+                </button>
+                <button class="modal-btn primary" onclick="submitDispute()">
+                    <i class="fas fa-paper-plane"></i>
+                    Soumettre le litige
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation -->
+    <div id="confirmationModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="confirmationModalTitle">Confirmation</h3>
+                <button class="modal-close" onclick="closeConfirmationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-content" id="confirmationModalMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeConfirmationModal()">Annuler</button>
+                <button class="modal-btn primary" id="confirmationModalConfirm">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de profil -->
+    <div id="profileModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-user-circle"></i>
+                    Profil utilisateur
+                </h3>
+                <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-content" id="profileModalContent">
+                    <!-- Contenu du profil chargé dynamiquement -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeProfileModal()">
+                    <i class="fas fa-times-circle"></i>
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+
+<script>
+    // Configuration
+    const CONFIG = {
+        API_URL: 'https://api.lecoinventes.com/transaction_details.php',
+        AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+        BASE_URL: 'https://api.lecoinventes.com/images/'
+    };
+
+    // État de l'application
+    const AppState = {
+        transactionUuid: null,
+        transactionData: null,
+        userUuid: null,
+        userRole: null,
+        isLoading: true,
+        existingDispute: null,
+        selectedUserProfile: null
+    };
+
+    // Initialiser l'application
+    document.addEventListener('DOMContentLoaded', () => {
+        initApplication();
+    });
+
+    function initApplication() {
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            AppState.transactionUuid = urlParams.get('id');
+            
+            if (!AppState.transactionUuid) {
+                showErrorState('Aucune transaction spécifiée');
+                return;
+            }
+            
+            const shortUuid = AppState.transactionUuid.substring(0, 8).toUpperCase();
+            document.getElementById('shortTransactionUuid').textContent = shortUuid;
+            
+            const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+            if (!authData.user || !authData.user.uuid) {
+                showErrorState('Session expirée. Veuillez vous reconnecter.');
+                setTimeout(() => window.location.href = 'login.html', 3000);
+                return;
+            }
+            
+            AppState.userUuid = authData.user.uuid;
+            loadTransactionDetails();
+            
+        } catch (error) {
+            void ('Erreur d\'initialisation:', error);
+            showErrorState('Erreur lors du chargement de l\'application');
+        }
+    }
+
+    async function loadTransactionDetails() {
+        try {
+            AppState.isLoading = true;
+            
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'get_transaction_full_details',
+                    user_uuid: AppState.userUuid,
+                    transaction_uuid: AppState.transactionUuid
+                })
+            });
+            
+            const responseText = await response.text();
+            
+            let data;
+            try {
+                data = JSON.parse(responseText);
+            } catch (parseError) {
+                throw new Error('Réponse invalide du serveur');
+            }
+            
+            if (!response.ok) {
+                throw new Error(data.message || 'Erreur réseau');
+            }
+            
+            if (data.success) {
+                AppState.transactionData = data.data.transaction;
+                AppState.userRole = data.data.user_role;
+                
+                if (data.data.disputes && data.data.disputes.length > 0) {
+                    AppState.existingDispute = data.data.disputes[0];
+                }
+                
+                displayTransactionDetails();
+                displayActions();
+                displayDisputesSection();
+            } else {
+                throw new Error(data.message || 'Transaction non trouvée');
+            }
+        } catch (error) {
+            void ('Erreur chargement détails:', error);
+            showErrorState(error.message || 'Impossible de charger les détails de la transaction');
+        } finally {
+            AppState.isLoading = false;
+            document.getElementById('loadingSkeleton').style.display = 'none';
+            document.getElementById('contentContainer').classList.remove('no-display');
+        }
+    }
+
+    function displayTransactionDetails() {
+        const transaction = AppState.transactionData;
+        
+        document.getElementById('transactionTitle').textContent = 
+            escapeHtml(transaction.listing_title || 'Transaction');
+        
+        const statusInfo = getStatusInfo(transaction.current_step);
+        const statusBadge = document.getElementById('transactionStatus');
+        statusBadge.textContent = statusInfo.text;
+        statusBadge.className = `status-badge-coupon ${statusInfo.class}`;
+        
+        document.getElementById('statusText').textContent = getStatusDescription(transaction.current_step);
+        
+        const amount = transaction.amount ? parseFloat(transaction.amount).toLocaleString('fr-FR') : 'N/A';
+        const currency = transaction.currency || 'FCFA';
+        document.getElementById('transactionAmount').textContent = `${amount} ${currency}`;
+        (function () { var q = parseInt(transaction.quantity, 10) || 1, el = document.getElementById('transactionAmount'); if (q > 1 && el && el.parentNode) { var n = document.createElement('div'); n.style.cssText = 'font-size:13px;opacity:.8;margin-top:4px'; n.textContent = q + ' exemplaires' + (transaction.unit_price ? ' x ' + Number(transaction.unit_price).toLocaleString('fr-FR') + ' ' + currency : ''); el.parentNode.appendChild(n); } })();
+        
+        updateProgress(transaction.current_step);
+        displayGeneralInfo();
+        displayListingDetails();
+        displayTermsSection();
+        displayPaymentConfirmations();
+        displayPartiesSection();
+        displayDecisionsSection();
+        displayTimelineSection();
+    }
+
+    function updateProgress(step) {
+        const stepMap = {
+            'INITIATED': { currentStep: 1, percentage: 20, status: 'Démarrage de la transaction' },
+            'NEGOTIATING': { currentStep: 2, percentage: 40, status: 'En cours de négociation' },
+            'TERMS_AGREED': { currentStep: 3, percentage: 60, status: 'Termes acceptés' },
+            'PAYMENT_PENDING': { currentStep: 4, percentage: 80, status: 'Paiement en attente' },
+            'PAYMENT_CONFIRMED': { currentStep: 4, percentage: 80, status: 'Paiement confirmé' },
+            'IN_PROGRESS': { currentStep: 4, percentage: 80, status: 'Transaction en cours' },
+            'BUYER_CONFIRMED': { currentStep: 5, percentage: 100, status: 'Réception confirmée' },
+            'SELLER_CONFIRMED': { currentStep: 5, percentage: 100, status: 'Livraison confirmée' },
+            'COMPLETED': { currentStep: 5, percentage: 100, status: 'Transaction terminée' },
+            'DISPUTED': { currentStep: 2, percentage: 40, status: 'Transaction en litige' },
+            'CANCELLED': { currentStep: 0, percentage: 0, status: 'Transaction annulée' }
+        };
+        
+        const progress = stepMap[step] || { currentStep: 1, percentage: 20, status: 'En cours' };
+        
+        document.getElementById('stepIndicator').textContent = `Étape ${progress.currentStep}/5`;
+        document.getElementById('progressPercentage').textContent = `${progress.percentage}%`;
+        document.getElementById('progressStatus').textContent = progress.status;
+        
+        document.querySelectorAll('.step-dot-coupon').forEach((dot, index) => {
+            const stepNumber = index + 1;
+            const stepLabel = dot.parentElement.querySelector('.step-label-coupon');
+            
+            if (stepNumber <= progress.currentStep) {
+                if (stepNumber === progress.currentStep) {
+                    dot.classList.add('active');
+                    stepLabel.classList.add('active');
+                } else {
+                    dot.classList.add('completed');
+                }
+            } else {
+                dot.classList.remove('active', 'completed');
+                stepLabel.classList.remove('active');
+            }
+        });
+    }
+
+    function displayGeneralInfo() {
+        const transaction = AppState.transactionData;
+        
+        const infoHtml = `
+            <div class="info-item-coupon">
+                <div class="info-label-coupon">Type de transaction</div>
+                <div class="info-value-coupon">
+                    <i class="fas fa-exchange-alt"></i>
+                    ${getTransactionTypeText(transaction.transaction_type)}
+                </div>
+            </div>
+            <div class="info-item-coupon">
+                <div class="info-label-coupon">Date de création</div>
+                <div class="info-value-coupon">
+                    <i class="fas fa-calendar-plus"></i>
+                    ${formatDateTime(transaction.created_at)}
+                </div>
+            </div>
+            <div class="info-item-coupon">
+                <div class="info-label-coupon">Dernière mise à jour</div>
+                <div class="info-value-coupon">
+                    <i class="fas fa-calendar-check"></i>
+                    ${formatDateTime(transaction.updated_at)}
+                </div>
+            </div>
+            <div class="info-item-coupon">
+                <div class="info-label-coupon">Mode de paiement</div>
+                <div class="info-value-coupon">
+                    <i class="fas fa-wallet"></i>
+                    ${getPaymentMethodText(transaction)}
+                </div>
+                ${transaction.is_off_platform_payment ? `
+                <div class="info-extra">
+                    <i class="fas fa-info-circle" style="font-size: 12px;"></i>
+                    Paiement effectué hors plateforme
+                </div>
+                ` : ''}
+            </div>
+            ${transaction.completion_deadline ? `
+            <div class="info-item-coupon">
+                <div class="info-label-coupon">Date limite</div>
+                <div class="info-value-coupon ${isDeadlinePassed(transaction.completion_deadline) ? 'highlight' : ''}">
+                    <i class="fas fa-hourglass-half"></i>
+                    ${formatDateTime(transaction.completion_deadline)}
+                    ${isDeadlinePassed(transaction.completion_deadline) ? ' (Dépassée)' : ''}
+                </div>
+            </div>
+            ` : ''}
+            ${transaction.mutual_confirmation_required ? `
+            <div class="info-item-coupon">
+                <div class="info-label-coupon">Confirmation requise</div>
+                <div class="info-value-coupon highlight">
+                    <i class="fas fa-shield-alt"></i>
+                    Confirmation mutuelle requise
+                </div>
+            </div>
+            ` : ''}
+        `;
+        
+        document.getElementById('generalInfo').innerHTML = infoHtml;
+    }
+
+    function displayListingDetails() {
+        const transaction = AppState.transactionData;
+        
+        const listingHtml = `
+            <div class="party-card-coupon">
+                <div class="party-header-coupon">
+                    <div class="party-avatar-coupon" style="background: linear-gradient(135deg, #6f42c1 0%, rgba(111, 66, 193, 0.8) 100%);">
+                        ${transaction.listing_image ? `
+                            <img src="${CONFIG.BASE_URL}${transaction.listing_image}" 
+                                 alt="${transaction.listing_title}"
+                                 onerror="this.parentElement.innerHTML='<span>Photo</span>'">
+                        ` : '<span>Photo</span>'}
+                    </div>
+                    <div class="party-info-coupon">
+                        <div class="party-name-coupon">
+                            ${escapeHtml(transaction.listing_title || 'Annonce')}
+                            <span style="font-size: 12px; background: rgba(var(--theme-color), 0.1); padding: 2px 8px; border-radius: 10px;">
+                                ${escapeHtml(transaction.category_name || 'Non catégorisé')}
+                            </span>
+                        </div>
+                        <div class="party-role-coupon">
+                            <i class="fas fa-tag" style="font-size: 12px;"></i>
+                            ${getTransactionTypeText(transaction.transaction_type)}
+                            ${transaction.condition && transaction.condition !== 'NOT_APPLICABLE' ? ` • ${getConditionText(transaction.condition)}` : ''}
+                        </div>
+                        <div class="party-stats-coupon">
+                            ${transaction.price ? `
+                            <div class="party-stat">
+                                <div class="stat-value">${parseFloat(transaction.price).toLocaleString('fr-FR')}</div>
+                                <div class="stat-label">Prix</div>
+                            </div>
+                            ` : ''}
+                            <div class="party-stat">
+                                <div class="stat-value">${transaction.currency || 'FCFA'}</div>
+                                <div class="stat-label">Devise</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                ${transaction.listing_description ? `
+                <div style="margin-top: 15px; padding: 15px; background: rgba(var(--theme-color), 0.03); border-radius: 10px; border-left: 4px solid rgb(var(--theme-color));">
+                    <div style="font-size: 13px; color: rgb(var(--content-color)); margin-bottom: 8px; font-weight: 600;">
+                        <i class="fas fa-file-alt" style="font-size: 14px;"></i>
+                        Description
+                    </div>
+                    <div style="font-size: 14px; color: rgb(var(--title-color)); line-height: 1.5;">
+                        ${escapeHtml(transaction.listing_description)}
+                    </div>
+                </div>
+                ` : ''}
+                
+                <div class="party-actions-coupon" style="margin-top: 15px;">
+                    <button class="party-action-btn primary" onclick="viewListing('${transaction.listing_uuid}')">
+                        <i class="fas fa-eye"></i>
+                        Voir l'annonce
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('listingDetails').innerHTML = listingHtml;
+    }
+
+    function displayTermsSection() {
+        const transaction = AppState.transactionData;
+        
+        const termsHtml = `
+            <div class="info-grid-coupon">
+                <div class="info-item-coupon">
+                    <div class="info-label-coupon">Négociation</div>
+                    <div class="info-value-coupon">
+                        ${transaction.off_platform_agreement ? 
+                            '<i class="fas fa-check-circle" style="color: #28a745;"></i> Termes personnalisés' : 
+                            '<i class="fas fa-file-alt" style="color: rgb(var(--theme-color));"></i> Termes standards'
+                        }
+                    </div>
+                </div>
+                <div class="info-item-coupon">
+                    <div class="info-label-coupon">Livraison</div>
+                    <div class="info-value-coupon">
+                        <i class="fas fa-truck"></i>
+                        ${getDeliveryText(transaction.delivery_status)}
+                    </div>
+                </div>
+            </div>
+            
+            ${transaction.off_platform_agreement ? `
+            <div style="margin-top: 20px; padding: 20px; background: rgba(var(--theme-color), 0.03); border-radius: 12px; border: 2px dashed rgba(var(--theme-color), 0.2);">
+                <div style="font-size: 13px; color: rgb(var(--content-color)); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                    <i class="fas fa-file-contract"></i>
+                    Accord personnalisé
+                </div>
+                <div style="font-size: 14px; color: rgb(var(--title-color)); line-height: 1.6; white-space: pre-wrap; padding: 10px; background: white; border-radius: 8px;">
+                    ${escapeHtml(transaction.off_platform_agreement)}
+                </div>
+            </div>
+            ` : ''}
+        `;
+        
+        document.getElementById('termsSection').innerHTML = termsHtml;
+    }
+
+    function displayPaymentConfirmations() {
+        const transaction = AppState.transactionData;
+        
+        const paymentHtml = `
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="party-card-coupon">
+                    <div class="party-header-coupon">
+                        <div class="party-avatar-coupon" style="background: linear-gradient(135deg, ${transaction.is_off_platform_payment ? '#ffc107' : '#28a745'} 0%, rgba(255,193,7,0.8) 100%);">
+                            <i class="fas ${transaction.is_off_platform_payment ? 'fa-money-bill-wave' : 'fa-credit-card'}"></i>
+                        </div>
+                        <div class="party-info-coupon">
+                            <div class="party-name-coupon">
+                                ${transaction.is_off_platform_payment ? 'Paiement hors plateforme' : 'Paiement sécurisé'}
+                                ${transaction.cash_payment_confirmed_by_seller ? 
+                                    '<span style="background: rgba(40, 167, 69, 0.1); color: #28a745; padding: 2px 8px; border-radius: 10px; font-size: 12px;">✓ Confirmé</span>' : 
+                                    ''
+                                }
+                            </div>
+                            <div class="party-role-coupon">
+                                <i class="fas ${transaction.is_off_platform_payment ? 'fa-info-circle' : 'fa-shield-alt'}" style="font-size: 12px;"></i>
+                                ${transaction.is_off_platform_payment ? 
+                                    'Effectué en dehors de la plateforme' : 
+                                    'Via la plateforme Le Coin Ventes'
+                                }
+                            </div>
+                            ${transaction.cash_payment_confirmed_at ? `
+                            <div class="party-role-coupon">
+                                <i class="fas fa-calendar-check" style="font-size: 12px;"></i>
+                                Confirmé le ${formatDateTime(transaction.cash_payment_confirmed_at)}
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    ${transaction.buyer_confirmed_receipt || transaction.seller_confirmed_delivery ? `
+                    ${transaction.buyer_confirmed_receipt ? `
+                    <div class="decision-card-coupon confirmed">
+                        <div class="decision-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <div class="decision-title">Réception</div>
+                        <div class="decision-status">Confirmée par l'acheteur</div>
+                    </div>
+                    ` : ''}
+                    
+                    ${transaction.seller_confirmed_delivery ? `
+                    <div class="decision-card-coupon confirmed">
+                        <div class="decision-icon">
+                            <i class="fas fa-truck-loading"></i>
+                        </div>
+                        <div class="decision-title">Livraison</div>
+                        <div class="decision-status">Confirmée par le vendeur</div>
+                    </div>
+                    ` : ''}
+                    ` : `
+                    <div class="decision-card-coupon pending">
+                        <div class="decision-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="decision-title">Confirmations</div>
+                        <div class="decision-status">En attente</div>
+                    </div>
+                    `}
+                </div>
+                
+                ${transaction.both_confirmed_at ? `
+                <div style="text-align: center; padding: 15px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%); border-radius: 12px; border: 2px solid rgba(40, 167, 69, 0.2); margin-top: 10px;">
+                    <div style="font-size: 14px; color: #28a745; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="fas fa-check-double"></i>
+                        Transaction finalisée le ${formatDateTime(transaction.both_confirmed_at)}
+                    </div>
+                </div>
+                ` : ''}
+            </div>
+        `;
+        
+        document.getElementById('paymentConfirmationsSection').innerHTML = paymentHtml;
+    }
+
+    function displayPartiesSection() {
+        const transaction = AppState.transactionData;
+        const userRole = AppState.userRole;
+        
+        const currentUser = {
+            uuid: AppState.userUuid,
+            type: userRole === 'buyer' ? 'Acheteur' : 'Vendeur',
+            name: 'Vous',
+            avatar: null,
+            is_certified: false,
+            reputation_score: null,
+            is_professional: userRole === 'seller' ? transaction.is_professional : false
+        };
+        
+        const otherParty = userRole === 'buyer' ? {
+            uuid: transaction.seller_uuid,
+            type: 'Vendeur',
+            name: `${transaction.seller_first_name || ''} ${transaction.seller_last_name || ''}`.trim() || transaction.seller_username || 'Vendeur',
+            avatar: transaction.seller_profile_picture,
+            is_certified: transaction.seller_is_certified,
+            reputation_score: transaction.seller_reputation_score,
+            is_professional: transaction.seller_verified_business
+        } : {
+            uuid: transaction.buyer_uuid,
+            type: 'Acheteur',
+            name: `${transaction.buyer_first_name || ''} ${transaction.buyer_last_name || ''}`.trim() || transaction.buyer_username || 'Acheteur',
+            avatar: transaction.buyer_profile_picture,
+            is_certified: transaction.buyer_is_certified,
+            reputation_score: transaction.buyer_reputation_score,
+            is_professional: transaction.buyer_verified_business
+        };
+        
+        const partiesHtml = `
+            <div class="party-card-coupon">
+                <div class="party-header-coupon">
+                    <div class="party-avatar-coupon" style="background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.8) 100%);">
+                        <i class="fas fa-user"></i>
+                        ${currentUser.is_certified ? '<div class="party-badge-coupon">✓</div>' : ''}
+                    </div>
+                    <div class="party-info-coupon">
+                        <div class="party-name-coupon">
+                            ${currentUser.name}
+                            <span style="font-size: 12px; background: rgba(var(--theme-color), 0.1); padding: 2px 8px; border-radius: 10px;">
+                                ${currentUser.type}
+                            </span>
+                        </div>
+                        <div class="party-role-coupon">
+                            <i class="fas fa-user-tag" style="font-size: 12px;"></i>
+                            Votre rôle dans cette transaction
+                        </div>
+                        ${currentUser.is_professional ? `
+                        <div class="party-role-coupon">
+                            <i class="fas fa-briefcase" style="font-size: 12px;"></i>
+                            Compte professionnel
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="party-card-coupon">
+                <div class="party-header-coupon">
+                    <div class="party-avatar-coupon">
+                        ${otherParty.avatar ? 
+                            `<img src="${CONFIG.BASE_URL}${otherParty.avatar}" alt="${otherParty.name}" onerror="this.src='assets/images/user/default-avatar.png'">` :
+                            `<span>${getInitials(otherParty.name)}</span>`
+                        }
+                        ${otherParty.is_certified ? '<div class="party-badge-coupon">✓</div>' : ''}
+                    </div>
+                    <div class="party-info-coupon">
+                        <div class="party-name-coupon">
+                            ${escapeHtml(otherParty.name)}
+                            <span style="font-size: 12px; background: rgba(var(--theme-color), 0.1); padding: 2px 8px; border-radius: 10px;">
+                                ${otherParty.type}
+                            </span>
+                        </div>
+                        <div class="party-role-coupon">
+                            <i class="fas fa-star" style="font-size: 12px;"></i>
+                            ${otherParty.reputation_score ? `Note: ${otherParty.reputation_score}/5` : 'Aucune note'}
+                        </div>
+                        ${otherParty.is_professional ? `
+                        <div class="party-role-coupon">
+                            <i class="fas fa-briefcase" style="font-size: 12px;"></i>
+                            Professionnel vérifié
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+                
+                <div class="party-actions-coupon">
+                    <button class="party-action-btn primary" onclick="viewUserProfile('${otherParty.uuid}')">
+                        <i class="fas fa-user-circle"></i>
+                        Voir le profil
+                    </button>
+                    <button class="party-action-btn" onclick="sendMessageToUser('${otherParty.uuid}')">
+                        <i class="fas fa-envelope"></i>
+                        Message
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('partiesSection').innerHTML = partiesHtml;
+    }
+
+    function displayDecisionsSection() {
+        const transaction = AppState.transactionData;
+        
+        const decisionsHtml = `
+            <div class="decision-card-coupon ${transaction.buyer_accepted_terms ? 'confirmed' : 'pending'}">
+                <div class="decision-icon">
+                    <i class="fas ${transaction.buyer_accepted_terms ? 'fa-user-check' : 'fa-user'}"></i>
+                </div>
+                <div class="decision-title">Acheteur</div>
+                <div class="decision-status">${transaction.buyer_accepted_terms ? 'Termes acceptés' : 'En attente'}</div>
+                ${transaction.buyer_decision_at ? `
+                <div class="decision-time">
+                    <i class="fas fa-clock"></i>
+                    ${formatDateTime(transaction.buyer_decision_at)}
+                </div>
+                ` : ''}
+            </div>
+            
+            <div class="decision-card-coupon ${transaction.seller_accepted_terms ? 'confirmed' : 'pending'}">
+                <div class="decision-icon">
+                    <i class="fas ${transaction.seller_accepted_terms ? 'fa-user-check' : 'fa-user'}"></i>
+                </div>
+                <div class="decision-title">Vendeur</div>
+                <div class="decision-status">${transaction.seller_accepted_terms ? 'Termes acceptés' : 'En attente'}</div>
+                ${transaction.seller_decision_at ? `
+                <div class="decision-time">
+                    <i class="fas fa-clock"></i>
+                    ${formatDateTime(transaction.seller_decision_at)}
+                </div>
+                ` : ''}
+            </div>
+        `;
+        
+        document.getElementById('decisionsSection').innerHTML = decisionsHtml;
+    }
+
+    async function displayTimelineSection() {
+        try {
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'get_transaction_history',
+                    user_uuid: AppState.userUuid,
+                    transaction_uuid: AppState.transactionUuid
+                })
+            });
+            
+            const responseText = await response.text();
+            let data;
+            
+            try {
+                data = JSON.parse(responseText);
+            } catch (parseError) {
+                throw new Error('Réponse invalide du serveur');
+            }
+            
+            if (!response.ok) throw new Error('Erreur réseau');
+            
+            if (data.success) {
+                const history = data.data.history || [];
+                generateTimelineHtml(history);
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error) {
+            void ('Erreur historique:', error);
+            document.getElementById('timelineSection').innerHTML = `
+                <div class="empty-state-coupon">
+                    <i class="fas fa-clock"></i>
+                    <p>Aucun historique disponible</p>
+                </div>
+            `;
+        }
+    }
+
+    function generateTimelineHtml(history) {
+        if (history.length === 0) {
+            document.getElementById('timelineSection').innerHTML = `
+                <div class="empty-state-coupon">
+                    <i class="fas fa-clock"></i>
+                    <p>Aucun historique disponible pour cette transaction</p>
+                </div>
+            `;
+            return;
+        }
+        
+        history.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        
+        let timelineHtml = '';
+        
+        history.forEach(event => {
+            const icon = getActionIcon(event.action_type);
+            const title = getActionTitle(event.action_type);
+            const description = getActionDescription(event.action_type, event.details);
+            const userName = event.user_first_name || event.user_username || 
+                           (event.admin_first_name ? `Admin: ${event.admin_first_name}` : 'Système');
+            
+            timelineHtml += `
+                <div class="timeline-item-coupon">
+                    <div class="timeline-marker-coupon">
+                        <i class="fas ${icon}"></i>
+                    </div>
+                    <div class="timeline-content-coupon">
+                        <h5>${title}</h5>
+                        <div class="timeline-time-coupon">
+                            <i class="fas fa-calendar"></i>
+                            ${formatDateTime(event.created_at)}
+                        </div>
+                        ${userName !== 'Système' ? `
+                        <div style="font-size: 13px; color: rgb(var(--content-color)); margin-bottom: 5px;">
+                            <i class="fas fa-user" style="font-size: 12px;"></i>
+                            Par: ${escapeHtml(userName)}
+                        </div>
+                        ` : ''}
+                        ${description ? `
+                        <div class="timeline-description-coupon">
+                            ${description}
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        });
+        
+        document.getElementById('timelineSection').innerHTML = timelineHtml;
+    }
+
+    function displayDisputesSection() {
+        if (AppState.existingDispute) {
+            const dispute = AppState.existingDispute;
+            const statusText = getDisputeStatusText(dispute.dispute_status);
+            const statusClass = getDisputeStatusClass(dispute.dispute_status);
+            const categoryText = getDisputeCategoryText(dispute.dispute_category);
+            
+            const disputesHtml = `
+                <div class="party-card-coupon" style="border-color: #fd7e14; background: rgba(253, 126, 20, 0.03);">
+                    <div class="party-header-coupon">
+                        <div class="party-avatar-coupon" style="background: linear-gradient(135deg, #fd7e14 0%, rgba(253, 126, 20, 0.8) 100%);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="party-info-coupon">
+                            <div class="party-name-coupon">
+                                Litige ouvert
+                                <span class="status-badge-coupon ${statusClass}" style="font-size: 11px;">
+                                    ${statusText}
+                                </span>
+                            </div>
+                            <div class="party-role-coupon">
+                                <i class="fas fa-list" style="font-size: 12px;"></i>
+                                ${categoryText}
+                            </div>
+                            <div class="party-role-coupon">
+                                <i class="fas fa-calendar-plus" style="font-size: 12px;"></i>
+                                Ouvert le ${formatDateTime(dispute.created_at)}
+                            </div>
+                            <div style="margin-top: 10px; font-size: 14px; color: rgb(var(--title-color)); line-height: 1.4;">
+                                ${escapeHtml(dispute.reason.substring(0, 100))}${dispute.reason.length > 100 ? '...' : ''}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="party-actions-coupon">
+                        <button class="party-action-btn primary" onclick="viewExistingDispute('${dispute.dispute_uuid}')">
+                            <i class="fas fa-eye"></i>
+                            Voir le litige
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('disputesSection').innerHTML = disputesHtml;
+        } else {
+            document.getElementById('disputesSection').innerHTML = `
+                <div class="empty-state-coupon">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Aucun litige pour cette transaction</p>
+                </div>
+            `;
+        }
+    }
+
+    function displayActions() {
+        const transaction = AppState.transactionData;
+        const userRole = AppState.userRole;
+        const currentStep = transaction.current_step;
+        
+        let actionsHTML = '';
+        
+        document.getElementById('actionsSection').classList.remove('no-display');
+        
+        switch(currentStep) {
+            case 'INITIATED':
+                if (!(userRole === 'buyer' ? transaction.buyer_accepted_terms : transaction.seller_accepted_terms)) {
+                    actionsHTML += `
+                        <button class="action-btn-coupon success" onclick="acceptTerms()">
+                            <i class="fas fa-check-circle"></i>
+                            Accepter les termes
+                        </button>
+                    `;
+                }
+                actionsHTML += `
+                    <button class="action-btn-coupon primary" onclick="startNegotiation()">
+                        <i class="fas fa-comments"></i>
+                        Négocier
+                    </button>
+                    <button class="action-btn-coupon danger" onclick="declineTransaction()">
+                        <i class="fas fa-times-circle"></i>
+                        Refuser
+                    </button>
+                `;
+                break;
+                
+            case 'NEGOTIATING':
+                if (!(userRole === 'buyer' ? transaction.buyer_accepted_terms : transaction.seller_accepted_terms)) {
+                    actionsHTML += `
+                        <button class="action-btn-coupon success" onclick="acceptTerms()">
+                            <i class="fas fa-check-circle"></i>
+                            Accepter la négociation
+                        </button>
+                    `;
+                }
+                break;
+                
+            case 'TERMS_AGREED':
+                if (userRole === 'buyer') {
+                    actionsHTML += `
+                        <button class="action-btn-coupon primary" onclick="initiatePayment()">
+                            <i class="fas fa-credit-card"></i>
+                            Procéder au paiement
+                        </button>
+                    `;
+                } else if (userRole === 'seller') {
+                    actionsHTML += `
+                        <button class="action-btn-coupon primary" onclick="confirmPaymentReceived()">
+                            <i class="fas fa-credit-card"></i>
+                            Confirmer paiement reçu
+                        </button>
+                    `;
+                }
+                actionsHTML += `
+                    <button class="action-btn-coupon danger" onclick="cancelTransaction()">
+                        <i class="fas fa-times-circle"></i>
+                        Annuler la transaction
+                    </button>
+                `;
+                break;
+                
+            case 'PAYMENT_PENDING':
+                if (userRole === 'seller') {
+                    actionsHTML += `
+                        <button class="action-btn-coupon primary" onclick="confirmPaymentReceived()">
+                            <i class="fas fa-credit-card"></i>
+                            Confirmer paiement reçu
+                        </button>
+                    `;
+                }
+                break;
+                
+            case 'PAYMENT_CONFIRMED':
+                if (userRole === 'seller') {
+                    actionsHTML += `
+                        <button class="action-btn-coupon primary" onclick="confirmDelivery()">
+                            <i class="fas fa-truck"></i>
+                            Confirmer la livraison
+                        </button>
+                    `;
+                }
+                break;
+                
+            case 'IN_PROGRESS':
+                if (userRole === 'buyer') {
+                    if (!transaction.buyer_confirmed_receipt) {
+                        actionsHTML += `
+                            <button class="action-btn-coupon primary" onclick="confirmReceipt()">
+                                <i class="fas fa-box-open"></i>
+                                Confirmer la réception
+                            </button>
+                        `;
+                    }
+                } else if (userRole === 'seller') {
+                    if (!transaction.seller_confirmed_delivery) {
+                        actionsHTML += `
+                            <button class="action-btn-coupon primary" onclick="confirmDelivery()">
+                                <i class="fas fa-truck"></i>
+                                Confirmer la livraison
+                            </button>
+                        `;
+                    }
+                }
+                break;
+                
+            case 'BUYER_CONFIRMED':
+                if (userRole === 'seller') {
+                    if (!transaction.seller_confirmed_delivery) {
+                        actionsHTML += `
+                            <button class="action-btn-coupon primary" onclick="confirmDelivery()">
+                                <i class="fas fa-truck-loading"></i>
+                                Confirmer la livraison
+                            </button>
+                        `;
+                    }
+                }
+                break;
+                
+            case 'SELLER_CONFIRMED':
+                if (userRole === 'buyer') {
+                    if (!transaction.buyer_confirmed_receipt) {
+                        actionsHTML += `
+                            <button class="action-btn-coupon primary" onclick="confirmReceipt()">
+                                <i class="fas fa-box-open"></i>
+                                Confirmer la réception
+                            </button>
+                        `;
+                    }
+                }
+                break;
+        }
+        
+        if (currentStep !== 'COMPLETED' && currentStep !== 'CANCELLED' && currentStep !== 'DISPUTED') {
+            if (AppState.existingDispute) {
+                actionsHTML += `
+                    <button class="action-btn-coupon warning" onclick="viewExistingDispute('${AppState.existingDispute.dispute_uuid}')">
+                        <i class="fas fa-eye"></i>
+                        Voir le litige
+                    </button>
+                `;
+            } else {
+                actionsHTML += `
+                    <button class="action-btn-coupon danger" onclick="openDisputeModal()">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Ouvrir un litige
+                    </button>
+                `;
+            }
+        }
+        
+        actionsHTML += `
+            <button class="action-btn-coupon primary" onclick="viewConversations()">
+                <i class="fas fa-envelope"></i>
+                Conversations
+            </button>
+            <button class="action-btn-coupon" onclick="contactSupport()">
+                <i class="fas fa-headset"></i>
+                Support
+            </button>
+        `;
+        
+        document.getElementById('actionsSection').innerHTML = actionsHTML;
+        if (currentStep === 'COMPLETED' && window.LCVTrust) {
+            const sec = document.getElementById('actionsSection');
+            let rb = document.getElementById('lcvReviewBox');
+            if (!rb) { rb = document.createElement('div'); rb.id = 'lcvReviewBox'; sec.parentNode.insertBefore(rb, sec); }
+            if (!rb.dataset.mounted) { rb.dataset.mounted = '1'; LCVTrust.reviewBox(rb, { transactionUuid: AppState.transactionUuid, role: userRole }); }
+        }
+    }
+
+    // Fonctions d'actions
+    async function acceptTerms() {
+        try {
+            const action = AppState.userRole === 'buyer' ? 'update_buyer_decision' : 'update_seller_decision';
+            
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: action,
+                    user_uuid: AppState.userUuid,
+                    transaction_uuid: AppState.transactionUuid,
+                    accepted: true
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                showConfirmation('Termes acceptés', 'Les termes ont été acceptés avec succès', () => {
+                    location.reload();
+                });
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error) {
+            void ('Erreur acceptation termes:', error);
+            showError('Erreur', error.message || 'Impossible d\'accepter les termes');
+        }
+    }
+
+    async function declineTransaction() {
+        showConfirmation(
+            'Refuser la transaction',
+            'Êtes-vous sûr de vouloir refuser cette transaction ? Cette action est irréversible.',
+            async () => {
+                try {
+                    const action = AppState.userRole === 'buyer' ? 'update_buyer_decision' : 'update_seller_decision';
+                    
+                    const declineResponse = await fetch(CONFIG.API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: action,
+                            user_uuid: AppState.userUuid,
+                            transaction_uuid: AppState.transactionUuid,
+                            accepted: false
+                        })
+                    });
+                    
+                    const declineData = await declineResponse.json();
+                    
+                    if (declineData.success) {
+                        const cancelResponse = await fetch(CONFIG.API_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                action: 'update_transaction_step',
+                                user_uuid: AppState.userUuid,
+                                transaction_uuid: AppState.transactionUuid,
+                                new_step: 'CANCELLED',
+                                action_type: 'DECLINED'
+                            })
+                        });
+                        
+                        const cancelData = await cancelResponse.json();
+                        
+                        if (cancelData.success) {
+                            showConfirmation('Transaction refusée', 'La transaction a été refusée avec succès', () => {
+                                location.reload();
+                            });
+                        } else {
+                            throw new Error(cancelData.message);
+                        }
+                    } else {
+                        throw new Error(declineData.message);
+                    }
+                } catch (error) {
+                    void ('Erreur refus transaction:', error);
+                    showError('Erreur', error.message || 'Impossible de refuser la transaction');
+                }
+            }
+        );
+    }
+
+    async function confirmPaymentReceived() {
+        showConfirmation(
+            'Confirmer le paiement',
+            'Confirmez-vous avoir reçu le paiement de l\'acheteur ?',
+            async () => {
+                try {
+                    const response = await fetch(CONFIG.API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'confirm_payment_received',
+                            user_uuid: AppState.userUuid,
+                            transaction_uuid: AppState.transactionUuid
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        showConfirmation('Paiement confirmé', 'Le paiement a été confirmé avec succès', () => {
+                            location.reload();
+                        });
+                    } else {
+                        throw new Error(data.message);
+                    }
+                } catch (error) {
+                    void ('Erreur confirmation paiement:', error);
+                    showError('Erreur', error.message || 'Impossible de confirmer le paiement');
+                }
+            }
+        );
+    }
+
+    async function confirmDelivery() {
+        showConfirmation(
+            'Confirmer la livraison',
+            'Confirmez-vous avoir effectué la livraison ?',
+            async () => {
+                try {
+                    const response = await fetch(CONFIG.API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'confirm_delivery',
+                            user_uuid: AppState.userUuid,
+                            transaction_uuid: AppState.transactionUuid
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        showConfirmation('Livraison confirmée', 'La livraison a été confirmée avec succès', () => {
+                            location.reload();
+                        });
+                    } else {
+                        throw new Error(data.message);
+                    }
+                } catch (error) {
+                    void ('Erreur confirmation livraison:', error);
+                    showError('Erreur', error.message || 'Impossible de confirmer la livraison');
+                }
+            }
+        );
+    }
+
+    async function confirmReceipt() {
+        showConfirmation(
+            'Confirmer la réception',
+            'Confirmez-vous avoir reçu le produit en bon état ?',
+            async () => {
+                try {
+                    const response = await fetch(CONFIG.API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'confirm_receipt',
+                            user_uuid: AppState.userUuid,
+                            transaction_uuid: AppState.transactionUuid
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        showConfirmation('Réception confirmée', 'La réception a été confirmée avec succès. ' + 
+                            (data.data.escrow_updated ? 'Les fonds ont été libérés pour le vendeur.' : 'La transaction est maintenant complète.'), 
+                            () => {
+                                location.reload();
+                            });
+                    } else {
+                        throw new Error(data.message);
+                    }
+                } catch (error) {
+                    void ('Erreur confirmation réception:', error);
+                    showError('Erreur', error.message || 'Impossible de confirmer la réception');
+                }
+            }
+        );
+    }
+
+    async function cancelTransaction() {
+        showConfirmation(
+            'Annuler la transaction',
+            'Êtes-vous sûr de vouloir annuler cette transaction ? Cette action est irréversible.',
+            async () => {
+                try {
+                    const response = await fetch(CONFIG.API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'update_transaction_step',
+                            user_uuid: AppState.userUuid,
+                            transaction_uuid: AppState.transactionUuid,
+                            new_step: 'CANCELLED',
+                            action_type: 'CANCELLED'
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        showConfirmation('Transaction annulée', 'La transaction a été annulée avec succès', () => {
+                            location.reload();
+                        });
+                    } else {
+                        throw new Error(data.message);
+                    }
+                } catch (error) {
+                    void ('Erreur annulation:', error);
+                    showError('Erreur', error.message || 'Impossible d\'annuler la transaction');
+                }
+            }
+        );
+    }
+
+    async function openDisputeModal() {
+        try {
+            const transaction = AppState.transactionData;
+            
+            if (!transaction) {
+                showError('Erreur', 'Transaction non trouvée');
+                return;
+            }
+
+            try {
+                const checkResponse = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'check_existing_dispute',
+                        user_uuid: AppState.userUuid,
+                        transaction_uuid: AppState.transactionUuid
+                    })
+                });
+                
+                const checkData = await checkResponse.json();
+                
+                if (checkData.success && checkData.data.dispute_exists) {
+                    window.location.href = `dispute.html?dispute=${checkData.data.dispute_uuid}`;
+                    return;
+                }
+            } catch (checkError) {
+                void ('Erreur vérification litige:', checkError);
+            }
+
+            localStorage.setItem('pending_dispute_transaction_uuid', AppState.transactionUuid);
+            
+            document.getElementById('disputeForm').reset();
+            document.getElementById('existingDisputeInfo').classList.add('no-display');
+            document.getElementById('disputeModal').classList.add('active');
+            
+        } catch (error) {
+            void ('Erreur lors de l\'ouverture du litige:', error);
+            showError('Erreur', 'Impossible d\'ouvrir le formulaire de litige');
+        }
+    }
+
+    async function submitDispute() {
+        try {
+            const transactionUuid = localStorage.getItem('pending_dispute_transaction_uuid') || AppState.transactionUuid;
+            
+            if (!transactionUuid) {
+                showError('Erreur', 'Transaction non spécifiée');
+                return;
+            }
+            
+            const category = document.getElementById('disputeCategory').value;
+            const reason = document.getElementById('disputeReason').value;
+            const evidence = document.getElementById('disputeEvidence').value;
+            
+            if (!category || !reason) {
+                showError('Erreur', 'Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            const disputeData = {
+                action: 'open_dispute',
+                transaction_uuid: transactionUuid,
+                dispute_category: category,
+                reason: reason,
+                evidence_submitted: evidence ? evidence.split('\n').map(e => e.trim()).filter(e => e) : [],
+                user_uuid: AppState.userUuid
+            };
+            
+            const submitBtn = document.querySelector('#disputeModal .modal-btn.primary');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Création en cours...';
+            submitBtn.disabled = true;
+            
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(disputeData)
+            });
+            
+            const responseText = await response.text();
+            
+            let data;
+            try {
+                data = JSON.parse(responseText);
+            } catch (parseError) {
+                throw new Error('Réponse invalide du serveur');
+            }
+            
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            if (!response.ok) {
+                throw new Error(data.message || 'Erreur réseau lors de la création du litige');
+            }
+            
+            if (data.success) {
+                closeDisputeModal();
+                
+                if (data.data && data.data.dispute_uuid) {
+                    window.location.href = `dispute.html?dispute=${data.data.dispute_uuid}`;
+                } else {
+                    location.reload();
+                }
+            } else {
+                throw new Error(data.message || 'Erreur lors de la création du litige');
+            }
+            
+        } catch (error) {
+            void ('Erreur lors de la soumission du litige:', error);
+            showError('Erreur', error.message || 'Impossible de soumettre le litige');
+        }
+    }
+
+    function closeDisputeModal() {
+        document.getElementById('disputeModal').classList.remove('active');
+        document.getElementById('disputeForm').reset();
+        localStorage.removeItem('pending_dispute_transaction_uuid');
+    }
+
+    function viewExistingDispute(disputeUuid) {
+        window.location.href = `dispute.html?dispute=${disputeUuid}`;
+    }
+
+    function viewListing(listingUuid) {
+        window.location.href = `view.html?id=${listingUuid}`;
+    }
+
+    function initiatePayment() {
+        window.location.href = `pay.html?transaction=${AppState.transactionUuid}`;
+    }
+
+    function startNegotiation() {
+        viewConversations();
+    }
+
+    function viewConversations() {
+        if (AppState.transactionData.conversation_uuid) {
+            window.location.href = `chat.html?conversation=${AppState.transactionData.conversation_uuid}`;
+        } else {
+            showError('Information', 'Aucune conversation disponible pour cette transaction');
+        }
+    }
+
+    function sendMessageToUser(userUuid) {
+        const conversationId = AppState.transactionData.conversation_uuid;
+        if (conversationId) {
+            window.location.href = `chat.html?conversation=${conversationId}`;
+        } else {
+            window.location.href = `inbox.html?user=${userUuid}`;
+        }
+    }
+
+    async function viewUserProfile(userUuid) {
+        try {
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'get_user_profile',
+                    user_uuid: AppState.userUuid,
+                    target_user_uuid: userUuid
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                const user = data.data.user;
+                AppState.selectedUserProfile = user;
+                
+                const avatarUrl = user.profile_picture_url && !user.profile_picture_url.startsWith('http') 
+                    ? CONFIG.BASE_URL + user.profile_picture_url.replace(/^\//, '')
+                    : user.profile_picture_url || '';
+                
+                const initials = getInitials(user.first_name || user.username);
+                const stats = data.data.stats;
+                
+                const profileHtml = `
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; overflow: hidden; margin: 0 auto 15px; border: 5px solid rgba(var(--theme-color), 0.1);">
+                            ${avatarUrl ? 
+                                `<img src="${avatarUrl}" alt="${user.username}" style="width: 100%; height: 100%; object-fit: cover;">` :
+                                `<div style="width: 100%; height: 100%; background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.8) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 36px; font-weight: bold;">${initials}</div>`
+                            }
+                        </div>
+                        <h3 style="margin: 0 0 8px 0; color: rgb(var(--title-color));">
+                            ${escapeHtml(user.first_name || '')} ${escapeHtml(user.last_name || '')}
+                        </h3>
+                        <div style="color: rgb(var(--content-color)); font-size: 14px; margin-bottom: 15px;">
+                            @${escapeHtml(user.username)}
+                        </div>
+                        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                            ${user.is_certified ? '<span style="background: rgba(40, 167, 69, 0.1); color: #28a745; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;"><i class="fas fa-shield-alt" style="font-size: 11px;"></i> Certifié</span>' : ''}
+                            ${user.verified_business ? '<span style="background: rgba(23, 162, 184, 0.1); color: #17a2b8; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;"><i class="fas fa-briefcase" style="font-size: 11px;"></i> Professionnel</span>' : ''}
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px;">
+                        <div style="text-align: center; padding: 15px; background: rgba(var(--theme-color), 0.03); border-radius: 12px;">
+                            <div style="font-size: 24px; font-weight: 700; color: rgb(var(--theme-color)); margin-bottom: 5px;">${stats.total_listings || 0}</div>
+                            <div style="font-size: 12px; color: rgb(var(--content-color)); text-transform: uppercase; letter-spacing: 0.5px;">Annonces</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(var(--theme-color), 0.03); border-radius: 12px;">
+                            <div style="font-size: 24px; font-weight: 700; color: rgb(var(--theme-color)); margin-bottom: 5px;">${stats.total_transactions || 0}</div>
+                            <div style="font-size: 12px; color: rgb(var(--content-color)); text-transform: uppercase; letter-spacing: 0.5px;">Transactions</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(var(--theme-color), 0.03); border-radius: 12px;">
+                            <div style="font-size: 24px; font-weight: 700; color: rgb(var(--theme-color)); margin-bottom: 5px;">${user.reputation_score ? user.reputation_score.toFixed(1) : '0.0'}</div>
+                            <div style="font-size: 12px; color: rgb(var(--content-color)); text-transform: uppercase; letter-spacing: 0.5px;">Note</div>
+                        </div>
+                    </div>
+                    
+                    ${user.city || user.region || user.country ? `
+                    <div style="margin-bottom: 15px; padding: 12px; background: rgba(var(--theme-color), 0.03); border-radius: 10px; border-left: 4px solid rgb(var(--theme-color));">
+                        <div style="font-size: 13px; color: rgb(var(--content-color)); margin-bottom: 5px; font-weight: 600;">
+                            <i class="fas fa-map-marker-alt" style="font-size: 12px;"></i>
+                            Localisation
+                        </div>
+                        <div style="font-size: 14px; color: rgb(var(--title-color));">
+                            ${[user.city, user.region, user.country].filter(Boolean).join(', ') || 'Non spécifiée'}
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    ${user.created_at ? `
+                    <div style="font-size: 13px; color: rgb(var(--content-color)); text-align: center; margin-top: 20px;">
+                        <i class="fas fa-calendar-plus" style="font-size: 12px;"></i>
+                        Membre depuis ${formatDate(user.created_at)}
+                    </div>
+                    ` : ''}
+                `;
+                
+                document.getElementById('profileModalContent').innerHTML = profileHtml;
+                document.getElementById('profileModal').classList.add('active');
+            } else {
+                throw new Error(data.message || 'Profil non trouvé');
+            }
+        } catch (error) {
+            void ('Erreur chargement profil:', error);
+            showError('Erreur', 'Impossible de charger le profil utilisateur');
+        }
+    }
+
+    function closeProfileModal() {
+        document.getElementById('profileModal').classList.remove('active');
+        AppState.selectedUserProfile = null;
+    }
+
+    function contactSupport() {
+        window.location.href = `help.html?transaction=${AppState.transactionUuid}`;
+    }
+
+    // Fonctions utilitaires
+    function getStatusInfo(step) {
+        const statusMap = {
+            'INITIATED': { class: 'status-initiated', text: 'Débutée' },
+            'NEGOTIATING': { class: 'status-negotiating', text: 'En négociation' },
+            'TERMS_AGREED': { class: 'status-terms-agreed', text: 'Termes acceptés' },
+            'PAYMENT_PENDING': { class: 'status-payment-pending', text: 'Paiement en attente' },
+            'PAYMENT_CONFIRMED': { class: 'status-payment-confirmed', text: 'Paiement confirmé' },
+            'IN_PROGRESS': { class: 'status-in-progress', text: 'En cours' },
+            'BUYER_CONFIRMED': { class: 'status-buyer-confirmed', text: 'Réception confirmée' },
+            'SELLER_CONFIRMED': { class: 'status-seller-confirmed', text: 'Livraison confirmée' },
+            'COMPLETED': { class: 'status-completed', text: 'Terminée' },
+            'DISPUTED': { class: 'status-disputed', text: 'En litige' },
+            'CANCELLED': { class: 'status-cancelled', text: 'Annulée' }
+        };
+        
+        return statusMap[step] || { class: 'status-initiated', text: 'Débutée' };
+    }
+
+    function getStatusDescription(step) {
+        const descriptions = {
+            'INITIATED': 'Transaction débutée',
+            'NEGOTIATING': 'En cours de négociation',
+            'TERMS_AGREED': 'Termes acceptés',
+            'PAYMENT_PENDING': 'Paiement en attente',
+            'PAYMENT_CONFIRMED': 'Paiement confirmé',
+            'IN_PROGRESS': 'Transaction en cours',
+            'BUYER_CONFIRMED': 'Réception confirmée',
+            'SELLER_CONFIRMED': 'Livraison confirmée',
+            'COMPLETED': 'Transaction terminée',
+            'DISPUTED': 'Transaction en litige',
+            'CANCELLED': 'Transaction annulée'
+        };
+        return descriptions[step] || 'Statut inconnu';
+    }
+
+    function getTransactionTypeText(type) {
+        const typeMap = {
+            'PURCHASE': 'Achat',
+            'RENT': 'Location',
+            'EXCHANGE': 'Échange',
+            'SERVICE': 'Service',
+            'INSTALLMENT': 'Paiement échelonné'
+        };
+        return typeMap[type] || type;
+    }
+
+    function getPaymentMethodText(transaction) {
+        if (transaction.is_off_platform_payment) {
+            return 'Hors plateforme';
+        }
+        return transaction.preferred_payment_method || 'Non spécifié';
+    }
+
+    function getConditionText(condition) {
+        const conditionMap = {
+            'NEW': 'Neuf',
+            'USED': 'Occasion',
+            'REFURBISHED': 'Reconditionné',
+            'NOT_APPLICABLE': 'Non applicable'
+        };
+        return conditionMap[condition] || condition;
+    }
+
+    function getDeliveryText(status) {
+        const statusMap = {
+            'PICKUP_ONLY': 'Retrait uniquement',
+            'DELIVERY_AVAILABLE': 'Livraison disponible',
+            'DELIVERY_ONLY': 'Livraison uniquement',
+            'NOT_APPLICABLE': 'Non applicable'
+        };
+        return statusMap[status] || status;
+    }
+
+    function getDisputeStatusText(status) {
+        const statusMap = {
+            'PENDING': 'En attente',
+            'IN_REVIEW': 'En cours d\'examen',
+            'ESCALATED': 'Escaladé',
+            'RESOLVED': 'Résolu',
+            'CANCELLED': 'Annulé'
+        };
+        return statusMap[status] || status;
+    }
+
+    function getDisputeStatusClass(status) {
+        const classMap = {
+            'PENDING': 'status-pending',
+            'IN_REVIEW': 'status-in-review',
+            'ESCALATED': 'status-escalated',
+            'RESOLVED': 'status-resolved',
+            'CANCELLED': 'status-cancelled'
+        };
+        return classMap[status] || 'status-pending';
+    }
+
+    function getDisputeCategoryText(category) {
+        const categoryMap = {
+            'NON_DELIVERED': 'Produit non livré',
+            'DEFECTIVE': 'Produit défectueux',
+            'FRAUD': 'Fraude',
+            'MISREPRESENTATION': 'Fausse représentation',
+            'OTHER': 'Autre'
+        };
+        return categoryMap[category] || category;
+    }
+
+    function getActionIcon(actionType) {
+        const iconMap = {
+            'TERMS_AGREED': 'fa-check-circle',
+            'PAYMENT_CONFIRMED': 'fa-credit-card',
+            'DELIVERY_CONFIRMED': 'fa-truck',
+            'RECEIPT_CONFIRMED': 'fa-box-open',
+            'TRANSACTION_CANCELLED': 'fa-times-circle',
+            'STEP_CHANGED': 'fa-sync-alt',
+            'DISPUTE_OPENED': 'fa-exclamation-triangle',
+            'MESSAGE_SENT': 'fa-envelope',
+            'CREATED': 'fa-plus-circle',
+            'UPDATED': 'fa-edit',
+            'BUYER_DECISION': 'fa-user-check',
+            'SELLER_DECISION': 'fa-user-check',
+            'BOTH_CONFIRMED': 'fa-check-double',
+            'CASH_PAYMENT_CONFIRMED': 'fa-money-bill-wave'
+        };
+        return iconMap[actionType] || 'fa-info-circle';
+    }
+
+    function getActionTitle(actionType) {
+        const titleMap = {
+            'TERMS_AGREED': 'Termes acceptés',
+            'PAYMENT_CONFIRMED': 'Paiement confirmé',
+            'DELIVERY_CONFIRMED': 'Livraison confirmée',
+            'RECEIPT_CONFIRMED': 'Réception confirmée',
+            'TRANSACTION_CANCELLED': 'Transaction annulée',
+            'STEP_CHANGED': 'Étape modifiée',
+            'DISPUTE_OPENED': 'Litige ouvert',
+            'MESSAGE_SENT': 'Message envoyé',
+            'CREATED': 'Transaction créée',
+            'UPDATED': 'Transaction mise à jour',
+            'BUYER_DECISION': 'Décision de l\'acheteur',
+            'SELLER_DECISION': 'Décision du vendeur',
+            'BOTH_CONFIRMED': 'Confirmation mutuelle',
+            'CASH_PAYMENT_CONFIRMED': 'Paiement cash confirmé'
+        };
+        return titleMap[actionType] || actionType.replace(/_/g, ' ');
+    }
+
+    function getActionDescription(actionType, details) {
+        if (!details) return '';
+        try {
+            const parsed = typeof details === 'string' ? JSON.parse(details) : details;
+            switch(actionType) {
+                case 'STEP_CHANGED':
+                    return `De ${parsed.old_step} à ${parsed.new_step}`;
+                case 'TERMS_AGREED':
+                    return `Par ${parsed.role}`;
+                case 'BUYER_DECISION':
+                    return parsed.accepted ? 'Accepté' : 'Refusé';
+                case 'SELLER_DECISION':
+                    return parsed.accepted ? 'Accepté' : 'Refusé';
+                case 'BOTH_CONFIRMED':
+                    return 'Les deux parties ont confirmé';
+                default:
+                    return '';
+            }
+        } catch {
+            return '';
+        }
+    }
+
+    function formatDateTime(dateString) {
+        if (!dateString) return '';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('fr-FR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return '';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('fr-FR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        });
+    }
+
+    function getInitials(name) {
+        if (!name) return 'U';
+        return name.split(' ').map(word => word.charAt(0).toUpperCase()).join('').substring(0, 2);
+    }
+
+    function isDeadlinePassed(deadline) {
+        if (!deadline) return false;
+        return new Date(deadline) < new Date();
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showErrorState(message) {
+        document.getElementById('loadingSkeleton').style.display = 'none';
+        document.getElementById('contentContainer').classList.add('no-display');
+        document.getElementById('errorState').classList.remove('no-display');
+        document.getElementById('errorMessage').textContent = message;
+    }
+
+    function showError(title, message) {
+        showConfirmation(title, message, null, 'error');
+    }
+
+    function showConfirmation(title, message, onConfirm, type = 'info') {
+        document.getElementById('confirmationModalTitle').textContent = title;
+        document.getElementById('confirmationModalMessage').textContent = message;
+        
+        const confirmBtn = document.getElementById('confirmationModalConfirm');
+        if (onConfirm) {
+            confirmBtn.style.display = 'flex';
+            confirmBtn.onclick = () => {
+                closeConfirmationModal();
+                onConfirm();
+            };
+        } else {
+            confirmBtn.style.display = 'none';
+        }
+        
+        confirmBtn.className = 'modal-btn primary';
+        if (type === 'error') {
+            confirmBtn.style.background = 'linear-gradient(135deg, #dc3545 0%, rgba(220, 53, 69, 0.9) 100%)';
+        } else if (type === 'success') {
+            confirmBtn.style.background = 'linear-gradient(135deg, #28a745 0%, rgba(40, 167, 69, 0.9) 100%)';
+        }
+        
+        document.getElementById('confirmationModal').classList.add('active');
+    }
+
+    function closeConfirmationModal() {
+        document.getElementById('confirmationModal').classList.remove('active');
+    }
+
+    function copyTransactionUuid() {
+        navigator.clipboard.writeText(AppState.transactionUuid).then(() => {
+            const badge = document.querySelector('.transaction-id-badge');
+            const originalContent = badge.innerHTML;
+            badge.innerHTML = '<i class="fas fa-check-circle"></i> Copié';
+            setTimeout(() => {
+                badge.innerHTML = originalContent;
+            }, 2000);
+        }).catch(err => {
+            void ('Erreur copie:', err);
+        });
+    }
+</script>
+    <script src="assets/js/sidebar-menu.js"></script>
+<script src="assets/js/lcv-security.js"></script>
+</body>
+</html>

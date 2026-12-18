@@ -1,0 +1,8 @@
+// Telecharge automatiquement le JDK 21 requis par les plugins Capacitor (la machine n'a que Java 25).
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+include ':app'
+
+apply from: 'capacitor.settings.gradle'

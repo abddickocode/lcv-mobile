@@ -1,0 +1,107 @@
+/* Carte d'annonce unique de Le Coin Ventes (modele : page d'accueil).
+   Utilisee par toutes les pages via assets/js/lcv-card.js. */
+.lcv-card {
+    --lc-theme: var(--theme-color, 0, 49, 83);
+    --lc-title: var(--title-color, 32, 35, 38);
+    --lc-content: var(--content-color, 153, 153, 153);
+    --lc-border: var(--border-color, 220, 223, 226);
+    --lc-white: var(--white, 255, 255, 255);
+    --lc-success: var(--success-color, 40, 167, 69);
+    --lc-warning: var(--warning-color, 255, 193, 7);
+    --lc-danger: var(--danger-color, 220, 53, 69);
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: rgba(var(--lc-white), 1);
+    border: 1px solid rgba(var(--lc-border), 1);
+    border-radius: var(--border-radius, 8px);
+    box-shadow: var(--card-shadow, 0 2px 6px rgba(0,0,0,.08));
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    text-align: left;
+    font-family: inherit;
+}
+.lcv-card *, .lcv-card *::before, .lcv-card *::after { box-sizing: border-box; }
+.lcv-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg, 0 4px 12px rgba(0,0,0,.1));
+    border-color: rgba(var(--lc-theme), .2);
+}
+.lcv-card .lcv-ic { width: 1em; height: 1em; flex: 0 0 auto; display: inline-block; vertical-align: -0.125em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Image */
+.lcv-card-media { position: relative; display: block; height: 200px; overflow: hidden; background: linear-gradient(135deg, rgba(var(--lc-border), .3), rgba(var(--lc-border), .1)); }
+.lcv-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.lcv-card:hover .lcv-card-media img { transform: scale(1.05); }
+.lcv-card-noimg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgba(var(--lc-content), .8); background: linear-gradient(135deg, rgba(var(--lc-border), .5), rgba(var(--lc-border), .2)); }
+.lcv-card-noimg .lcv-ic { font-size: 36px; }
+
+/* Pastilles sur l'image */
+.lcv-card-badge { position: absolute; top: 10px; left: 10px; z-index: 2; max-width: calc(100% - 64px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 8px; border-radius: var(--radius-sm, 4px); font-size: 10px; font-weight: 600; line-height: 1.3; letter-spacing: .3px; text-transform: uppercase; color: #fff; background: rgba(var(--lc-theme), 1); box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,.05)); }
+.lcv-card-badge.is-discount { background: rgba(var(--lc-success), 1); }
+.lcv-card-badge.is-flash, .lcv-card-badge.is-danger { background: rgba(var(--lc-danger), 1); }
+.lcv-card-badge.is-warn { background: #b45309; }
+.lcv-card-badge.is-muted { background: #5b6472; }
+.lcv-card-badge.is-info { background: #1d6fb8; }
+
+/* Actions */
+.lcv-card-actions { position: absolute; top: 10px; right: 10px; z-index: 3; display: flex; flex-direction: column; gap: 8px; }
+.lcv-card-btn { width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(var(--lc-border), 1); background: rgba(var(--lc-white), .95); color: rgba(var(--lc-title), .8); font-size: 16px; line-height: 1; cursor: pointer; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,.05)); transition: all .2s ease; }
+.lcv-card-btn:hover { background: rgba(var(--lc-theme), 1); border-color: rgba(var(--lc-theme), 1); color: #fff; transform: scale(1.1); }
+.lcv-card-btn.is-fav { background: rgba(var(--lc-danger), 1); border-color: rgba(var(--lc-danger), 1); color: #fff; }
+.lcv-card-btn.is-fav .lcv-ic { fill: currentColor; }
+.lcv-card-btn:focus-visible, .lcv-card-view:focus-visible, .lcv-card-title:focus-visible { outline: 2px solid rgba(var(--lc-theme), 1); outline-offset: 2px; }
+
+/* Contenu */
+.lcv-card-body { flex: 1 1 auto; display: flex; flex-direction: column; padding: 15px; min-width: 0; }
+.lcv-card-cat { display: inline-block; align-self: flex-start; max-width: 100%; margin-bottom: 8px; padding: 3px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: rgba(var(--lc-theme), 1); background: rgba(var(--lc-theme), .08); border: 1px solid rgba(var(--lc-theme), .2); border-radius: 12px; }
+.lcv-card-title { display: -webkit-box; height: 36px; margin-bottom: 10px; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14px; font-weight: 600; line-height: 1.3; color: rgba(var(--lc-title), 1); text-decoration: none; transition: color .2s ease; word-break: break-word; }
+.lcv-card-title:hover { color: rgba(var(--lc-theme), 1); }
+.lcv-card-timer { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; font-size: 11px; color: rgba(var(--lc-danger), 1); }
+
+/* Indicateurs e-commerce */
+.lcv-card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; min-height: 22px; margin-bottom: 8px; font-size: 11px; }
+.lcv-card-rating { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.lcv-card-stars { display: inline-flex; align-items: center; gap: 1px; color: rgba(var(--lc-warning), 1); font-size: 11px; }
+.lcv-card-stars .is-off { opacity: .25; }
+.lcv-card-stars .lcv-ic { fill: currentColor; stroke-width: 1.2; }
+.lcv-card-rate { font-weight: 600; color: rgba(var(--lc-title), 1); }
+.lcv-card-count, .lcv-card-none { color: rgba(var(--lc-content), 1); }
+.lcv-card-sold { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; font-weight: 600; color: rgba(var(--lc-content), 1); white-space: nowrap; }
+.lcv-card-sold .lcv-ic { font-size: 12px; }
+.lcv-card-tags { display: flex; align-items: center; flex-wrap: wrap; align-content: flex-start; gap: 4px 5px; min-height: 22px; max-height: 74px; margin-bottom: 10px; padding-bottom: 10px; overflow: hidden; border-bottom: 1px dashed rgba(var(--lc-border), 1); font-size: 10.5px; }
+.lcv-card-tag { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; padding: 2px 7px; border: 1px solid rgba(var(--lc-border), 1); border-radius: 10px; font-weight: 600; line-height: 1.4; white-space: nowrap; color: rgba(var(--lc-title), .85); background: rgba(var(--lc-border), .18); }
+.lcv-card-tag.is-ok { color: rgb(var(--lc-success)); border-color: rgba(var(--lc-success), .35); background: rgba(var(--lc-success), .1); }
+.lcv-card-where { display: inline-flex; align-items: center; gap: 3px; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(var(--lc-content), 1); }
+
+/* Prix et bouton */
+.lcv-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(var(--lc-border), .5); }
+.lcv-card-price { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lcv-card-now { font-size: 16px; font-weight: 700; line-height: 1.2; color: rgba(var(--lc-theme), 1); overflow-wrap: anywhere; }
+.lcv-card-was { font-size: 11px; color: rgba(var(--lc-content), 1); text-decoration: line-through; }
+.lcv-card-range { font-size: 12px; font-weight: 500; color: rgba(var(--lc-title), .8); }
+.lcv-card-view { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 0 0 auto; min-width: 70px; padding: 8px 16px; border: 0; border-radius: var(--radius-md, 6px); background: rgba(var(--lc-theme), 1); color: #fff; font: inherit; font-size: 11px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,.05)); transition: all .2s ease; }
+.lcv-card-view:hover { transform: translateY(-1px); background: rgba(var(--lc-theme), .9); color: #fff; box-shadow: var(--shadow-md, 0 2px 6px rgba(0,0,0,.08)); }
+
+/* Zone proprietaire / gestion (catalogue, favoris) */
+.lcv-card-extra { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(var(--lc-border), .5); display: flex; flex-direction: column; gap: 8px; }
+.lcv-card-select { position: absolute; top: 10px; left: 10px; z-index: 4; }
+
+@media (max-width: 420px) {
+    .lcv-card-media { height: 170px; }
+    .lcv-card-body { padding: 12px; }
+    .lcv-card-bottom { flex-direction: column; align-items: stretch; gap: 8px; }
+    .lcv-card-view { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lcv-card, .lcv-card-media img, .lcv-card-btn, .lcv-card-view { transition: none; }
+    .lcv-card:hover { transform: none; }
+}
+
+/* Carte DEME (prestataire) dans les grilles d'annonces */
+.lcv-card--deme .lcv-card-initial { font-size: 54px; font-weight: 700; color: rgba(var(--lc-theme), .55); }
+.lcv-card--deme .lcv-card-was.is-plain { text-decoration: none; }
+.lcv-card--deme .lcv-card-badge.is-info { background: #1d6fb8; }

@@ -1,0 +1,3892 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Iconsax -->
+    <link href="https://iconsax.gitlab.io/i/icons.css" rel="stylesheet">
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+
+    <!-- Custom CSS -->
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --theme-color: 0, 49, 83;
+            --theme-color-rgb: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+
+            /* Variables de compatibilité */
+            --dark-text: var(--title-color);
+            --light-text: var(--content-color);
+            --white: 255, 255, 255;
+            --black: 0, 0, 0;
+            --accent-color: var(--secondary-color);
+            --dashed-line: var(--border-color);
+            --rate-color: var(--warning-color);
+            --border-radius: var(--radius-lg);
+            --card-shadow: var(--shadow-md);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: rgba(var(--light-color), 1);
+            color: rgba(var(--title-color), 1);
+            padding-top: 0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ===== LAYOUT REORGANISATION ===== */
+        .page-wrapper {
+            display: flex;
+            min-height: calc(100vh - 40px);
+        }
+
+        /* SIDEBAR FILTERS - STYLE ECOMMERCE MODERNE */
+        .filters-sidebar {
+        position: fixed;
+        left: -300px;
+        top: 80px !important; /* Fixer la position sous le header */
+        bottom: 0;
+        width: 300px;
+        background: rgba(var(--white), 1);
+        border-right: 1px solid rgba(var(--border-color), 0.6);
+        z-index: 999;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        box-shadow: 2px 0 20px rgba(0, 0, 0, 0.05);
+        padding: 0;
+        /* Ajouter un padding-top pour éviter tout contact avec le header */
+        padding-top: 10px !important;
+        }
+
+        .filters-sidebar.active {
+            left: 0;
+        }
+
+        .filters-sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.4);
+            background: rgba(var(--theme-color), 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .filters-sidebar-header h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filters-sidebar-header h4 i {
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .close-filters-sidebar {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(var(--content-color), 0.8);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+        }
+
+        .close-filters-sidebar:hover {
+            color: rgba(var(--danger-color), 1);
+            background: rgba(var(--danger-color), 0.05);
+        }
+
+        .filters-sidebar-content {
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .filter-group {
+            margin-bottom: 24px;
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .filter-group:hover {
+            border-color: rgba(var(--theme-color), 0.2);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-group-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.2);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(var(--light-color), 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .filter-group-header:hover {
+            background: rgba(var(--light-color), 1);
+        }
+
+        .filter-group-header h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group-header i {
+            font-size: 12px;
+            color: rgba(var(--theme-color), 1);
+            transition: transform 0.3s ease;
+        }
+
+        .filter-group-header.collapsed i {
+            transform: rotate(-90deg);
+        }
+
+        .filter-group-content {
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* Custom Checkbox Design */
+        .filter-checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: var(--radius-sm);
+        }
+
+        .filter-checkbox-item:hover {
+            background: rgba(var(--theme-color), 0.02);
+        }
+
+        .filter-checkbox-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-checkbox-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .filter-checkbox-item .checkbox-custom {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(var(--border-color), 1);
+            border-radius: 4px;
+            margin-right: 12px;
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .filter-checkbox-item input[type="checkbox"]:checked + .checkbox-custom {
+            background: rgba(var(--theme-color), 1);
+            border-color: rgba(var(--theme-color), 1);
+        }
+
+        .filter-checkbox-item input[type="checkbox"]:checked + .checkbox-custom::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            background: rgba(var(--white), 1);
+            border-radius: 1px;
+            transform: translate(-50%, -50%);
+        }
+
+        .filter-checkbox-item .checkbox-label {
+            font-size: 13px;
+            color: rgba(var(--title-color), 0.9);
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-checkbox-item .count {
+            font-size: 12px;
+            color: rgba(var(--content-color), 0.8);
+            background: rgba(var(--border-color), 0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        /* Custom Radio Design */
+        .filter-radio-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 6px 0;
+            cursor: pointer;
+        }
+
+        .filter-radio-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-radio-item input[type="radio"] {
+            display: none;
+        }
+
+        .filter-radio-item .radio-custom {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(var(--border-color), 1);
+            border-radius: 50%;
+            margin-right: 10px;
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .filter-radio-item input[type="radio"]:checked + .radio-custom {
+            border-color: rgba(var(--theme-color), 1);
+        }
+
+        .filter-radio-item input[type="radio"]:checked + .radio-custom::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            background: rgba(var(--theme-color), 1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .filter-radio-item .radio-label {
+            font-size: 13px;
+            color: rgba(var(--title-color), 0.9);
+        }
+
+        /* Price Range Slider - Style Amélioré */
+        .price-range-slider {
+            padding: 10px 0;
+        }
+
+        .price-inputs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .price-input {
+            flex: 1;
+            position: relative;
+        }
+
+        .price-input input {
+            width: 100%;
+            padding: 10px 12px 10px 40px;
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: rgba(var(--title-color), 1);
+            background: rgba(var(--white), 1);
+            transition: all 0.2s ease;
+        }
+
+        .price-input input:focus {
+            outline: none;
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: 0 0 0 2px rgba(var(--theme-color), 0.1);
+        }
+
+        .price-input .price-label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: rgba(var(--content-color), 0.8);
+            font-weight: 500;
+        }
+
+        .price-separator {
+            color: rgba(var(--content-color), 0.5);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .slider-container {
+            position: relative;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .slider-track {
+            position: absolute;
+            height: 4px;
+            width: 100%;
+            background: rgba(var(--border-color), 0.5);
+            border-radius: 2px;
+        }
+
+        .slider-progress {
+            position: absolute;
+            height: 4px;
+            background: rgba(var(--theme-color), 1);
+            border-radius: 2px;
+            left: 0%;
+            right: 0%;
+        }
+
+        .slider-input {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: none;
+            pointer-events: none;
+            -webkit-appearance: none;
+            appearance: none;
+            top: 0;
+        }
+
+        .slider-input::-webkit-slider-thumb {
+            pointer-events: all;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(var(--white), 1);
+            border: 2px solid rgba(var(--theme-color), 1);
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .slider-input::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-input::-moz-range-thumb {
+            pointer-events: all;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(var(--white), 1);
+            border: 2px solid rgba(var(--theme-color), 1);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .slider-input::-moz-range-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        /* Filter Actions - MODIFIÉ : Visible uniquement dans la sidebar sur mobile */
+        .filter-actions {
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(var(--white), 1);
+            padding: 15px;
+            border-top: 1px solid rgba(var(--border-color), 0.4);
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+            margin-top: auto;
+        }
+
+        /* Sur desktop (≥992px), les boutons sont masqués car la sidebar est toujours visible */
+        @media (min-width: 992px) {
+            .filter-actions {
+                display: none;
+            }
+        }
+
+        .filter-actions .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+        }
+
+        .filter-actions .btn-outline {
+            background: rgba(var(--white), 1);
+            border: 1px solid rgba(var(--border-color), 0.8);
+            color: rgba(var(--title-color), 0.8);
+        }
+
+        .filter-actions .btn-outline:hover {
+            background: rgba(var(--border-color), 0.1);
+            border-color: rgba(var(--border-color), 1);
+            color: rgba(var(--title-color), 1);
+        }
+
+        .filter-actions .btn-primary {
+            background: rgba(var(--theme-color), 1);
+            border: 1px solid rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .filter-actions .btn-primary:hover {
+            background: rgba(var(--theme-color), 0.9);
+            transform: translateY(-1px);
+        }
+
+        /* MAIN CONTENT AREA */
+        .main-content {
+            flex: 1;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding-left: 0;
+        }
+
+        @media (min-width: 992px) {
+            .main-content {
+                padding-left: 320px;
+            }
+            
+            .filters-sidebar {
+                left: 0;
+                top: 60px;
+                position: fixed;
+            }
+        }
+
+        /* Filter Toggle Button - MODIFIÉ : visible uniquement sur mobile */
+        .filter-toggle-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 990;
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (min-width: 992px) {
+            .filter-toggle-btn {
+                display: none;
+            }
+        }
+
+        .filter-toggle-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .filter-toggle-btn .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+            font-size: 11px;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Active Filters Bar */
+        .active-filters-bar {
+            background: rgba(var(--white), 1);
+            border-bottom: 1px solid rgba(var(--border-color), 0.4);
+            padding: 15px 0;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 60px;
+            z-index: 100;
+        }
+
+        .active-filters-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filters-summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .active-filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(var(--theme-color), 0.08);
+            border: 1px solid rgba(var(--theme-color), 0.2);
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            color: rgba(var(--theme-color), 1);
+            transition: all 0.2s ease;
+        }
+
+        .active-filter-tag:hover {
+            background: rgba(var(--theme-color), 0.12);
+            transform: translateY(-1px);
+        }
+
+        .active-filter-tag i {
+            font-size: 10px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+
+        .active-filter-tag i:hover {
+            opacity: 1;
+        }
+
+        .clear-all-btn {
+            background: none;
+            border: none;
+            color: rgba(var(--danger-color), 1);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .clear-all-btn:hover {
+            background: rgba(var(--danger-color), 0.05);
+        }
+
+        .sort-dropdown {
+            position: relative;
+        }
+
+        .sort-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(var(--white), 1);
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: rgba(var(--title-color), 0.9);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .sort-dropdown-toggle:hover {
+            border-color: rgba(var(--theme-color), 0.5);
+        }
+
+        .sort-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(var(--white), 1);
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-md);
+            padding: 8px 0;
+            min-width: 200px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: none;
+        }
+
+        .sort-dropdown-menu.show {
+            display: block;
+        }
+
+        .sort-option {
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 13px;
+            color: rgba(var(--title-color), 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sort-option:hover {
+            background: rgba(var(--theme-color), 0.05);
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .sort-option.active {
+            background: rgba(var(--theme-color), 0.1);
+            color: rgba(var(--theme-color), 1);
+            font-weight: 600;
+        }
+
+        /* Mobile Search Bar */
+        .mobile-search-bar {
+            background: rgba(var(--white), 1);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(var(--border-color), 0.4);
+            display: none;
+        }
+
+        @media (max-width: 991px) {
+            .mobile-search-bar {
+                display: block;
+            }
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(var(--content-color), 0.7);
+            font-size: 16px;
+        }
+
+        .search-input-wrapper input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            color: rgba(var(--title-color), 1);
+            background: rgba(var(--white), 1);
+            transition: all 0.2s ease;
+        }
+
+        .search-input-wrapper input:focus {
+            outline: none;
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: 0 0 0 3px rgba(var(--theme-color), 0.1);
+        }
+
+        /* ===== CATEGORY INFO SECTION ===== */
+        .category-info-section {
+            background: rgba(var(--light-color), 1);
+            border-bottom: 1px solid rgba(var(--border-color), 0.4);
+            padding-top: 80px;
+            padding-bottom: 20px;
+        }
+
+        .section-sm-t-space {
+            padding-top: 20px;
+        }
+
+        .section-b-space {
+            padding-bottom: 30px;
+        }
+
+        /* ===== STATISTIQUES DE CATÉGORIE - NOUVEAU DESIGN COUPON ===== */
+        .category-stats-coupon-container {
+            margin-bottom: 25px;
+            padding: 0 5px;
+        }
+
+        .category-stats-coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        /* Tablette et desktop */
+        @media (min-width: 576px) {
+            .category-stats-coupon-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 15px;
+            }
+        }
+
+        .category-stats-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .category-stats-coupon-box:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(var(--theme-color), 0.2);
+        }
+
+        .category-stats-coupon-discount {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 15px 8px;
+            color: rgba(var(--white), 1);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+        }
+
+        .category-stats-coupon-discount::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(var(--white), 1);
+            transform: translateY(-50%);
+        }
+
+        .category-stats-coupon-discount.color-listings {
+            background: linear-gradient(135deg, rgba(30, 60, 110, 1), rgba(60, 90, 140, 1));
+        }
+
+        .category-stats-coupon-discount.color-active {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 1), rgba(76, 175, 80, 1));
+        }
+
+        .category-stats-coupon-discount.color-new {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 1), rgba(255, 213, 79, 1));
+        }
+
+        .category-stats-coupon-discount.color-promo {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 1), rgba(244, 67, 54, 1));
+        }
+
+        .category-stats-coupon-details {
+            flex: 1;
+            padding: 12px 15px 12px 10px;
+        }
+
+        .category-stats-coupon-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .category-stats-coupon-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: rgba(var(--title-color), 1);
+            line-height: 1;
+        }
+
+        .category-stats-coupon-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(var(--content-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-stats-coupon-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--theme-color), 0.1);
+            border-radius: 8px;
+            color: rgba(var(--theme-color), 1);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        /* Style spécifique pour la section d'info de catégorie */
+        .category-header {
+            margin-bottom: 20px;
+        }
+
+        .category-icon-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--theme-color), 0.1);
+            border-radius: 12px;
+            color: rgba(var(--theme-color), 1);
+            font-size: 28px;
+        }
+
+        .category-title-info h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 5px;
+        }
+
+        .category-stats {
+            font-size: 14px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        .separator {
+            margin: 0 8px;
+            color: rgba(var(--border-color), 1);
+        }
+
+        .category-description {
+            font-size: 14px;
+            color: rgba(var(--content-color), 1);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(var(--light-color), 1);
+            border-radius: var(--radius-md);
+            border-left: 4px solid rgba(var(--theme-color), 1);
+        }
+
+        .parent-category {
+            margin-bottom: 15px;
+        }
+
+        .parent-category a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(var(--theme-color), 1);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 12px;
+            background: rgba(var(--theme-color), 0.1);
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+        }
+
+        .parent-category a:hover {
+            background: rgba(var(--theme-color), 0.2);
+            transform: translateX(-2px);
+        }
+
+        /* Sous-catégories */
+        .subcategories-section {
+            margin-top: 25px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(var(--border-color), 0.5);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 15px;
+        }
+
+        .subcategories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 576px) {
+            .subcategories-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .subcategories-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+
+        .subcategory-card {
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(var(--border-color), 1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .subcategory-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(var(--theme-color), 1);
+        }
+
+        .subcategory-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--theme-color), 0.1);
+            border-radius: 10px;
+            color: rgba(var(--theme-color), 1);
+            font-size: 18px;
+        }
+
+        .subcategory-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 5px;
+        }
+
+        .subcategory-count {
+            font-size: 12px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        /* ===== LISTINGS SECTION ===== */
+        .listings-section {
+            padding: 20px 0 40px;
+        }
+
+        .listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .listings-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+        }
+
+        .results-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .results-info .badge {
+            font-size: 12px;
+            padding: 6px 12px;
+            font-weight: 600;
+        }
+
+        /* ===== LISTINGS GRID ===== */
+        .listings-section .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 par ligne en mobile */
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        /* Tablette - 3 par ligne */
+        @media (min-width: 576px) {
+            .listings-section .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        /* Desktop - 4 par ligne */
+        @media (min-width: 992px) {
+            .listings-section .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+
+        /* Grand desktop - 5 par ligne optionnel */
+        @media (min-width: 1400px) {
+            .listings-section .product-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* Product Card - Design des annonces */
+        .listings-section .product-card {
+            position: relative;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .listings-section .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(var(--theme-color), 0.2);
+        }
+
+        /* Image Container */
+        .listings-section .product-image {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+            background: linear-gradient(135deg,
+                rgba(var(--border-color), 0.3),
+                rgba(var(--border-color), 0.1));
+        }
+
+        .listings-section .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .listings-section .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        /* Status Badge */
+        .listings-section .status-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .listings-section .status-active {
+            background: rgba(var(--success-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .listings-section .status-pending {
+            background: rgba(var(--warning-color), 1);
+            color: rgba(var(--title-color), 1);
+        }
+
+        .listings-section .status-sold {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .listings-section .status-expired {
+            background: rgba(var(--content-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .listings-section .status-draft {
+            background: rgba(23, 162, 184, 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .listings-section .status-promo {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: rgba(var(--white), 1);
+        }
+
+        /* Actions Buttons */
+        .listings-section .product-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .listings-section .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(var(--white), 0.95);
+            border: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--title-color), 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            font-size: 16px;
+        }
+
+        .listings-section .action-btn:hover {
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            transform: scale(1.1);
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .listings-section .action-btn.favorited {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+            border-color: rgba(var(--danger-color), 1);
+        }
+
+        /* No Image Placeholder */
+        .listings-section .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,
+                rgba(var(--border-color), 0.5),
+                rgba(var(--border-color), 0.2));
+            color: rgba(var(--content-color), 0.7);
+        }
+
+        .listings-section .no-image i {
+            font-size: 36px;
+        }
+
+        /* Product Details */
+        .listings-section .product-details {
+            padding: 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Category */
+        .listings-section .product-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(var(--theme-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(var(--theme-color), 0.08);
+            border-radius: 12px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            border: 1px solid rgba(var(--theme-color), 0.2);
+        }
+
+        /* Title */
+        .listings-section .product-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            height: 34px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .listings-section .product-title:hover {
+            color: rgba(var(--theme-color), 1);
+        }
+
+        /* Meta Info */
+        .listings-section .product-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(var(--border-color), 1);
+            font-size: 11px;
+        }
+
+        /* Price */
+        .listings-section .price-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-bottom: 12px;
+        }
+
+        .listings-section .current-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+            line-height: 1.2;
+        }
+
+        .listings-section .original-price {
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+            text-decoration: line-through;
+        }
+
+        .listings-section .price-range {
+            font-size: 12px;
+            color: rgba(var(--title-color), 0.8);
+            font-weight: 500;
+        }
+
+        /* Location */
+        .listings-section .product-location {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+            margin-top: auto;
+        }
+
+        .listings-section .product-location i {
+            font-size: 11px;
+        }
+
+        /* Seller Info */
+        .listings-section .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(var(--border-color), 1);
+        }
+
+        .listings-section .seller-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(var(--theme-color), 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: rgba(var(--theme-color), 1);
+            font-weight: 600;
+        }
+
+        .listings-section .seller-name {
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        /* Badge "Nouveau" */
+        .listings-section .new-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* View Button */
+        .view-button {
+            width: 100%;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            margin-top: auto;
+            text-decoration: none;
+        }
+
+        .view-button:hover {
+            background: rgba(var(--theme-color), 0.9);
+            transform: translateY(-1px);
+        }
+
+        /* Skeleton Loader */
+        .listings-section .skeleton-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 mobile */
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .listings-section .skeleton-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 tablette */
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .listings-section .skeleton-grid {
+                grid-template-columns: repeat(4, 1fr); /* 4 desktop */
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .listings-section .skeleton-grid {
+                grid-template-columns: repeat(5, 1fr); /* 5 grand écran */
+                gap: 20px;
+            }
+        }
+
+        .listings-section .skeleton-card {
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .listings-section .skeleton-img {
+            height: 160px;
+            background: linear-gradient(90deg,
+                rgba(var(--border-color), 0.6) 25%,
+                rgba(var(--border-color), 0.3) 50%,
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .listings-section .skeleton-content {
+            padding: 12px;
+        }
+
+        .listings-section .skeleton-text {
+            height: 10px;
+            background: linear-gradient(90deg,
+                rgba(var(--border-color), 0.6) 25%,
+                rgba(var(--border-color), 0.3) 50%,
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .listings-section .skeleton-text.category {
+            width: 40%;
+            height: 16px;
+            border-radius: 12px;
+        }
+
+        .listings-section .skeleton-text.title {
+            width: 100%;
+            height: 16px;
+            margin-bottom: 8px;
+        }
+
+        .listings-section .skeleton-text.price {
+            width: 50%;
+            height: 20px;
+            margin-top: 15px;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Pagination */
+        .listings-section .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+
+        .listings-section .pagination {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .listings-section .page-link {
+            min-width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(var(--border-color), 1);
+            background: rgba(var(--white), 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--content-color), 1);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .listings-section .page-link:hover {
+            background: rgba(var(--border-color), 0.5);
+            border-color: rgba(var(--theme-color), 1);
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .listings-section .page-link.active {
+            background: rgba(var(--theme-color), 1);
+            border-color: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .listings-section .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            z-index: 1001;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Empty State */
+        .listings-section .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .listings-section .empty-state i {
+            font-size: 40px;
+            color: rgba(var(--content-color), 0.5);
+            margin-bottom: 15px;
+        }
+
+        .listings-section .empty-state h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 8px;
+        }
+
+        .listings-section .empty-state p {
+            font-size: 14px;
+            color: rgba(var(--content-color), 1);
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+
+        /* MODAL FILTERS (Responsive Fallback) */
+        .filters-modal .modal-content {
+            border-radius: var(--radius-xl);
+            border: none;
+            overflow: hidden;
+        }
+
+        .filters-modal .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.4);
+            background: rgba(var(--light-color), 0.5);
+        }
+
+        .filters-modal .modal-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filters-modal .modal-body {
+            padding: 0;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .filters-modal .modal-footer {
+            border-top: 1px solid rgba(var(--border-color), 0.4);
+            padding: 16px 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(var(--border-color), 0.2);
+            border-radius: 3px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(var(--theme-color), 0.4);
+            border-radius: 3px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--theme-color), 0.6);
+        }
+
+        /* Overlay for mobile sidebar */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            backdrop-filter: blur(2px);
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991px) {
+            .page-wrapper {
+                flex-direction: column;
+            }
+            
+            .filters-sidebar {
+            left: -320;
+            right: 0;
+            top: -100vh; /* Changé de left: -320px à top: -100vh */
+            width: 100%;
+            height: 85vh; /* Prend 85% de la hauteur */
+            max-width: 100%;
+            background: rgba(var(--white), 1);
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            border: none;
+            border-top: 1px solid rgba(var(--border-color), 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+            padding-top: 0;
+            }
+            
+            .filters-sidebar.active {
+                left: 0;
+            }
+            
+            .main-content {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .active-filters-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .sort-dropdown {
+                align-self: flex-end;
+            }
+            
+            .filters-sidebar {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            .listings-section .product-grid {
+                gap: 10px;
+            }
+
+            .listings-section .product-image {
+                height: 150px;
+            }
+
+            .category-stats-coupon-number {
+                font-size: 20px;
+            }
+
+            .category-stats-coupon-discount {
+                padding: 12px 6px;
+                font-size: 12px;
+                min-width: 36px;
+            }
+        }
+
+        /* Filter Group Collapse/Expand */
+        .filter-group-content {
+            display: none;
+        }
+
+        .filter-group-header:not(.collapsed) + .filter-group-content {
+            display: block;
+        }
+        /* Dans votre fichier CSS */
+.skeleton-filler {
+    animation: skeleton-filler-pulse 1.5s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+}
+
+.skeleton-filler-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    border-radius: 8px;
+    animation: skeleton-filler-shimmer 1.5s infinite;
+}
+
+.skeleton-filler-text {
+    display: block;
+    height: 16px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    animation: skeleton-filler-shimmer 1.5s infinite;
+}
+
+@keyframes skeleton-filler-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes skeleton-filler-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Pour s'assurer que la grille reste équilibrée */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Sur mobile, on peut ajuster */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+    </style>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+    <link rel="stylesheet" href="assets/css/lcv-card.css?v=3">
+    <script src="assets/js/lcv-card.js?v=3"></script>
+    <link rel="stylesheet" href="assets/css/lcv-filters.css?v=1">
+</head>
+
+<body class="category-page">
+    <!-- loader start-->
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+    <!-- loader end -->
+
+    <header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+     
+    <!-- Mobile Search Bar -->
+    <div class="mobile-search-bar">
+        <div class="custom-container">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="search" 
+                       id="mobile-search-input"
+                       placeholder="Rechercher dans cette catégorie..."
+                       autocomplete="off">
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Wrapper -->
+    <div class="page-wrapper">
+        <!-- Filter Sidebar -->
+        <aside class="filters-sidebar custom-scrollbar" id="filters-sidebar">
+            <div class="filters-sidebar-header">
+                <h4>
+                    <i class="fas fa-filter"></i>
+                    Filtres
+                </h4>
+                <button aria-label="Fermer" class="close-filters-sidebar" id="close-filters-sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="filters-sidebar-content" id="filters-sidebar-content">
+                <!-- Filtres seront chargés dynamiquement -->
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MODIFIÉ : Les boutons sont maintenant DANS la sidebar et visibles uniquement sur mobile -->
+            <div class="filter-actions" id="filter-actions">
+                <button type="button" class="btn btn-outline" id="reset-filters-btn">
+                    <i class="fas fa-redo"></i> Réinitialiser
+                </button>
+                <button type="button" class="btn btn-primary" id="apply-filters-btn">
+                    <i class="fas fa-check"></i> Appliquer
+                </button>
+            </div>
+        </aside>
+
+        <!-- Overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Category Info Section -->
+            <section class="section-sm-t-space category-info-section" id="category-info-section" style="display: none;">
+                <div class="custom-container">
+                    <div class="category-header">
+                        <div class="category-icon-title">
+                            <div class="category-icon" id="category-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="category-title-info">
+                                <h1 id="category-name">Chargement...</h1>
+                                <p class="category-stats" id="category-stats">
+                                    <span id="listings-count">0</span> annonces
+                                    <span class="separator">•</span>
+                                    <span id="subcategories-count">0</span> sous-catégories
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- STATISTIQUES DE CATÉGORIE - NOUVEAU DESIGN COUPON -->
+                        <div class="category-stats-coupon-container">
+                            <div class="category-stats-coupon-grid" id="category-stats-coupon-grid">
+                                <!-- Les stats seront chargées dynamiquement ici -->
+                                <div class="category-stats-coupon-box">
+                                    <div class="category-stats-coupon-discount color-listings">TOTAL</div>
+                                    <div class="category-stats-coupon-details">
+                                        <div class="category-stats-coupon-content">
+                                            <div class="category-stats-coupon-icon">
+                                                <i class="fas fa-box"></i>
+                                            </div>
+                                            <div class="category-stats-coupon-number">0</div>
+                                            <div class="category-stats-coupon-label">Annonces</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="category-stats-coupon-box">
+                                    <div class="category-stats-coupon-discount color-active">ACTIVES</div>
+                                    <div class="category-stats-coupon-details">
+                                        <div class="category-stats-coupon-content">
+                                            <div class="category-stats-coupon-icon">
+                                                <i class="fas fa-check-circle"></i>
+                                            </div>
+                                            <div class="category-stats-coupon-number">0</div>
+                                            <div class="category-stats-coupon-label">Actives</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="category-stats-coupon-box">
+                                    <div class="category-stats-coupon-discount color-new">NOUVEAUX</div>
+                                    <div class="category-stats-coupon-details">
+                                        <div class="category-stats-coupon-content">
+                                            <div class="category-stats-coupon-icon">
+                                                <i class="fas fa-clock"></i>
+                                            </div>
+                                            <div class="category-stats-coupon-number">0</div>
+                                            <div class="category-stats-coupon-label">Nouveaux</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="category-stats-coupon-box">
+                                    <div class="category-stats-coupon-discount color-promo">PROMO</div>
+                                    <div class="category-stats-coupon-details">
+                                        <div class="category-stats-coupon-content">
+                                            <div class="category-stats-coupon-icon">
+                                                <i class="fas fa-percentage"></i>
+                                            </div>
+                                            <div class="category-stats-coupon-number">0</div>
+                                            <div class="category-stats-coupon-label">Promotions</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="category-description" id="category-description">
+                            <!-- Description will be loaded here -->
+                        </div>
+
+                        <!-- Parent category -->
+                        <div class="parent-category" id="parent-category" style="display: none;">
+                            <a href="#" id="parent-category-link">
+                                <i class="fas fa-arrow-left"></i>
+                                <span id="parent-category-name">Catégorie parente</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Subcategories -->
+                    <div class="subcategories-section" id="subcategories-section" style="display: none;">
+                        <h4 class="section-title">Sous-catégories</h4>
+                        <div class="subcategories-grid" id="subcategories-list">
+                            <!-- Subcategories will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Filters Bar -->
+            <div class="active-filters-bar" id="active-filters-bar" style="display: none;">
+                <div class="custom-container">
+                    <div class="active-filters-container">
+                        <div class="filters-summary" id="filters-summary">
+                            <!-- Active filters will be shown here -->
+                        </div>
+                        <button class="clear-all-btn" id="clear-all-filters-btn" style="display: none;">
+                            <i class="fas fa-times-circle"></i> Tout effacer
+                        </button>
+                        <div class="sort-dropdown">
+                            <button class="sort-dropdown-toggle" id="sort-dropdown-toggle">
+                                <i class="fas fa-sort-amount-down"></i>
+                                <span id="current-sort-label">Plus récent</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="sort-dropdown-menu" id="sort-dropdown-menu">
+                                <button class="sort-option active" data-sort="latest">
+                                    <i class="fas fa-calendar-alt"></i> Plus récent
+                                </button>
+                                <button class="sort-option" data-sort="price_low">
+                                    <i class="fas fa-sort-amount-up"></i> Prix croissant
+                                </button>
+                                <button class="sort-option" data-sort="price_high">
+                                    <i class="fas fa-sort-amount-down"></i> Prix décroissant
+                                </button>
+                                <button class="sort-option" data-sort="popular">
+                                    <i class="fas fa-fire"></i> Plus populaire
+                                </button>
+                                <button class="sort-option" data-sort="rating">
+                                    <i class="fas fa-star"></i> Mieux notés
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listings Section -->
+            <section class="section-b-space listings-section">
+                <div class="custom-container">
+                    <div class="listings-header">
+                        <h3 id="results-title">Annonces</h3>
+                        <div class="results-info">
+                            <span id="results-count" class="badge bg-primary">0 résultats</span>
+                        </div>
+                    </div>
+
+                    <!-- Skeleton Loading -->
+                    <div class="lcv-ad-slot" data-placement="CATEGORY_PAGE" data-category-param="category"></div>
+                    <div id="listings-skeleton">
+                        <div class="skeleton-grid">
+                            <div class="skeleton-card">
+                                <div class="skeleton-img"></div>
+                                <div class="skeleton-content">
+                                    <div class="skeleton-text category"></div>
+                                    <div class="skeleton-text title"></div>
+                                    <div class="skeleton-text price"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton-img"></div>
+                                <div class="skeleton-content">
+                                    <div class="skeleton-text category"></div>
+                                    <div class="skeleton-text title"></div>
+                                    <div class="skeleton-text price"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton-img"></div>
+                                <div class="skeleton-content">
+                                    <div class="skeleton-text category"></div>
+                                    <div class="skeleton-text title"></div>
+                                    <div class="skeleton-text price"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton-img"></div>
+                                <div class="skeleton-content">
+                                    <div class="skeleton-text category"></div>
+                                    <div class="skeleton-text title"></div>
+                                    <div class="skeleton-text price"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton-img"></div>
+                                <div class="skeleton-content">
+                                    <div class="skeleton-text category"></div>
+                                    <div class="skeleton-text title"></div>
+                                    <div class="skeleton-text price"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton-img"></div>
+                                <div class="skeleton-content">
+                                    <div class="skeleton-text category"></div>
+                                    <div class="skeleton-text title"></div>
+                                    <div class="skeleton-text price"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <!-- Listings Container -->
+                    <div id="listings-container" style="display: none;">
+                        <div class="product-grid" id="listings-grid">
+                            <!-- Listings will be loaded here -->
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination-container" id="pagination-container" style="display: none;">
+                            <div class="pagination" id="pagination"></div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="no-listings" style="display: none;">
+                            <div class="empty-state">
+                                <i class="fas fa-box-open"></i>
+                                <h4>Aucune annonce trouvée</h4>
+                                <p>Il n'y a pas encore d'annonces dans cette catégorie.</p>
+                                <button class="btn btn-primary" onclick="window.location.href='home.html'">
+                                    Retour à l'accueil
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+        </main>
+    </div>
+
+    <!-- MODIFIÉ : Bouton flottant visible uniquement sur mobile -->
+    <button class="filter-toggle-btn" id="filter-toggle-btn">
+        <i class="fas fa-filter"></i>
+        <span>Filtres</span>
+        <span class="badge" id="filter-toggle-badge">0</span>
+    </button>
+
+    <!-- Advanced Filter Modal (Fallback for very small screens) -->
+    <div class="modal fade filters-modal" tabindex="-1" id="advanced-filter-modal">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>
+                        <i class="fas fa-sliders-h"></i>
+                        Filtres avancés
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modal-filter-content">
+                        <!-- Modal filter content will be loaded dynamically -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="modal-reset-filters">
+                        <i class="fas fa-redo"></i> Réinitialiser
+                    </button>
+                    <button type="button" class="btn btn-primary" id="modal-apply-filters" data-bs-dismiss="modal">
+                        <i class="fas fa-check"></i> Appliquer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Scripts -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script src="assets/js/script.js"></script>
+    
+    <!-- Main Script -->
+<script>
+    // Configuration
+const CONFIG = {
+    AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+    BASE_URL: 'https://api.lecoinventes.com/images/',
+    API_URL: 'https://api.lecoinventes.com/',
+    FAVORITE_API_URL: 'https://api.lecoinventes.com/toggle_favorite.php',
+    ITEMS_PER_PAGE: 12
+};
+
+// Fonctions utilitaires
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function formatPrice(price, currency = 'FCFA') {
+    if (!price) return '';
+    const roundedPrice = Math.round(price);
+    return `${roundedPrice.toLocaleString('fr-FR', { useGrouping: true, minimumFractionDigits: 0 }).replace(/,/g, '.')} ${currency}`;
+}
+
+function getStatusInfo(status) {
+    const statusMap = {
+        'ACTIVE': { class: 'status-active', text: 'Active' },
+        'PENDING_MODERATION': { class: 'status-pending', text: 'En attente' },
+        'SOLD': { class: 'status-sold', text: 'Vendue' },
+        'EXPIRED': { class: 'status-expired', text: 'Expirée' },
+        'DRAFT': { class: 'status-draft', text: 'Brouillon' }
+    };
+
+    return statusMap[status] || { class: 'status-pending', text: 'En attente' };
+}
+
+function isNew(createdDate) {
+    if (!createdDate) return false;
+    const created = new Date(createdDate);
+    const now = new Date();
+    const diffDays = Math.floor((now - created) / (1000 * 60 * 60 * 24));
+    return diffDays <= 3;
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+// Fonction pour mettre à jour les statistiques de la catégorie
+function updateCategoryStats(stats) {
+    const statsContainer = document.getElementById('category-stats-coupon-grid');
+    if (!statsContainer) return;
+
+    const statsData = stats || {};
+
+    statsContainer.innerHTML = `
+        <div class="category-stats-coupon-box">
+            <div class="category-stats-coupon-discount color-listings">TOTAL</div>
+            <div class="category-stats-coupon-details">
+                <div class="category-stats-coupon-content">
+                    <div class="category-stats-coupon-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="category-stats-coupon-number">${statsData.total_listings || 0}</div>
+                    <div class="category-stats-coupon-label">Annonces</div>
+                </div>
+            </div>
+        </div>
+        <div class="category-stats-coupon-box">
+            <div class="category-stats-coupon-discount color-active">ACTIVES</div>
+            <div class="category-stats-coupon-details">
+                <div class="category-stats-coupon-content">
+                    <div class="category-stats-coupon-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="category-stats-coupon-number">${statsData.active_listings || 0}</div>
+                    <div class="category-stats-coupon-label">Actives</div>
+                </div>
+            </div>
+        </div>
+        <div class="category-stats-coupon-box">
+            <div class="category-stats-coupon-discount color-new">NOUVEAUX</div>
+            <div class="category-stats-coupon-details">
+                <div class="category-stats-coupon-content">
+                    <div class="category-stats-coupon-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="category-stats-coupon-number">${statsData.new_listings || 0}</div>
+                    <div class="category-stats-coupon-label">Nouveaux</div>
+                </div>
+            </div>
+        </div>
+        <div class="category-stats-coupon-box">
+            <div class="category-stats-coupon-discount color-promo">PROMO</div>
+            <div class="category-stats-coupon-details">
+                <div class="category-stats-coupon-content">
+                    <div class="category-stats-coupon-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="category-stats-coupon-number">${statsData.promo_listings || 0}</div>
+                    <div class="category-stats-coupon-label">Promotions</div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Fonction pour créer une carte d'annonce
+function createListingCard(listing) {
+    return LcvCard.create(listing, {});
+}
+
+function getPriceDisplay(listing) {
+    let finalPrice = listing.price;
+    let originalPrice = null;
+
+    if (listing.discount_type && listing.discount_value && listing.promotion_type) {
+        if (listing.discount_type === 'PERCENTAGE' && listing.price) {
+            originalPrice = listing.price;
+            finalPrice = listing.price * (1 - (listing.discount_value / 100));
+        } else if (listing.discount_type === 'FIXED' && listing.price) {
+            originalPrice = listing.price;
+            finalPrice = listing.price - listing.discount_value;
+        }
+    }
+
+    if (finalPrice && finalPrice > 0) {
+        const formattedFinal = formatPrice(finalPrice, listing.currency);
+
+        if (originalPrice && originalPrice > finalPrice) {
+            const formattedOriginal = formatPrice(originalPrice, listing.currency);
+            return `
+                <span class="current-price">${formattedFinal}</span>
+                <span class="original-price">${formattedOriginal}</span>
+            `;
+        }
+        return `<span class="current-price">${formattedFinal}</span>`;
+    }
+
+    if (listing.price_min && listing.price_max) {
+        const formattedMin = formatPrice(listing.price_min, listing.currency);
+        const formattedMax = formatPrice(listing.price_max, listing.currency);
+        return `<span class="price-range">${formattedMin} - ${formattedMax}</span>`;
+    }
+
+    return '<span class="price-range">Prix sur demande</span>';
+}
+
+async function toggleFavorite(element, listingUuid) {
+    // Vérifier si l'utilisateur est connecté
+    const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+    const userUuid = authData.user ? authData.user.uuid : null;
+
+    if (!userUuid) {
+        showToast('Veuillez vous connecter pour ajouter aux favoris');
+        return;
+    }
+
+    const icon = element.querySelector('i');
+    const isCurrentlyFavorite = icon.classList.contains('fas');
+
+    try {
+        const response = await fetch(CONFIG.FAVORITE_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_uuid: userUuid,
+                listing_uuid: listingUuid,
+                action: isCurrentlyFavorite ? 'remove' : 'add'
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            if (isCurrentlyFavorite) {
+                icon.className = 'far fa-heart';
+                element.classList.remove('favorited');
+                showToast('Retiré des favoris');
+            } else {
+                icon.className = 'fas fa-heart';
+                element.classList.add('favorited');
+                showToast('Ajouté aux favoris');
+            }
+
+            // Animation de feedback
+            element.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 200);
+        }
+    } catch (error) {
+        void ('Erreur toggle favoris:', error);
+        showToast('Erreur lors de l\'ajout aux favoris');
+    }
+}
+
+async function checkFavorite(element, listingUuid) {
+    const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+    const userUuid = authData.user ? authData.user.uuid : null;
+
+    if (!userUuid) return;
+
+    try {
+        const response = await fetch(
+            `${CONFIG.FAVORITE_API_URL}?user_uuid=${userUuid}&listing_uuid=${listingUuid}&action=check`
+        );
+        const data = await response.json();
+
+        if (data.success && data.is_favorite) {
+            const icon = element.querySelector('i');
+            icon.className = 'fas fa-heart';
+            element.classList.add('favorited');
+        }
+    } catch (error) {
+        void ('Erreur vérification favoris:', error);
+    }
+}
+
+// Category Manager
+class CategoryManager {
+    constructor() {
+        this.apiUrl = 'https://api.lecoinventes.com/get_category_listings.php';
+        this.categoryUuid = new URLSearchParams(window.location.search).get('category') || '';
+        
+        if (!this.categoryUuid) {
+            window.location.href = 'home.html';
+            return;
+        }
+        
+        // Current state
+        this.currentFilters = {
+            search: '',
+            condition: [],
+            ad_type: [],
+            sort: 'latest',
+            price_min: 0,
+            price_max: 1000000,
+            location: '',
+            promotions_only: '0',
+            include_subcategories_listings: '1',
+            attributes: {}
+        };
+        
+        this.currentPage = 1;
+        this.totalPages = 1;
+        this.totalResults = 0;
+        this.categoryAttributes = [];
+        this.searchTimeout = null;
+        
+        // Initialize
+        this.init();
+    }
+
+    async init() {
+        await this.loadCategoryInfo();
+        this.setupEventListeners();
+        await this.loadListings();
+    }
+
+    setupEventListeners() {
+        // Mobile search input
+        const mobileSearchInput = document.getElementById('mobile-search-input');
+        if (mobileSearchInput) {
+            mobileSearchInput.addEventListener('input', (e) => {
+                const value = e.target.value;
+                this.handleSearchInput(value);
+            });
+        }
+    }
+
+    async loadCategoryInfo() {
+        try {
+            const response = await fetch(`${this.apiUrl}?uuid=${this.categoryUuid}`);
+            const data = await response.json();
+            
+            if (data.success) {
+                this.displayCategoryInfo(data);
+            }
+        } catch (error) {
+            void ('Erreur chargement info catégorie:', error);
+        }
+    }
+
+    displayCategoryInfo(data) {
+        const category = data.category;
+        
+        // Update category info
+        document.getElementById('category-name').textContent = category.name;
+        document.getElementById('category-icon').innerHTML = `<i class="fas fa-${category.icon_class || 'box'}"></i>`;
+        document.getElementById('listings-count').textContent = category.stats?.active_listings || 0;
+        document.getElementById('subcategories-count').textContent = category.stats?.subcategories_count || 0;
+        document.getElementById('category-description').textContent = category.description || '';
+        
+        // Update page title
+        document.title = `${category.name} - Le Coin Ventes`;
+        
+        // Update stats
+        updateCategoryStats({
+            total_listings: category.stats?.active_listings || 0,
+            active_listings: Math.floor((category.stats?.active_listings || 0) * 0.8),
+            new_listings: Math.floor((category.stats?.active_listings || 0) * 0.1),
+            promo_listings: Math.floor((category.stats?.active_listings || 0) * 0.05)
+        });
+        
+        // Parent category
+        if (category.parent) {
+            document.getElementById('parent-category').style.display = 'block';
+            document.getElementById('parent-category-name').textContent = category.parent.name;
+            document.getElementById('parent-category-link').href = `category-listings.html?category=${category.parent.uuid}`;
+        }
+        
+        // Subcategories
+        if (category.subcategories && category.subcategories.length > 0) {
+            const subcategoriesList = document.getElementById('subcategories-list');
+            subcategoriesList.innerHTML = '';
+            
+            category.subcategories.forEach(subcat => {
+                const subcategoryCard = document.createElement('a');
+                subcategoryCard.className = 'subcategory-card';
+                subcategoryCard.href = `category-listings.html?category=${subcat.uuid}`;
+                
+                subcategoryCard.innerHTML = `
+                    <div class="subcategory-icon">
+                        <i class="fas fa-${subcat.icon_class || 'box'}"></i>
+                    </div>
+                    <div class="subcategory-name">${escapeHtml(subcat.name)}</div>
+                    <div class="subcategory-count">${subcat.listings_count || 0}</div>
+                `;
+                
+                subcategoriesList.appendChild(subcategoryCard);
+            });
+            
+            document.getElementById('subcategories-section').style.display = 'block';
+        }
+        
+        // Category attributes
+        if (category.attributes && category.attributes.length > 0) {
+            this.categoryAttributes = category.attributes;
+        }
+        
+        // Show category info section
+        document.getElementById('category-info-section').style.display = 'block';
+    }
+
+    handleSearchInput(value) {
+        const query = value.trim();
+        
+        clearTimeout(this.searchTimeout);
+        this.searchTimeout = setTimeout(() => {
+            this.currentFilters.search = query;
+            this.loadListings(1);
+            if (window.modernFilterManager) {
+                window.modernFilterManager.updateActiveFiltersDisplay();
+            }
+        }, 500);
+    }
+
+    async loadListings(page = 1) {
+        this.currentPage = page;
+        
+        try {
+            // Show skeleton, hide results
+            document.getElementById('listings-skeleton').style.display = 'block';
+            document.getElementById('listings-container').style.display = 'none';
+            document.getElementById('no-listings').style.display = 'none';
+            document.getElementById('pagination-container').style.display = 'none';
+            
+            // Build query parameters
+            const params = new URLSearchParams({
+                category_uuid: this.categoryUuid,
+                page: page,
+                limit: CONFIG.ITEMS_PER_PAGE,
+                sort: this.currentFilters.sort,
+                include_subcategories_listings: this.currentFilters.include_subcategories_listings
+            });
+            
+            // Add filters
+            if (this.currentFilters.search) {
+                params.append('search', this.currentFilters.search);
+            }
+            
+            if (this.currentFilters.condition.length > 0) {
+                params.append('condition', this.currentFilters.condition.join(','));
+            }
+            
+            if (this.currentFilters.ad_type.length > 0) {
+                params.append('ad_type', this.currentFilters.ad_type.join(','));
+            }
+            
+            if (this.currentFilters.price_min > 0) {
+                params.append('min_price', this.currentFilters.price_min);
+            }
+            
+            if (this.currentFilters.price_max < 1000000) {
+                params.append('max_price', this.currentFilters.price_max);
+            }
+            
+            if (this.currentFilters.location) {
+                params.append('location', this.currentFilters.location);
+            }
+            
+            if (this.currentFilters.promotions_only === '1') {
+                params.append('promotions_only', '1');
+            }
+            
+            // Add attribute filters
+            Object.entries(this.currentFilters.attributes).forEach(([uuid, value]) => {
+                params.append(`attr_${uuid}`, value);
+            });
+            
+            const url = `${this.apiUrl}?${params.toString()}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            // Hide skeleton
+            document.getElementById('listings-skeleton').style.display = 'none';
+            
+            if (data.success && data.listings && data.listings.length > 0) {
+                this.totalResults = data.total || data.listings.length;
+                this.totalPages = data.total_pages || 1;
+                
+                this.displayListings(data.listings);
+                this.updateResultsInfo();
+                this.updatePagination();
+                
+                document.getElementById('listings-container').style.display = 'block';
+                document.getElementById('no-listings').style.display = 'none';
+            } else {
+                document.getElementById('listings-container').style.display = 'block';
+                document.getElementById('no-listings').style.display = 'block';
+                document.getElementById('listings-grid').innerHTML = '';
+                document.getElementById('pagination-container').style.display = 'none';
+                document.getElementById('results-count').textContent = '0 résultats';
+            }
+            
+        } catch (error) {
+            void ('Erreur chargement annonces:', error);
+            document.getElementById('listings-skeleton').style.display = 'none';
+            document.getElementById('listings-container').style.display = 'block';
+            document.getElementById('no-listings').style.display = 'block';
+            document.getElementById('listings-grid').innerHTML = '';
+            document.getElementById('pagination-container').style.display = 'none';
+        }
+    }
+
+    displayListings(listings) {
+        const container = document.getElementById('listings-grid');
+        container.innerHTML = '';
+        
+        if (!listings || listings.length === 0) {
+            // Afficher deux squelettes pour l'état vide
+            for (let i = 0; i < 2; i++) {
+                const skeletonCard = document.createElement('div');
+                skeletonCard.className = 'product-card skeleton-filler';
+                skeletonCard.style.opacity = '0';
+                skeletonCard.style.transform = 'translateY(20px)';
+                
+                skeletonCard.innerHTML = `
+                    <div class="product-image">
+                        <div class="skeleton-filler-image"></div>
+                    </div>
+                    <div class="product-details">
+                        <span class="skeleton-filler-text" style="width: 60%;"></span>
+                        <span class="skeleton-filler-text" style="width: 90%; height: 24px; margin: 8px 0;"></span>
+                        <span class="skeleton-filler-text" style="width: 40%;"></span>
+                    </div>
+                `;
+                
+                container.appendChild(skeletonCard);
+                
+                // Animation pour les squelettes
+                setTimeout(() => {
+                    skeletonCard.style.opacity = '0.3';
+                    skeletonCard.style.transform = 'translateY(0)';
+                }, i * 100);
+            }
+            return;
+        }
+        
+        // Calculer combien de squelettes ajouter pour compléter la paire
+        const numberOfListings = listings.length;
+        const needsSkeleton = numberOfListings % 2 !== 0; // Si impair, on ajoute 1 squelette
+        
+        listings.forEach((listing, index) => {
+            const card = createListingCard(listing);
+            container.appendChild(card);
+            
+            // Add fade-in animation
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 50);
+        });
+        
+        // Ajouter un squelette si nécessaire pour compléter la paire
+        if (needsSkeleton && numberOfListings > 0) {
+            const skeletonCard = document.createElement('div');
+            skeletonCard.className = 'product-card skeleton-filler';
+            skeletonCard.style.opacity = '0';
+            skeletonCard.style.transform = 'translateY(20px)';
+            
+            skeletonCard.innerHTML = `
+                <div class="product-image">
+                    <div class="skeleton-filler-image"></div>
+                </div>
+                <div class="product-details">
+                    <span class="skeleton-filler-text" style="width: 60%;"></span>
+                    <span class="skeleton-filler-text" style="width: 90%; height: 24px; margin: 8px 0;"></span>
+                    <span class="skeleton-filler-text" style="width: 40%;"></span>
+                </div>
+            `;
+            
+            container.appendChild(skeletonCard);
+            
+            // Animation pour le squelette
+            setTimeout(() => {
+                skeletonCard.style.opacity = '0.3';
+                skeletonCard.style.transform = 'translateY(0)';
+            }, numberOfListings * 50);
+        }
+    }
+
+    updateResultsInfo() {
+        document.getElementById('results-count').textContent = `${this.totalResults} résultat${this.totalResults > 1 ? 's' : ''}`;
+        
+        if (this.currentFilters.search) {
+            document.getElementById('results-title').textContent = `Résultats pour "${this.currentFilters.search}"`;
+        } else {
+            document.getElementById('results-title').textContent = 'Annonces';
+        }
+    }
+
+    updatePagination() {
+        if (this.totalPages <= 1) {
+            document.getElementById('pagination-container').style.display = 'none';
+            return;
+        }
+        
+        document.getElementById('pagination-container').style.display = 'block';
+        const pagination = document.getElementById('pagination');
+        pagination.innerHTML = '';
+        
+        // Previous button
+        const prevLi = document.createElement('li');
+        prevLi.className = `page-item ${this.currentPage === 1 ? 'disabled' : ''}`;
+        prevLi.innerHTML = '<a class="page-link" href="#" aria-label="Previous">&laquo;</a>';
+        if (this.currentPage > 1) {
+            prevLi.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.loadListings(this.currentPage - 1);
+            });
+        }
+        pagination.appendChild(prevLi);
+        
+        // Pages
+        const maxVisible = 5;
+        let startPage = Math.max(1, this.currentPage - Math.floor(maxVisible / 2));
+        let endPage = Math.min(this.totalPages, startPage + maxVisible - 1);
+        
+        if (endPage - startPage + 1 < maxVisible) {
+            startPage = Math.max(1, endPage - maxVisible + 1);
+        }
+        
+        for (let i = startPage; i <= endPage; i++) {
+            const pageLi = document.createElement('li');
+            pageLi.className = `page-item ${i === this.currentPage ? 'active' : ''}`;
+            pageLi.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+            pageLi.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (i !== this.currentPage) {
+                    this.loadListings(i);
+                }
+            });
+            pagination.appendChild(pageLi);
+        }
+        
+        // Next button
+        const nextLi = document.createElement('li');
+        nextLi.className = `page-item ${this.currentPage === this.totalPages ? 'disabled' : ''}`;
+        nextLi.innerHTML = '<a class="page-link" href="#" aria-label="Next">&raquo;</a>';
+        if (this.currentPage < this.totalPages) {
+            nextLi.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.loadListings(this.currentPage + 1);
+            });
+        }
+        pagination.appendChild(nextLi);
+    }
+}
+
+// Nouvelle classe pour gérer les filtres modernes
+class ModernFilterManager {
+    constructor(categoryManager) {
+        this.categoryManager = categoryManager;
+        this.currentFilters = categoryManager.currentFilters;
+        this.filterComponents = {};
+        this.initialize();
+    }
+
+    initialize() {
+        this.setupEventListeners();
+        this.createFilterUI();
+        this.setupPriceSlider();
+        this.updateActiveFiltersDisplay();
+    }
+
+    setupEventListeners() {
+        // Toggle sidebar
+        document.getElementById('filter-toggle-btn').addEventListener('click', () => {
+            this.toggleSidebar();
+        });
+
+        document.getElementById('close-filters-sidebar').addEventListener('click', () => {
+            this.closeSidebar();
+        });
+
+        document.getElementById('sidebar-overlay').addEventListener('click', () => {
+            this.closeSidebar();
+        });
+
+        // Apply filters
+        document.getElementById('apply-filters-btn').addEventListener('click', () => {
+            this.applyFilters();
+            this.closeSidebar();
+        });
+
+        // Reset filters
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            this.resetFilters();
+            this.closeSidebar(); // Ferme la sidebar après réinitialisation
+        });
+
+        // Clear all filters
+        document.getElementById('clear-all-filters-btn').addEventListener('click', () => {
+            this.clearAllFilters();
+        });
+
+        // Sort dropdown
+        const sortToggle = document.getElementById('sort-dropdown-toggle');
+        const sortMenu = document.getElementById('sort-dropdown-menu');
+        
+        if (sortToggle) {
+            sortToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                sortMenu.classList.toggle('show');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (sortToggle && !sortToggle.contains(e.target) && sortMenu && !sortMenu.contains(e.target)) {
+                sortMenu.classList.remove('show');
+            }
+        });
+
+        // Sort options
+        document.querySelectorAll('.sort-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                const sort = e.target.dataset.sort;
+                this.categoryManager.currentFilters.sort = sort;
+                this.categoryManager.loadListings(1);
+                if (document.getElementById('current-sort-label')) {
+                    document.getElementById('current-sort-label').textContent = 
+                        e.target.textContent.trim();
+                }
+                sortMenu.classList.remove('show');
+            });
+        });
+
+        // Collapse filter groups
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.filter-group-header')) {
+                const header = e.target.closest('.filter-group-header');
+                header.classList.toggle('collapsed');
+            }
+        });
+
+        // Window resize
+        window.addEventListener('resize', () => {
+            this.handleResize();
+        });
+    }
+
+    createFilterUI() {
+        const filterContent = document.getElementById('filters-sidebar-content');
+        if (!filterContent) return;
+
+        const filters = this.getDefaultFilters();
+        let html = '';
+
+        filters.forEach(filter => {
+            html += this.createFilterGroup(filter);
+        });
+
+        // Add attributes filters if available
+        if (this.categoryManager.categoryAttributes.length > 0) {
+            html += this.createAttributeFilters();
+        }
+
+        filterContent.innerHTML = html;
+
+        // Initialize filter values
+        this.updateFilterValues();
+
+        // Setup checkbox and radio events
+        this.setupFilterInputEvents();
+    }
+
+    getDefaultFilters() {
+        // Récupérer le nom de la catégorie
+        let categoryName = '';
+        try {
+            const categoryNameElement = document.getElementById('category-name');
+            if (categoryNameElement) {
+                categoryName = categoryNameElement.textContent.trim();
+            }
+        } catch (error) {
+            void ('Erreur lors de la récupération du nom de la catégorie:', error);
+        }
+        
+        const filters = [
+            {
+                id: 'price',
+                title: 'Prix (FCFA)',
+                icon: 'fas fa-tag',
+                type: 'price_range',
+                collapsed: false
+            }
+        ];
+        
+        // Ne pas ajouter le filtre "État" si la catégorie est "Emploi et services"
+        if (categoryName.toLowerCase() !== 'emploi et services' && categoryName.toLowerCase() !== 'services') {
+            filters.push({
+                id: 'condition',
+                title: 'État',
+                icon: 'fas fa-certificate',
+                type: 'checkbox',
+                options: [
+                    { value: 'NEW', label: 'Neuf' },
+                    { value: 'USED', label: 'Occasion' },
+                    { value: 'REFURBISHED', label: 'Reconditionné' }
+                ],
+                collapsed: false
+            });
+        }
+        
+        // Ajouter les autres filtres
+        filters.push(
+            {
+                id: 'ad_type',
+                title: 'Type d\'annonce',
+                icon: 'fas fa-store',
+                type: 'checkbox',
+                options: [
+                    { value: 'SELL', label: 'Vente' },
+                    { value: 'RENT', label: 'Location' },
+                    { value: 'EXCHANGE', label: 'Échange' },
+                    { value: 'SERVICE', label: 'Service' }
+                ],
+                collapsed: false
+            },
+            {
+                id: 'location',
+                title: 'Localisation',
+                icon: 'fas fa-map-marker-alt',
+                type: 'radio',
+                options: [
+                    { value: 'Bamako', label: 'Bamako' },
+                    { value: 'Kayes', label: 'Kayes' },
+                    { value: 'Segou', label: 'Segou' },
+                    { value: 'Mopti', label: 'Mopti' },
+                    { value: 'Sikasso', label: 'Sikasso' },
+                    { value: 'Koulikoro', label: 'Koulikoro' },
+                    { value: 'Tombouctou', label: 'Tombouctou' },
+                    { value: 'Gao', label: 'Gao' },
+                    { value: 'Kidal', label: 'Kidal' },
+                    { value: 'Bougouni', label: 'Bougouni' }
+                ],
+                collapsed: true
+            },
+            {
+                id: 'promotions',
+                title: 'Promotions',
+                icon: 'fas fa-percentage',
+                type: 'checkbox',
+                options: [
+                    { value: '1', label: 'Avec promotions seulement' }
+                ],
+                collapsed: true
+            }
+        );
+        
+        return filters;
+    }
+
+    createFilterGroup(filter) {
+        let content = '';
+        
+        switch(filter.type) {
+            case 'price_range':
+                content = this.createPriceRangeFilter();
+                break;
+            case 'checkbox':
+                content = this.createCheckboxFilter(filter.options);
+                break;
+            case 'radio':
+                content = this.createRadioFilter(filter.options);
+                break;
+        }
+
+        return `
+            <div class="filter-group" data-filter-id="${filter.id}">
+                <div class="filter-group-header ${filter.collapsed ? 'collapsed' : ''}">
+                    <h5>
+                        <i class="${filter.icon}"></i>
+                        ${filter.title}
+                    </h5>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-group-content">
+                    ${content}
+                </div>
+            </div>
+        `;
+    }
+
+    createPriceRangeFilter() {
+        return `
+            <div class="price-range-slider">
+                <div class="price-inputs">
+                    <div class="price-input">
+                        <span class="price-label">Min</span>
+                        <input type="number" 
+                               id="price-min-input" 
+                               min="0" 
+                               max="1000000"
+                               value="0"
+                               placeholder="0">
+                    </div>
+                    <span class="price-separator">-</span>
+                    <div class="price-input">
+                        <span class="price-label">Max</span>
+                        <input type="number" 
+                               id="price-max-input" 
+                               min="0" 
+                               max="1000000"
+                               value="1000000"
+                               placeholder="1000000">
+                    </div>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track"></div>
+                    <div class="slider-progress" id="slider-progress"></div>
+                    <input type="range" 
+                           class="slider-input" 
+                           id="price-min-slider"
+                           min="0" 
+                           max="1000000" 
+                           value="0"
+                           step="1000">
+                    <input type="range" 
+                           class="slider-input" 
+                           id="price-max-slider"
+                           min="0" 
+                           max="1000000" 
+                           value="1000000"
+                           step="1000">
+                </div>
+            </div>
+        `;
+    }
+
+    createCheckboxFilter(options) {
+        return options.map(option => `
+            <label class="filter-checkbox-item">
+                <input type="checkbox" 
+                       value="${option.value}"
+                       data-filter-type="${option.label.toLowerCase().includes('promotion') ? 'promotions' : option.label.toLowerCase().includes('vente') ? 'ad_type' : 'condition'}">
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-label">
+                    ${option.label}
+                </span>
+            </label>
+        `).join('');
+    }
+
+    createRadioFilter(options) {
+        return options.map(option => `
+            <label class="filter-radio-item">
+                <input type="radio" 
+                       name="location"
+                       value="${option.value}">
+                <span class="radio-custom"></span>
+                <span class="radio-label">
+                    ${option.label}
+                </span>
+            </label>
+        `).join('');
+    }
+
+    createAttributeFilters() {
+        let html = '<div class="filter-group" data-filter-id="attributes">';
+        html += `
+            <div class="filter-group-header collapsed">
+                <h5>
+                    <i class="fas fa-sliders-h"></i>
+                    Caractéristiques
+                </h5>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="filter-group-content">
+        `;
+
+        this.categoryManager.categoryAttributes.forEach(attr => {
+            html += this.createAttributeFilter(attr);
+        });
+
+        html += '</div></div>';
+        return html;
+    }
+
+    createAttributeFilter(attribute) {
+        const attributeUuid = attribute.uuid;
+        const attributeName = attribute.name;
+        const attributeType = attribute.type;
+        const possibleValues = attribute.possible_values || [];
+        
+        let content = '';
+        
+        switch(attributeType) {
+            case 'BOOLEAN':
+                content = `
+                    <label class="filter-checkbox-item">
+                        <input type="checkbox" 
+                               data-uuid="${attributeUuid}"
+                               data-type="boolean">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">
+                            ${attributeName}
+                        </span>
+                    </label>
+                `;
+                break;
+                
+            case 'ENUM':
+                if (possibleValues.length > 0) {
+                    content = '<div style="margin-top: 10px;">';
+                    content += `
+                        <select class="form-select" 
+                                data-uuid="${attributeUuid}"
+                                data-type="enum"
+                                style="font-size: 13px; padding: 8px 12px;">
+                            <option value="">Sélectionner une valeur</option>
+                    `;
+                    
+                    possibleValues.forEach(value => {
+                        content += `
+                            <option value="${escapeHtml(value)}">${escapeHtml(value)}</option>
+                        `;
+                    });
+                    
+                    content += '</select></div>';
+                } else {
+                    content = `
+                        <div style="margin-top: 10px;">
+                            <input type="text" 
+                                   class="form-control"
+                                   placeholder="${attributeName}"
+                                   data-uuid="${attributeUuid}"
+                                   data-type="string">
+                        </div>
+                    `;
+                }
+                break;
+                
+            case 'NUMBER':
+                content = `
+                    <div style="margin-top: 10px;">
+                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <div style="flex: 1;">
+                                <label style="font-size: 11px; color: #666; margin-bottom: 4px; display: block;">De</label>
+                                <input type="number" 
+                                       class="form-control"
+                                       placeholder="Min"
+                                       data-uuid="${attributeUuid}"
+                                       data-type="number-min"
+                                       style="font-size: 13px; padding: 8px 12px;">
+                            </div>
+                            <div style="flex: 1;">
+                                <label style="font-size: 11px; color: #666; margin-bottom: 4px; display: block;">À</label>
+                                <input type="number" 
+                                       class="form-control"
+                                       placeholder="Max"
+                                       data-uuid="${attributeUuid}"
+                                       data-type="number-max"
+                                       style="font-size: 13px; padding: 8px 12px;">
+                            </div>
+                        </div>
+                        ${attribute.unit ? `<small style="color: #666;">Unité: ${attribute.unit}</small>` : ''}
+                    </div>
+                `;
+                break;
+                
+            case 'STRING':
+                content = `
+                    <div style="margin-top: 10px;">
+                        <input type="text" 
+                               class="form-control"
+                               placeholder="${attributeName}"
+                               data-uuid="${attributeUuid}"
+                               data-type="string"
+                               style="font-size: 13px; padding: 8px 12px;">
+                    </div>
+                `;
+                break;
+                
+            case 'DATE':
+                if (possibleValues.length > 0) {
+                    content = '<div style="margin-top: 10px;">';
+                    content += `
+                        <select class="form-select" 
+                                data-uuid="${attributeUuid}"
+                                data-type="date"
+                                style="font-size: 13px; padding: 8px 12px;">
+                            <option value="">Sélectionner une année</option>
+                    `;
+                    
+                    possibleValues.forEach(value => {
+                        content += `
+                            <option value="${escapeHtml(value)}">${escapeHtml(value)}</option>
+                        `;
+                    });
+                    
+                    content += '</select></div>';
+                } else {
+                    content = this.createYearSelector(attributeUuid, attributeName);
+                }
+                break;
+        }
+        
+        return `
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: 600; display: block; margin-bottom: 8px; font-size: 13px;">
+                    ${attributeName}
+                </label>
+                ${content}
+            </div>
+        `;
+    }
+
+    createYearSelector(uuid, name) {
+        const currentYear = new Date().getFullYear();
+        let html = '<div style="margin-top: 10px;">';
+        html += `
+            <select class="form-select" 
+                    data-uuid="${uuid}"
+                    data-type="date"
+                    style="font-size: 13px; padding: 8px 12px;">
+                <option value="">Sélectionner une année</option>
+        `;
+        
+        // Générer les 50 dernières années
+        for (let year = currentYear; year >= currentYear - 50; year--) {
+            html += `<option value="${year}">${year}</option>`;
+        }
+        
+        html += '</select></div>';
+        return html;
+    }
+
+    setupFilterInputEvents() {
+        // Checkboxes
+        document.querySelectorAll('.filter-checkbox-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                this.handleCheckboxChange(e.target);
+            });
+        });
+
+        // Radios
+        document.querySelectorAll('.filter-radio-item input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                this.handleRadioChange(e.target);
+            });
+        });
+
+        // Attribute inputs text
+        document.querySelectorAll('input[data-uuid]').forEach(input => {
+            const type = input.dataset.type;
+            if (type === 'string' || type === 'number-min' || type === 'number-max') {
+                input.addEventListener('input', (e) => {
+                    clearTimeout(this.categoryManager.searchTimeout);
+                    this.categoryManager.searchTimeout = setTimeout(() => {
+                        this.handleAttributeInput(e.target);
+                    }, 500);
+                });
+            } else {
+                input.addEventListener('change', (e) => {
+                    this.handleAttributeInput(e.target);
+                });
+            }
+        });
+
+        // Attribute selects (pour les ENUM et DATE)
+        document.querySelectorAll('select[data-uuid]').forEach(select => {
+            select.addEventListener('change', (e) => {
+                this.handleAttributeInput(e.target);
+            });
+        });
+    }
+
+    setupPriceSlider() {
+        const minSlider = document.getElementById('price-min-slider');
+        const maxSlider = document.getElementById('price-max-slider');
+        const minInput = document.getElementById('price-min-input');
+        const maxInput = document.getElementById('price-max-input');
+        const progress = document.getElementById('slider-progress');
+
+        if (!minSlider || !maxSlider || !progress) return;
+
+        const updateSlider = () => {
+            const minVal = parseInt(minSlider.value);
+            const maxVal = parseInt(maxSlider.value);
+            
+            if (minVal > maxVal) {
+                minSlider.value = maxVal;
+                minInput.value = maxVal;
+            }
+            
+            const minPercent = (minVal / parseInt(minSlider.max)) * 100;
+            const maxPercent = (maxVal / parseInt(maxSlider.max)) * 100;
+            
+            progress.style.left = `${minPercent}%`;
+            progress.style.right = `${100 - maxPercent}%`;
+        };
+
+        minSlider.addEventListener('input', () => {
+            minInput.value = minSlider.value;
+            updateSlider();
+        });
+
+        maxSlider.addEventListener('input', () => {
+            maxInput.value = maxSlider.value;
+            updateSlider();
+        });
+
+        minInput.addEventListener('input', () => {
+            minSlider.value = minInput.value;
+            updateSlider();
+        });
+
+        maxInput.addEventListener('input', () => {
+            maxSlider.value = maxInput.value;
+            updateSlider();
+        });
+
+        updateSlider();
+    }
+
+    handleCheckboxChange(checkbox) {
+        const value = checkbox.value;
+        const filterType = checkbox.dataset.filterType;
+        
+        if (filterType === 'condition') {
+            if (checkbox.checked) {
+                this.currentFilters.condition.push(value);
+            } else {
+                this.currentFilters.condition = this.currentFilters.condition.filter(c => c !== value);
+            }
+        } else if (filterType === 'ad_type') {
+            if (checkbox.checked) {
+                this.currentFilters.ad_type.push(value);
+            } else {
+                this.currentFilters.ad_type = this.currentFilters.ad_type.filter(t => t !== value);
+            }
+        } else if (filterType === 'promotions') {
+            this.currentFilters.promotions_only = checkbox.checked ? '1' : '0';
+        }
+        
+        this.updateActiveFiltersDisplay();
+    }
+
+    handleRadioChange(radio) {
+        if (radio.name === 'location') {
+            this.currentFilters.location = radio.checked ? radio.value : '';
+            this.updateActiveFiltersDisplay();
+        }
+    }
+
+    handleAttributeInput(input) {
+        const uuid = input.dataset.uuid;
+        const type = input.dataset.type;
+        let value = null;
+        
+        switch(type) {
+            case 'boolean':
+                value = input.checked ? '1' : null;
+                break;
+            case 'enum':
+            case 'date':
+                value = input.value.trim() || null;
+                break;
+            case 'string':
+                value = input.value.trim() || null;
+                break;
+            case 'number-min':
+                const maxInput = document.querySelector(`input[data-uuid="${uuid}"][data-type="number-max"]`);
+                if (maxInput && input.value.trim() && maxInput.value.trim()) {
+                    value = `${input.value.trim()}-${maxInput.value.trim()}`;
+                } else if (input.value.trim()) {
+                    value = input.value.trim();
+                } else {
+                    value = null;
+                }
+                break;
+            case 'number-max':
+                const minInput = document.querySelector(`input[data-uuid="${uuid}"][data-type="number-min"]`);
+                if (minInput && minInput.value.trim() && input.value.trim()) {
+                    value = `${minInput.value.trim()}-${input.value.trim()}`;
+                } else if (minInput && minInput.value.trim()) {
+                    value = minInput.value.trim();
+                } else if (input.value.trim()) {
+                    value = input.value.trim();
+                } else {
+                    value = null;
+                }
+                break;
+        }
+        
+        if (value !== null && value !== '') {
+            this.currentFilters.attributes[uuid] = value;
+        } else {
+            delete this.currentFilters.attributes[uuid];
+        }
+        
+        this.updateActiveFiltersDisplay();
+    }
+
+    updateFilterValues() {
+        // Update price inputs
+        const minInput = document.getElementById('price-min-input');
+        const maxInput = document.getElementById('price-max-input');
+        const minSlider = document.getElementById('price-min-slider');
+        const maxSlider = document.getElementById('price-max-slider');
+        
+        if (minInput && maxInput && minSlider && maxSlider) {
+            minInput.value = this.currentFilters.price_min || 0;
+            maxInput.value = this.currentFilters.price_max || 1000000;
+            minSlider.value = this.currentFilters.price_min || 0;
+            maxSlider.value = this.currentFilters.price_max || 1000000;
+            this.setupPriceSlider();
+        }
+
+        // Update condition checkboxes
+        this.currentFilters.condition.forEach(condition => {
+            const checkbox = document.querySelector(`input[value="${condition}"][data-filter-type="condition"]`);
+            if (checkbox) checkbox.checked = true;
+        });
+
+        // Update ad type checkboxes
+        this.currentFilters.ad_type.forEach(type => {
+            const checkbox = document.querySelector(`input[value="${type}"][data-filter-type="ad_type"]`);
+            if (checkbox) checkbox.checked = true;
+        });
+
+        // Update location radio
+        if (this.currentFilters.location) {
+            const radio = document.querySelector(`input[value="${this.currentFilters.location}"]`);
+            if (radio) radio.checked = true;
+        }
+
+        // Update promotions checkbox
+        if (this.currentFilters.promotions_only === '1') {
+            const checkbox = document.querySelector('input[value="1"][data-filter-type="promotions"]');
+            if (checkbox) checkbox.checked = true;
+        }
+
+        // Update attribute filters
+        Object.entries(this.currentFilters.attributes).forEach(([uuid, value]) => {
+            // Chercher tous les inputs pour cet attribut
+            const inputs = document.querySelectorAll(`[data-uuid="${uuid}"]`);
+            
+            inputs.forEach(input => {
+                const type = input.dataset.type;
+                
+                if (type === 'boolean' && input.type === 'checkbox') {
+                    input.checked = value === '1';
+                } else if (type === 'enum' || type === 'date') {
+                    if (input.tagName === 'SELECT') {
+                        input.value = value;
+                    }
+                } else if (type === 'string' && input.type === 'text') {
+                    input.value = value;
+                } else if (type === 'number-min' || type === 'number-max') {
+                    // Pour les plages numériques
+                    if (value.includes('-')) {
+                        const [min, max] = value.split('-');
+                        if (type === 'number-min') {
+                            input.value = min;
+                        } else if (type === 'number-max') {
+                            input.value = max;
+                        }
+                    } else if (type === 'number-min') {
+                        input.value = value;
+                    }
+                }
+            });
+        });
+    }
+
+    applyFilters() {
+        // Get price values
+        const minInput = document.getElementById('price-min-input');
+        const maxInput = document.getElementById('price-max-input');
+        
+        if (minInput && maxInput) {
+            this.currentFilters.price_min = parseInt(minInput.value) || 0;
+            this.currentFilters.price_max = parseInt(maxInput.value) || 1000000;
+        }
+
+        // Update active filters display
+        this.updateActiveFiltersDisplay();
+
+        // Reload listings
+        this.categoryManager.loadListings(1);
+    }
+
+    resetFilters() {
+        // Reset all filters to default
+        this.currentFilters.price_min = 0;
+        this.currentFilters.price_max = 1000000;
+        this.currentFilters.condition = [];
+        this.currentFilters.ad_type = [];
+        this.currentFilters.location = '';
+        this.currentFilters.promotions_only = '0';
+        this.currentFilters.attributes = {};
+
+        // Reset UI
+        this.updateFilterValues();
+
+        // Reset active filters
+        this.updateActiveFiltersDisplay();
+
+        // Reload listings
+        this.categoryManager.loadListings(1);
+    }
+
+    clearAllFilters() {
+        this.resetFilters();
+    }
+
+    updateActiveFiltersDisplay() {
+        const filtersSummary = document.getElementById('filters-summary');
+        const clearAllBtn = document.getElementById('clear-all-filters-btn');
+        const filterToggleBadge = document.getElementById('filter-toggle-badge');
+        const activeFiltersBar = document.getElementById('active-filters-bar');
+        
+        if (!filtersSummary) return;
+
+        const activeFilters = [];
+        
+        // Price filter
+        if (this.currentFilters.price_min > 0 || this.currentFilters.price_max < 1000000) {
+            const min = this.currentFilters.price_min.toLocaleString();
+            const max = this.currentFilters.price_max.toLocaleString();
+            activeFilters.push({
+                type: 'price',
+                label: `${min} - ${max} FCFA`,
+                value: 'price'
+            });
+        }
+
+        // Condition filters
+        if (this.currentFilters.condition.length > 0) {
+            this.currentFilters.condition.forEach(condition => {
+                let label = '';
+                switch(condition) {
+                    case 'NEW': label = 'Neuf'; break;
+                    case 'USED': label = 'Occasion'; break;
+                    case 'REFURBISHED': label = 'Reconditionné'; break;
+                }
+                activeFilters.push({
+                    type: 'condition',
+                    label: label,
+                    value: condition
+                });
+            });
+        }
+
+        // Ad type filters
+        if (this.currentFilters.ad_type.length > 0) {
+            this.currentFilters.ad_type.forEach(type => {
+                let label = '';
+                switch(type) {
+                    case 'SELL': label = 'Vente'; break;
+                    case 'RENT': label = 'Location'; break;
+                    case 'EXCHANGE': label = 'Échange'; break;
+                    case 'SERVICE': label = 'Service'; break;
+                }
+                activeFilters.push({
+                    type: 'ad_type',
+                    label: label,
+                    value: type
+                });
+            });
+        }
+
+        // Location filter
+        if (this.currentFilters.location) {
+            activeFilters.push({
+                type: 'location',
+                label: this.currentFilters.location,
+                value: this.currentFilters.location
+            });
+        }
+
+        // Promotions filter
+        if (this.currentFilters.promotions_only === '1') {
+            activeFilters.push({
+                type: 'promotions',
+                label: 'Promotions',
+                value: '1'
+            });
+        }
+
+        // Attribute filters
+        Object.entries(this.currentFilters.attributes).forEach(([uuid, value]) => {
+            const attribute = this.categoryManager.categoryAttributes.find(attr => attr.uuid === uuid);
+            if (attribute) {
+                let displayValue = value;
+                let label = attribute.name;
+                
+                if (attribute.type === 'BOOLEAN') {
+                    label += ': ' + (value === '1' ? 'Oui' : 'Non');
+                } else if (attribute.type === 'NUMBER' && attribute.unit) {
+                    if (value.includes('-')) {
+                        label += `: ${value.replace('-', ' - ')} ${attribute.unit}`;
+                    } else {
+                        label += `: ${value} ${attribute.unit}`;
+                    }
+                } else if (attribute.type === 'DATE') {
+                    label += `: ${value}`;
+                } else {
+                    label += `: ${value}`;
+                }
+                
+                activeFilters.push({
+                    type: 'attribute',
+                    label: label,
+                    value: uuid,
+                    attributeValue: value
+                });
+            }
+        });
+
+        // Search filter
+        if (this.currentFilters.search) {
+            activeFilters.push({
+                type: 'search',
+                label: `Recherche: "${this.currentFilters.search}"`,
+                value: this.currentFilters.search
+            });
+        }
+
+        // Update UI
+        if (activeFilters.length > 0) {
+            filtersSummary.innerHTML = activeFilters.map(filter => `
+                <div class="active-filter-tag" data-type="${filter.type}" data-value="${filter.value}">
+                    ${filter.label}
+                    <i class="fas fa-times" onclick="window.modernFilterManager.removeFilter('${filter.type}', '${filter.value}', '${filter.attributeValue || ''}')"></i>
+                </div>
+            `).join('');
+
+            if (activeFiltersBar) activeFiltersBar.style.display = 'block';
+            if (clearAllBtn) clearAllBtn.style.display = 'block';
+            if (filterToggleBadge) filterToggleBadge.textContent = activeFilters.length;
+        } else {
+            filtersSummary.innerHTML = '<div class="text-muted" style="font-size: 13px;">Aucun filtre actif</div>';
+            if (activeFiltersBar) activeFiltersBar.style.display = 'none';
+            if (clearAllBtn) clearAllBtn.style.display = 'none';
+            if (filterToggleBadge) filterToggleBadge.textContent = '0';
+        }
+    }
+
+    removeFilter(type, value, attributeValue = '') {
+        switch(type) {
+            case 'price':
+                this.currentFilters.price_min = 0;
+                this.currentFilters.price_max = 1000000;
+                break;
+            case 'condition':
+                this.currentFilters.condition = this.currentFilters.condition.filter(c => c !== value);
+                break;
+            case 'ad_type':
+                this.currentFilters.ad_type = this.currentFilters.ad_type.filter(t => t !== value);
+                break;
+            case 'location':
+                this.currentFilters.location = '';
+                break;
+            case 'promotions':
+                this.currentFilters.promotions_only = '0';
+                break;
+            case 'attribute':
+                delete this.currentFilters.attributes[value];
+                break;
+            case 'search':
+                this.currentFilters.search = '';
+                const searchInput = document.getElementById('mobile-search-input');
+                if (searchInput) searchInput.value = '';
+                break;
+        }
+
+        // Update UI
+        this.updateFilterValues();
+        this.updateActiveFiltersDisplay();
+        this.categoryManager.loadListings(1);
+    }
+
+    toggleSidebar() {
+        const sidebar = document.getElementById('filters-sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+        
+        // Prevent body scroll
+        document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+    }
+
+    closeSidebar() {
+        const sidebar = document.getElementById('filters-sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    handleResize() {
+        if (window.innerWidth >= 992) {
+            this.closeSidebar();
+        }
+    }
+}
+
+// Initialiser quand la page est chargée
+document.addEventListener('DOMContentLoaded', function() {
+    // Cacher le loader
+    const loader = document.getElementById('loader');
+    if (loader) {
+        loader.style.display = 'none';
+    }
+    
+    // Initialiser le CategoryManager
+    window.categoryManager = new CategoryManager();
+    
+    // Attendre que le CategoryManager soit prêt
+    setTimeout(() => {
+        // Initialiser le ModernFilterManager
+        window.modernFilterManager = new ModernFilterManager(categoryManager);
+    }, 500);
+});
+</script>
+    <script src="assets/js/sidebar-menu.js"></script>
+    <script src="assets/js/lcv-ads.js?v=1" defer></script>
+    <script src="assets/js/lcv-filters.js?v=1" defer></script>
+</body>
+</html>

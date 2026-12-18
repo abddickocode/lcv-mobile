@@ -1,0 +1,113 @@
+/*
+ * LCV - correctifs communs mobile / web : lisibilite, mode nuit, champs de saisie, menus.
+ * Charge APRES style.css et lcv-vibe.css. Aucune dependance, aucun degrade.
+ */
+
+/* ---------- Textes secondaires : gris lisible (4,5:1 minimum sur fond blanc) ---------- */
+:root { --content-color: 100, 108, 122; }
+.dark, body.dark { --content-color: 176, 186, 201; }
+
+/* ---------- Base mobile ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { overflow-x: hidden; }
+img, video, canvas { max-width: 100%; }
+input, select, textarea, button { font-family: inherit; }
+/* 16 px minimum dans les champs : evite le zoom automatique d'iOS a la saisie */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+select, textarea { font-size: max(16px, 1em); }
+a, button, [role="button"], label { touch-action: manipulation; }
+
+/* ---------- Champs de saisie : texte, marque de saisie, texte d'aide ---------- */
+::placeholder { color: rgba(var(--content-color), 1); opacity: 1; }
+body.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="color"]):not([type="file"]),
+body.dark textarea,
+body.dark select {
+  color: #f2f5fa;
+  caret-color: #7cb9e8;
+  border-color: #323944;
+  color-scheme: dark;
+}
+body.dark input::placeholder,
+body.dark textarea::placeholder { color: #8d99ab; opacity: 1; }
+body.dark select option, body.dark select optgroup { background-color: #1c2431; color: #f2f5fa; }
+body.dark input:-webkit-autofill,
+body.dark input:-webkit-autofill:hover,
+body.dark input:-webkit-autofill:focus,
+body.dark textarea:-webkit-autofill,
+body.dark select:-webkit-autofill {
+  -webkit-text-fill-color: #f2f5fa;
+  caret-color: #7cb9e8;
+  box-shadow: 0 0 0 1000px #1c2431 inset;
+  transition: background-color 9999s ease-out 0s;
+}
+body.dark input:disabled, body.dark textarea:disabled, body.dark select:disabled { color: #8d99ab; -webkit-text-fill-color: #8d99ab; opacity: 1; }
+
+/* ---------- Entrees ajoutees au menu lateral : meme icone, meme couleur que les autres ---------- */
+.sidebar-offcanvas .link-section li .pages .sidebar-icon svg,
+.sidebar-offcanvas .link-section li .pages .lcv-sbi svg {
+  width: 20px; height: 20px; display: block; color: inherit; flex: none;
+}
+.sidebar-offcanvas .link-section li .pages .sidebar-icon:not([data-icon]),
+.sidebar-offcanvas .link-section li .pages .lcv-sbi {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex: none;
+  color: rgba(var(--title-color), 1);
+  --iconsax-Color: rgba(var(--title-color), 1);
+}
+.sidebar-offcanvas .link-section li.active .pages .sidebar-icon:not([data-icon]) { color: rgba(var(--theme-color), 1); }
+body.dark .sidebar-offcanvas .link-section li.active .pages .sidebar-icon:not([data-icon]),
+body.dark .sidebar-offcanvas .link-section li.active .pages h3 { color: #7cb9e8; }
+.sidebar-offcanvas .link-section li .pages { align-items: center; }
+.sidebar-offcanvas .link-section li .pages h3 { line-height: 1.25; }
+
+/* ---------- Menu mobile du front web : entrees ajoutees (Apparence, Assistant vocal, Guide) ---------- */
+.mobile-nav-item .lcv-mn-ico, header.web-header .mobile-nav-item .lcv-mn-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 20px; flex: none; font-style: normal; color: inherit;
+}
+.mobile-nav-item .lcv-mn-ico svg { width: 20px; height: 20px; display: block; }
+.mobile-nav-item .lcv-mn-state { margin-left: auto; font-size: 12px; font-weight: 700; opacity: .7; }
+body.dark .mobile-nav-item.active { color: #7cb9e8; background: rgba(124, 185, 232, .12); border-left-color: #7cb9e8; }
+body.dark .mobile-nav-item { color: #f2f5fa; }
+
+/* ---------- Pastilles et boutons de couleur : texte toujours lisible ---------- */
+.coupon-tag, .coupon-discount, .stats-coupon-discount, .step-number { text-shadow: none; }
+
+/* ---------- Fond de page sombre sur toutes les pages (y compris celles qui n'ont pas la couche lcv-vibe) ---------- */
+html:has(body.dark) { background-color: #0f1620; }
+body.dark { background-color: #0f1620 !important; }
+
+/* ---------- En-tete en mode sombre : boutons ronds identiques, icones claires (le navy du mode jour y etait invisible) ---------- */
+body.dark header.header .head-content a.sidebar-btn,
+body.dark header.header .head-content a.header-icon-wrapper,
+body.dark .main-header .header-panel a.sidebar-btn,
+body.dark .main-header .header-panel > a {
+  background: #2a3547 !important; border: 1px solid #3a4659 !important; border-radius: 50% !important;
+  box-shadow: none !important; color: #eef2f8;
+}
+body.dark header.header .head-content a.sidebar-btn { min-width: 0 !important; }
+body.dark .header .iconsax, body.dark .header .icon-btn,
+body.dark .main-header .iconsax, body.dark .main-header .icon-btn,
+body.dark .header .sidebar-btn i, body.dark .main-header .header-panel i,
+body.dark .header .header-icon-wrapper svg, body.dark .main-header .header-panel svg {
+  --iconsax-Color: #eef2f8 !important; color: #eef2f8 !important;
+}
+
+/* Front web (en-tete commun) en mode sombre : le gris clair et le navy du mode jour y rendaient les icones invisibles */
+body.dark header.web-header .mobile-toggle,
+body.dark header.web-header .action-btn {
+  background: #2a3547 !important; border: 1px solid #3a4659 !important; color: #eef2f8 !important; --iconsax-Color: #eef2f8;
+}
+body.dark header.web-header .sell-btn { background: #2f6fe4 !important; color: #ffffff !important; }
+body.dark header.web-header .sell-btn i, body.dark header.web-header .sell-btn span { color: #ffffff !important; --iconsax-Color: #ffffff; }
+body.dark header.web-header .mobile-toggle i, body.dark header.web-header .action-btn i { --iconsax-Color: #eef2f8 !important; color: #eef2f8 !important; }
+header.web-header .sell-btn, header.web-header .sell-btn i, header.web-header .sell-btn span { color: #ffffff; }
+
+/* ---------- Debordements horizontaux sur petits ecrans (320 px) ---------- */
+html { overflow-x: clip; }
+/* body ne doit pas devenir un conteneur de defilement (il casserait position: sticky) */
+@supports (overflow: clip) { html body, html body:not(.dark), html body.dark { overflow-x: clip !important; overflow-y: visible !important; } }
+.lp-table, table.lp-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Bouton "Haut de page" : centre horizontalement (le transform est utilise par le script pour l'afficher) */
+.tap-to-top-box { left: 0; right: 0; margin-left: auto; margin-right: auto; }

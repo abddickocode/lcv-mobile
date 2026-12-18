@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes - Abonnements</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <!-- iconsax icon css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/iconsax.css">
+
+<style>
+    /* ===== VARIABLES & RESET ===== */
+    :root {
+        --theme-color: 0, 49, 83;
+        --title-color: 32, 35, 38;
+        --content-color: 153, 153, 153;
+        --secondary-color: 124, 185, 232;
+        --success-color: 40, 167, 69;
+        --warning-color: 255, 193, 7;
+        --danger-color: 220, 53, 69;
+        --light-color: 248, 249, 250;
+        --dark-color: 33, 37, 41;
+        --border-color: 220, 223, 226;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+        --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+        --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+        --radius-sm: 4px;
+        --radius-md: 6px;
+        --radius-lg: 8px;
+        --radius-xl: 12px;
+        --orange-money: #FF6600;
+        --orange-money-dark: #E65100;
+        --orange-money-light: #FFF3E6;
+    }
+     
+    /* ===== DESIGN DES COUPONS ===== */
+    .coupon-section {
+        padding: 15px 8px;
+    }
+
+    .coupon-box {
+        position: relative;
+        display: flex;
+        height: auto;
+        overflow: hidden;
+        box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.1);
+        border-radius: var(--radius-xl);
+        margin-bottom: 15px;
+        background: white;
+        border: 1px solid rgba(var(--border-color), 0.3);
+    }
+
+    .coupon-box .coupon-left {
+        position: absolute;
+        left: -1px;
+        top: 50%;
+        height: 111%;
+        transform: translateY(-50%);
+    }
+
+    .coupon-box .coupon-right {
+        position: absolute;
+        right: -1px;
+        top: 50%;
+        height: 111%;
+        transform: translateY(-50%);
+    }
+
+    .coupon-box .coupon-discount {
+        position: relative;
+        writing-mode: vertical-rl;
+        text-align: center;
+        padding: 20px 12px;
+        color: white;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 50px;
+    }
+
+    .coupon-box .coupon-discount::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -8px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: white;
+        transform: translateY(-50%);
+        z-index: 1;
+    }
+
+    .coupon-box.current .coupon-discount {
+        background: linear-gradient(135deg, rgba(var(--theme-color), 1), rgba(0, 70, 117, 1));
+    }
+
+    .coupon-box.plan .coupon-discount {
+        background: linear-gradient(135deg, rgba(156, 77, 204, 1), rgba(111, 66, 193, 1));
+    }
+
+    .coupon-box.plan.recommended .coupon-discount {
+        background: linear-gradient(135deg, var(--orange-money), var(--orange-money-dark));
+    }
+
+    .coupon-box .coupon-details {
+        width: calc(100% - 50px);
+        padding: 20px;
+    }
+
+    .coupon-box .coupon-details .coupon-content {
+        padding: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .coupon-box .coupon-details .coupon-content .coupon-name {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex: 1;
+    }
+
+    .coupon-box .coupon-details .coupon-content .coupon-name .coupon-img {
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+        padding: 10px;
+        background: rgba(var(--light-color), 1);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .coupon-box.plan .coupon-details .coupon-content .coupon-name .coupon-img {
+        background: linear-gradient(135deg, rgba(255, 102, 0, 0.1), rgba(255, 102, 0, 0.05));
+        border: 2px solid rgba(255, 102, 0, 0.2);
+    }
+
+    .coupon-box .coupon-details .coupon-content .coupon-name h5 {
+        font-weight: 700;
+        color: rgb(var(--title-color));
+        margin-bottom: 5px;
+        font-size: 16px;
+    }
+
+    .coupon-box .coupon-details .coupon-content .coupon-name h6 {
+        color: rgb(var(--content-color));
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    /* ===== PAGE LAYOUT ===== */
+    .subscriptions-page {
+        padding: 8px 8px 50px;
+        min-height: 100vh;
+        background: rgba(var(--light-color), 1);
+    }
+    
+    .custom-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .page-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: rgba(var(--title-color), 1);
+        margin: 0 0 6px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+    
+    .page-subtitle {
+        color: rgba(var(--content-color), 1);
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.4;
+        text-align: center;
+    }
+    
+    .stats-display {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px dashed rgba(220, 223, 226, 1);
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 20px;
+        font-weight: 800;
+        color: rgb(var(--title-color));
+        margin-bottom: 4px;
+    }
+    
+    .stat-label {
+        font-size: 11px;
+        color: rgb(var(--content-color));
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .status-active { 
+        background: rgba(var(--success-color), 0.1); 
+        color: rgba(var(--success-color), 1); 
+        border: 1px solid rgba(var(--success-color), 0.2); 
+    }
+    .status-expired { 
+        background: rgba(var(--danger-color), 0.1); 
+        color: rgba(var(--danger-color), 1); 
+        border: 1px solid rgba(var(--danger-color), 0.2); 
+    }
+    .status-pending { 
+        background: rgba(var(--warning-color), 0.1); 
+        color: rgba(var(--warning-color), 1); 
+        border: 1px solid rgba(var(--warning-color), 0.2); 
+    }
+    
+    .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+    }
+    
+    .plan-coupon {
+        position: relative;
+        transition: opacity 0.3s ease;
+    }
+    
+    .plan-coupon.disabled {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+    
+    .recommended-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--orange-money);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        z-index: 2;
+    }
+    
+    .plan-price-display {
+        text-align: center;
+        margin: 15px 0;
+    }
+    
+    .plan-price {
+        font-size: 32px;
+        font-weight: 800;
+        color: rgb(var(--title-color));
+        margin-bottom: 5px;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 4px;
+    }
+    
+    .plan-price .currency {
+        font-size: 16px;
+        font-weight: 500;
+        color: rgb(var(--content-color));
+    }
+    
+    .plan-period {
+        font-size: 13px;
+        color: rgb(var(--content-color));
+        margin-bottom: 6px;
+    }
+    
+    .feature-list {
+        margin: 15px 0;
+        padding: 0;
+        list-style: none;
+    }
+    
+    .feature-item {
+        padding: 8px 0;
+        font-size: 12px;
+        color: rgb(var(--title-color));
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid rgba(var(--border-color), 0.3);
+    }
+    
+    .feature-item:last-child {
+        border-bottom: none;
+    }
+    
+    .feature-item i {
+        color: rgb(var(--success-color));
+        font-size: 14px;
+        width: 18px;
+        text-align: center;
+    }
+    
+    .feature-item.disabled i {
+        color: rgb(var(--content-color));
+    }
+    
+    .coupon-actions {
+        margin-top: 15px;
+        text-align: center;
+    }
+    
+    .btn-coupon {
+        width: 100%;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+    
+    .btn-coupon.primary {
+        background: linear-gradient(135deg, var(--orange-money), var(--orange-money-dark));
+        color: white;
+    }
+    
+    .btn-coupon.primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+    }
+    
+    .btn-coupon.current {
+        background: rgba(var(--border-color), 1);
+        color: rgb(var(--content-color));
+        cursor: default;
+    }
+    
+    .btn-coupon.blocked {
+        background: rgba(var(--border-color), 1);
+        color: rgb(var(--content-color));
+        cursor: not-allowed;
+    }
+    
+    .btn-coupon img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+    }
+
+    .blocked-message {
+        margin-top: 10px;
+        padding: 10px;
+        background: rgba(var(--warning-color), 0.1);
+        border: 1px solid rgba(var(--warning-color), 0.3);
+        border-radius: 8px;
+        text-align: center;
+        font-size: 11px;
+        color: rgba(var(--warning-color), 1);
+    }
+
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal-overlay.show {
+        display: flex;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: var(--radius-md);
+        max-width: 400px;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow-lg);
+        animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+        padding: 16px;
+        border-bottom: 1px solid rgba(var(--border-color), 1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(var(--light-color), 1);
+    }
+
+    .modal-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(var(--title-color), 1);
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    .modal-footer {
+        padding: 16px;
+        border-top: 1px solid rgba(var(--border-color), 1);
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(var(--light-color), 1);
+    }
+
+    .close-modal {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: rgba(var(--content-color), 1);
+        transition: all 0.2s ease;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .close-modal:hover {
+        background: rgba(var(--border-color), 0.3);
+    }
+
+    .btn-modal {
+        flex: 1;
+        padding: 12px;
+        border-radius: var(--radius-sm);
+        border: none;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .btn-modal.secondary {
+        background: rgba(var(--light-color), 1);
+        color: rgba(var(--title-color), 1);
+        border: 1px solid rgba(var(--border-color), 1);
+    }
+
+    .btn-modal.primary {
+        background: linear-gradient(135deg, var(--orange-money), var(--orange-money-dark));
+        color: white;
+    }
+
+    .btn-modal.primary:hover {
+        background: var(--orange-money-dark);
+    }
+
+    .btn-modal img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+    }
+
+    .om-info-box {
+        background: var(--orange-money-light);
+        border: 2px solid rgba(255, 102, 0, 0.3);
+        border-radius: 12px;
+        padding: 15px;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .om-info-box img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+
+    .om-info-box h5 {
+        color: var(--orange-money-dark);
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0 0 5px 0;
+    }
+
+    .om-info-box p {
+        color: #666;
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+        .subscriptions-page {
+            padding: 6px 6px 40px;
+        }
+        
+        .plans-grid {
+            grid-template-columns: 1fr;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .page-title {
+            font-size: 14px;
+        }
+        
+        .stats-display {
+            grid-template-columns: 1fr;
+        }
+        
+        .coupon-box .coupon-discount {
+            min-width: 45px;
+            padding: 18px 10px;
+            font-size: 13px;
+        }
+        
+        .coupon-box .coupon-details {
+            padding: 15px;
+        }
+        
+        .plan-price {
+            font-size: 28px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .plan-price {
+            font-size: 24px;
+        }
+        
+        .page-title {
+            font-size: 13px;
+            gap: 4px;
+        }
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-coupon {
+        animation: slideIn 0.3s ease-out forwards;
+    }
+
+    .skeleton {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+    }
+
+    @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    .skeleton-coupon {
+        height: 200px;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        color: rgba(var(--title-color), 1);
+    }
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(var(--border-color), 0.3);
+    }
+
+    .summary-item:last-child {
+        border-bottom: none;
+    }
+
+    .summary-label {
+        font-size: 14px;
+        color: rgb(var(--content-color));
+    }
+
+    .summary-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: rgb(var(--title-color));
+    }
+
+    .summary-price {
+        color: var(--orange-money);
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .info-box {
+        margin-top: 12px;
+        padding: 10px;
+        background: rgba(var(--light-color), 1);
+        border-radius: 8px;
+    }
+
+    .info-box-content {
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+    }
+
+    .info-item {
+        font-size: 11px;
+        color: rgb(var(--content-color));
+    }
+
+    .info-item strong {
+        font-weight: 700;
+        color: rgb(var(--title-color));
+    }
+
+    .info-note {
+        margin-top: 8px;
+        font-size: 10px;
+        color: rgb(var(--content-color));
+        text-align: center;
+    }
+
+/* Correctif : logo Orange Money (icone carree, jamais plus grande que prevu) */
+:where(img[src$="om-mark.svg"]) { width: 24px; height: 24px; object-fit: contain; flex: 0 0 auto; vertical-align: middle; }
+img[src$="om-mark.svg"] { max-width: 64px; max-height: 64px; flex-shrink: 0; min-width: 0; }
+        .service-note { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; padding: 14px 16px; border: 1px solid rgb(var(--border-color)); border-radius: var(--border-radius-xl); background: #fff; }
+        .service-note b { display: block; font-size: 14px; color: rgb(var(--title-color)); }
+        .service-note p { margin: 2px 0 0; font-size: 13px; color: rgb(var(--content-color)); }
+        .service-note-dot { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: rgb(var(--success-color)); flex: none; }
+        .service-note.off .service-note-dot { background: rgb(var(--danger-color)); }
+        .plan-price-old { display: inline-block; margin-right: 8px; font-size: 0.6em; font-weight: 600; text-decoration: line-through; color: rgb(var(--content-color)); }
+</style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- header start -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Main Content -->
+    <main class="subscriptions-page">
+        <div class="custom-container">
+            <!-- En-tête -->
+            <div class="page-header" style="margin-bottom: 20px;">
+                <h1 class="page-title">
+                    <img src="assets/images/logo-t.png" alt="Orange Money" style="width: 24px; height: 24px; object-fit: contain;">
+                    Abonnements Premium
+                </h1>
+                <p class="page-subtitle">Boostez vos ventes avec nos plans adaptés - Paiement via Orange Money</p>
+            </div>
+            
+            <!-- Squelette de chargement -->
+            <div id="loadingSkeleton">
+                <div class="coupon-box current skeleton skeleton-coupon" style="margin-bottom: 20px;">
+                    <div class="coupon-discount">ACTIF</div>
+                    <div class="coupon-details">
+                        <div class="skeleton" style="height: 25px; width: 60%; margin-bottom: 15px;"></div>
+                        <div class="skeleton" style="height: 8px; width: 100%; margin-bottom: 10px;"></div>
+                    </div>
+                </div>
+                
+                <div class="plans-grid" id="plansSkeleton">
+                    <div class="coupon-box plan skeleton skeleton-coupon"></div>
+                    <div class="coupon-box plan skeleton skeleton-coupon"></div>
+                    <div class="coupon-box plan skeleton skeleton-coupon"></div>
+                </div>
+            </div>
+            
+            <!-- Contenu principal -->
+            <div id="mainContent" style="display: none;">
+                <!-- Abonnement actuel dans coupon -->
+                <section class="coupon-section" id="currentSubscriptionSection" style="display: none;">
+                    <div class="coupon-box current">
+                        <div class="coupon-discount">ACTIF</div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                        
+                        <div class="coupon-details">
+                            <div class="coupon-content">
+                                <div class="coupon-name">
+                                    <div class="coupon-img">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                    <div>
+                                        <h5 id="currentPlanName">Plan Premium</h5>
+                                        <h6>
+                                            Valide jusqu'au <span id="endDate">--/--/----</span>
+                                            <span id="statusBadge" class="status-badge status-active" style="margin-left: 8px;"></span>
+                                        </h6>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="stats-display">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="adsUsed">0</div>
+                                    <div class="stat-label">Mes annonces (avec plan)</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="adsRemaining">0</div>
+                                    <div class="stat-label">Restantes</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="totalAds">0</div>
+                                    <div class="stat-label">Limite plan</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Information sur les annonces spéciales -->
+                            <div class="info-box">
+                                <div class="info-box-content">
+                                    <div class="info-item">
+                                        <i class="fas fa-user-tie"></i>
+                                        Annonces agent : <strong id="agentCreatedCount">0</strong>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-gift"></i>
+                                        Annonces gratuites : <strong id="freeListingsCount">0</strong>
+                                    </div>
+                                </div>
+                                <div class="info-note">
+                                    <i class="fas fa-info-circle"></i>
+                                    Les annonces créées par un agent ou sans plan ne comptent pas dans votre quota
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Plans disponibles dans coupons -->
+                <section class="coupon-section">
+                    <div class="section-title" style="margin-bottom: 20px;">
+                        <img src="assets/images/logo-t.png" alt="logo" style="width: 20px; height: 20px; object-fit: contain;">
+                        Choisir un plan
+                    </div>
+                    
+                    <!-- Message d'avertissement si achat bloqué -->
+                    <div id="blockedMessage" style="display: none;" class="blocked-message">
+                        <i class="fas fa-lock"></i>
+                        <span id="blockedReason">Vous devez utiliser toutes vos annonces avant d'acheter un nouveau plan.</span>
+                    </div>
+                    
+                    <div class="plans-grid" id="plansGrid">
+                        <!-- Les plans seront chargés ici -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de confirmation -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <img src="assets/images/om-mark.svg" alt="OM" style="width: 24px; height: 24px; object-fit: contain;">
+                    Paiement Orange Money
+                </h4>
+                <button aria-label="Fermer" class="close-modal" onclick="hideModal('confirmModal')">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="plan-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Plan</span>
+                        <span class="summary-value" id="confirmPlanName"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Prix</span>
+                        <span class="summary-value summary-price" id="confirmPlanPrice"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Durée</span>
+                        <span class="summary-value" id="confirmPlanDuration"></span>
+                    </div>
+                </div>
+                
+                <div class="om-info-box">
+                    <img src="assets/images/om-mark.svg" alt="Orange Money">
+                    <h5>Paiement via Orange Money</h5>
+                    <p>Vous serez redirigé vers la page de paiement sécurisée Orange Money pour finaliser votre abonnement.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal secondary" onclick="hideModal('confirmModal')">
+                    <i class="fas fa-times-circle"></i> Annuler
+                </button>
+                <button class="btn-modal primary" id="confirmBtn" onclick="redirectToOmPay()">
+                    <img src="assets/images/om-mark.svg" alt="OM">
+                    Payer avec OM
+                </button>
+            </div>
+        </div>
+    </div>
+
+<!-- Footer -->
+<footer class="page-footer">
+    <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+    <p>Paiement sécurisé par Orange Money</p>
+</footer>
+
+<script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+    <!-- Scripts -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/subscriptions.php',
+            OM_PAY_PAGE: 'om-pay.html',
+            AUTH_STORAGE_KEY: 'lecoinventes_auth_v2'
+        };
+
+        // État de l'application
+        const AppState = {
+            userUuid: null,
+            currentSubscription: null,
+            pricingPlans: [],
+            selectedPlan: null,
+            adsRemaining: 0,
+            agentCreatedCount: 0,
+            freeListingsCount: 0,
+            canPurchaseNewPlan: true
+        };
+
+        // Éléments DOM
+        const DOM = {
+            loadingSkeleton: document.getElementById('loadingSkeleton'),
+            mainContent: document.getElementById('mainContent'),
+            currentSubscriptionSection: document.getElementById('currentSubscriptionSection'),
+            currentPlanName: document.getElementById('currentPlanName'),
+            statusBadge: document.getElementById('statusBadge'),
+            endDate: document.getElementById('endDate'),
+            adsUsed: document.getElementById('adsUsed'),
+            adsRemaining: document.getElementById('adsRemaining'),
+            totalAds: document.getElementById('totalAds'),
+            agentCreatedCount: document.getElementById('agentCreatedCount'),
+            freeListingsCount: document.getElementById('freeListingsCount'),
+            plansGrid: document.getElementById('plansGrid'),
+            blockedMessage: document.getElementById('blockedMessage'),
+            blockedReason: document.getElementById('blockedReason'),
+            confirmModal: document.getElementById('confirmModal'),
+            confirmPlanName: document.getElementById('confirmPlanName'),
+            confirmPlanPrice: document.getElementById('confirmPlanPrice'),
+            confirmPlanDuration: document.getElementById('confirmPlanDuration')
+        };
+
+        // Initialiser l'application
+        document.addEventListener('DOMContentLoaded', () => {
+            initApplication();
+        });
+
+        function initApplication() {
+            try {
+                const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+                if (!authData.user || !authData.user.uuid) {
+                    showError('Session expirée', 'Veuillez vous reconnecter.');
+                    setTimeout(() => window.location.href = 'login.html', 3000);
+                    return;
+                }
+                
+                AppState.userUuid = authData.user.uuid;
+                loadData();
+                
+            } catch (error) {
+                void ('Erreur d\'initialisation:', error);
+                showError('Erreur', 'Impossible de charger l\'application.');
+            }
+        }
+
+        async function loadData() {
+            try {
+                await Promise.all([
+                    loadCurrentSubscription(),
+                    loadPricingPlans()
+                ]);
+                
+                DOM.loadingSkeleton.style.display = 'none';
+                DOM.mainContent.style.display = 'block';
+                
+                setTimeout(() => {
+                    animateCoupons();
+                }, 100);
+                
+            } catch (error) {
+                void ('Erreur chargement données:', error);
+                showError('Erreur', 'Impossible de charger les données.');
+            }
+        }
+
+        function animateCoupons() {
+            const coupons = document.querySelectorAll('.coupon-box');
+            coupons.forEach((coupon, index) => {
+                coupon.classList.add('animate-coupon');
+                coupon.style.animationDelay = `${index * 100}ms`;
+            });
+        }
+
+        async function loadCurrentSubscription() {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_user_subscription',
+                        user_uuid: AppState.userUuid
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.data.subscription) {
+                    AppState.currentSubscription = data.data.subscription;
+                    AppState.adsRemaining = data.data.remaining_ads || 0;
+                    AppState.agentCreatedCount = data.data.agent_created_count || 0;
+                    AppState.freeListingsCount = data.data.free_listings_count || 0;
+                    AppState.canPurchaseNewPlan = data.data.can_purchase_new_plan !== undefined 
+                        ? data.data.can_purchase_new_plan 
+                        : (AppState.adsRemaining === 0);
+                    
+                    displayCurrentSubscription(data.data);
+                    updatePlansAvailability();
+                } else if (data.success && data.data.requires_subscription) {
+                    // Pas d'abonnement actif
+                    AppState.canPurchaseNewPlan = true;
+                    DOM.currentSubscriptionSection.style.display = 'none';
+                    DOM.blockedMessage.style.display = 'none';
+                }
+            } catch (error) {
+                void ('Erreur chargement abonnement:', error);
+            }
+        }
+
+        function displayCurrentSubscription(data) {
+            const subscription = data.subscription;
+            const usedAds = data.listings_count || 0;
+            const totalAds = subscription.ad_limit || 0;
+            const remainingAds = data.remaining_ads || 0;
+            const agentCreated = data.agent_created_count || 0;
+            const freeListings = data.free_listings_count || 0;
+            
+            let statusText = 'Actif';
+            let statusClass = 'status-active';
+            
+            const endDate = new Date(subscription.end_date);
+            const now = new Date();
+            
+            if (endDate < now) {
+                statusText = 'Expiré';
+                statusClass = 'status-expired';
+            } else if (subscription.status !== 'ACTIVE') {
+                statusText = 'Inactif';
+                statusClass = 'status-pending';
+            }
+            
+            DOM.statusBadge.textContent = statusText;
+            DOM.statusBadge.className = `status-badge ${statusClass}`;
+            
+            DOM.currentPlanName.textContent = subscription.plan_name || 'Abonnement';
+            DOM.adsUsed.textContent = usedAds;
+            DOM.adsRemaining.textContent = remainingAds;
+            DOM.totalAds.textContent = totalAds;
+            DOM.agentCreatedCount.textContent = agentCreated;
+            DOM.freeListingsCount.textContent = freeListings;
+            
+            const end = new Date(subscription.end_date);
+            DOM.endDate.textContent = end.toLocaleDateString('fr-FR', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+            
+            DOM.currentSubscriptionSection.style.display = 'block';
+            
+            // Afficher ou masquer le message de blocage
+            if (!AppState.canPurchaseNewPlan) {
+                DOM.blockedMessage.style.display = 'block';
+                DOM.blockedReason.textContent = data.purchase_blocked_reason || 
+                    `Il vous reste ${remainingAds} annonce(s) à utiliser avant de pouvoir acheter un nouveau plan.`;
+            } else {
+                DOM.blockedMessage.style.display = 'none';
+            }
+        }
+
+        function updatePlansAvailability() {
+            // Mettre à jour l'état des boutons des plans
+            const planCoupons = document.querySelectorAll('.plan-coupon');
+            const currentPlanId = AppState.currentSubscription ? AppState.currentSubscription.plan_id : null;
+            
+            planCoupons.forEach(coupon => {
+                const button = coupon.querySelector('.btn-coupon');
+                const planId = button ? button.getAttribute('data-plan-id') : null;
+                
+                if (button && planId && planId != currentPlanId) {
+                    if (!AppState.canPurchaseNewPlan) {
+                        // Désactiver le bouton
+                        button.classList.remove('primary');
+                        button.classList.add('blocked');
+                        button.disabled = true;
+                        button.innerHTML = `
+                            <i class="fas fa-lock"></i>
+                            Bloqué (${AppState.adsRemaining} annonce(s) restante(s))
+                        `;
+                        coupon.classList.add('disabled');
+                    }
+                }
+            });
+        }
+
+        async function loadPricingPlans() {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_pricing_plans'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    AppState.pricingPlans = data.data;
+                    showListingServiceNote(data.service);
+                    displayPricingPlans();
+                }
+            } catch (error) {
+                void ('Erreur chargement plans:', error);
+            }
+        }
+
+        function planPrice(plan) {
+            const c = parseFloat(plan.cost);
+            const d = plan.cost_discounted !== undefined && plan.cost_discounted !== null ? parseFloat(plan.cost_discounted) : c;
+            return { base: c, final: d, reduced: d < c };
+        }
+
+        // Gratuite ou promotion en cours sur la publication d'annonces (reglee depuis l'administration)
+        function showListingServiceNote(svc) {
+            const old = document.getElementById('listingServiceNote');
+            if (old) old.remove();
+            if (!svc) return;
+            let title = '', text = '';
+            if (svc.enabled === false) { title = 'Publication suspendue'; text = svc.message || ''; }
+            else if (svc.is_free) { title = 'Publication gratuite'; text = svc.message || 'Publiez sans abonnement.'; }
+            else if (svc.discount) { title = svc.discount.label || 'Offre en cours'; text = 'Réduction appliquée automatiquement sur les prix ci-dessous.'; }
+            else if (svc.upcoming) { title = 'Offre à venir'; text = svc.upcoming.label || ''; }
+            if (!title) return;
+            const box = document.createElement('div');
+            box.id = 'listingServiceNote';
+            box.className = 'service-note' + (svc.enabled === false ? ' off' : '');
+            box.innerHTML = '<span class="service-note-dot"></span><div><b></b><p></p></div>';
+            box.querySelector('b').textContent = title;
+            box.querySelector('p').textContent = text;
+            DOM.plansGrid.parentNode.insertBefore(box, DOM.plansGrid);
+        }
+
+        function displayPricingPlans() {
+            DOM.plansGrid.innerHTML = '';
+            
+            const currentPlanId = AppState.currentSubscription ? AppState.currentSubscription.plan_id : null;
+            
+            AppState.pricingPlans.forEach((plan, index) => {
+                const planCoupon = createPlanCoupon(plan, currentPlanId, index);
+                DOM.plansGrid.appendChild(planCoupon);
+            });
+            
+            // Mettre à jour la disponibilité après le rendu
+            updatePlansAvailability();
+        }
+
+        function createPlanCoupon(plan, currentPlanId, index) {
+            const isCurrentPlan = currentPlanId === plan.plan_id;
+            const isRecommended = index === 1;
+            const isBlocked = isCurrentPlan ? false : !AppState.canPurchaseNewPlan;
+            
+            let durationText = '';
+            switch (plan.duration_type) {
+                case 'DAYS':
+                    durationText = `${plan.duration_value} jour${plan.duration_value > 1 ? 's' : ''}`;
+                    break;
+                case 'WEEKS':
+                    durationText = `${plan.duration_value} semaine${plan.duration_value > 1 ? 's' : ''}`;
+                    break;
+                case 'MONTHS':
+                    durationText = `${plan.duration_value} mois`;
+                    break;
+                default:
+                    durationText = plan.duration_value;
+            }
+            
+            const features = [
+                { label: `${plan.max_listings_per_user} annonces premium`, available: true },
+                { label: `${plan.max_images} images par annonce`, available: plan.max_images > 0 },
+                { label: 'Boost de visibilité', available: plan.priority_boost > 0 },
+                { label: 'Statistiques détaillées', available: plan.analytics_access },
+                { label: 'Support prioritaire', available: plan.is_professional }
+            ];
+            
+            const div = document.createElement('div');
+            div.className = `coupon-box plan plan-coupon ${isRecommended ? 'recommended' : ''} ${isBlocked ? 'disabled' : ''}`;
+            
+            let actionButton = '';
+            
+            if (isCurrentPlan) {
+                actionButton = `
+                    <button class="btn-coupon current" data-plan-id="${plan.plan_id}">
+                        <i class="fas fa-check-circle"></i> Plan actuel
+                    </button>
+                `;
+            } else if (isBlocked) {
+                actionButton = `
+                    <button class="btn-coupon blocked" data-plan-id="${plan.plan_id}" disabled>
+                        <i class="fas fa-lock"></i>
+                        Bloqué (${AppState.adsRemaining} annonce(s) restante(s))
+                    </button>
+                `;
+            } else {
+                actionButton = `
+                    <button class="btn-coupon primary" data-plan-id="${plan.plan_id}" onclick="selectPlan('${plan.plan_id}')">
+                        <img src="assets/images/om-mark.svg" alt="OM">
+                        Payer avec Orange Money
+                    </button>
+                `;
+            }
+            
+            div.innerHTML = `
+                ${isRecommended ? '<div class="recommended-badge"><i class="fas fa-star"></i> Populaire</div>' : ''}
+                <div class="coupon-discount">${plan.name.toUpperCase().split(' ')[0]}</div>
+                <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                
+                <div class="coupon-details">
+                    <div class="coupon-content">
+                        <div class="coupon-name">
+                            <div class="coupon-img">
+                                <img src="assets/images/logo-t.png" alt="OM" style="width: 30px; height: 30px; object-fit: contain;">
+                            </div>
+                            <div>
+                                <h5>${plan.name}</h5>
+                                <h6>${plan.description || 'Idéal pour une utilisation régulière'}</h6>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-price-display">
+                        <div class="plan-price">
+                            ${planPrice(plan).reduced ? `<span class="plan-price-old">${planPrice(plan).base.toLocaleString('fr-FR')}</span>` : ''}<span class="currency">FCFA</span>${planPrice(plan).final.toLocaleString('fr-FR')}
+                        </div>
+                        <div class="plan-period">Pour ${durationText}</div>
+                    </div>
+                    
+                    <ul class="feature-list">
+                        ${features.map(feature => `
+                            <li class="feature-item ${feature.available ? '' : 'disabled'}">
+                                <i class="fas ${feature.available ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                                ${feature.label}
+                            </li>
+                        `).join('')}
+                    </ul>
+                    
+                    <div class="coupon-actions">
+                        ${actionButton}
+                    </div>
+                </div>
+            `;
+            
+            return div;
+        }
+
+        function selectPlan(planId) {
+            // Vérifier si l'achat est autorisé
+            if (!AppState.canPurchaseNewPlan) {
+                showError('Achat bloqué', 
+                    `Il vous reste ${AppState.adsRemaining} annonce(s) à utiliser avant de pouvoir acheter un nouveau plan.`);
+                return;
+            }
+            
+            const plan = AppState.pricingPlans.find(p => p.plan_id == planId);
+            if (!plan) return;
+            
+            AppState.selectedPlan = plan;
+            
+            let durationText = '';
+            switch (plan.duration_type) {
+                case 'DAYS':
+                    durationText = `${plan.duration_value} jour${plan.duration_value > 1 ? 's' : ''}`;
+                    break;
+                case 'WEEKS':
+                    durationText = `${plan.duration_value} semaine${plan.duration_value > 1 ? 's' : ''}`;
+                    break;
+                case 'MONTHS':
+                    durationText = `${plan.duration_value} mois`;
+                    break;
+            }
+            
+            DOM.confirmPlanName.textContent = plan.name;
+            DOM.confirmPlanPrice.textContent = `${planPrice(plan).final.toLocaleString('fr-FR')} FCFA`;
+            DOM.confirmPlanDuration.textContent = durationText;
+            
+            showModal('confirmModal');
+        }
+
+        function redirectToOmPay() {
+            if (!AppState.selectedPlan) return;
+            
+            // Double vérification avant redirection
+            if (!AppState.canPurchaseNewPlan) {
+                hideModal('confirmModal');
+                showError('Achat bloqué', 
+                    `Il vous reste ${AppState.adsRemaining} annonce(s) à utiliser avant de pouvoir acheter un nouveau plan.`);
+                return;
+            }
+            
+            const plan = AppState.selectedPlan;
+            
+            const params = new URLSearchParams({
+                user_uuid: AppState.userUuid,
+                transaction_uuid: 'SUBSCRIPTION-' + plan.plan_id + '-' + Date.now(),
+                amount: planPrice(plan).final,
+                currency: 'FCFA',
+                listing_title: 'Abonnement ' + plan.name,
+                seller_name: 'Le Coin Ventes',
+                payment_type: 'subscription',
+                plan_id: plan.plan_id
+            });
+            
+            window.location.href = `${CONFIG.OM_PAY_PAGE}?${params.toString()}`;
+        }
+
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function showError(title, message) {
+            const errorModal = document.createElement('div');
+            errorModal.className = 'modal-overlay show';
+            errorModal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" style="color: rgba(var(--danger-color), 1);">
+                            <i class="fas fa-exclamation-triangle"></i> ${title}
+                        </h4>
+                        <button aria-label="Fermer" class="close-modal" onclick="this.closest('.modal-overlay').remove()">
+                            <i class="fas fa-times-circle"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div style="text-align: center; padding: 20px;">
+                            <p style="font-size: 14px; color: rgba(var(--title-color), 1);">${message}</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-modal secondary" onclick="this.closest('.modal-overlay').remove()">
+                            Fermer
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(errorModal);
+        }
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Iconsax CSS (conservé uniquement pour header, sidebar et nav button) -->
+    <link rel="stylesheet" href="https://iconsax.gitlab.io/i/icons.css">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <script src="assets/js/lcv-ui.js?v=1"></script>
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <!-- iconsax icon css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/iconsax.css">
+
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            
+            /* Variables de compatibilité */
+            --dark-text: var(--title-color);
+            --light-text: var(--content-color);
+            --white: 255, 255, 255;
+            --black: 0, 0, 0;
+            --accent-color: var(--secondary-color);
+            --dashed-line: var(--border-color);
+            --rate-color: var(--warning-color);
+            --border-radius: var(--radius-lg);
+            --card-shadow: var(--shadow-md);
+        }
+        
+        /* Styles généraux */
+        .favorites-page {
+            padding: 15px 15px 80px;
+            min-height: 100vh;
+            background: rgba(var(--light-color), 1);
+        }
+        
+        .page-header {
+            margin-bottom: 20px;
+        }
+        
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: rgba(var(--title-color), 1);
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .page-title i {
+            color: rgba(var(--danger-color), 1);
+            font-size: 22px;
+        }
+        
+        /* ===== STATISTIQUES FAVORIS - NOUVEAU DESIGN COUPON ===== */
+        .favorites-stats-coupon-container {
+            margin-bottom: 25px;
+            padding: 0 5px;
+        }
+
+        .favorites-stats-coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        /* Tablette et desktop */
+        @media (min-width: 576px) {
+            .favorites-stats-coupon-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        .favorites-stats-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .favorites-stats-coupon-box:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(var(--danger-color), 0.2);
+        }
+
+        .favorites-stats-coupon-discount {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 15px 8px;
+            color: rgba(var(--white), 1);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+        }
+
+        .favorites-stats-coupon-discount::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(var(--white), 1);
+            transform: translateY(-50%);
+        }
+
+        .favorites-stats-coupon-discount.color-total {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 1), rgba(255, 107, 107, 1));
+        }
+
+        .favorites-stats-coupon-discount.color-active {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 1), rgba(76, 175, 80, 1));
+        }
+
+        .favorites-stats-coupon-discount.color-promoted {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 1), rgba(255, 213, 79, 1));
+        }
+
+        .favorites-stats-coupon-details {
+            flex: 1;
+            padding: 12px 15px 12px 10px;
+        }
+
+        .favorites-stats-coupon-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .favorites-stats-coupon-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: rgba(var(--title-color), 1);
+            line-height: 1;
+        }
+
+        .favorites-stats-coupon-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(var(--content-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .favorites-stats-coupon-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--danger-color), 0.1);
+            border-radius: 8px;
+            color: rgba(var(--danger-color), 1);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        /* Filtres */
+        .filters-section {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 3px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-tab {
+            padding: 8px 12px;
+            border: 1px solid rgba(var(--border-color), 1);
+            border-radius: 20px;
+            background: white;
+            color: rgba(var(--content-color), 1);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .filter-tab:hover {
+            border-color: rgba(var(--danger-color), 1);
+            color: rgba(var(--danger-color), 1);
+        }
+        
+        .filter-tab.active {
+            background: rgba(var(--danger-color), 1);
+            border-color: transparent;
+            color: white;
+        }
+        
+        /* Actions de masse */
+        .bulk-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            align-items: center;
+            border: 1px solid rgba(var(--border-color), 1);
+            flex-wrap: wrap;
+        }
+        
+        .select-all {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: rgba(var(--content-color), 1);
+        }
+        
+        .select-all input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(var(--border-color), 1);
+            cursor: pointer;
+        }
+        
+        #selectedCount {
+            margin-left: 10px;
+            color: rgba(var(--danger-color), 1);
+            font-weight: 500;
+        }
+        
+        .bulk-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .bulk-btn {
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .bulk-btn.delete {
+            background: rgba(var(--danger-color), 1);
+            color: white;
+        }
+        
+        .bulk-btn.delete:hover {
+            background: rgba(var(--danger-color), 0.8);
+        }
+        
+        .bulk-btn.move {
+            background: rgba(var(--theme-color), 1);
+            color: white;
+        }
+        
+        .bulk-btn.move:hover {
+            background: rgba(var(--theme-color), 0.8);
+        }
+        
+        /* ===== PRODUCT GRID ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 par ligne en mobile */
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        /* Tablette - 3 par ligne */
+        @media (min-width: 576px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+        
+        /* Desktop - 4 par ligne */
+        @media (min-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+        
+        /* Grand desktop - 5 par ligne optionnel */
+        @media (min-width: 1400px) {
+            .product-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+        }
+        
+        /* Showcase Card - Design des favoris */
+        .showcase {
+            position: relative;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+        
+        .showcase:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(var(--danger-color), 0.2);
+        }
+        
+        /* Image Container */
+        .showcase-banner {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+            background: linear-gradient(135deg, 
+                rgba(var(--border-color), 0.3), 
+                rgba(var(--border-color), 0.1));
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .product-img.hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+        }
+        
+        .showcase:hover .product-img.default {
+            opacity: 0;
+        }
+        
+        .showcase:hover .product-img.hover {
+            opacity: 1;
+        }
+        
+        /* No Image Placeholder */
+        .no-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                rgba(var(--border-color), 0.5), 
+                rgba(var(--border-color), 0.2));
+            color: rgba(var(--content-color), 0.7);
+        }
+        
+        .no-image-placeholder i {
+            font-size: 36px;
+        }
+        
+        /* Status Badge */
+        .favorite-status-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .favorite-status-active {
+            background: rgba(var(--success-color), 1);
+            color: rgba(var(--white), 1);
+        }
+        
+        .favorite-status-sold {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+        }
+        
+        .favorite-status-expired {
+            background: rgba(var(--content-color), 1);
+            color: rgba(var(--white), 1);
+        }
+        
+        /* Promotion Badge */
+        .showcase-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 2;
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .showcase-badge.angle {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20% 50%);
+            padding-left: 12px;
+            padding-right: 8px;
+        }
+        
+        .showcase-badge.black {
+            background: rgba(var(--dark-color), 1);
+        }
+        
+        .showcase-badge.pink {
+            background: #FF4081;
+        }
+        
+        .showcase-badge.orange {
+            background: #FF9800;
+        }
+        
+        /* Actions Buttons */
+        .showcase-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .showcase:hover .showcase-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(var(--white), 0.95);
+            border: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--title-color), 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            font-size: 16px;
+        }
+        
+        .btn-action:hover {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+            transform: scale(1.1);
+            border-color: rgba(var(--danger-color), 1);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-heart.active {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+            border-color: rgba(var(--danger-color), 1);
+        }
+        
+        /* Showcase Content */
+        .showcase-content {
+            padding: 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Category */
+        .showcase-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(var(--theme-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(var(--theme-color), 0.08);
+            border-radius: 12px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            border: 1px solid rgba(var(--theme-color), 0.2);
+            text-decoration: none;
+        }
+        
+        .showcase-category:hover {
+            background: rgba(var(--theme-color), 0.15);
+        }
+        
+        /* Title */
+        .showcase-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            height: 34px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .showcase-title:hover {
+            color: rgba(var(--theme-color), 1);
+        }
+        
+        /* Meta Info */
+        .showcase-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(var(--border-color), 1);
+            font-size: 11px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: rgba(var(--content-color), 1);
+        }
+        
+        .showcase-views {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+        }
+        
+        /* Listing Types */
+        .listing-types {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .listing-type-badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 500;
+            background: rgba(var(--border-color), 0.5);
+            color: rgba(var(--title-color), 1);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+        
+        /* Rating */
+        .showcase-rating {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .showcase-rating i {
+            color: rgba(var(--warning-color), 1);
+            font-size: 12px;
+        }
+        
+        /* Price */
+        .price-box {
+            margin-bottom: 12px;
+        }
+        
+        .price-tag {
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+            line-height: 1.2;
+        }
+        
+        .price-tag.discount {
+            color: rgba(var(--danger-color), 1);
+        }
+        
+        .price-original {
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+            text-decoration: line-through;
+            margin-left: 6px;
+        }
+        
+        /* Notes Section */
+        .favorite-notes-section {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(var(--border-color), 0.5);
+        }
+        
+        .notes-label {
+            font-size: 10px;
+            color: rgba(var(--content-color), 1);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .notes-content {
+            font-size: 11px;
+            color: rgba(var(--title-color), 1);
+            line-height: 1.3;
+            max-height: 30px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .add-notes-btn {
+            color: rgba(var(--theme-color), 1);
+            font-size: 10px;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            margin-top: 3px;
+            text-decoration: none;
+        }
+        
+        .add-notes-btn:hover {
+            color: rgba(var(--danger-color), 1);
+        }
+        
+        /* Boutons d'action pour Favoris */
+        .favorite-listing-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+        
+        .favorite-listing-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+        
+        .favorite-listing-btn i {
+            font-size: 12px;
+        }
+        
+        .favorite-listing-btn.contact {
+            background: rgba(var(--theme-color), 1);
+            color: white;
+        }
+        
+        .favorite-listing-btn.contact:hover {
+            background: rgba(var(--theme-color), 0.9);
+        }
+        
+        .favorite-listing-btn.remove {
+            background: rgba(var(--danger-color), 1);
+            color: white;
+        }
+        
+        .favorite-listing-btn.remove:hover {
+            background: rgba(var(--danger-color), 0.9);
+        }
+        
+        /* Checkbox de sélection */
+        .select-checkbox {
+            position: absolute;
+            top: 40px;
+            right: 8px;
+            width: 18px;
+            height: 18px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(var(--border-color), 1);
+            background: white;
+            cursor: pointer;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            opacity: 0;
+        }
+        
+        .showcase:hover .select-checkbox {
+            opacity: 1;
+        }
+        
+        .select-checkbox.checked {
+            background: rgba(var(--danger-color), 1);
+            border-color: rgba(var(--danger-color), 1);
+            opacity: 1;
+        }
+        
+        .select-checkbox.checked:after {
+            content: '✓';
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        /* Bouton "Explorer les annonces" */
+        .btn-explore {
+            background: rgba(var(--danger-color), 1);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .btn-explore:hover {
+            background: rgba(var(--danger-color), 0.8);
+            color: white;
+        }
+        
+        /* État vide */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            margin-top: 20px;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+        
+        .empty-state i {
+            font-size: 40px;
+            color: rgba(var(--danger-color), 1);
+            margin-bottom: 15px;
+        }
+        
+        .empty-state h4 {
+            color: rgba(var(--title-color), 1);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .empty-state p {
+            color: rgba(var(--content-color), 1);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+        
+        .pagination {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        
+        .page-link {
+            min-width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(var(--border-color), 1);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--content-color), 1);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .page-link:hover {
+            background: rgba(var(--border-color), 0.5);
+            border-color: rgba(var(--danger-color), 1);
+            color: rgba(var(--danger-color), 1);
+        }
+        
+        .page-link.active {
+            background: rgba(var(--danger-color), 1);
+            border-color: rgba(var(--danger-color), 1);
+            color: white;
+        }
+        
+        .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Skeleton loader */
+        .skeleton-showcase {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+        
+        .skeleton-img {
+            height: 160px;
+            background: linear-gradient(90deg, 
+                rgba(var(--border-color), 0.6) 25%, 
+                rgba(var(--border-color), 0.3) 50%, 
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+        
+        .skeleton-content {
+            padding: 12px;
+        }
+        
+        .skeleton-text {
+            height: 10px;
+            background: linear-gradient(90deg, 
+                rgba(var(--border-color), 0.6) 25%, 
+                rgba(var(--border-color), 0.3) 50%, 
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+        
+        .skeleton-text.category {
+            width: 40%;
+            height: 16px;
+            border-radius: 12px;
+        }
+        
+        .skeleton-text.title {
+            width: 100%;
+            height: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .skeleton-text.price {
+            width: 50%;
+            height: 20px;
+            margin-top: 15px;
+        }
+        
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+        
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .favorites-page {
+                padding: 12px 12px 70px;
+            }
+            
+            .favorites-stats-coupon-grid {
+                gap: 10px;
+            }
+            
+            .favorites-stats-coupon-box {
+                flex-direction: column;
+            }
+            
+            .favorites-stats-coupon-discount {
+                writing-mode: horizontal-tb;
+                min-width: auto;
+                padding: 8px;
+                justify-content: center;
+            }
+            
+            .favorites-stats-coupon-discount::after {
+                display: none;
+            }
+            
+            .favorites-stats-coupon-number {
+                font-size: 20px;
+            }
+            
+            .filters-section {
+                margin-bottom: 15px;
+                padding: 10px;
+            }
+            
+            .filter-tabs {
+                gap: 6px;
+            }
+            
+            .filter-tab {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+            
+            .bulk-actions {
+                padding: 10px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .bulk-buttons {
+                width: 100%;
+                gap: 8px;
+            }
+            
+            .bulk-btn {
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+            
+            .favorite-listing-actions {
+                flex-direction: column;
+                gap: 6px;
+            }
+            
+            .favorite-listing-btn {
+                padding: 7px;
+                font-size: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .product-grid {
+                gap: 10px;
+            }
+            
+            .showcase-banner {
+                height: 150px;
+            }
+            
+            .favorites-stats-coupon-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .favorites-stats-coupon-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+    <link rel="stylesheet" href="assets/css/lcv-card.css?v=3">
+    <script src="assets/js/lcv-card.js?v=3"></script>
+    <style>
+        .lcv-card .select-checkbox { top: 44px; left: 10px; right: auto; opacity: 1; z-index: 4; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+        .lcv-card-added { font-size: 11px; color: rgba(var(--content-color, 153,153,153), 1); }
+    </style>
+</head>
+
+<body>
+    <!-- header start (conservé avec Iconsax) -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li class="active">
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Main Content -->
+    <main class="favorites-page">
+        <div class="custom-container">
+            <!-- Titre -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-heart"></i>
+                    Mes favoris
+                </h1>
+            </div>
+            
+            <!-- STATISTIQUES FAVORIS - NOUVEAU DESIGN COUPON -->
+            <div class="favorites-stats-coupon-container">
+                <div class="favorites-stats-coupon-grid" id="statsContainer">
+                    <!-- Les stats seront chargées dynamiquement ici -->
+                    <div class="favorites-stats-coupon-box">
+                        <div class="favorites-stats-coupon-discount color-total">TOTAL</div>
+                        <div class="favorites-stats-coupon-details">
+                            <div class="favorites-stats-coupon-content">
+                                <div class="favorites-stats-coupon-icon">
+                                    <i class="fas fa-heart-circle-check"></i>
+                                </div>
+                                <div class="favorites-stats-coupon-number">0</div>
+                                <div class="favorites-stats-coupon-label">Total</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="favorites-stats-coupon-box">
+                        <div class="favorites-stats-coupon-discount color-active">ACTIFS</div>
+                        <div class="favorites-stats-coupon-details">
+                            <div class="favorites-stats-coupon-content">
+                                <div class="favorites-stats-coupon-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="favorites-stats-coupon-number">0</div>
+                                <div class="favorites-stats-coupon-label">Actifs</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="favorites-stats-coupon-box">
+                        <div class="favorites-stats-coupon-discount color-promoted">PROMUS</div>
+                        <div class="favorites-stats-coupon-details">
+                            <div class="favorites-stats-coupon-content">
+                                <div class="favorites-stats-coupon-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="favorites-stats-coupon-number">0</div>
+                                <div class="favorites-stats-coupon-label">Promus</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filtres -->
+            <div class="filters-section">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">Tous</button>
+                    <button class="filter-tab" data-filter="ACTIVE">Actifs</button>
+                    <button class="filter-tab" data-filter="RECENT">Récents</button>
+                    <button class="filter-tab" data-filter="SOLD">Vendus</button>
+                    <button class="filter-tab" data-filter="PROMOTED">Promus</button>
+                </div>
+            </div>
+            
+            <!-- Actions de masse -->
+            <div id="bulkActions" class="bulk-actions" style="display: none;">
+                <div class="select-all">
+                    <input type="checkbox" id="selectAllCheckbox">
+                    <label for="selectAllCheckbox">Tout sélectionner</label>
+                    <span id="selectedCount">0 sélectionnés</span>
+                </div>
+                <div class="bulk-buttons">
+                    <button class="bulk-btn move" onclick="openMoveToFolderModal()">
+                        <i class="fas fa-folder-plus"></i>
+                        Déplacer
+                    </button>
+                    <button class="bulk-btn delete" onclick="confirmBulkRemove()">
+                        <i class="fas fa-trash"></i>
+                        Supprimer
+                    </button>
+                </div>
+            </div>
+            
+            <div class="lcv-ad-slot" data-placement="WISHLIST_PAGE"></div>
+            <!-- Container des favoris -->
+            <div id="favoritesContainer">
+                <!-- Squelette de chargement -->
+                <div id="favoritesSkeleton" style="display: none;">
+                    <div class="product-grid">
+                        ${Array(6).fill().map(() => `
+                            <div class="skeleton-showcase">
+                                <div class="skeleton-img"></div>
+                                <div class="skeleton-content">
+                                    <div class="skeleton-text category"></div>
+                                    <div class="skeleton-text title"></div>
+                                    <div class="skeleton-text price"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <!-- Grid des favoris -->
+                <div class="product-grid" id="favoritesGrid">
+                    <!-- Les favoris seront chargés ici -->
+                </div>
+                
+                <!-- État vide -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-heart-broken"></i>
+                    <h4>Aucun favori</h4>
+                    <p>Vous n'avez pas encore ajouté d'annonces à vos favoris.<br>Explorez les annonces et ajoutez celles qui vous intéressent.</p>
+                    <a href="search.html" class="btn-explore">
+                        <i class="fas fa-search"></i>
+                        Explorer les annonces
+                    </a>
+                </div>
+                
+                <!-- Pagination -->
+                <div id="paginationContainer" class="pagination-container" style="display: none;">
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal d'édition de notes -->
+    <div id="notesModal" class="modal" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifier les notes</h5>
+                    <button type="button" class="btn-close" onclick="closeNotesModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <textarea id="notesTextarea" class="form-control" rows="4" placeholder="Ajoutez des notes personnelles pour cette annonce..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeNotesModal()">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveNotes()">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Footer -->
+<footer class="page-footer">
+    <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+    <p>Retrouvez toutes nos boutiques partenaires</p>
+</footer>
+
+<script>
+    // Mettre à jour l'année automatiquement
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+    <!-- iconsax icon (conservé pour header, sidebar et nav button) -->
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script>
+        // Configuration
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/favorites.php',
+            AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+            BASE_URL: 'https://api.lecoinventes.com/images/',
+            ITEMS_PER_PAGE: 12
+        };
+
+        // État de l'application
+        const AppState = {
+            userUuid: null,
+            currentFilter: 'all',
+            currentPage: 1,
+            totalPages: 1,
+            totalFavorites: 0,
+            favorites: [],
+            stats: null,
+            isLoading: false,
+            selectedFavorites: new Set(),
+            currentEditingFavoriteId: null
+        };
+
+        // Initialiser l'application
+        document.addEventListener('DOMContentLoaded', () => {
+            initApplication();
+        });
+
+        function initApplication() {
+            try {
+                // Récupérer l'utilisateur
+                const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+                if (!authData.user || !authData.user.uuid) {
+                    showToast('Veuillez vous reconnecter');
+                    setTimeout(() => window.location.href = 'login.html', 2000);
+                    return;
+                }
+                
+                AppState.userUuid = authData.user.uuid;
+                
+                // Initialiser les événements
+                initEventListeners();
+                
+                // Charger les données
+                loadStats();
+                loadFavorites();
+                
+            } catch (error) {
+                void ('Erreur d\'initialisation:', error);
+                showToast('Erreur de chargement');
+            }
+        }
+
+        function initEventListeners() {
+            // Filtres
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    if (AppState.currentFilter === filter) return;
+                    
+                    // Mettre à jour l'état
+                    AppState.currentFilter = filter;
+                    AppState.currentPage = 1;
+                    AppState.selectedFavorites.clear();
+                    updateBulkActions();
+                    
+                    // Mettre à jour l'interface
+                    document.querySelectorAll('.filter-tab').forEach(b => {
+                        b.classList.toggle('active', b.dataset.filter === filter);
+                    });
+                    
+                    // Recharger
+                    loadFavorites();
+                });
+            });
+            
+            // Sélection multiple
+            document.getElementById('selectAllCheckbox')?.addEventListener('change', (e) => {
+                const isChecked = e.target.checked;
+                const checkboxes = document.querySelectorAll('.select-checkbox');
+                
+                checkboxes.forEach(checkbox => {
+                    if (isChecked) {
+                        checkbox.classList.add('checked');
+                        const favoriteId = checkbox.dataset.favoriteId;
+                        if (favoriteId) AppState.selectedFavorites.add(favoriteId);
+                    } else {
+                        checkbox.classList.remove('checked');
+                        const favoriteId = checkbox.dataset.favoriteId;
+                        if (favoriteId) AppState.selectedFavorites.delete(favoriteId);
+                    }
+                });
+                
+                updateBulkActions();
+            });
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_favorites_stats',
+                        user_uuid: AppState.userUuid
+                    })
+                });
+                
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    AppState.stats = data.data;
+                    displayStats();
+                }
+            } catch (error) {
+                void ('Erreur stats:', error);
+            }
+        }
+
+        function displayStats() {
+            const stats = AppState.stats || {};
+            
+            document.getElementById('statsContainer').innerHTML = `
+                <div class="favorites-stats-coupon-box">
+                    <div class="favorites-stats-coupon-discount color-total">TOTAL</div>
+                    <div class="favorites-stats-coupon-details">
+                        <div class="favorites-stats-coupon-content">
+                            <div class="favorites-stats-coupon-icon">
+                                <i class="fas fa-heart-circle-check"></i>
+                            </div>
+                            <div class="favorites-stats-coupon-number">${stats.total_favorites || 0}</div>
+                            <div class="favorites-stats-coupon-label">Total</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favorites-stats-coupon-box">
+                    <div class="favorites-stats-coupon-discount color-active">ACTIFS</div>
+                    <div class="favorites-stats-coupon-details">
+                        <div class="favorites-stats-coupon-content">
+                            <div class="favorites-stats-coupon-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="favorites-stats-coupon-number">${stats.active_favorites || 0}</div>
+                            <div class="favorites-stats-coupon-label">Actifs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="favorites-stats-coupon-box">
+                    <div class="favorites-stats-coupon-discount color-promoted">PROMUS</div>
+                    <div class="favorites-stats-coupon-details">
+                        <div class="favorites-stats-coupon-content">
+                            <div class="favorites-stats-coupon-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="favorites-stats-coupon-number">${stats.promoted_favorites || 0}</div>
+                            <div class="favorites-stats-coupon-label">Promus</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadFavorites() {
+            if (AppState.isLoading) return;
+            
+            try {
+                AppState.isLoading = true;
+                
+                // Afficher le skeleton loader
+                document.getElementById('favoritesSkeleton').style.display = 'block';
+                document.getElementById('favoritesGrid').innerHTML = '';
+                
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_user_favorites',
+                        user_uuid: AppState.userUuid,
+                        filter: AppState.currentFilter,
+                        page: AppState.currentPage,
+                        limit: CONFIG.ITEMS_PER_PAGE
+                    })
+                });
+                
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    AppState.favorites = data.data.favorites || [];
+                    AppState.totalFavorites = data.data.total || 0;
+                    AppState.totalPages = Math.ceil(AppState.totalFavorites / CONFIG.ITEMS_PER_PAGE);
+                    
+                    displayFavorites();
+                    updatePagination();
+                } else {
+                    throw new Error(data.message || 'Erreur de chargement');
+                }
+            } catch (error) {
+                void ('Erreur favoris:', error);
+                showToast('Erreur de chargement des favoris');
+                showEmptyState();
+            } finally {
+                AppState.isLoading = false;
+                document.getElementById('favoritesSkeleton').style.display = 'none';
+            }
+        }
+
+        function displayFavorites() {
+            const container = document.getElementById('favoritesGrid');
+            container.innerHTML = '';
+            
+            if (AppState.favorites.length === 0) {
+                showEmptyState();
+                return;
+            }
+            
+            document.getElementById('emptyState').style.display = 'none';
+            
+            AppState.favorites.forEach((favorite) => {
+                const card = createFavoriteCard(favorite);
+                container.appendChild(card);
+            });
+        }
+
+        function createFavoriteCard(favorite) {
+            const listingUuid = favorite.listing_uuid || favorite.uuid;
+            const fid = favorite.favorite_id;
+            const st = favorite.listing_status;
+            const statusBadge = (st === 'SOLD') ? { text: 'Vendue', cls: 'is-muted' } : (st === 'EXPIRED') ? { text: 'Expirée', cls: 'is-danger' } : null;
+            const addedDate = new Date(favorite.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+            const notesHtml = favorite.notes ? `
+                <div class="favorite-notes-section">
+                    <div class="notes-label"><i class="iconsax" data-icon="note-text"></i> Notes</div>
+                    <div class="notes-content">${escapeHtml(favorite.notes)}</div>
+                    <button class="add-notes-btn" onclick="editNotes('${fid}', '${escapeHtml(favorite.notes)}', event)">
+                        <i class="iconsax" data-icon="edit-2"></i> Modifier
+                    </button>
+                </div>` : `
+                <button class="add-notes-btn" onclick="editNotes('${fid}', '', event)">
+                    <i class="iconsax" data-icon="note-add"></i> Ajouter des notes
+                </button>`;
+            const extraHtml = `
+                <div class="lcv-card-added">Ajouté ${addedDate}</div>
+                ${notesHtml}
+                <div class="favorite-listing-actions">
+                    <button class="favorite-listing-btn remove" onclick="removeFavorite('${fid}', '${escapeHtml(favorite.title)}', this)">
+                        <i class="iconsax" icon-name="trash"></i> Retirer
+                    </button>
+                </div>`;
+            const card = LcvCard.create(Object.assign({}, favorite, { uuid: listingUuid }), {
+                statusBadge: statusBadge,
+                hideFavorite: true,
+                extraHtml: extraHtml
+            });
+            const cb = document.createElement('div');
+            cb.className = 'select-checkbox';
+            cb.setAttribute('data-favorite-id', fid);
+            cb.setAttribute('role', 'checkbox');
+            cb.setAttribute('aria-label', 'Sélectionner');
+            cb.onclick = function (ev) { toggleFavoriteSelection(fid, cb, ev); };
+            card.querySelector('.lcv-card-media').appendChild(cb);
+            return card;
+        }
+
+        function generateBadgeHtml(favorite) {
+            let badgeText = '';
+            let badgeClass = 'showcase-badge';
+            
+            if (favorite.promotion_type) {
+                switch(favorite.promotion_type) {
+                    case 'HIGHLIGHT':
+                        badgeText = 'EN VEDETTE';
+                        badgeClass += ' angle pink';
+                        break;
+                    case 'FLASH':
+                        badgeText = 'FLASH';
+                        badgeClass += ' orange';
+                        break;
+                    case 'REDUCTION':
+                        const discount = favorite.discount_value || 0;
+                        badgeText = `-${Math.round(discount)}%`;
+                        badgeClass += ' orange';
+                        break;
+                }
+            }
+            
+            return badgeText ? `<p class="${badgeClass}">${badgeText}</p>` : '';
+        }
+
+        function generateStarsHtml(rating) {
+            if (rating === 0) return '';
+            
+            let html = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    html += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    html += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    html += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return `<div class="showcase-rating">${html}</div>`;
+        }
+
+        function calculateRating(favorite) {
+            // Logique simplifiée pour calculer une note
+            const views = favorite.views_count || 0;
+            const conv = favorite.conversations_count || 0;
+            const trans = favorite.transactions_count || 0;
+            const favoriteCount = favorite.favorite_count || 0;
+            
+            let rating = 3.0;
+            
+            if (views > 100) rating += 0.5;
+            if (views > 500) rating += 0.5;
+            if (conv > 5) rating += 0.5;
+            if (trans > 0) rating += 0.5;
+            if (favoriteCount > 0) rating += (favoriteCount * 0.1);
+            
+            return Math.min(rating, 5);
+        }
+
+        function getPriceDisplay(favorite) {
+            let finalPrice = favorite.price;
+            let originalPrice = null;
+            let dropPct = 0;
+            
+            if (favorite.discount_type && favorite.discount_value && favorite.promotion_type) {
+                if (favorite.discount_type === 'PERCENTAGE' && favorite.price) {
+                    originalPrice = favorite.price;
+                    finalPrice = favorite.price * (1 - (favorite.discount_value / 100));
+                } else if (favorite.discount_type === 'FIXED' && favorite.price) {
+                    originalPrice = favorite.price;
+                    finalPrice = favorite.price - favorite.discount_value;
+                }
+            }
+            
+            // Baisse de prix recente (14 jours), fournie par l'API favorites.php (script SQL PARTIE4)
+            if (!originalPrice && favorite.price_drop_from && Number(favorite.price_drop_from) > Number(favorite.price) && Number(favorite.price) > 0) {
+                originalPrice = Number(favorite.price_drop_from);
+                finalPrice = Number(favorite.price);
+                dropPct = Math.round((1 - finalPrice / originalPrice) * 100);
+            }
+            
+            if (finalPrice && finalPrice > 0) {
+                const formattedFinal = formatPrice(finalPrice, favorite.currency);
+                
+                if (originalPrice && originalPrice > finalPrice) {
+                    const formattedOriginal = formatPrice(originalPrice, favorite.currency);
+                    const dropChip = dropPct >= 1 ? `<span class="price-drop-chip">Baisse -${dropPct} %</span>` : '';
+                    return `
+                        <span class="price-tag discount">${formattedFinal}</span>
+                        <span class="price-original">${formattedOriginal}</span>
+                        ${dropChip}
+                    `;
+                }
+                return `<span class="price-tag">${formattedFinal}</span>`;
+            }
+            
+            if (favorite.price_min && favorite.price_max) {
+                const formattedMin = formatPrice(favorite.price_min, favorite.currency);
+                const formattedMax = formatPrice(favorite.price_max, favorite.currency);
+                return `<span class="price-tag">${formattedMin} - ${formattedMax}</span>`;
+            }
+            
+            return '<span class="price-tag">Prix sur demande</span>';
+        }
+
+        function formatPrice(price, currency = 'FCFA') {
+            if (!price) return '';
+            const roundedPrice = Math.round(price);
+            return `${roundedPrice.toLocaleString('fr-FR', { useGrouping: true, minimumFractionDigits: 0 }).replace(/,/g, '.')} ${currency}`;
+        }
+
+        function generateTypeBadges(favorite) {
+            let badges = [];
+            
+            // Type d'annonce
+            if (favorite.ad_type) {
+                let badgeText = '';
+                
+                switch(favorite.ad_type) {
+                    case 'SELL':
+                        badgeText = 'À vendre';
+                        break;
+                    case 'RENT':
+                        badgeText = 'À louer';
+                        break;
+                    case 'EXCHANGE':
+                        badgeText = 'Échange';
+                        break;
+                    case 'SERVICE':
+                        badgeText = 'Service';
+                        break;
+                }
+                
+                if (badgeText) {
+                    badges.push(`<span class="listing-type-badge">${badgeText}</span>`);
+                }
+            }
+            
+            // Type de livraison
+            if (favorite.delivery_status && favorite.delivery_status !== 'NOT_APPLICABLE') {
+                let badgeText = '';
+                
+                switch(favorite.delivery_status) {
+                    case 'PICKUP_ONLY':
+                        badgeText = 'Retrait';
+                        break;
+                    case 'DELIVERY_AVAILABLE':
+                    case 'DELIVERY_ONLY':
+                        badgeText = 'Livraison';
+                        break;
+                }
+                
+                if (badgeText) {
+                    badges.push(`<span class="listing-type-badge">${badgeText}</span>`);
+                }
+            }
+            
+            if (badges.length > 0) {
+                return `<div class="listing-types">${badges.join('')}</div>`;
+            }
+            return '';
+        }
+
+        function getStatusInfo(status) {
+            const statusMap = {
+                'ACTIVE': { class: 'favorite-status-active', text: 'Active' },
+                'SOLD': { class: 'favorite-status-sold', text: 'Vendue' },
+                'EXPIRED': { class: 'favorite-status-expired', text: 'Expirée' }
+            };
+            
+            return statusMap[status] || { class: 'favorite-status-active', text: 'Active' };
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function showEmptyState() {
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('favoritesGrid').innerHTML = '';
+            document.getElementById('paginationContainer').style.display = 'none';
+            document.getElementById('bulkActions').style.display = 'none';
+        }
+
+        function updatePagination() {
+            const container = document.getElementById('paginationContainer');
+            const pagination = document.getElementById('pagination');
+            
+            if (AppState.totalPages <= 1) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'block';
+            let html = '';
+            
+            // Précédent
+            if (AppState.currentPage > 1) {
+                html += `<a href="#" class="page-link" onclick="changePage(${AppState.currentPage - 1}); return false;">&laquo;</a>`;
+            } else {
+                html += '<span class="page-link disabled">&laquo;</span>';
+            }
+            
+            // Pages
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, AppState.currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(AppState.totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            // Première page
+            if (startPage > 1) {
+                html += `<a href="#" class="page-link" onclick="changePage(1); return false;">1</a>`;
+                if (startPage > 2) {
+                    html += '<span class="page-link" style="background: transparent; border: none;">...</span>';
+                }
+            }
+            
+            // Pages
+            for (let i = startPage; i <= endPage; i++) {
+                if (i === AppState.currentPage) {
+                    html += `<span class="page-link active">${i}</span>`;
+                } else {
+                    html += `<a href="#" class="page-link" onclick="changePage(${i}); return false;">${i}</a>`;
+                }
+            }
+            
+            // Dernière page
+            if (endPage < AppState.totalPages) {
+                if (endPage < AppState.totalPages - 1) {
+                    html += '<span class="page-link" style="background: transparent; border: none;">...</span>';
+                }
+                html += `<a href="#" class="page-link" onclick="changePage(${AppState.totalPages}); return false;">${AppState.totalPages}</a>`;
+            }
+            
+            // Suivant
+            if (AppState.currentPage < AppState.totalPages) {
+                html += `<a href="#" class="page-link" onclick="changePage(${AppState.currentPage + 1}); return false;">&raquo;</a>`;
+            } else {
+                html += '<span class="page-link disabled">&raquo;</span>';
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changePage(page) {
+            if (page < 1 || page > AppState.totalPages || page === AppState.currentPage) return;
+            
+            AppState.currentPage = page;
+            AppState.selectedFavorites.clear();
+            updateBulkActions();
+            loadFavorites();
+            
+            // Scroll vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleFavoriteSelection(favoriteId, checkbox, event) {
+            if (event) event.stopPropagation();
+            
+            if (AppState.selectedFavorites.has(favoriteId)) {
+                AppState.selectedFavorites.delete(favoriteId);
+                checkbox.classList.remove('checked');
+            } else {
+                AppState.selectedFavorites.add(favoriteId);
+                checkbox.classList.add('checked');
+            }
+            
+            updateBulkActions();
+        }
+
+        function updateBulkActions() {
+            const bulkActions = document.getElementById('bulkActions');
+            const selectedCount = document.getElementById('selectedCount');
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            
+            if (AppState.selectedFavorites.size > 0) {
+                bulkActions.style.display = 'flex';
+                selectedCount.textContent = `${AppState.selectedFavorites.size} sélectionné(s)`;
+                
+                // Vérifier si tous sont sélectionnés
+                if (selectAllCheckbox) {
+                    selectAllCheckbox.checked = AppState.selectedFavorites.size === AppState.favorites.length;
+                    selectAllCheckbox.indeterminate = AppState.selectedFavorites.size > 0 && AppState.selectedFavorites.size < AppState.favorites.length;
+                }
+            } else {
+                bulkActions.style.display = 'none';
+                if (selectAllCheckbox) {
+                    selectAllCheckbox.checked = false;
+                    selectAllCheckbox.indeterminate = false;
+                }
+            }
+        }
+
+        async function removeFavorite(favoriteId, title, element = null) {
+            event?.stopPropagation();
+            
+            if (!(await lcvConfirm(`Retirer "${title}" de vos favoris ?`, { title: 'Retirer des favoris', confirmLabel: 'Retirer', danger: true }))) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'remove_favorite',
+                        user_uuid: AppState.userUuid,
+                        favorite_id: favoriteId
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Mettre à jour visuellement
+                    if (element) {
+                        const card = element.closest('.lcv-card, .showcase');
+                        card.style.opacity = '0.5';
+                        card.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            if (card.parentNode) {
+                                card.parentNode.removeChild(card);
+                            }
+                        }, 300);
+                    }
+                    
+                    // Mettre à jour les stats et la sélection
+                    AppState.selectedFavorites.delete(favoriteId);
+                    updateBulkActions();
+                    loadStats();
+                    
+                    showToast('Retiré des favoris');
+                    
+                    // Vérifier si la liste est vide
+                    setTimeout(() => {
+                        if (AppState.favorites.length === 1) {
+                            showEmptyState();
+                        }
+                    }, 300);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                void ('Erreur suppression:', error);
+                showToast('Erreur de suppression');
+            }
+        }
+
+        async function confirmBulkRemove() {
+            if (AppState.selectedFavorites.size === 0) return;
+            
+            if (!(await lcvConfirm(`Retirer ${AppState.selectedFavorites.size} favori(s) de votre liste ?`, { title: 'Retirer des favoris', confirmLabel: 'Retirer', danger: true }))) {
+                return;
+            }
+            
+            executeBulkRemove();
+        }
+
+        async function executeBulkRemove() {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'bulk_remove_favorites',
+                        user_uuid: AppState.userUuid,
+                        favorite_ids: Array.from(AppState.selectedFavorites)
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast(`${AppState.selectedFavorites.size} favori(s) supprimé(s)`);
+                    
+                    // Vider la sélection
+                    AppState.selectedFavorites.clear();
+                    updateBulkActions();
+                    
+                    // Recharger
+                    setTimeout(() => {
+                        loadStats();
+                        loadFavorites();
+                    }, 500);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                void ('Erreur suppression en masse:', error);
+                showToast('Erreur de suppression');
+            }
+        }
+
+        function editNotes(favoriteId, currentNotes, event) {
+            if (event) event.stopPropagation();
+            
+            AppState.currentEditingFavoriteId = favoriteId;
+            document.getElementById('notesTextarea').value = currentNotes;
+            document.getElementById('notesModal').style.display = 'block';
+        }
+
+        function closeNotesModal() {
+            document.getElementById('notesModal').style.display = 'none';
+            AppState.currentEditingFavoriteId = null;
+        }
+
+        async function saveNotes() {
+            if (!AppState.currentEditingFavoriteId) return;
+            
+            const notes = document.getElementById('notesTextarea').value.trim();
+            
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'update_favorite_notes',
+                        user_uuid: AppState.userUuid,
+                        favorite_id: AppState.currentEditingFavoriteId,
+                        notes: notes
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Mettre à jour localement
+                    const favoriteIndex = AppState.favorites.findIndex(f => f.favorite_id === AppState.currentEditingFavoriteId);
+                    if (favoriteIndex !== -1) {
+                        AppState.favorites[favoriteIndex].notes = notes;
+                    }
+                    
+                    closeNotesModal();
+                    showToast('Notes sauvegardées');
+                    
+                    // Recharger l'affichage
+                    displayFavorites();
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                void ('Erreur mise à jour notes:', error);
+                showToast('Erreur de sauvegarde');
+            }
+        }
+
+        function openMoveToFolderModal() {
+            // Fonction simplifiée pour déplacer vers un dossier
+            showToast('Fonctionnalité à venir');
+        }
+
+        function showToast(message) {
+            // Créer le toast
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.innerHTML = `
+                <i class="fas fa-info-circle"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            
+            // Supprimer après 3 secondes
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+    <script src="assets/js/lcv-ads.js?v=1" defer></script>
+</body>
+</html>

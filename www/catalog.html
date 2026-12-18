@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <script src="assets/js/lcv-ui.js?v=1"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+    <!-- Iconsax CSS -->
+         <link rel="stylesheet" href="assets/css/br-hendrix.css">
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+    <link rel="stylesheet" href="https://iconsax.gitlab.io/i/icons.css">
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            
+            /* Variables de compatibilité */
+            --dark-text: var(--title-color);
+            --light-text: var(--content-color);
+            --white: 255, 255, 255;
+            --black: 0, 0, 0;
+            --accent-color: var(--secondary-color);
+            --dashed-line: var(--border-color);
+            --rate-color: var(--warning-color);
+            --border-radius: var(--radius-lg);
+            --card-shadow: var(--shadow-md);
+        }
+
+ 
+
+        /* Header */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(var(--white), 1);
+            border-bottom: 1px solid rgba(var(--border-color), 1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .header-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+        }
+
+        .back-arrow {
+            width: 24px;
+            height: 24px;
+        }
+
+        .main-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+        }
+
+        /* Main Content */
+        .my-listings-page {
+            padding: 15px;
+            min-height: calc(100vh - 120px); /* Hauteur totale moins header/footer */
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .page-title i {
+            font-size: 22px;
+        }
+
+        /* Statistiques - NOUVEAU DESIGN INSPIRÉ DES COUPONS */
+        .stats-coupon-container {
+            margin-bottom: 20px;
+        }
+
+        .stats-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 12px;
+        }
+
+        .stats-coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stats-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stats-coupon-box:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(var(--theme-color), 0.2);
+        }
+
+        .stats-coupon-discount {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 15px 8px;
+            color: rgba(var(--white), 1);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+        }
+
+        .stats-coupon-discount::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(var(--white), 1);
+            transform: translateY(-50%);
+        }
+
+        .stats-coupon-discount.color-total {
+            background: linear-gradient(135deg, rgba(30, 60, 110, 1), rgba(60, 90, 140, 1));
+        }
+
+        .stats-coupon-discount.color-active {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 1), rgba(76, 175, 80, 1));
+        }
+
+        .stats-coupon-discount.color-pending {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 1), rgba(255, 213, 79, 1));
+        }
+
+        .stats-coupon-discount.color-sold {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 1), rgba(244, 67, 54, 1));
+        }
+
+        .stats-coupon-details {
+            flex: 1;
+            padding: 12px 15px 12px 10px;
+        }
+
+        .stats-coupon-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stats-coupon-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: rgba(var(--title-color), 1);
+            line-height: 1;
+        }
+
+        .stats-coupon-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(var(--content-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stats-coupon-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--theme-color), 0.1);
+            border-radius: 8px;
+            color: rgba(var(--theme-color), 1);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        /* Filtres */
+        .filters-section {
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            padding: 8px 12px;
+            border: 1px solid rgba(var(--border-color), 1);
+            border-radius: 20px;
+            background: rgba(var(--white), 1);
+            color: rgba(var(--content-color), 1);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .filter-tab:hover {
+            border-color: rgba(var(--theme-color), 1);
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .filter-tab.active {
+            background: rgba(var(--theme-color), 1);
+            border-color: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+
+        /* ===== Bascule Annonces / Demandes de services ===== */
+        .mode-switch { display:flex; gap:6px; background:rgba(var(--white),1); border:1px solid rgba(var(--border-color),1); border-radius:var(--radius-md); padding:5px; margin-bottom:12px; box-shadow:var(--shadow-sm); }
+        .mode-btn { flex:1; border:0; background:transparent; padding:10px 8px; border-radius:10px; font-size:13px; font-weight:700; color:rgba(var(--content-color),1); cursor:pointer; transition:all .25s ease; display:flex; align-items:center; justify-content:center; gap:6px; }
+        .mode-btn.active { background:rgba(var(--theme-color),1); color:rgba(var(--white),1); }
+        .mode-btn .mode-count { background:rgba(0,0,0,.12); border-radius:10px; padding:1px 7px; font-size:11px; }
+        .mode-btn.active .mode-count { background:rgba(255,255,255,.25); }
+        .requests-list { display:grid; grid-template-columns:1fr; gap:12px; margin-bottom:30px; }
+        .request-card { background:rgba(var(--white),1); border:1px solid rgba(var(--border-color),1); border-radius:var(--radius-md); padding:14px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:8px; }
+        .request-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+        .request-cat { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:rgba(var(--theme-color),1); }
+        .request-title { font-size:15px; font-weight:700; color:rgba(var(--title-color,var(--content-color)),1); text-decoration:none; line-height:1.3; }
+        .request-meta { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:rgba(var(--content-color),.85); }
+        .request-meta span { display:inline-flex; align-items:center; gap:4px; }
+        .request-status { font-size:11px; font-weight:700; padding:3px 9px; border-radius:12px; white-space:nowrap; background:#e8f0fe; color:#1a56c4; }
+        .request-status.status-open { background:#e6f7ec; color:#1e8e4e; }
+        .request-status.status-pending { background:#fff4e0; color:#b26a00; }
+        .request-status.status-progress { background:#e8f0fe; color:#1a56c4; }
+        .request-status.status-done { background:#ece7fb; color:#5b3fc4; }
+        .request-status.status-closed { background:#f1f1f1; color:#777; }
+        .request-urgent { background:#ffe5e5; color:#c62828; font-size:11px; font-weight:700; padding:3px 9px; border-radius:12px; }
+        .request-budget { font-weight:800; font-size:14px; color:rgba(var(--theme-color),1); }
+        .request-actions { display:flex; gap:8px; margin-top:4px; }
+        @media (min-width: 768px) { .requests-list { grid-template-columns:repeat(2,1fr); } }
+
+        /* Products Grid - Design des annonces */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 par ligne en mobile */
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        /* Tablette - 3 par ligne */
+        @media (min-width: 576px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+            
+            .stats-coupon-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Desktop - 4 par ligne */
+        @media (min-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+
+        /* Grand desktop - 5 par ligne optionnel */
+        @media (min-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* Product Card - Design des annonces */
+        .product-card {
+            position: relative;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(var(--theme-color), 0.2);
+        }
+
+        /* Image Container */
+        .product-image {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+            background: linear-gradient(135deg, 
+                rgba(var(--border-color), 0.3), 
+                rgba(var(--border-color), 0.1));
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        /* Status Badge */
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .status-active {
+            background: rgba(var(--success-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .status-pending {
+            background: rgba(var(--warning-color), 1);
+            color: rgba(var(--title-color), 1);
+        }
+
+        .status-sold {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .status-expired {
+            background: rgba(var(--content-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .status-draft {
+            background: rgba(23, 162, 184, 1);
+            color: rgba(var(--white), 1);
+        }
+
+        /* Actions Buttons */
+        .product-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(var(--white), 0.95);
+            border: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--title-color), 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            font-size: 16px;
+        }
+
+        .action-btn:hover {
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            transform: scale(1.1);
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .action-btn.favorited {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+            border-color: rgba(var(--danger-color), 1);
+        }
+
+        /* No Image Placeholder */
+        .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                rgba(var(--border-color), 0.5), 
+                rgba(var(--border-color), 0.2));
+            color: rgba(var(--content-color), 0.7);
+        }
+
+        .no-image i {
+            font-size: 36px;
+        }
+
+        /* Product Details */
+        .product-details {
+            padding: 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Category */
+        .product-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(var(--theme-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(var(--theme-color), 0.08);
+            border-radius: 12px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            border: 1px solid rgba(var(--theme-color), 0.2);
+        }
+
+        /* Title */
+        .product-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            height: 34px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .product-title:hover {
+            color: rgba(var(--theme-color), 1);
+        }
+
+        /* Meta Info */
+        .product-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(var(--border-color), 1);
+            font-size: 11px;
+        }
+
+        /* Rating */
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rating-stars {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+        }
+
+        .rating-stars i {
+            color: rgba(var(--warning-color), 1);
+            font-size: 11px;
+        }
+
+        .rating-value {
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(var(--title-color), 1);
+        }
+
+        .rating-count {
+            font-size: 10px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        /* Views */
+        .product-views {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        .product-views i {
+            font-size: 11px;
+        }
+
+        /* Price */
+        .price-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-bottom: 12px;
+        }
+
+        .current-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+            line-height: 1.2;
+        }
+
+        .original-price {
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+            text-decoration: line-through;
+        }
+
+        .price-range {
+            font-size: 12px;
+            color: rgba(var(--title-color), 0.8);
+            font-weight: 500;
+        }
+
+        /* Listing Actions - Boutons spécifiques */
+
+        .listing-stats-link {
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            margin: 0 0 8px; padding: 8px; border-radius: var(--radius-sm);
+            border: 1px solid rgba(var(--theme-color), 1); color: rgba(var(--theme-color), 1);
+            font-size: 11px; font-weight: 600; text-transform: uppercase; text-decoration: none;
+        }
+        .listing-stats-link:hover { background: rgba(var(--theme-color), 0.08); }
+        .listing-stats-link i { font-size: 12px; }
+
+        .listing-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .listing-action-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .listing-action-btn i {
+            font-size: 12px;
+        }
+
+        .listing-action-btn.view {
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .listing-action-btn.view:hover {
+            background: rgba(var(--theme-color), 0.9);
+        }
+
+        .listing-action-btn.delete {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .listing-action-btn.delete:hover {
+            background: rgba(var(--danger-color), 0.9);
+        }
+
+        .listing-action-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: rgba(var(--content-color), 1);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .empty-state i {
+            font-size: 40px;
+            color: rgba(var(--content-color), 0.5);
+            margin-bottom: 15px;
+        }
+
+        .empty-state h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: rgba(var(--content-color), 1);
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+
+        /* Create Button */
+        .btn-create {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-create:hover {
+            background: rgba(var(--theme-color), 0.9);
+            transform: translateY(-1px);
+        }
+
+        /* Skeleton Loader */
+        .skeleton {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 mobile */
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .skeleton {
+                grid-template-columns: repeat(3, 1fr); /* 3 tablette */
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .skeleton {
+                grid-template-columns: repeat(4, 1fr); /* 4 desktop */
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .skeleton {
+                grid-template-columns: repeat(5, 1fr); /* 5 grand écran */
+                gap: 20px;
+            }
+        }
+
+        .skeleton-card {
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .skeleton-image {
+            height: 160px;
+            background: linear-gradient(90deg, 
+                rgba(var(--border-color), 0.6) 25%, 
+                rgba(var(--border-color), 0.3) 50%, 
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .skeleton-content {
+            padding: 12px;
+        }
+
+        .skeleton-text {
+            height: 10px;
+            background: linear-gradient(90deg, 
+                rgba(var(--border-color), 0.6) 25%, 
+                rgba(var(--border-color), 0.3) 50%, 
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .skeleton-text.category {
+            width: 40%;
+            height: 16px;
+            border-radius: 12px;
+        }
+
+        .skeleton-text.title {
+            width: 100%;
+            height: 16px;
+            margin-bottom: 8px;
+        }
+
+        .skeleton-text.meta {
+            width: 60%;
+            height: 12px;
+        }
+
+        .skeleton-text.price {
+            width: 50%;
+            height: 20px;
+            margin-top: 15px;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .page-link {
+            min-width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(var(--border-color), 1);
+            background: rgba(var(--white), 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--content-color), 1);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .page-link:hover {
+            background: rgba(var(--border-color), 0.5);
+            border-color: rgba(var(--theme-color), 1);
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .page-link.active {
+            background: rgba(var(--theme-color), 1);
+            border-color: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(var(--white), 1);
+            border-top: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(var(--content-color), 1);
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: var(--radius-md);
+        }
+
+        .nav-item:hover {
+            background: rgba(var(--theme-color), 0.05);
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .nav-item.active {
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            z-index: 1001;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .my-listings-page {
+                padding: 12px;
+            }
+            
+            .filter-tabs {
+                gap: 6px;
+            }
+            
+            .filter-tab {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+            
+            .listing-actions {
+                flex-direction: column;
+                gap: 6px;
+            }
+            
+            .listing-action-btn {
+                padding: 7px;
+                font-size: 10px;
+            }
+            
+            .stats-coupon-number {
+                font-size: 20px;
+            }
+            
+            .stats-coupon-discount {
+                padding: 12px 6px;
+                font-size: 12px;
+                min-width: 36px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                gap: 10px;
+            }
+            
+            .product-image {
+                height: 150px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+    <link rel="stylesheet" href="assets/css/lcv-card.css?v=3">
+    <script src="assets/js/lcv-card.js?v=3"></script>
+</head>
+<body>
+    <!-- header start -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li class="active">
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Main Content -->
+    <main class="my-listings-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="iconsax" icon-name="box"></i>
+                Mes annonces
+            </h1>
+        </div>
+        
+        <!-- Statistiques - NOUVEAU DESIGN INSPIRÉ DES COUPONS -->
+        <div class="stats-coupon-container">
+            <h3 class="stats-section-title dark-text">Statistiques de vos annonces</h3>
+            <div id="statsContainer" class="stats-coupon-grid">
+                <!-- Les stats seront chargées ici -->
+                <div class="stats-coupon-box">
+                    <div class="stats-coupon-discount color-total">TOTAL</div>
+                    <div class="stats-coupon-details">
+                        <div class="stats-coupon-content">
+                            <div class="stats-coupon-icon">
+                                <i class="iconsax" icon-name="box"></i>
+                            </div>
+                            <div class="stats-coupon-number">0</div>
+                            <div class="stats-coupon-label">Total</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-coupon-box">
+                    <div class="stats-coupon-discount color-active">ACTIVES</div>
+                    <div class="stats-coupon-details">
+                        <div class="stats-coupon-content">
+                            <div class="stats-coupon-icon">
+                                <i class="iconsax" icon-name="tick-circle"></i>
+                            </div>
+                            <div class="stats-coupon-number">0</div>
+                            <div class="stats-coupon-label">Actives</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-coupon-box">
+                    <div class="stats-coupon-discount color-pending">EN ATTENTE</div>
+                    <div class="stats-coupon-details">
+                        <div class="stats-coupon-content">
+                            <div class="stats-coupon-icon">
+                                <i class="iconsax" icon-name="clock"></i>
+                            </div>
+                            <div class="stats-coupon-number">0</div>
+                            <div class="stats-coupon-label">En attente</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-coupon-box">
+                    <div class="stats-coupon-discount color-sold">VENDUS</div>
+                    <div class="stats-coupon-details">
+                        <div class="stats-coupon-content">
+                            <div class="stats-coupon-icon">
+                                <i class="iconsax" icon-name="dollar-circle"></i>
+                            </div>
+                            <div class="stats-coupon-number">0</div>
+                            <div class="stats-coupon-label">Vendues</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bascule Annonces / Demandes de services -->
+        <div class="mode-switch" id="modeSwitch">
+            <button class="mode-btn active" data-mode="listings" type="button">
+                <i class="iconsax" icon-name="box"></i> Mes annonces
+                <span class="mode-count" id="countListings">0</span>
+            </button>
+            <button class="mode-btn" data-mode="requests" type="button">
+                <i class="iconsax" icon-name="users"></i> Demandes de services
+                <span class="mode-count" id="countRequests">0</span>
+            </button>
+        </div>
+
+        <!-- Filtres -->
+        <div class="filters-section">
+            <div class="filter-tabs" id="filterTabs">
+                <button class="filter-tab active" data-filter="all">Toutes</button>
+                <button class="filter-tab" data-filter="ACTIVE">Actives</button>
+                <button class="filter-tab" data-filter="PENDING_MODERATION">En attente</button>
+                <button class="filter-tab" data-filter="SOLD">Vendues</button>
+                <button class="filter-tab" data-filter="EXPIRED">Expirées</button>
+                <button class="filter-tab" data-filter="DRAFT">Brouillons</button>
+            </div>
+        </div>
+        
+        <!-- Container des annonces -->
+        <div id="listingsContainer">
+            <!-- Products Grid -->
+            <div id="listingsGrid" class="products-grid">
+                <!-- Les annonces seront chargées ici -->
+            </div>
+
+            <!-- Liste des demandes de services -->
+            <div id="requestsList" class="requests-list" style="display: none;"></div>
+            
+            <!-- État vide -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <i class="iconsax" icon-name="box-search"></i>
+                <h4 id="emptyTitle">Aucune annonce trouvée</h4>
+                <p id="emptyText">Vous n'avez pas encore créé d'annonces ou aucune annonce ne correspond à ce filtre.</p>
+                <a href="create.html" class="btn-create" id="emptyCreateBtn">
+                    <i class="iconsax" icon-name="add-square"></i>
+                    Créer une annonce
+                </a>
+            </div>
+            
+            <!-- Pagination -->
+            <div id="paginationContainer" class="pagination-container" style="display: none;">
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+    </main>
+<!-- Footer -->
+<footer class="page-footer">
+    <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+    <p>Retrouvez toutes nos boutiques partenaires</p>
+</footer>
+
+<script>
+    // Mettre à jour l'année automatiquement
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+       <!-- Scripts -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+    <script>
+        // Configuration
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/catalog.php',
+            SERVICES_API: 'https://api.lecoinventes.com/services.php',
+            FAVORITE_API_URL: 'https://api.lecoinventes.com/toggle_favorite.php',
+            AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+            BASE_URL: 'https://api.lecoinventes.com/images/',
+            ITEMS_PER_PAGE: 12
+        };
+
+        // État de l'application
+        const AppState = {
+            userUuid: null,
+            mode: 'listings',
+            requests: [],
+            totalRequests: 0,
+            currentFilter: 'all',
+            currentPage: 1,
+            totalPages: 1,
+            totalListings: 0,
+            listings: [],
+            stats: null,
+            isLoading: false
+        };
+
+        // Initialiser l'application
+        document.addEventListener('DOMContentLoaded', () => {
+            initApplication();
+        });
+
+        function initApplication() {
+            try {
+                // Récupérer l'utilisateur
+                const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+                if (!authData.user || !authData.user.uuid) {
+                    showError('Session expirée', 'Veuillez vous reconnecter.');
+                    setTimeout(() => window.location.href = 'login.html', 3000);
+                    return;
+                }
+                
+                AppState.userUuid = authData.user.uuid;
+                
+                // Initialiser les événements
+                initEventListeners();
+                
+                // Charger les données
+                loadStats();
+                if (new URLSearchParams(location.search).get('tab') === 'requests') { setMode('requests'); } else { loadListings(); }
+                
+            } catch (error) {
+                void ('Erreur d\'initialisation:', error);
+                showError('Erreur', 'Impossible de charger l\'application.');
+            }
+        }
+
+        function initEventListeners() {
+            // Bascule Annonces / Demandes
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => setMode(btn.dataset.mode));
+            });
+
+            // Filtres (délégation : les onglets changent selon le mode)
+            document.getElementById('filterTabs').addEventListener('click', (e) => {
+                const btn = e.target.closest('.filter-tab');
+                if (!btn) return;
+                const filter = btn.dataset.filter;
+                if (AppState.currentFilter === filter) return;
+
+                AppState.currentFilter = filter;
+                AppState.currentPage = 1;
+
+                document.querySelectorAll('#filterTabs .filter-tab').forEach(b => {
+                    b.classList.toggle('active', b.dataset.filter === filter);
+                });
+
+                reloadCurrent();
+            });
+        }
+
+        const LISTING_TABS = [
+            ['all', 'Toutes'], ['ACTIVE', 'Actives'], ['PENDING_MODERATION', 'En attente'],
+            ['SOLD', 'Vendues'], ['EXPIRED', 'Expirées'], ['DRAFT', 'Brouillons']
+        ];
+        const REQUEST_TABS = [
+            ['all', 'Toutes'], ['OPEN', 'Ouvertes'], ['PENDING_MODERATION', 'En attente'],
+            ['IN_PROGRESS', 'En cours'], ['COMPLETED', 'Terminées'], ['CLOSED', 'Annulées / expirées']
+        ];
+
+        function setMode(mode) {
+            if (AppState.mode === mode) return;
+            AppState.mode = mode;
+            AppState.currentFilter = 'all';
+            AppState.currentPage = 1;
+
+            document.querySelectorAll('.mode-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.mode === mode);
+            });
+
+            const tabs = mode === 'requests' ? REQUEST_TABS : LISTING_TABS;
+            document.getElementById('filterTabs').innerHTML = tabs.map(([v, l], i) =>
+                `<button class="filter-tab ${i === 0 ? 'active' : ''}" data-filter="${v}">${l}</button>`
+            ).join('');
+
+            const isReq = mode === 'requests';
+            document.getElementById('listingsGrid').style.display = isReq ? 'none' : '';
+            document.getElementById('requestsList').style.display = isReq ? '' : 'none';
+            document.getElementById('emptyTitle').textContent = isReq ? 'Aucune demande trouvée' : 'Aucune annonce trouvée';
+            document.getElementById('emptyText').textContent = isReq
+                ? "Vous n'avez pas encore demandé de service à vos DEME ou aucune demande ne correspond à ce filtre."
+                : "Vous n'avez pas encore créé d'annonces ou aucune annonce ne correspond à ce filtre.";
+            const cb = document.getElementById('emptyCreateBtn');
+            cb.href = isReq ? 'create.html?mode=service' : 'create.html';
+            cb.lastChild.textContent = isReq ? ' Demander un service' : ' Créer une annonce';
+            document.getElementById('emptyState').style.display = 'none';
+
+            reloadCurrent();
+        }
+
+        function reloadCurrent() {
+            if (AppState.mode === 'requests') loadRequests(); else loadListings();
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_user_stats',
+                        user_uuid: AppState.userUuid
+                    })
+                });
+                
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    AppState.stats = data.data;
+                    displayStats();
+                    document.getElementById('countListings').textContent = data.data.total_listings || 0;
+                    document.getElementById('countRequests').textContent = data.data.requests_total || 0;
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                void ('Erreur stats:', error);
+            }
+        }
+
+        function displayStats() {
+            const stats = AppState.stats || {};
+            
+            document.getElementById('statsContainer').innerHTML = `
+                <div class="stats-coupon-box">
+                    <div class="stats-coupon-discount color-total">TOTAL</div>
+                    <div class="stats-coupon-details">
+                        <div class="stats-coupon-content">
+                            <div class="stats-coupon-icon">
+                                <i class="iconsax" icon-name="box"></i>
+                            </div>
+                            <div class="stats-coupon-number">${stats.total_listings || 0}</div>
+                            <div class="stats-coupon-label">Total</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-coupon-box">
+                    <div class="stats-coupon-discount color-active">ACTIVES</div>
+                    <div class="stats-coupon-details">
+                        <div class="stats-coupon-content">
+                            <div class="stats-coupon-icon">
+                                <i class="iconsax" icon-name="tick-circle"></i>
+                            </div>
+                            <div class="stats-coupon-number">${stats.active_listings || 0}</div>
+                            <div class="stats-coupon-label">Actives</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-coupon-box">
+                    <div class="stats-coupon-discount color-pending">EN ATTENTE</div>
+                    <div class="stats-coupon-details">
+                        <div class="stats-coupon-content">
+                            <div class="stats-coupon-icon">
+                                <i class="iconsax" icon-name="clock"></i>
+                            </div>
+                            <div class="stats-coupon-number">${stats.pending_listings || 0}</div>
+                            <div class="stats-coupon-label">En attente</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-coupon-box">
+                    <div class="stats-coupon-discount color-sold">VENDUS</div>
+                    <div class="stats-coupon-details">
+                        <div class="stats-coupon-content">
+                            <div class="stats-coupon-icon">
+                                <i class="iconsax" icon-name="dollar-circle"></i>
+                            </div>
+                            <div class="stats-coupon-number">${stats.sold_listings || 0}</div>
+                            <div class="stats-coupon-label">Vendues</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadListings() {
+            if (AppState.isLoading) return;
+            
+            try {
+                AppState.isLoading = true;
+                
+                // Afficher le skeleton loader
+                const skeletonHtml = `
+                    <div class="skeleton-card">
+                        <div class="skeleton-image"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-text category"></div>
+                            <div class="skeleton-text title"></div>
+                            <div class="skeleton-text meta"></div>
+                            <div class="skeleton-text price"></div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('listingsGrid').innerHTML = skeletonHtml.repeat(6);
+                
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_user_listings',
+                        user_uuid: AppState.userUuid,
+                        filter: AppState.currentFilter,
+                        page: AppState.currentPage,
+                        limit: CONFIG.ITEMS_PER_PAGE
+                    })
+                });
+                
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    AppState.listings = data.data.listings || [];
+                    AppState.totalListings = data.data.total || 0;
+                    AppState.totalPages = Math.ceil(AppState.totalListings / CONFIG.ITEMS_PER_PAGE);
+                    
+                    displayListings();
+                    updatePagination();
+                } else {
+                    throw new Error(data.message || 'Erreur de chargement');
+                }
+            } catch (error) {
+                void ('Erreur listings:', error);
+                showEmptyState();
+            } finally {
+                AppState.isLoading = false;
+            }
+        }
+
+        function displayListings() {
+            const container = document.getElementById('listingsGrid');
+            container.innerHTML = '';
+            
+            if (AppState.listings.length === 0) {
+                showEmptyState();
+                return;
+            }
+            
+            document.getElementById('emptyState').style.display = 'none';
+            
+            AppState.listings.forEach((listing) => {
+                const card = createListingCard(listing);
+                container.appendChild(card);
+            });
+        }
+
+        function createListingCard(listing) {
+            const listingUuid = listing.uuid || listing.listing_uuid;
+            const editUrl = `update.html?id=${listingUuid}`;
+            const statusInfo = getStatusInfo(listing.status);
+            const statusCls = { 'status-active': 'is-discount', 'status-pending': 'is-warn', 'status-sold': 'is-muted', 'status-expired': 'is-danger', 'status-draft': 'is-muted' }[statusInfo.class] || '';
+            const canDelete = (listing.conversations_count || 0) === 0 &&
+                            (listing.transactions_count || 0) === 0 &&
+                            ['DRAFT', 'PENDING_MODERATION'].includes(listing.status);
+            const extraHtml = `
+                <a href="listing-stats.html?id=${listingUuid}" class="listing-stats-link">
+                    <i class="iconsax" icon-name="chart-2"></i>
+                    Voir les statistiques
+                </a>
+                <div class="listing-actions">
+                    <a href="${editUrl}" class="listing-action-btn view">
+                        <i class="iconsax" icon-name="edit-2"></i>
+                        Modifier
+                    </a>
+                    <button class="listing-action-btn delete ${canDelete ? '' : 'disabled'}"
+                            onclick="${canDelete ? `confirmDelete('${listingUuid}', '${escapeHtml(listing.title)}')` : 'showDeleteError()'}"
+                            ${canDelete ? '' : 'disabled'}>
+                        <i class="iconsax" icon-name="trash"></i>
+                        Supprimer
+                    </button>
+                </div>`;
+            return LcvCard.create(listing, {
+                statusBadge: { text: statusInfo.text, cls: statusCls },
+                hideFavorite: true,
+                extraHtml: extraHtml
+            });
+        }
+
+        function getPriceDisplay(listing) {
+            let finalPrice = listing.price;
+            let originalPrice = null;
+            
+            if (listing.discount_type && listing.discount_value && listing.promotion_type) {
+                if (listing.discount_type === 'PERCENTAGE' && listing.price) {
+                    originalPrice = listing.price;
+                    finalPrice = listing.price * (1 - (listing.discount_value / 100));
+                } else if (listing.discount_type === 'FIXED' && listing.price) {
+                    originalPrice = listing.price;
+                    finalPrice = listing.price - listing.discount_value;
+                }
+            }
+            
+            if (finalPrice && finalPrice > 0) {
+                const formattedFinal = formatPrice(finalPrice, listing.currency);
+                
+                if (originalPrice && originalPrice > finalPrice) {
+                    const formattedOriginal = formatPrice(originalPrice, listing.currency);
+                    return `
+                        <span class="current-price">${formattedFinal}</span>
+                        <span class="original-price">${formattedOriginal}</span>
+                    `;
+                }
+                return `<span class="current-price">${formattedFinal}</span>`;
+            }
+            
+            if (listing.price_min && listing.price_max) {
+                const formattedMin = formatPrice(listing.price_min, listing.currency);
+                const formattedMax = formatPrice(listing.price_max, listing.currency);
+                return `<span class="price-range">${formattedMin} - ${formattedMax}</span>`;
+            }
+            
+            return '<span class="price-range">Prix sur demande</span>';
+        }
+
+        function formatPrice(price, currency = 'FCFA') {
+            if (!price) return '';
+            const roundedPrice = Math.round(price);
+            return `${roundedPrice.toLocaleString('fr-FR', { useGrouping: true, minimumFractionDigits: 0 }).replace(/,/g, '.')} ${currency}`;
+        }
+
+        function getStatusInfo(status) {
+            const statusMap = {
+                'ACTIVE': { class: 'status-active', text: 'Active' },
+                'PENDING_MODERATION': { class: 'status-pending', text: 'En attente' },
+                'SOLD': { class: 'status-sold', text: 'Vendue' },
+                'EXPIRED': { class: 'status-expired', text: 'Expirée' },
+                'DRAFT': { class: 'status-draft', text: 'Brouillon' }
+            };
+            
+            return statusMap[status] || { class: 'status-pending', text: 'En attente' };
+        }
+
+        function isNew(createdDate) {
+            if (!createdDate) return false;
+            const created = new Date(createdDate);
+            const now = new Date();
+            const diffDays = Math.floor((now - created) / (1000 * 60 * 60 * 24));
+            return diffDays <= 3;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function showEmptyState() {
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('listingsGrid').innerHTML = '';
+            document.getElementById('requestsList').innerHTML = '';
+            document.getElementById('paginationContainer').style.display = 'none';
+        }
+
+        function updatePagination() {
+            const container = document.getElementById('paginationContainer');
+            const pagination = document.getElementById('pagination');
+            
+            if (AppState.totalPages <= 1) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'block';
+            let html = '';
+            
+            // Précédent
+            if (AppState.currentPage > 1) {
+                html += `<a href="#" class="page-link" onclick="changePage(${AppState.currentPage - 1})">&laquo;</a>`;
+            } else {
+                html += '<span class="page-link disabled">&laquo;</span>';
+            }
+            
+            // Pages
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, AppState.currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(AppState.totalPages, startPage + maxVisiblePages - 1);
+            
+            // Ajuster si on est près de la fin
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            // Première page
+            if (startPage > 1) {
+                html += `<a href="#" class="page-link" onclick="changePage(1)">1</a>`;
+                if (startPage > 2) {
+                    html += '<span class="page-link" style="background: transparent; border: none;">...</span>';
+                }
+            }
+            
+            // Pages
+            for (let i = startPage; i <= endPage; i++) {
+                if (i === AppState.currentPage) {
+                    html += `<span class="page-link active">${i}</span>`;
+                } else {
+                    html += `<a href="#" class="page-link" onclick="changePage(${i})">${i}</a>`;
+                }
+            }
+            
+            // Dernière page
+            if (endPage < AppState.totalPages) {
+                if (endPage < AppState.totalPages - 1) {
+                    html += '<span class="page-link" style="background: transparent; border: none;">...</span>';
+                }
+                html += `<a href="#" class="page-link" onclick="changePage(${AppState.totalPages})">${AppState.totalPages}</a>`;
+            }
+            
+            // Suivant
+            if (AppState.currentPage < AppState.totalPages) {
+                html += `<a href="#" class="page-link" onclick="changePage(${AppState.currentPage + 1})">&raquo;</a>`;
+            } else {
+                html += '<span class="page-link disabled">&raquo;</span>';
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changePage(page) {
+            event.preventDefault();
+            
+            if (page < 1 || page > AppState.totalPages || page === AppState.currentPage) return;
+            
+            AppState.currentPage = page;
+            reloadCurrent();
+            
+            // Scroll vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function toggleFavorite(element, listingUuid) {
+            // Vérifier si l'utilisateur est connecté
+            if (!AppState.userUuid) {
+                showToast('Veuillez vous connecter pour ajouter aux favoris');
+                return;
+            }
+            
+            const icon = element.querySelector('i');
+            const isCurrentlyFavorite = icon.getAttribute('icon-name') === 'heart-tag';
+            
+            try {
+                const response = await fetch(CONFIG.FAVORITE_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_uuid: AppState.userUuid,
+                        listing_uuid: listingUuid,
+                        action: isCurrentlyFavorite ? 'remove' : 'add'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    if (isCurrentlyFavorite) {
+                        icon.setAttribute('icon-name', 'heart-add');
+                        element.classList.remove('favorited');
+                        showToast('Retiré des favoris');
+                    } else {
+                        icon.setAttribute('icon-name', 'heart-tag');
+                        element.classList.add('favorited');
+                        showToast('Ajouté aux favoris');
+                    }
+                    
+                    // Animation de feedback
+                    element.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        element.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            } catch (error) {
+                void ('Erreur toggle favoris:', error);
+                showToast('Erreur lors de l\'ajout aux favoris');
+            }
+        }
+
+        async function checkFavorite(element, listingUuid) {
+            if (!AppState.userUuid) return;
+            
+            try {
+                const response = await fetch(
+                    `${CONFIG.FAVORITE_API_URL}?user_uuid=${AppState.userUuid}&listing_uuid=${listingUuid}&action=check`
+                );
+                const data = await response.json();
+                
+                if (data.success && data.is_favorite) {
+                    const icon = element.querySelector('i');
+                    icon.setAttribute('icon-name', 'heart-tag');
+                    element.classList.add('favorited');
+                }
+            } catch (error) {
+                void ('Erreur vérification favoris:', error);
+            }
+        }
+
+        function showDeleteError() {
+            showToast('Cette annonce a des conversations ou transactions en cours');
+        }
+
+        async function confirmDelete(listingUuid, listingTitle) {
+            if (!(await lcvConfirm(`Supprimer "${listingTitle}" ? Cette action retire l'annonce de la plateforme.`, { title: 'Supprimer l\'annonce', confirmLabel: 'Supprimer', danger: true }))) {
+                return;
+            }
+            
+            deleteListing(listingUuid);
+        }
+
+        async function deleteListing(listingUuid) {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'delete_listing',
+                        user_uuid: AppState.userUuid,
+                        listing_uuid: listingUuid
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast('Annonce supprimée avec succès');
+                    
+                    // Recharger
+                    setTimeout(() => {
+                        loadStats();
+                        reloadCurrent();
+                    }, 1000);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                void ('Erreur suppression:', error);
+                showToast('Impossible de supprimer l\'annonce');
+            }
+        }
+
+
+        // ===================== DEMANDES DE SERVICES =====================
+        async function loadRequests() {
+            if (AppState.isLoading) return;
+            try {
+                AppState.isLoading = true;
+                document.getElementById('requestsList').innerHTML =
+                    '<div class="request-card" style="opacity:.5">Chargement…</div>'.repeat(3);
+
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_user_requests',
+                        user_uuid: AppState.userUuid,
+                        filter: AppState.currentFilter,
+                        page: AppState.currentPage,
+                        limit: CONFIG.ITEMS_PER_PAGE
+                    })
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                if (!data.success) throw new Error(data.message || 'Erreur de chargement');
+
+                AppState.requests = data.data.requests || [];
+                AppState.totalRequests = data.data.total || 0;
+                AppState.totalPages = Math.ceil(AppState.totalRequests / CONFIG.ITEMS_PER_PAGE);
+                displayRequests();
+                updatePagination();
+            } catch (error) {
+                void ('Erreur demandes:', error);
+                showEmptyState();
+            } finally {
+                AppState.isLoading = false;
+            }
+        }
+
+        function displayRequests() {
+            const list = document.getElementById('requestsList');
+            list.innerHTML = '';
+            if (AppState.requests.length === 0) { showEmptyState(); return; }
+            document.getElementById('emptyState').style.display = 'none';
+            AppState.requests.forEach(r => list.appendChild(createRequestCard(r)));
+        }
+
+        function getRequestStatusInfo(status) {
+            const map = {
+                'OPEN': ['status-open', 'Ouverte'],
+                'PENDING_MODERATION': ['status-pending', 'En attente'],
+                'ASSIGNED': ['status-progress', 'Attribuée'],
+                'IN_PROGRESS': ['status-progress', 'En cours'],
+                'COMPLETED': ['status-done', 'Terminée'],
+                'CANCELLED': ['status-closed', 'Annulée'],
+                'EXPIRED': ['status-closed', 'Expirée'],
+                'REJECTED': ['status-closed', 'Refusée'],
+                'SUSPENDED': ['status-closed', 'Suspendue']
+            };
+            const [cls, text] = map[status] || ['status-pending', status];
+            return { cls, text };
+        }
+
+        function getRequestBudget(r) {
+            const cur = r.currency || 'FCFA';
+            const min = parseFloat(r.budget_min), max = parseFloat(r.budget_max);
+            if (r.budget_type === 'OPEN' || (!min && !max)) return 'Budget à discuter';
+            const suffix = r.budget_type === 'HOURLY' ? '/h' : '';
+            if (min && max && min !== max) return `${formatPrice(min, '')} – ${formatPrice(max, cur)}${suffix}`;
+            return `${formatPrice(max || min, cur)}${suffix}`;
+        }
+
+        function createRequestCard(r) {
+            const st = getRequestStatusInfo(r.status);
+            const place = [r.location_neighborhood, r.location_city].filter(Boolean).join(', ');
+            const when = r.date_mode === 'ASAP' ? 'Dès que possible'
+                : (r.preferred_date ? new Date(r.preferred_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : 'Date flexible');
+            const card = document.createElement('div');
+            card.className = 'request-card';
+            card.innerHTML = `
+                <div class="request-head">
+                    <div>
+                        <div class="request-cat">${escapeHtml(r.category_name || 'Service')}</div>
+                        <div class="request-title">${escapeHtml(r.title || 'Sans titre')}</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+                        <span class="request-status ${st.cls}">${st.text}</span>
+                        ${Number(r.is_urgent) ? '<span class="request-urgent">Urgent</span>' : ''}
+                    </div>
+                </div>
+                <div class="request-budget">${getRequestBudget(r)}</div>
+                <div class="request-meta">
+                    <span><i class="iconsax" icon-name="calendar-1"></i>${when}</span>
+                    ${place ? `<span><i class="iconsax" icon-name="location"></i>${escapeHtml(place)}</span>` : ''}
+                    <span><i class="iconsax" icon-name="users"></i>${r.helpers_notified || 0} DEME alerté(s)</span>
+                    <span><i class="iconsax" icon-name="message-square"></i>${r.offers_count || 0} proposition(s)</span>
+                    <span><i class="iconsax" icon-name="eye"></i>${r.views_count || 0}</span>
+                </div>
+                ${r.status === 'PENDING_MODERATION' ? '<div class="request-meta">Votre demande sera visible après vérification.</div>' : ''}
+                <div class="request-actions">
+                    ${(r.status === 'OPEN') ? '<button class="listing-action-btn view js-assign" type="button"><i class="iconsax" icon-name="tick-circle"></i> Pourvue</button>' : ''}
+                    <a class="listing-action-btn view" href="inbox.html"><i class="iconsax" icon-name="message-square"></i> Messages</a>
+                    <button class="listing-action-btn delete js-cancel ${r.can_cancel ? '' : 'disabled'}" ${r.can_cancel ? '' : 'disabled'} type="button">
+                        <i class="iconsax" icon-name="x-circle"></i> Annuler
+                    </button>
+                </div>`;
+            const btn = card.querySelector('.js-cancel');
+            if (r.can_cancel) btn.addEventListener('click', () => confirmCancelRequest(r.uuid, r.title));
+            const assignBtn = card.querySelector('.js-assign');
+            if (assignBtn) assignBtn.addEventListener('click', () => markRequest(r.uuid, 'ASSIGNED', r.title));
+            return card;
+        }
+
+        async function markRequest(uuid, status, title) {
+            if (!(await lcvConfirm(`Marquer "${title}" comme pourvue ? Elle ne sera plus visible des DEME.`, { title: 'Demande pourvue', confirmLabel: 'Marquer comme pourvue' }))) return;
+            try {
+                const auth = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+                const token = (auth.auth && auth.auth.token) || auth.token || '';
+                const response = await fetch(CONFIG.SERVICES_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ action: 'mark_request', request_uuid: uuid, status })
+                });
+                const data = await response.json();
+                if (!data.success) throw new Error(data.message);
+                showToast('Demande mise à jour');
+                loadStats();
+                loadRequests();
+            } catch (error) {
+                showToast(error.message || 'Mise à jour impossible');
+            }
+        }
+
+        async function confirmCancelRequest(uuid, title) {
+            if (!(await lcvConfirm(`Annuler la demande "${title}" ?`, { title: 'Annuler la demande', confirmLabel: 'Annuler la demande', cancelLabel: 'Garder', danger: true }))) return;
+            cancelRequest(uuid);
+        }
+
+        async function cancelRequest(uuid) {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'cancel_request', user_uuid: AppState.userUuid, request_uuid: uuid })
+                });
+                const data = await response.json();
+                if (!data.success) throw new Error(data.message);
+                showToast('Demande annulée');
+                loadStats();
+                loadRequests();
+            } catch (error) {
+                void ('Erreur annulation:', error);
+                showToast(error.message || "Impossible d'annuler la demande");
+            }
+        }
+
+        function showError(title, message) {
+            lcvAlert(message, { title: title });
+        }
+
+        function showToast(message) {
+            // Créer le toast
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            // Supprimer après 3 secondes
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Recherche d'annonces - Le Coin Ventes">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Recherche - Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://iconsax.gitlab.io/i/icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+
+    <style>
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --light-color: 248, 249, 250;
+            --border-color: 220, 223, 226;
+            --white: 255, 255, 255;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: rgba(var(--light-color), 1);
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Search Header */
+        .search-header-section {
+            background: rgba(var(--white), 1);
+            border-bottom: 1px solid rgba(var(--border-color), 0.4);
+            padding-top: 80px;
+            padding-bottom: 20px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .search-input-wrapper-main {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+
+        .sugg-box { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; max-height: 340px; overflow-y: auto; background: #fff; color: #14202b;
+            border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.18); border: 1px solid rgba(0,49,83,.1); padding: 6px; }
+        .sugg-box[hidden] { display: none; }
+        .sugg-h { padding: 8px 12px 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(20,32,43,.5); }
+        .sugg-i { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 11px 12px; border-radius: 10px; cursor: pointer; font-size: 14px; }
+        .sugg-i span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sugg-i small { flex: none; color: rgba(20,32,43,.55); font-size: 12px; }
+        .sugg-i:hover, .sugg-i.on { background: rgba(10,79,180,.09); }
+        body.dark .sugg-box { background: #16212b; color: #eef3f8; border-color: rgba(255,255,255,.12); }
+        body.dark .sugg-h, body.dark .sugg-i small { color: rgba(238,243,248,.55); }
+        body.dark .sugg-i:hover, body.dark .sugg-i.on { background: rgba(45,123,255,.2); }
+        body.glass .sugg-box { background: rgba(255,255,255,.76); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); }
+        body.glass.dark .sugg-box { background: rgba(22,33,43,.78); }
+
+        .search-input-wrapper-main .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(var(--content-color), 0.7);
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .search-input-wrapper-main input {
+            width: 100%;
+            padding: 14px 50px 14px 50px;
+            border: 2px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-xl);
+            font-size: 15px;
+            color: rgba(var(--title-color), 1);
+            background: rgba(var(--white), 1);
+            transition: all 0.3s ease;
+        }
+
+        .search-input-wrapper-main input:focus {
+            outline: none;
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: 0 0 0 3px rgba(var(--theme-color), 0.1);
+        }
+
+        .search-input-wrapper-main .clear-search {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(var(--content-color), 0.7);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: none;
+        }
+
+        .search-input-wrapper-main .clear-search.visible {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-input-wrapper-main .clear-search:hover {
+            background: rgba(var(--border-color), 0.3);
+            color: rgba(var(--title-color), 1);
+        }
+
+        /* Quick Filters */
+        .quick-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-filter-chip {
+            padding: 8px 16px;
+            background: rgba(var(--white), 1);
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-xl);
+            font-size: 13px;
+            color: rgba(var(--title-color), 0.9);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-filter-chip:hover, .quick-filter-chip.active {
+            background: rgba(var(--theme-color), 0.1);
+            border-color: rgba(var(--theme-color), 1);
+            color: rgba(var(--theme-color), 1);
+            font-weight: 600;
+        }
+
+        /* Page Wrapper */
+        .page-wrapper {
+            display: flex;
+            min-height: calc(100vh - 40px);
+        }
+
+        /* Sidebar - MODIFIÉ : cachée par défaut sur desktop aussi */
+        .filters-sidebar {
+            position: fixed;
+            left: -320px;
+            top: 0;
+            bottom: 0;
+            width: 300px;
+            background: rgba(var(--white), 1);
+            border-right: 1px solid rgba(var(--border-color), 0.6);
+            z-index: 999;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.05);
+            padding: 0 0 80px 0;
+        }
+
+        .filters-sidebar.active {
+            left: 0;
+        }
+
+        /* Sur desktop, la sidebar est aussi cachée par défaut et s'ouvre en overlay */
+        @media (min-width: 992px) {
+            .filters-sidebar {
+                left: -320px;
+                top: 0;
+                position: fixed;
+                height: 100vh;
+                z-index: 1000;
+            }
+            .filters-sidebar.active {
+                left: 0;
+            }
+            .main-content {
+                padding-left: 0;
+            }
+        }
+
+        .filters-sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.4);
+            background: rgba(var(--theme-color), 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filters-sidebar-header h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+        }
+
+        .close-filters-sidebar {
+            background: none;
+            border: none;
+            color: rgba(var(--content-color), 0.8);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .close-filters-sidebar:hover {
+            color: rgba(var(--danger-color), 1);
+            background: rgba(var(--danger-color), 0.05);
+        }
+
+        .filters-sidebar-content {
+            padding: 15px;
+        }
+
+        /* Filter Groups */
+        .filter-group {
+            margin-bottom: 15px;
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            overflow: hidden;
+        }
+
+        .filter-group-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.2);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(var(--light-color), 0.5);
+            user-select: none;
+        }
+
+        .filter-group-header:hover {
+            background: rgba(var(--light-color), 1);
+        }
+
+        .filter-group-header h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group-header .collapse-icon {
+            font-size: 12px;
+            color: rgba(var(--theme-color), 1);
+            transition: transform 0.3s ease;
+        }
+
+        .filter-group-header.collapsed .collapse-icon {
+            transform: rotate(-90deg);
+        }
+
+        .filter-group-body {
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: block;
+        }
+
+        .filter-group-header.collapsed + .filter-group-body {
+            display: none;
+        }
+
+        /* Checkbox Filter */
+        .filter-checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 6px 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+        }
+
+        .filter-checkbox-item:hover {
+            background: rgba(var(--theme-color), 0.03);
+        }
+
+        .filter-checkbox-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .filter-checkbox-item .checkmark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(var(--border-color), 1);
+            border-radius: 4px;
+            margin-right: 10px;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .filter-checkbox-item input:checked + .checkmark {
+            background: rgba(var(--theme-color), 1);
+            border-color: rgba(var(--theme-color), 1);
+        }
+
+        .filter-checkbox-item input:checked + .checkmark::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 2px;
+            width: 5px;
+            height: 9px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .filter-checkbox-item .label-text {
+            flex: 1;
+        }
+
+        .filter-checkbox-item .count {
+            font-size: 11px;
+            color: rgba(var(--content-color), 0.8);
+            background: rgba(var(--border-color), 0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 8px;
+        }
+
+        /* Radio Filter */
+        .filter-radio-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 6px 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+        }
+
+        .filter-radio-item:hover {
+            background: rgba(var(--theme-color), 0.03);
+        }
+
+        .filter-radio-item input[type="radio"] {
+            display: none;
+        }
+
+        .filter-radio-item .radio-dot {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(var(--border-color), 1);
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .filter-radio-item input:checked + .radio-dot {
+            border-color: rgba(var(--theme-color), 1);
+        }
+
+        .filter-radio-item input:checked + .radio-dot::after {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            width: 6px;
+            height: 6px;
+            background: rgba(var(--theme-color), 1);
+            border-radius: 50%;
+        }
+
+        .filter-radio-item .label-text {
+            flex: 1;
+        }
+
+        .filter-radio-item .count {
+            font-size: 11px;
+            color: rgba(var(--content-color), 0.8);
+            background: rgba(var(--border-color), 0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 8px;
+        }
+
+        /* Price Range */
+        .price-range-slider {
+            padding: 5px 0;
+        }
+
+        .price-inputs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price-input {
+            flex: 1;
+            position: relative;
+        }
+
+        .price-input input {
+            width: 100%;
+            padding: 10px 12px 10px 35px;
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: rgba(var(--title-color), 1);
+            transition: all 0.2s ease;
+        }
+
+        .price-input input:focus {
+            outline: none;
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: 0 0 0 2px rgba(var(--theme-color), 0.1);
+        }
+
+        .price-input .currency-sign {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: rgba(var(--content-color), 0.8);
+        }
+
+        .price-separator {
+            color: rgba(var(--content-color), 0.5);
+            font-weight: 500;
+        }
+
+        .slider-container {
+            position: relative;
+            height: 5px;
+            background: rgba(var(--border-color), 0.4);
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+
+        .slider-progress {
+            position: absolute;
+            height: 5px;
+            background: rgba(var(--theme-color), 1);
+            border-radius: 3px;
+            left: 0%;
+            right: 0%;
+        }
+
+        .slider-input {
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: none;
+            pointer-events: none;
+            -webkit-appearance: none;
+            appearance: none;
+            top: 0;
+            margin: 0;
+        }
+
+        .slider-input::-webkit-slider-thumb {
+            pointer-events: all;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(var(--white), 1);
+            border: 2px solid rgba(var(--theme-color), 1);
+            cursor: pointer;
+            -webkit-appearance: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .slider-input::-moz-range-thumb {
+            pointer-events: all;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(var(--white), 1);
+            border: 2px solid rgba(var(--theme-color), 1);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Filter Actions - Visible dans la sidebar sur tous les écrans */
+        .filter-actions {
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(var(--white), 1);
+            padding: 15px;
+            border-top: 1px solid rgba(var(--border-color), 0.4);
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+            margin-top: auto;
+        }
+
+        .filter-actions .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: rgba(var(--white), 1);
+            border: 1px solid rgba(var(--border-color), 0.8);
+            color: rgba(var(--title-color), 0.8);
+        }
+
+        .btn-primary {
+            background: rgba(var(--theme-color), 1);
+            border: 1px solid rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+        }
+
+        /* Active Filters Bar */
+        .active-filters-bar {
+            background: rgba(var(--white), 1);
+            border-bottom: 1px solid rgba(var(--border-color), 0.4);
+            padding: 15px 0;
+        }
+
+        .active-filters-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filters-summary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .active-filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(var(--theme-color), 0.08);
+            border: 1px solid rgba(var(--theme-color), 0.2);
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .active-filter-tag i {
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .clear-all-btn {
+            background: none;
+            border: none;
+            color: rgba(var(--danger-color), 1);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* Sort Dropdown */
+        .sort-dropdown {
+            position: relative;
+        }
+
+        .sort-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(var(--white), 1);
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: rgba(var(--title-color), 0.9);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .sort-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(var(--white), 1);
+            border: 1px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-md);
+            padding: 8px 0;
+            min-width: 200px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: none;
+        }
+
+        .sort-dropdown-menu.show {
+            display: block;
+        }
+
+        .sort-option {
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 13px;
+            color: rgba(var(--title-color), 0.8);
+            cursor: pointer;
+        }
+
+        .sort-option:hover, .sort-option.active {
+            background: rgba(var(--theme-color), 0.08);
+            color: rgba(var(--theme-color), 1);
+        }
+
+        /* Listings */
+        .listings-section {
+            padding: 20px 0 40px;
+        }
+
+        .listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .product-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* Product Card */
+        .product-card {
+            position: relative;
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(var(--theme-color), 0.2);
+        }
+
+        .product-image {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(var(--border-color), 0.3), rgba(var(--border-color), 0.1));
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .status-active {
+            background: rgba(var(--success-color), 1);
+            color: white;
+        }
+
+        .status-promo {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--title-color), 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            background: rgba(var(--theme-color), 1);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .action-btn.favorited {
+            background: rgba(var(--danger-color), 1);
+            color: white;
+            border-color: rgba(var(--danger-color), 1);
+        }
+
+        .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--content-color), 0.5);
+        }
+
+        .product-details {
+            padding: 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(var(--theme-color), 1);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(var(--theme-color), 0.08);
+            border-radius: 12px;
+            max-width: fit-content;
+        }
+
+        .product-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            height: 34px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            text-decoration: none;
+        }
+
+        .product-title:hover {
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .product-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(var(--border-color), 1);
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        .price-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-bottom: 12px;
+        }
+
+        .current-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .original-price {
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+            text-decoration: line-through;
+        }
+
+        .price-range {
+            font-size: 12px;
+            color: rgba(var(--title-color), 0.8);
+            font-weight: 500;
+        }
+
+        .product-location {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+            margin-top: auto;
+        }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(var(--border-color), 1);
+        }
+
+        .seller-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(var(--theme-color), 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: rgba(var(--theme-color), 1);
+            font-weight: 600;
+        }
+
+        .seller-name {
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        .view-button {
+            width: 100%;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: rgba(var(--theme-color), 1);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            margin-top: auto;
+            text-decoration: none;
+        }
+
+        /* Skeleton */
+        .skeleton-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) { .skeleton-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 992px) { .skeleton-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (min-width: 1400px) { .skeleton-grid { grid-template-columns: repeat(5, 1fr); } }
+
+        .skeleton-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .skeleton-img {
+            height: 160px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .skeleton-content {
+            padding: 12px;
+        }
+
+        .skeleton-line {
+            height: 12px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 6px;
+        }
+
+        .page-link {
+            min-width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(var(--border-color), 1);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--content-color), 1);
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .page-link:hover {
+            background: rgba(var(--border-color), 0.3);
+            border-color: rgba(var(--theme-color), 1);
+            color: rgba(var(--theme-color), 1);
+        }
+
+        .page-link.active {
+            background: rgba(var(--theme-color), 1);
+            border-color: rgba(var(--theme-color), 1);
+            color: white;
+        }
+
+        .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        /* Toast */
+        .toast-msg {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            z-index: 2000;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        /* Sidebar Overlay */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Filter Toggle Button - MODIFIÉ : avec texte */
+        .filter-toggle-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 990;
+            background: rgba(var(--theme-color), 1);
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--radius-xl);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .filter-toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .filter-toggle-btn i {
+            font-size: 16px;
+        }
+
+        .filter-toggle-btn .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: rgba(var(--danger-color), 1);
+            color: white;
+            font-size: 11px;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .filters-sidebar {
+                left: -320px;
+                top: 0 !important;
+                height: 100vh;
+                width: 300px;
+                z-index: 1000;
+                padding-bottom: 0;
+            }
+            .filters-sidebar.active {
+                left: 0;
+            }
+            .main-content {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .filters-sidebar {
+                width: 100%;
+                max-width: 300px;
+            }
+            .product-grid {
+                gap: 10px;
+            }
+            .filter-toggle-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+
+        /* ===== Sélecteur de mode : Recherche classique / SIRA ===== */
+        .search-mode-toggle {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 15px;
+            background: rgba(var(--border-color), 0.18);
+            padding: 5px;
+            border-radius: var(--radius-xl);
+            width: fit-content;
+        }
+
+        .mode-toggle-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-xl);
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(var(--content-color), 1);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .mode-toggle-btn.active {
+            background: rgba(var(--white), 1);
+            color: rgba(var(--theme-color), 1);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mode-toggle-btn:not(.active):hover {
+            color: rgba(var(--title-color), 1);
+        }
+
+        .mode-toggle-logo {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 576px) {
+            .search-mode-toggle { width: 100%; }
+            .mode-toggle-btn { flex: 1; justify-content: center; padding: 9px 10px; font-size: 12px; }
+        }
+
+        /* ===== Barre de recherche SIRA (mode SIRA) ===== */
+        .sira-search-box {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(var(--white), 1), rgba(var(--theme-color), 0.03));
+            border-radius: var(--radius-xl);
+            padding: 12px 16px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid rgba(var(--theme-color), 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .sira-search-box:focus-within {
+            border-color: rgba(var(--theme-color), 0.7);
+            box-shadow: 0 0 0 4px rgba(var(--theme-color), 0.12);
+        }
+
+        .sira-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px 4px 4px;
+            margin-right: 10px;
+            background: rgba(var(--theme-color), 0.1);
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        .sira-badge-logo {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .sira-badge-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+            letter-spacing: 0.3px;
+        }
+
+        .sira-search-box .search-icon {
+            color: rgba(var(--content-color), 1);
+            margin-right: 12px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .sira-search-box .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: rgba(var(--title-color), 1);
+            background: transparent;
+            padding: 2px 0;
+        }
+
+        .sira-search-box .search-input::placeholder {
+            color: rgba(var(--content-color), 0.7);
+        }
+
+        .sira-search-box .search-clear {
+            background: none;
+            border: none;
+            color: rgba(var(--content-color), 1);
+            cursor: pointer;
+            padding: 4px;
+            margin-left: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sira-search-box .search-clear:hover {
+            color: rgba(var(--danger-color), 1);
+        }
+
+        .sira-search-subtitle {
+            font-size: 12px;
+            color: rgba(var(--content-color), 1);
+            margin: 8px 2px 0;
+        }
+
+        #sira-results-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 15px 50px;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+    <link rel="stylesheet" href="assets/css/lcv-card.css?v=3">
+    <script src="assets/js/lcv-card.js?v=3"></script>
+    <link rel="stylesheet" href="assets/css/lcv-filters.css?v=1">
+</head>
+<body class="search-page">
+
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+
+    <header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+
+    <!-- Search Header -->
+    <section class="search-header-section">
+        <div class="custom-container">
+            <!-- Sélecteur de mode : Recherche classique / SIRA -->
+            <div class="search-mode-toggle" id="search-mode-toggle">
+                <button type="button" class="mode-toggle-btn active" id="mode-btn-classic">
+                    <i class="fas fa-sliders-h"></i> Recherche classique
+                </button>
+                <button type="button" class="mode-toggle-btn" id="mode-btn-sira">
+                    <img src="assets/images/sira-t.png" alt="SIRA" class="mode-toggle-logo">
+                    Mode SIRA
+                </button>
+            </div>
+
+            <!-- Mode classique (existant, inchangé) -->
+            <div id="classic-mode-controls">
+                <div class="search-input-wrapper-main">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="main-search-input" placeholder="Rechercher des annonces, produits, services..." autocomplete="off" value="" aria-label="Rechercher une annonce" enterkeyhint="search">
+                    <button class="clear-search" id="clear-search-btn" type="button" aria-label="Effacer la recherche">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="quick-filters" id="quick-filters">
+                    <span class="quick-filter-chip active" data-filter="all"><i class="fas fa-globe"></i> Tout</span>
+                    <span class="quick-filter-chip" data-filter="SELL"><i class="fas fa-shopping-cart"></i> Vente</span>
+                    <span class="quick-filter-chip" data-filter="RENT"><i class="fas fa-key"></i> Location</span>
+                    <span class="quick-filter-chip" data-filter="SERVICE"><i class="fas fa-tools"></i> Services</span>
+                    <span class="quick-filter-chip" data-filter="EXCHANGE"><i class="fas fa-exchange-alt"></i> Échange</span>
+                    <span class="quick-filter-chip" data-filter="promotions"><i class="fas fa-percentage"></i> Promos</span>
+                </div>
+            </div>
+
+            <!-- Mode SIRA (nouveau, masqué par défaut) -->
+            <div id="sira-mode-controls" style="display: none;">
+                <div class="search-box sira-search-box">
+                    <div class="sira-badge">
+                        <img src="assets/images/sira-t.png" alt="SIRA" class="sira-badge-logo">
+                        <span class="sira-badge-text">SIRA</span>
+                    </div>
+                    <i class="iconsax search-icon" icon-name="search-normal-1" onclick="aiSearchAssistant.runInlineSearch()"></i>
+                    <input type="text" 
+                           id="search-input" 
+                           class="search-input" 
+                           placeholder="Demande à SIRA : baskets rouges, un plombier à Hamdallaye, vendre mon terrain..." 
+                           autocomplete="off"
+                           onkeydown="if(event.key === 'Enter') aiSearchAssistant.runInlineSearch();">
+                    <button id="search-clear" class="search-clear" title="Effacer la recherche" onclick="aiSearchAssistant.clearInlineSearch()">
+                        <i class="iconsax" icon-name="x-circle"></i>
+                    </button>
+                </div>
+                <p class="sira-search-subtitle">Annonces, biens JAGO ou DEME : décris ce que tu cherches, SIRA trouve pour toi.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="page-wrapper" id="classic-results-wrapper">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar custom-scrollbar" id="filters-sidebar">
+            <div class="filters-sidebar-header">
+                <h4><i class="fas fa-filter"></i> Filtres</h4>
+                <button class="close-filters-sidebar" id="close-filters-sidebar" type="button" aria-label="Fermer les filtres">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="filters-sidebar-content" id="filters-sidebar-content">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
+                    <p class="mt-2 text-muted" style="font-size: 13px;">Chargement des filtres...</p>
+                </div>
+            </div>
+            <!-- Les boutons sont dans la sidebar et visibles sur tous les écrans quand la sidebar est ouverte -->
+            <div class="filter-actions" id="filter-actions">
+                <button type="button" class="btn btn-outline" id="reset-filters-btn">
+                    <i class="fas fa-redo"></i> Réinitialiser
+                </button>
+                <button type="button" class="btn btn-primary" id="apply-filters-btn">
+                    <i class="fas fa-check"></i> Appliquer
+                </button>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Active Filters Bar -->
+            <div class="active-filters-bar" id="active-filters-bar" style="display: none;">
+                <div class="custom-container">
+                    <div class="active-filters-container">
+                        <div class="filters-summary" id="filters-summary"></div>
+                        <button class="clear-all-btn" id="clear-all-filters-btn" style="display: none;">
+                            <i class="fas fa-times-circle"></i> Tout effacer
+                        </button>
+                        <div class="sort-dropdown">
+                            <button class="sort-dropdown-toggle" id="sort-dropdown-toggle">
+                                <i class="fas fa-sort-amount-down"></i>
+                                <span id="current-sort-label">Recommandés</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="sort-dropdown-menu" id="sort-dropdown-menu">
+                                <button class="sort-option active" data-sort="recommended"><i class="fas fa-wand-magic-sparkles"></i> Recommandés</button>
+                                <button class="sort-option" data-sort="latest"><i class="fas fa-calendar-alt"></i> Plus récent</button>
+                                <button class="sort-option" data-sort="price_low"><i class="fas fa-sort-amount-up"></i> Prix croissant</button>
+                                <button class="sort-option" data-sort="price_high"><i class="fas fa-sort-amount-down"></i> Prix décroissant</button>
+                                <button class="sort-option" data-sort="popular"><i class="fas fa-fire"></i> Plus populaire</button>
+                                <button class="sort-option" data-sort="rating"><i class="fas fa-star"></i> Mieux notés</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listings -->
+            <section class="listings-section">
+                <div class="custom-container">
+                <div id="neighbor-service-banner" style="display:none;margin:0 0 14px;padding:14px;border-radius:12px;background:linear-gradient(135deg,#e6fffa,#f0fdfa);border:1px solid #99f6e4;">
+                    <div style="font-weight:700;color:#0f766e;margin-bottom:4px;"><i class="fas fa-hands-helping"></i> Besoin d'un coup de main ?</div>
+                    <div style="font-size:13px;color:#134e4a;margin-bottom:10px;">Décrivez votre besoin gratuitement : les DEME disponibles près de chez vous sont alertés.</div>
+                    <a href="create-deme.html" style="display:inline-block;background:#0d9488;color:#fff;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;text-decoration:none;margin-right:6px;">Demander un service</a>
+                    <a href="services.html" style="display:inline-block;color:#0d9488;border:1px solid #0d9488;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;text-decoration:none;">Voir les DEME</a>
+                </div>
+                    <div class="listings-header">
+                        <h3 id="results-title">Toutes les annonces</h3>
+                        <span id="results-count" class="badge bg-primary">0 résultat</span>
+                        <button type="button" class="lcv-alert-btn" id="lcv-alert-btn">
+                            <i class="fas fa-bell"></i> Créer une alerte
+                        </button>
+                    </div>
+
+                    <!-- Skeleton -->
+                    <div class="lcv-ad-slot" data-placement="SEARCH_PAGE"></div>
+                    <div id="listings-skeleton">
+                        <div class="skeleton-grid">
+                            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line" style="width:40%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:50%"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line" style="width:40%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:50%"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line" style="width:40%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:50%"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line" style="width:40%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:50%"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line" style="width:40%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:50%"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line" style="width:40%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:50%"></div></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="listings-container" style="display: none;">
+                        <div class="product-grid" id="listings-grid"></div>
+                        <div class="pagination-container" id="pagination-container" style="display: none;">
+                            <div class="pagination" id="pagination"></div>
+                        </div>
+                        <div id="no-listings" style="display: none;">
+                            <div class="empty-state">
+                                <i class="fas fa-search" style="font-size:40px;color:rgba(var(--content-color),0.5);margin-bottom:15px;"></i>
+                                <h4>Aucun résultat trouvé</h4>
+                                <p>Essayez de modifier vos critères de recherche.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Résultats du mode SIRA (pas de sidebar filtres, plein largeur) -->
+    <section id="sira-results-wrapper" style="display: none;">
+        <div id="sira-inline-results" class="ai-inline-results"></div>
+    </section>
+
+    <!-- Bouton flottant avec texte "Ouvrir les filtres" -->
+    <button class="filter-toggle-btn" id="filter-toggle-btn">
+        <i class="fas fa-filter"></i>
+        <span>Filtres</span>
+        <span class="badge" id="filter-toggle-badge">0</span>
+    </button>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/ai.js"></script>
+
+    <script>
+    // ===== CONFIGURATION =====
+    const CONFIG = {
+        API_URL: 'https://api.lecoinventes.com/search.php',
+        FAVORITE_API_URL: 'https://api.lecoinventes.com/toggle_favorite.php',
+        BASE_IMAGE_URL: 'https://api.lecoinventes.com/images/',
+        AUTH_KEY: 'lecoinventes_auth_v2',
+        ITEMS_PER_PAGE: 12
+    };
+
+    // ===== UTILITAIRES =====
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function formatPrice(price) {
+        if (!price && price !== 0) return 'Prix sur demande';
+        return Math.round(price).toLocaleString('fr-FR').replace(/,/g, ' ') + ' FCFA';
+    }
+
+    function isNewListing(date) {
+        if (!date) return false;
+        return (new Date() - new Date(date)) / (1000 * 60 * 60 * 24) <= 3;
+    }
+
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    function getAuthUser() {
+        try {
+            const data = JSON.parse(localStorage.getItem(CONFIG.AUTH_KEY) || '{}');
+            return data.user || null;
+        } catch(e) {
+            return null;
+        }
+    }
+
+    // ===== SÉLECTEUR DE MODE : Recherche classique / SIRA =====
+    function setSearchMode(mode) {
+        const isClassic = mode === 'classic';
+
+        document.getElementById('mode-btn-classic').classList.toggle('active', isClassic);
+        document.getElementById('mode-btn-sira').classList.toggle('active', !isClassic);
+
+        document.getElementById('classic-mode-controls').style.display = isClassic ? 'block' : 'none';
+        document.getElementById('sira-mode-controls').style.display = isClassic ? 'none' : 'block';
+
+        document.getElementById('classic-results-wrapper').style.display = isClassic ? 'flex' : 'none';
+        document.getElementById('sira-results-wrapper').style.display = isClassic ? 'none' : 'block';
+
+        document.getElementById('filter-toggle-btn').style.display = isClassic ? 'flex' : 'none';
+    }
+
+    document.getElementById('mode-btn-classic').addEventListener('click', () => setSearchMode('classic'));
+    document.getElementById('mode-btn-sira').addEventListener('click', () => setSearchMode('sira'));
+
+    // ===== SEARCH MANAGER (recherche classique, inchangé) =====
+    class SearchManager {
+        constructor() {
+            this.filters = {
+                q: '',
+                category_uuid: '',
+                condition: [],
+                ad_type: [],
+                price_min: 0,
+                price_max: 1000000,
+                location: '',
+                promotions_only: '0',
+                sort: 'recommended',
+                attributes: {}
+            };
+            this.currentPage = 1;
+            this.totalPages = 1;
+            this.totalResults = 0;
+            this.availableFilters = [];
+            this.searchTimeout = null;
+            
+            this.init();
+        }
+
+        async init() {
+            // URL params
+            const params = new URLSearchParams(window.location.search);
+            this.filters.q = params.get('q') || '';
+            this.filters.category_uuid = params.get('category') || '';
+            
+            if (this.filters.q) {
+                document.getElementById('main-search-input').value = this.filters.q;
+                document.getElementById('clear-search-btn').classList.add('visible');
+            }
+            
+            this.setupEvents();
+            await this.loadFilters();
+            await this.search();
+        }
+
+        setupEvents() {
+            // Search input
+            const input = document.getElementById('main-search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            
+            input.addEventListener('input', () => {
+                const val = input.value.trim();
+                clearBtn.classList.toggle('visible', val.length > 0);
+                
+                clearTimeout(this.searchTimeout);
+                this.searchTimeout = setTimeout(() => {
+                    this.filters.q = val;
+                    this.search(1);
+                }, 400);
+            });
+            
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    clearTimeout(this.searchTimeout);
+                    this.filters.q = input.value.trim();
+                    this.search(1);
+                }
+            });
+            
+            clearBtn.addEventListener('click', () => {
+                input.value = '';
+                clearBtn.classList.remove('visible');
+                this.filters.q = '';
+                this.search(1);
+            });
+            
+            // Quick filters
+            document.querySelectorAll('.quick-filter-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const filter = chip.dataset.filter;
+                    
+                    document.querySelectorAll('.quick-filter-chip').forEach(c => c.classList.remove('active'));
+                    
+                    if (filter === 'all') {
+                        this.filters.ad_type = [];
+                        this.filters.promotions_only = '0';
+                        chip.classList.add('active');
+                    } else if (filter === 'promotions') {
+                        this.filters.promotions_only = this.filters.promotions_only === '1' ? '0' : '1';
+                        if (this.filters.promotions_only === '1') chip.classList.add('active');
+                    } else {
+                        this.filters.ad_type = [filter];
+                        chip.classList.add('active');
+                    }
+                    
+                    this.toggleNeighborBanner();
+                    this.search(1);
+                    this.updateActiveFiltersDisplay();
+                });
+            });
+            
+            // Sort
+            const sortToggle = document.getElementById('sort-dropdown-toggle');
+            const sortMenu = document.getElementById('sort-dropdown-menu');
+            
+            sortToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                sortMenu.classList.toggle('show');
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!sortToggle.contains(e.target) && !sortMenu.contains(e.target)) {
+                    sortMenu.classList.remove('show');
+                }
+            });
+            
+            document.querySelectorAll('.sort-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    this.filters.sort = opt.dataset.sort;
+                    document.getElementById('current-sort-label').textContent = opt.textContent.trim();
+                    sortMenu.classList.remove('show');
+                    document.querySelectorAll('.sort-option').forEach(o => o.classList.remove('active'));
+                    opt.classList.add('active');
+                    this.search(1);
+                });
+            });
+            
+            // Sidebar
+            document.getElementById('filter-toggle-btn').addEventListener('click', () => this.toggleSidebar());
+            document.getElementById('close-filters-sidebar').addEventListener('click', () => this.closeSidebar());
+            document.getElementById('sidebar-overlay').addEventListener('click', () => this.closeSidebar());
+            document.getElementById('apply-filters-btn').addEventListener('click', () => {
+                this.collectFilterValues();
+                this.search(1);
+                this.closeSidebar();
+            });
+            document.getElementById('reset-filters-btn').addEventListener('click', () => this.resetFilters());
+            document.getElementById('clear-all-filters-btn').addEventListener('click', () => this.resetFilters());
+        }
+
+        async loadFilters() {
+            try {
+                const params = new URLSearchParams({ action: 'get_filters' });
+                if (this.filters.category_uuid) {
+                    params.append('category_uuid', this.filters.category_uuid);
+                }
+                
+                const response = await fetch(`${CONFIG.API_URL}?${params.toString()}`);
+                const data = await response.json();
+                
+                if (data.success && data.filters) {
+                    this.availableFilters = data.filters;
+                    this.renderFilters(data.filters);
+                }
+            } catch (error) {
+                void ('Erreur chargement filtres:', error);
+                document.getElementById('filters-sidebar-content').innerHTML = `
+                    <div class="text-center py-4 text-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p style="font-size:13px;">Erreur de chargement des filtres</p>
+                    </div>
+                `;
+            }
+        }
+
+        renderFilters(filters) {
+            const container = document.getElementById('filters-sidebar-content');
+            let html = '';
+            
+            filters.forEach(filter => {
+                if (filter.type === 'price_range') {
+                    html += this.renderPriceFilter(filter);
+                } else if (filter.type === 'checkbox') {
+                    html += this.renderCheckboxFilter(filter);
+                } else if (filter.type === 'radio') {
+                    html += this.renderRadioFilter(filter);
+                } else if (filter.type === 'attributes' && filter.attributes) {
+                    html += this.renderAttributesFilter(filter);
+                }
+            });
+            
+            container.innerHTML = html;
+            
+            // Setup collapse
+            container.querySelectorAll('.filter-group-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    header.classList.toggle('collapsed');
+                });
+            });
+            
+            // Setup price slider
+            this.setupPriceSlider();
+            
+            // Setup filter inputs events
+            this.setupFilterEvents();
+        }
+
+        renderPriceFilter(filter) {
+            return `
+                <div class="filter-group">
+                    <div class="filter-group-header">
+                        <h5><i class="fas ${filter.icon}"></i> ${filter.title}</h5>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </div>
+                    <div class="filter-group-body">
+                        <div class="price-range-slider">
+                            <div class="price-inputs">
+                                <div class="price-input">
+                                    <span class="currency-sign">CFA</span>
+                                    <input type="number" id="price-min-input" min="0" max="1000000" value="${this.filters.price_min}" placeholder="Min">
+                                </div>
+                                <span class="price-separator">-</span>
+                                <div class="price-input">
+                                    <span class="currency-sign">CFA</span>
+                                    <input type="number" id="price-max-input" min="0" max="1000000" value="${this.filters.price_max}" placeholder="Max">
+                                </div>
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-progress" id="slider-progress"></div>
+                                <input type="range" class="slider-input" id="price-min-slider" min="0" max="1000000" value="${this.filters.price_min}" step="1000">
+                                <input type="range" class="slider-input" id="price-max-slider" min="0" max="1000000" value="${this.filters.price_max}" step="1000">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        renderCheckboxFilter(filter) {
+            const options = filter.options || [];
+            return `
+                <div class="filter-group">
+                    <div class="filter-group-header ${filter.collapsed ? 'collapsed' : ''}">
+                        <h5><i class="fas ${filter.icon}"></i> ${filter.title}</h5>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </div>
+                    <div class="filter-group-body">
+                        ${options.map(opt => {
+                            let checked = false;
+                            if (filter.id === 'condition') checked = this.filters.condition.includes(opt.value);
+                            if (filter.id === 'ad_type') checked = this.filters.ad_type.includes(opt.value);
+                            if (filter.id === 'promotions') checked = this.filters.promotions_only === '1';
+                            
+                            return `
+                                <label class="filter-checkbox-item">
+                                    <input type="checkbox" value="${opt.value}" data-filter="${filter.id}" ${checked ? 'checked' : ''}>
+                                    <span class="checkmark"></span>
+                                    <span class="label-text">${opt.label}</span>
+                                    ${opt.count !== undefined ? `<span class="count">${opt.count}</span>` : ''}
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        renderRadioFilter(filter) {
+            const options = filter.options || [];
+            return `
+                <div class="filter-group">
+                    <div class="filter-group-header ${filter.collapsed ? 'collapsed' : ''}">
+                        <h5><i class="fas ${filter.icon}"></i> ${filter.title}</h5>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </div>
+                    <div class="filter-group-body">
+                        ${options.map(opt => {
+                            const checked = (filter.id === 'category' && this.filters.category_uuid === opt.value) ||
+                                          (filter.id === 'location' && this.filters.location === opt.value);
+                            
+                            return `
+                                <label class="filter-radio-item">
+                                    <input type="radio" name="${filter.id}" value="${opt.value}" data-filter="${filter.id}" ${checked ? 'checked' : ''}>
+                                    <span class="radio-dot"></span>
+                                    <span class="label-text">${opt.label}</span>
+                                    ${opt.count !== undefined ? `<span class="count">${opt.count}</span>` : ''}
+                                </label>
+                            `;
+                        }).join('')}
+                        ${filter.id === 'category' ? `
+                            <label class="filter-radio-item" style="margin-top:8px;border-top:1px solid rgba(var(--border-color),0.3);padding-top:8px;">
+                                <input type="radio" name="category" value="" data-filter="category" ${!this.filters.category_uuid ? 'checked' : ''}>
+                                <span class="radio-dot"></span>
+                                <span class="label-text">Toutes les catégories</span>
+                            </label>
+                        ` : ''}
+                        ${filter.id === 'location' ? `
+                            <label class="filter-radio-item" style="margin-top:8px;border-top:1px solid rgba(var(--border-color),0.3);padding-top:8px;">
+                                <input type="radio" name="location" value="" data-filter="location" ${!this.filters.location ? 'checked' : ''}>
+                                <span class="radio-dot"></span>
+                                <span class="label-text">Toutes les localisations</span>
+                            </label>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        renderAttributesFilter(filter) {
+            const attrs = filter.attributes || [];
+            return `
+                <div class="filter-group">
+                    <div class="filter-group-header ${filter.collapsed ? 'collapsed' : ''}">
+                        <h5><i class="fas ${filter.icon}"></i> ${filter.title}</h5>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </div>
+                    <div class="filter-group-body">
+                        ${attrs.map(attr => this.renderAttributeInput(attr)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        renderAttributeInput(attr) {
+            let input = '';
+            const currentVal = this.filters.attributes[attr.uuid] || '';
+            
+            switch (attr.type) {
+                case 'BOOLEAN':
+                    input = `
+                        <label class="filter-checkbox-item">
+                            <input type="checkbox" value="1" data-attr="${attr.uuid}" data-attr-type="boolean" ${currentVal === '1' ? 'checked' : ''}>
+                            <span class="checkmark"></span>
+                            <span class="label-text">${attr.name}</span>
+                        </label>
+                    `;
+                    break;
+                    
+                case 'ENUM':
+                    const options = attr.options || [];
+                    input = `
+                        <select class="form-select" data-attr="${attr.uuid}" data-attr-type="enum" style="font-size:13px;padding:8px 12px;width:100%;border:1px solid rgba(var(--border-color),0.8);border-radius:6px;">
+                            <option value="">Sélectionner</option>
+                            ${options.map(opt => `<option value="${opt}" ${currentVal === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                    `;
+                    break;
+                    
+                case 'NUMBER':
+                    let minVal = '', maxVal = '';
+                    if (currentVal.includes('-')) {
+                        [minVal, maxVal] = currentVal.split('-');
+                    } else {
+                        minVal = currentVal;
+                    }
+                    input = `
+                        <div style="display:flex;gap:8px;">
+                            <input type="number" class="form-control" placeholder="Min" data-attr="${attr.uuid}" data-attr-type="number-min" value="${minVal}" style="font-size:13px;padding:8px;border:1px solid rgba(var(--border-color),0.8);border-radius:6px;flex:1;">
+                            <input type="number" class="form-control" placeholder="Max" data-attr="${attr.uuid}" data-attr-type="number-max" value="${maxVal}" style="font-size:13px;padding:8px;border:1px solid rgba(var(--border-color),0.8);border-radius:6px;flex:1;">
+                        </div>
+                        ${attr.unit ? `<small style="color:rgba(var(--content-color),1);">Unité: ${attr.unit}</small>` : ''}
+                    `;
+                    break;
+                    
+                case 'DATE':
+                    const currentYear = new Date().getFullYear();
+                    input = `
+                        <select class="form-select" data-attr="${attr.uuid}" data-attr-type="date" style="font-size:13px;padding:8px 12px;width:100%;border:1px solid rgba(var(--border-color),0.8);border-radius:6px;">
+                            <option value="">Sélectionner une année</option>
+                            ${Array.from({length: 50}, (_, i) => currentYear - i).map(year => 
+                                `<option value="${year}" ${currentVal === String(year) ? 'selected' : ''}>${year}</option>`
+                            ).join('')}
+                        </select>
+                    `;
+                    break;
+                    
+                default:
+                    input = `
+                        <input type="text" class="form-control" placeholder="${attr.name}" data-attr="${attr.uuid}" data-attr-type="string" value="${currentVal}" style="font-size:13px;padding:8px 12px;border:1px solid rgba(var(--border-color),0.8);border-radius:6px;width:100%;">
+                    `;
+            }
+            
+            return `
+                <div style="margin-bottom:12px;">
+                    <label style="font-weight:600;display:block;margin-bottom:6px;font-size:13px;">${attr.name}</label>
+                    ${input}
+                </div>
+            `;
+        }
+
+        setupPriceSlider() {
+            const minSlider = document.getElementById('price-min-slider');
+            const maxSlider = document.getElementById('price-max-slider');
+            const minInput = document.getElementById('price-min-input');
+            const maxInput = document.getElementById('price-max-input');
+            const progress = document.getElementById('slider-progress');
+            
+            if (!minSlider || !maxSlider) return;
+            
+            const update = () => {
+                let min = parseInt(minSlider.value);
+                let max = parseInt(maxSlider.value);
+                
+                if (min > max) {
+                    [min, max] = [max, min];
+                    minSlider.value = min;
+                    maxSlider.value = max;
+                }
+                
+                minInput.value = min;
+                maxInput.value = max;
+                
+                const minPercent = (min / parseInt(minSlider.max)) * 100;
+                const maxPercent = (max / parseInt(maxSlider.max)) * 100;
+                progress.style.left = minPercent + '%';
+                progress.style.right = (100 - maxPercent) + '%';
+            };
+            
+            minSlider.addEventListener('input', update);
+            maxSlider.addEventListener('input', update);
+            minInput.addEventListener('change', () => {
+                minSlider.value = minInput.value;
+                update();
+            });
+            maxInput.addEventListener('change', () => {
+                maxSlider.value = maxInput.value;
+                update();
+            });
+            
+            update();
+        }
+
+        setupFilterEvents() {
+            // Checkboxes
+            document.querySelectorAll('.filter-checkbox-item input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const filterId = cb.dataset.filter;
+                    const value = cb.value;
+                    
+                    if (filterId === 'condition') {
+                        if (cb.checked) this.filters.condition.push(value);
+                        else this.filters.condition = this.filters.condition.filter(v => v !== value);
+                    } else if (filterId === 'ad_type') {
+                        if (cb.checked) this.filters.ad_type.push(value);
+                        else this.filters.ad_type = this.filters.ad_type.filter(v => v !== value);
+                    } else if (filterId === 'promotions') {
+                        this.filters.promotions_only = cb.checked ? '1' : '0';
+                    }
+                });
+            });
+            
+            // Radios
+            document.querySelectorAll('.filter-radio-item input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const filterId = radio.dataset.filter;
+                    const value = radio.value;
+                    
+                    if (filterId === 'category') {
+                        this.filters.category_uuid = value;
+                        // Recharger les filtres avec les attributs de la catégorie
+                        this.loadFilters();
+                    } else if (filterId === 'location') {
+                        this.filters.location = value;
+                    }
+                });
+            });
+            
+            // Attribute inputs
+            document.querySelectorAll('[data-attr]').forEach(input => {
+                input.addEventListener('change', () => this.collectAttributeValues());
+                if (input.type === 'text' || input.type === 'number') {
+                    input.addEventListener('input', () => this.collectAttributeValues());
+                }
+            });
+        }
+
+        collectAttributeValues() {
+            this.filters.attributes = {};
+            
+            document.querySelectorAll('[data-attr]').forEach(input => {
+                const uuid = input.dataset.attr;
+                const type = input.dataset.attrType;
+                let value = null;
+                
+                switch (type) {
+                    case 'boolean':
+                        value = input.checked ? '1' : null;
+                        break;
+                    case 'enum':
+                    case 'date':
+                        value = input.value || null;
+                        break;
+                    case 'string':
+                        value = input.value.trim() || null;
+                        break;
+                    case 'number-min':
+                        const maxInput = document.querySelector(`[data-attr="${uuid}"][data-attr-type="number-max"]`);
+                        const min = input.value.trim();
+                        const max = maxInput ? maxInput.value.trim() : '';
+                        if (min && max) value = `${min}-${max}`;
+                        else if (min) value = min;
+                        break;
+                    case 'number-max':
+                        const minInput = document.querySelector(`[data-attr="${uuid}"][data-attr-type="number-min"]`);
+                        const max2 = input.value.trim();
+                        const min2 = minInput ? minInput.value.trim() : '';
+                        if (min2 && max2) value = `${min2}-${max2}`;
+                        else if (max2) value = max2;
+                        break;
+                }
+                
+                if (value) this.filters.attributes[uuid] = value;
+            });
+        }
+
+        collectFilterValues() {
+            // Price
+            const minInput = document.getElementById('price-min-input');
+            const maxInput = document.getElementById('price-max-input');
+            if (minInput) this.filters.price_min = parseInt(minInput.value) || 0;
+            if (maxInput) this.filters.price_max = parseInt(maxInput.value) || 1000000;
+            
+            this.collectAttributeValues();
+        }
+
+        async search(page = 1) {
+            this.currentPage = page;
+            const seq = this._searchSeq = (this._searchSeq || 0) + 1;
+            
+            try {
+                document.getElementById('listings-skeleton').style.display = 'block';
+                document.getElementById('listings-container').style.display = 'none';
+                document.getElementById('no-listings').style.display = 'none';
+                document.getElementById('pagination-container').style.display = 'none';
+                
+                const params = new URLSearchParams({
+                    action: 'search',
+                    page: page,
+                    limit: CONFIG.ITEMS_PER_PAGE,
+                    sort: this.filters.sort
+                });
+                
+                if (this.filters.q) params.append('q', this.filters.q);
+                if (this.filters.category_uuid) params.append('category_uuid', this.filters.category_uuid);
+                if (this.filters.condition.length) params.append('condition', this.filters.condition.join(','));
+                if (this.filters.ad_type.length) params.append('ad_type', this.filters.ad_type.join(','));
+                if (this.filters.price_min > 0) params.append('min_price', this.filters.price_min);
+                if (this.filters.price_max < 1000000) params.append('max_price', this.filters.price_max);
+                if (this.filters.location) params.append('location', this.filters.location);
+                if (this.filters.promotions_only === '1') params.append('promotions_only', '1');
+                
+                Object.entries(this.filters.attributes).forEach(([uuid, value]) => {
+                    params.append(`attr_${uuid}`, value);
+                });
+                
+                const response = await fetch(`${CONFIG.API_URL}?${params.toString()}`);
+                const data = await response.json();
+                if (seq !== this._searchSeq) { return; } // une recherche plus recente est en cours
+                
+                document.getElementById('listings-skeleton').style.display = 'none';
+                
+                if (data.success && data.listings && data.listings.length > 0) {
+                    this.totalResults = data.total;
+                    this.totalPages = data.total_pages;
+                    this.renderListings(data.listings);
+                    this.updateResultsInfo();
+                    this.updatePagination();
+                    document.getElementById('listings-container').style.display = 'block';
+                } else {
+                    document.getElementById('listings-container').style.display = 'block';
+                    document.getElementById('no-listings').style.display = 'block';
+                    document.getElementById('listings-grid').innerHTML = '';
+                    document.getElementById('results-count').textContent = '0 résultat';
+                    this.updateResultsInfo();
+                }
+                
+                // Update filters if they came with response
+                if (data.filters && page === 1) {
+                    this.availableFilters = data.filters;
+                    this.renderFilters(data.filters);
+                }
+                
+                this.updateActiveFiltersDisplay();
+                this.updateURL();
+                
+            } catch (error) {
+                if (seq !== this._searchSeq) { return; }
+                void ('Erreur recherche:', error);
+                document.getElementById('listings-skeleton').style.display = 'none';
+                document.getElementById('listings-container').style.display = 'block';
+                document.getElementById('no-listings').style.display = 'block';
+                document.getElementById('listings-grid').innerHTML = '';
+            }
+        }
+
+        renderListings(listings) {
+            const container = document.getElementById('listings-grid');
+            container.innerHTML = '';
+            
+            listings.forEach((listing, index) => {
+                const card = this.createListingCard(listing);
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                container.appendChild(card);
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.3s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        }
+
+        createListingCard(listing) {
+            return LcvCard.create(listing, {});
+        }
+
+        async toggleFavorite(btn, listingUuid) {
+            const user = getAuthUser();
+            if (!user) {
+                showToast('Connectez-vous pour ajouter aux favoris');
+                return;
+            }
+            
+            const icon = btn.querySelector('i');
+            const isFav = icon.classList.contains('fas');
+            
+            try {
+                const response = await fetch(CONFIG.FAVORITE_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_uuid: user.uuid,
+                        listing_uuid: listingUuid,
+                        action: isFav ? 'remove' : 'add'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    if (isFav) {
+                        icon.className = 'far fa-heart';
+                        btn.classList.remove('favorited');
+                    } else {
+                        icon.className = 'fas fa-heart';
+                        btn.classList.add('favorited');
+                    }
+                    showToast(isFav ? 'Retiré des favoris' : 'Ajouté aux favoris');
+                }
+            } catch (error) {
+                void ('Erreur favoris:', error);
+            }
+        }
+
+        async checkFavorite(btn, listingUuid) {
+            const user = getAuthUser();
+            if (!user) return;
+            
+            try {
+                const response = await fetch(`${CONFIG.FAVORITE_API_URL}?user_uuid=${user.uuid}&listing_uuid=${listingUuid}&action=check`);
+                const data = await response.json();
+                
+                if (data.success && data.is_favorite) {
+                    btn.querySelector('i').className = 'fas fa-heart';
+                    btn.classList.add('favorited');
+                }
+            } catch (error) {
+                void ('Erreur vérification favoris:', error);
+            }
+        }
+
+        updateResultsInfo() {
+            const title = document.getElementById('results-title');
+            const count = document.getElementById('results-count');
+            
+            if (this.filters.q) {
+                title.textContent = `Résultats pour "${this.filters.q}"`;
+            } else if (this.filters.category_uuid) {
+                title.textContent = 'Annonces de la catégorie';
+            } else {
+                title.textContent = 'Toutes les annonces';
+            }
+            
+            count.textContent = `${this.totalResults} résultat${this.totalResults > 1 ? 's' : ''}`;
+        }
+
+        updatePagination() {
+            const container = document.getElementById('pagination-container');
+            
+            if (this.totalPages <= 1) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'flex';
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            // Prev
+            const prev = document.createElement('span');
+            prev.className = `page-link ${this.currentPage === 1 ? 'disabled' : ''}`;
+            prev.innerHTML = '&laquo;';
+            prev.addEventListener('click', () => {
+                if (this.currentPage > 1) this.search(this.currentPage - 1);
+            });
+            pagination.appendChild(prev);
+            
+            // Pages
+            const maxVisible = 5;
+            let start = Math.max(1, this.currentPage - Math.floor(maxVisible / 2));
+            let end = Math.min(this.totalPages, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) start = Math.max(1, end - maxVisible + 1);
+            
+            for (let i = start; i <= end; i++) {
+                const page = document.createElement('span');
+                page.className = `page-link ${i === this.currentPage ? 'active' : ''}`;
+                page.textContent = i;
+                page.addEventListener('click', () => {
+                    if (i !== this.currentPage) this.search(i);
+                });
+                pagination.appendChild(page);
+            }
+            
+            // Next
+            const next = document.createElement('span');
+            next.className = `page-link ${this.currentPage === this.totalPages ? 'disabled' : ''}`;
+            next.innerHTML = '&raquo;';
+            next.addEventListener('click', () => {
+                if (this.currentPage < this.totalPages) this.search(this.currentPage + 1);
+            });
+            pagination.appendChild(next);
+        }
+
+        toggleNeighborBanner() {
+            const el = document.getElementById('neighbor-service-banner');
+            if (el) el.style.display = (this.filters.ad_type || []).includes('SERVICE') ? 'block' : 'none';
+        }
+
+        updateActiveFiltersDisplay() {
+            this.toggleNeighborBanner();
+            const summary = document.getElementById('filters-summary');
+            const bar = document.getElementById('active-filters-bar');
+            const clearBtn = document.getElementById('clear-all-filters-btn');
+            const badge = document.getElementById('filter-toggle-badge');
+            
+            const active = [];
+            
+            if (this.filters.q) {
+                active.push({ type: 'q', label: `"${this.filters.q}"` });
+            }
+            if (this.filters.price_min > 0 || this.filters.price_max < 1000000) {
+                active.push({ type: 'price', label: `${this.filters.price_min.toLocaleString()} - ${this.filters.price_max.toLocaleString()} FCFA` });
+            }
+            this.filters.ad_type.forEach(t => {
+                const labels = { SELL: 'Vente', RENT: 'Location', EXCHANGE: 'Échange', SERVICE: 'Service' };
+                active.push({ type: 'ad_type', value: t, label: labels[t] || t });
+            });
+            this.filters.condition.forEach(c => {
+                const labels = { NEW: 'Neuf', USED: 'Occasion', REFURBISHED: 'Reconditionné' };
+                active.push({ type: 'condition', value: c, label: labels[c] || c });
+            });
+            if (this.filters.location) {
+                active.push({ type: 'location', label: this.filters.location });
+            }
+            if (this.filters.promotions_only === '1') {
+                active.push({ type: 'promotions', label: 'Promotions' });
+            }
+            if (this.filters.category_uuid) {
+                active.push({ type: 'category', label: 'Catégorie sélectionnée' });
+            }
+            Object.entries(this.filters.attributes).forEach(([uuid, value]) => {
+                active.push({ type: 'attribute', value: uuid, label: `Attr: ${value}` });
+            });
+            
+            if (active.length > 0) {
+                summary.innerHTML = active.map(f => `
+                    <span class="active-filter-tag">
+                        ${f.label}
+                        <i class="fas fa-times" onclick="searchManager.removeFilter('${f.type}', '${f.value || ''}')"></i>
+                    </span>
+                `).join('');
+                bar.style.display = 'block';
+                clearBtn.style.display = 'inline-block';
+                badge.textContent = active.length;
+            } else {
+                summary.innerHTML = '<span style="font-size:13px;color:rgba(var(--content-color),1);">Aucun filtre actif</span>';
+                bar.style.display = 'none';
+                clearBtn.style.display = 'none';
+                badge.textContent = '0';
+            }
+        }
+
+        removeFilter(type, value) {
+            switch (type) {
+                case 'q':
+                    this.filters.q = '';
+                    document.getElementById('main-search-input').value = '';
+                    document.getElementById('clear-search-btn').classList.remove('visible');
+                    break;
+                case 'price':
+                    this.filters.price_min = 0;
+                    this.filters.price_max = 1000000;
+                    break;
+                case 'ad_type':
+                    this.filters.ad_type = this.filters.ad_type.filter(v => v !== value);
+                    break;
+                case 'condition':
+                    this.filters.condition = this.filters.condition.filter(v => v !== value);
+                    break;
+                case 'location':
+                    this.filters.location = '';
+                    break;
+                case 'promotions':
+                    this.filters.promotions_only = '0';
+                    break;
+                case 'category':
+                    this.filters.category_uuid = '';
+                    break;
+                case 'attribute':
+                    delete this.filters.attributes[value];
+                    break;
+            }
+            
+            this.search(1);
+        }
+
+        resetFilters() {
+            this.filters.condition = [];
+            this.filters.ad_type = [];
+            this.filters.price_min = 0;
+            this.filters.price_max = 1000000;
+            this.filters.location = '';
+            this.filters.promotions_only = '0';
+            this.filters.attributes = {};
+            
+            document.querySelectorAll('.quick-filter-chip').forEach(c => c.classList.remove('active'));
+            document.querySelector('.quick-filter-chip[data-filter="all"]').classList.add('active');
+            
+            this.search(1);
+            this.loadFilters();
+            this.closeSidebar(); // Ferme la sidebar après réinitialisation
+        }
+
+        toggleSidebar() {
+            const sidebar = document.getElementById('filters-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+
+        closeSidebar() {
+            document.getElementById('filters-sidebar').classList.remove('active');
+            document.getElementById('sidebar-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        updateURL() {
+            const url = new URL(window.location);
+            if (this.filters.q) url.searchParams.set('q', this.filters.q);
+            else url.searchParams.delete('q');
+            if (this.filters.category_uuid) url.searchParams.set('category', this.filters.category_uuid);
+            else url.searchParams.delete('category');
+            window.history.replaceState({}, '', url);
+        }
+    }
+
+    // ===== INITIALISATION =====
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('loader').style.display = 'none';
+        window.searchManager = new SearchManager();
+    });
+    </script>
+    <style>
+        .listings-header { flex-wrap: wrap; gap: 8px; }
+        .lcv-alert-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; border: 1px solid #003153; background: #fff; color: #003153; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .lcv-alert-btn i { font-size: 12px; }
+        .lcv-alert-btn:hover { background: #003153; color: #fff; }
+        .lcv-alert-overlay { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: flex-end; justify-content: center; background: rgba(0, 25, 45, 0.55); }
+        .lcv-alert-overlay.open { display: flex; }
+        .lcv-alert-sheet { width: 100%; max-width: 460px; background: #fff; border-radius: 20px 20px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); max-height: 92vh; overflow-y: auto; }
+        @media (min-width: 600px) { .lcv-alert-overlay { align-items: center; padding: 16px; } .lcv-alert-sheet { border-radius: 18px; } }
+        .lcv-alert-sheet h3 { font-size: 18px; color: #003153; margin: 0 0 4px; }
+        .lcv-alert-sheet .lead { font-size: 13px; color: #666; margin: 0 0 14px; line-height: 1.5; }
+        .lcv-alert-crit { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .lcv-alert-crit span { background: #eef3f7; color: #003153; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; }
+        .lcv-alert-sheet label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; color: #333; }
+        .lcv-alert-sheet select, .lcv-alert-sheet input[type=text] { width: 100%; height: 46px; border: 1px solid #e0e0e0; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #fff; }
+        .lcv-alert-err { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f8d7da; color: #721c24; font-size: 13px; }
+        .lcv-alert-actions { display: flex; gap: 10px; margin-top: 18px; }
+        .lcv-alert-actions button, .lcv-alert-actions a { flex: 1; height: 46px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #e0e0e0; background: #fff; color: #333; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+        .lcv-alert-actions .primary { background: #FF6600; border-color: #FF6600; color: #fff; }
+        .lcv-alert-actions button:disabled { opacity: .6; cursor: not-allowed; }
+        .lcv-alert-note { font-size: 11px; color: #777; margin-top: 12px; line-height: 1.5; }
+    </style>
+
+    <div class="lcv-alert-overlay" id="lcv-alert-overlay" role="dialog" aria-modal="true" aria-labelledby="lcv-alert-title">
+        <div class="lcv-alert-sheet">
+            <h3 id="lcv-alert-title">Créer une alerte</h3>
+            <p class="lead">Vous serez prévenu dès qu'une nouvelle annonce correspond à cette recherche.</p>
+            <div class="lcv-alert-crit" id="lcv-alert-crit"></div>
+            <label for="lcv-alert-freq">Fréquence</label>
+            <select id="lcv-alert-freq">
+                <option value="IMMEDIATE">Dès qu'une annonce est publiée</option>
+                <option value="DAILY">Un récapitulatif par jour</option>
+                <option value="WEEKLY">Un récapitulatif par semaine</option>
+            </select>
+            <label for="lcv-alert-name">Nom de l'alerte (facultatif)</label>
+            <input type="text" id="lcv-alert-name" maxlength="120" placeholder="Ex. Toyota à Bamako">
+            <div class="lcv-alert-err" id="lcv-alert-err"></div>
+            <div class="lcv-alert-actions">
+                <button type="button" id="lcv-alert-cancel">Fermer</button>
+                <button type="button" class="primary" id="lcv-alert-ok">Créer l'alerte</button>
+            </div>
+            <p class="lcv-alert-note">Les caractéristiques détaillées (couleur, kilométrage et autres) ne sont pas incluses dans l'alerte. Vous pouvez gérer vos alertes à tout moment depuis « Mes alertes ».</p>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var API = 'https://api.lecoinventes.com/saved_searches.php';
+        var AUTH_KEY = 'lecoinventes_auth_v2';
+        function $(id) { return document.getElementById(id); }
+        function token() { try { var a = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}'); return (a.auth && a.auth.token) || a.token || ''; } catch (e) { return ''; } }
+        function criteria() {
+            var f = (window.searchManager && window.searchManager.filters) || {};
+            var types = { SELL: 'Vente', RENT: 'Location', EXCHANGE: 'Échange', SERVICE: 'Service' };
+            var conds = { NEW: 'Neuf', USED: 'Occasion', REFURBISHED: 'Reconditionné' };
+            var out = [];
+            if (f.q) out.push('« ' + f.q + ' »');
+            if (f.category_uuid) out.push('Catégorie sélectionnée');
+            if (f.location) out.push(f.location);
+            if ((f.price_min || 0) > 0 || (f.price_max || 1000000) < 1000000) out.push((f.price_min || 0).toLocaleString('fr-FR') + ' à ' + ((f.price_max || 1000000) < 1000000 ? f.price_max.toLocaleString('fr-FR') : 'sans limite') + ' FCFA');
+            (f.ad_type || []).forEach(function (t) { out.push(types[t] || t); });
+            (f.condition || []).forEach(function (c) { out.push(conds[c] || c); });
+            return out;
+        }
+        function showErr(m) { var e = $('lcv-alert-err'); e.textContent = m || ''; e.style.display = m ? 'block' : 'none'; }
+        function toast(m) { if (typeof showToast === 'function') showToast(m); }
+        function open() {
+            if (!token()) {
+                toast('Connectez-vous pour créer une alerte.');
+                setTimeout(function () { window.location.href = 'login.html'; }, 1400);
+                return;
+            }
+            var c = criteria();
+            $('lcv-alert-crit').innerHTML = c.length ? c.map(function (x) { var d = document.createElement('span'); d.textContent = x; return d.outerHTML; }).join('') : '<span>Toutes les annonces</span>';
+            showErr('');
+            $('lcv-alert-title').textContent = 'Créer une alerte';
+            $('lcv-alert-ok').onclick = create;
+            $('lcv-alert-ok').disabled = false;
+            $('lcv-alert-ok').textContent = 'Créer l\'alerte';
+            $('lcv-alert-overlay').classList.add('open');
+        }
+        function close() { $('lcv-alert-overlay').classList.remove('open'); }
+        async function create() {
+            var f = (window.searchManager && window.searchManager.filters) || {};
+            var body = {
+                action: 'create', keywords: f.q || '', category_uuid: f.category_uuid || '',
+                price_min: f.price_min || 0, price_max: f.price_max || 0,
+                regions: f.location ? [f.location] : [], city: f.location || '',
+                condition: f.condition || [], ad_type: f.ad_type || [],
+                frequency: $('lcv-alert-freq').value, name: $('lcv-alert-name').value.trim()
+            };
+            var btn = $('lcv-alert-ok'); btn.disabled = true; showErr('');
+            try {
+                var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() }, body: JSON.stringify(body) });
+                var d = await r.json();
+                if (d.success) {
+                    $('lcv-alert-title').textContent = 'Alerte enregistrée';
+                    $('lcv-alert-ok').textContent = 'Voir mes alertes';
+                    $('lcv-alert-ok').disabled = false;
+                    $('lcv-alert-ok').onclick = function () { window.location.href = 'alerts.html'; };
+                    showErr('');
+                    toast(d.message || 'Alerte créée');
+                    return;
+                }
+                if (d.data && d.data.code === 'AUTH_REQUIRED') { toast('Session expirée. Veuillez vous reconnecter.'); setTimeout(function () { window.location.href = 'login.html'; }, 1400); return; }
+                showErr(d.message || 'Impossible de créer l\'alerte.');
+            } catch (e) { showErr('Erreur réseau. Veuillez réessayer.'); }
+            btn.disabled = false;
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            $('lcv-alert-btn').addEventListener('click', open);
+            $('lcv-alert-cancel').addEventListener('click', close);
+            $('lcv-alert-overlay').addEventListener('click', function (e) { if (e.target === this) close(); });
+            $('lcv-alert-ok').onclick = create;
+        });
+    })();
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+<script>
+    // ----- Suggestions de recherche (categories + annonces) : liste accessible, navigation clavier, reponses obsoletes ignorees -----
+    (function () {
+        var input = document.getElementById('main-search-input');
+        if (!input || !input.parentNode) { return; }
+        var API = 'https://api.lecoinventes.com/search_suggestions.php';
+        var box = document.createElement('div');
+        box.id = 'sugg-box'; box.className = 'sugg-box'; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Suggestions de recherche'); box.hidden = true;
+        input.parentNode.appendChild(box);
+        input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list');
+        input.setAttribute('aria-controls', 'sugg-box'); input.setAttribute('aria-expanded', 'false');
+        var seq = 0, timer = null, rows = [], act = -1;
+
+        function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function close() { box.hidden = true; input.setAttribute('aria-expanded', 'false'); act = -1; input.removeAttribute('aria-activedescendant'); }
+        function mark(i) {
+            var els = box.querySelectorAll('[role=option]');
+            els.forEach(function (e, k) { e.classList.toggle('on', k === i); e.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+            act = i;
+            if (i >= 0 && els[i]) { input.setAttribute('aria-activedescendant', els[i].id); els[i].scrollIntoView({ block: 'nearest' }); } else { input.removeAttribute('aria-activedescendant'); }
+        }
+        function go(r) {
+            if (r.kind === 'cat') { location.href = 'search.html?category=' + encodeURIComponent(r.uuid); }
+            else { location.href = 'view.html?id=' + encodeURIComponent(r.uuid); }
+        }
+        function render(d) {
+            rows = [];
+            var html = '';
+            var cats = (d.categories || []), lst = (d.listings || []);
+            if (cats.length) {
+                html += '<div class="sugg-h">Catégories</div>';
+                cats.forEach(function (c) { var i = rows.push({ kind: 'cat', uuid: c.uuid }) - 1; html += '<div class="sugg-i" role="option" id="sg' + i + '" data-i="' + i + '"><span>' + esc(c.name) + '</span><small>' + esc(c.count) + ' annonces</small></div>'; });
+            }
+            if (lst.length) {
+                html += '<div class="sugg-h">Annonces</div>';
+                lst.forEach(function (l) {
+                    var i = rows.push({ kind: 'lst', uuid: l.uuid }) - 1;
+                    var price = l.price ? Number(l.price).toLocaleString('fr-FR') + ' ' + esc(l.currency || 'FCFA') : '';
+                    html += '<div class="sugg-i" role="option" id="sg' + i + '" data-i="' + i + '"><span>' + esc(l.title) + '</span><small>' + price + '</small></div>';
+                });
+            }
+            if (!rows.length) { close(); return; }
+            box.innerHTML = html; box.hidden = false; input.setAttribute('aria-expanded', 'true'); act = -1;
+        }
+        function ask() {
+            var q = input.value.trim();
+            if (q.length < 2) { seq++; close(); return; }
+            var my = ++seq;
+            fetch(API + '?q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (j) {
+                if (my !== seq || document.activeElement !== input) { return; }
+                if (j && j.success && j.suggestions) { render(j.suggestions); } else { close(); }
+            }).catch(function () { /* silencieux : la recherche normale reste disponible */ });
+        }
+        input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(ask, 250); });
+        input.addEventListener('focus', function () { if (input.value.trim().length >= 2 && box.hidden) { ask(); } });
+        input.addEventListener('keydown', function (e) {
+            if (box.hidden) { return; }
+            if (e.key === 'ArrowDown') { e.preventDefault(); mark(Math.min(rows.length - 1, act + 1)); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); mark(Math.max(-1, act - 1)); }
+            else if (e.key === 'Escape') { close(); }
+            else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); e.stopImmediatePropagation(); go(rows[act]); }
+        }, true);
+        box.addEventListener('mousedown', function (e) { var t = e.target.closest('[role=option]'); if (t) { e.preventDefault(); go(rows[+t.getAttribute('data-i')]); } });
+        document.addEventListener('click', function (e) { if (!box.contains(e.target) && e.target !== input) { close(); } });
+    })();
+</script>
+    <script src="assets/js/lcv-ads.js?v=1" defer></script>
+    <script src="assets/js/lcv-filters.js?v=1" defer></script>
+</body>
+</html>

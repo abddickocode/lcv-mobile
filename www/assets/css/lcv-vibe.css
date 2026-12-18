@@ -1,0 +1,349 @@
+/*
+ * LCV - couche de style "Vibe 2026" - version 3 : mode jour BLANC UNI (aucun degrade), mode nuit sombre coherent.
+ * Charge APRES style.css avec assets/js/lcv-vibe.js. Purement additive : retirer les deux lignes <link>/<script> pour revenir a l'ancien rendu.
+ * Aucun degrade, aucune animation de fond. Bleu marine (marque) et rouge (accent) en couleurs pleines.
+ */
+:root {
+  --lcv-ink: 0, 18, 46;
+  --lcv-navy: 0, 49, 83;
+  --lcv-blue: 10, 79, 180;
+  --lcv-electric: 30, 123, 255;
+  --lcv-sky: 124, 185, 232;
+  --lcv-red: 255, 57, 57;
+  --lcv-red-deep: 212, 31, 46;
+  --lcv-coral: 255, 106, 94;
+
+  /* mode jour */
+  --lcv-page: #ffffff;
+  --lcv-card: #ffffff;
+  --lcv-soft: #f4f6f9;
+  --lcv-line: #e4e9ef;
+  --lcv-accent: rgb(var(--lcv-navy));
+  --lcv-price: rgb(var(--lcv-red-deep));
+  --lcv-shadow: 0 8px 24px rgba(var(--lcv-ink), .08);
+  --lcv-shadow-sm: 0 2px 10px rgba(var(--lcv-ink), .06);
+  --lcv-icon: rgb(var(--lcv-navy));
+  --box-bg: 244, 246, 249;
+  --border-color: 228, 233, 239;
+}
+/* mode nuit */
+body.dark {
+  --lcv-page: #0f1620;
+  --lcv-card: #1c2431;
+  --lcv-soft: #161e2a;
+  --lcv-line: #323944;
+  --lcv-accent: rgb(var(--lcv-blue));
+  --lcv-price: #ff7a7a;
+  --lcv-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  --lcv-shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
+  --lcv-icon: #b9d3f2;
+}
+
+/* ---------- Fond de page : couleur unie ---------- */
+html { background: #ffffff; }
+html:has(body.dark) { background: #0f1620; }
+body:not(.dark) { background: #ffffff !important; overflow-x: hidden; }
+body.dark { background: #0f1620 !important; overflow-x: hidden; }
+
+/* ---------- En-tete : bleu marine uni ---------- */
+.header, .main-header { background-image: none; }
+body:not(.dark) .header,
+body:not(.dark) .main-header {
+  background: rgb(var(--lcv-navy));
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 6px 18px rgba(var(--lcv-navy), .22);
+  position: sticky; top: 0; overflow: visible; border: 0;
+}
+body:not(.dark) .header::before, body:not(.dark) .header::after,
+body:not(.dark) .main-header::before, body:not(.dark) .main-header::after { content: none; }
+
+/* Boutons de l'en-tete : cercle blanc plein, icone bleu marine */
+body:not(.dark) header.header .head-content a.sidebar-btn,
+body:not(.dark) header.header .head-content a.header-icon-wrapper,
+body:not(.dark) .main-header .header-panel a.sidebar-btn,
+body:not(.dark) .main-header .header-panel > a {
+  background: #ffffff !important; border: 0 !important; outline: 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 18, 46, .22);
+  transition: transform .2s ease;
+}
+body:not(.dark) header.header .head-content a.sidebar-btn { min-width: 0 !important; width: calc(36px + (48 - 36) * ((100vw - 320px) / (1920 - 320))) !important; }
+body:not(.dark) header.header .head-content a.sidebar-btn:active,
+body:not(.dark) header.header .head-content a.header-icon-wrapper:active { transform: scale(.94); }
+.header .iconsax, .header .icon-btn, .main-header .iconsax, .main-header .icon-btn { --iconsax-Color: rgb(var(--lcv-navy)) !important; color: rgb(var(--lcv-navy)); }
+.header .sidebar-btn i, .main-header .header-panel i { color: rgb(var(--lcv-navy)); }
+
+/* Logo : PNG transparent, sans tuile blanche (variante claire choisie par le script sur fond sombre) */
+.header .logo-img, .main-header .logo-img { height: 46px !important; width: auto !important; object-fit: contain; border-radius: 0; background: none; box-shadow: none; }
+
+/* Pastilles de notification : rouge uni */
+.message-dot, .notification-dot { background: rgb(var(--lcv-red)) !important; border: 0 !important; box-shadow: 0 0 0 2px rgba(0, 28, 61, .55); animation: none !important; }
+
+/* ---------- Barre du bas ---------- */
+.bottom-menu {
+  background: var(--lcv-card); background-image: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-top: 1px solid var(--lcv-line);
+  box-shadow: 0 -4px 16px rgba(var(--lcv-ink), .06);
+}
+body.dark .bottom-menu { box-shadow: 0 -4px 16px rgba(0, 0, 0, .35); }
+.bottom-menu::before { content: none !important; }
+.bottom-menu li a:not(.active) .iconsax { --iconsax-Color: rgba(110, 124, 146, 1) !important; }
+.bottom-menu li a:not(.active) h6, .bottom-menu li a:not(.active) span { color: rgba(110, 124, 146, 1); }
+.bottom-menu li a.active .iconsax { --iconsax-Color: var(--lcv-icon) !important; }
+.bottom-menu li a.active h6, .bottom-menu li a.active span.label {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--lcv-icon); -webkit-text-fill-color: currentColor; font-weight: 700;
+}
+.bottom-menu li a.active::before { background: rgb(var(--lcv-red)); height: 3px; border-radius: 0 0 6px 6px; }
+.bottom-menu li a.active::after { background: none; }
+
+/* ---------- Icones : couleur unie (le script de degrade n'a plus d'effet visible) ---------- */
+.iconsax[data-lcvg] svg [stroke]:not([stroke="none"]) { stroke: var(--lcv-icon) !important; }
+.iconsax[data-lcvg] svg [fill]:not([fill="none"]) { fill: var(--lcv-icon) !important; }
+.header .iconsax[data-lcvg] svg [stroke]:not([stroke="none"]), .main-header .iconsax[data-lcvg] svg [stroke]:not([stroke="none"]) { stroke: rgb(var(--lcv-navy)) !important; }
+.header .iconsax[data-lcvg] svg [fill]:not([fill="none"]), .main-header .iconsax[data-lcvg] svg [fill]:not([fill="none"]) { fill: rgb(var(--lcv-navy)) !important; }
+
+/* ---------- Titres de section ---------- */
+.title h3 { position: relative; padding-left: 13px; font-weight: 800; letter-spacing: -.01em; }
+.title h3::before { content: ""; position: absolute; left: 0; top: 10%; bottom: 10%; width: 4px; border-radius: 6px; background: rgb(var(--lcv-red)); }
+.title .see-all, .title a { color: var(--lcv-price); font-weight: 700; }
+
+/* ---------- Cartes : blanc (jour) / gris bleute fonce (nuit), liseré fin ---------- */
+.product-box, .product-card, .helper-card, .request-card, .deme-card, [class*="listing-card"]:not([class*="skeleton"]) {
+  background: var(--lcv-card);
+  border: 1px solid var(--lcv-line);
+  border-radius: 18px;
+  box-shadow: var(--lcv-shadow-sm);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.product-box:hover, .product-card:hover, .helper-card:hover, .request-card:hover, .deme-card:hover {
+  transform: translateY(-3px); box-shadow: var(--lcv-shadow); border-color: rgba(var(--lcv-electric), .55);
+}
+.product-card .product-image, .product-box .product-img { background: var(--lcv-soft); }
+.product-card .no-image { color: rgba(var(--lcv-blue), .40); }
+.product-card .product-category { background: rgba(var(--lcv-blue), .10); color: rgb(var(--lcv-blue)); }
+body.dark .product-card .product-category { background: rgba(var(--lcv-electric), .16); color: #9fc4f0; }
+.product-card .new-badge, .product-card .status-promo, .badge-img span, .discount-badge, .sale-badge {
+  background: rgb(var(--lcv-red)) !important; background-image: none !important; color: #fff !important; border: 0 !important; box-shadow: none;
+}
+.product-card .seller-avatar { background: rgb(var(--lcv-navy)); color: #fff; border: 0; }
+[class*="price"]:not(del):not([class*="range"]):not(input):not([class*="filter"]):not([class*="container"]) { color: var(--lcv-price); font-weight: 800; }
+
+/* ---------- Boutons : couleur pleine ---------- */
+.btn-primary, .btn-solid, .btn.btn-theme, .btn-theme, button.primary, .product-card .view-button, .filter-toggle-btn, [style*="background:rgba(var(--theme-color),1)"] {
+  background-color: var(--lcv-accent); background-image: none;
+  border-color: transparent; color: #fff;
+  box-shadow: 0 4px 12px rgba(var(--lcv-ink), .18);
+  transition: background-color .2s ease, transform .18s ease, box-shadow .2s ease;
+}
+.btn-primary:hover, .btn-solid:hover, .btn.btn-theme:hover, .btn-theme:hover, .product-card .view-button:hover, .filter-toggle-btn:hover {
+  background-color: rgb(var(--lcv-blue)); box-shadow: 0 6px 16px rgba(var(--lcv-ink), .22);
+}
+.btn-primary:active, .btn-solid:active, .product-card .view-button:active { transform: scale(.97); }
+.btn-outline { border-color: rgba(var(--lcv-electric), .55); }
+
+/* ---------- Puces, onglets, recherche ---------- */
+.quick-filter-chip, .chip, [class*="filter-chip"] { background: var(--lcv-card); border-color: var(--lcv-line); }
+.quick-filter-chip.active, .chip.active, [class*="filter-chip"].active { background-color: var(--lcv-accent); background-image: none; color: #fff; border-color: transparent; box-shadow: none; }
+.mode-toggle-btn.active { box-shadow: var(--lcv-shadow-sm); }
+.search-box, .sira-search-box, .search-bar, input[type="search"] { background: var(--lcv-card); border-color: var(--lcv-line); box-shadow: var(--lcv-shadow-sm); }
+.sira-search-box:focus-within, .search-box:focus-within { border-color: rgb(var(--lcv-red)); box-shadow: 0 0 0 3px rgba(var(--lcv-red), .16); }
+.search-header-section { background: var(--lcv-page); background-image: none; border-bottom: 1px solid var(--lcv-line); box-shadow: none; }
+.listings-header h3, #results-title { position: relative; padding-left: 13px; font-weight: 800; }
+.listings-header h3::before, #results-title::before { content: ""; position: absolute; left: 0; top: 10%; bottom: 10%; width: 4px; border-radius: 6px; background: rgb(var(--lcv-red)); }
+.badge.bg-primary, .results-count, .count-badge { background-color: var(--lcv-accent) !important; background-image: none !important; }
+
+/* ---------- Categories : anneau uni ---------- */
+.category-box-img {
+  border: 3px solid rgb(var(--lcv-navy));
+  background: var(--lcv-card); background-image: none;
+  box-shadow: var(--lcv-shadow-sm);
+}
+body.dark .category-box-img { border-color: rgb(var(--lcv-electric)); }
+.category-box:hover .category-box-img { box-shadow: var(--lcv-shadow); }
+.category-badge { background: rgb(var(--lcv-red)) !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+.category-badge.trending::after { border: 0; box-shadow: none; }
+
+/* ---------- Blocs d'appel a l'action (accueil) ---------- */
+html body .deposit-card {
+  background: rgb(var(--lcv-navy)); background-image: none; animation: none;
+  border: 0; box-shadow: var(--lcv-shadow);
+}
+body.dark .deposit-card { background: rgb(var(--lcv-blue)); }
+html body .deposit-cta { color: rgb(var(--lcv-red-deep)); }
+html body .jago-card {
+  background: var(--lcv-card); background-image: none;
+  border: 1px solid var(--lcv-line); border-top: 4px solid rgb(var(--lcv-navy));
+  border-image: none; border-radius: 14px; box-shadow: var(--lcv-shadow-sm);
+}
+body.dark .jago-card { border-top-color: rgb(var(--lcv-electric)); }
+
+/* ---------- Panneaux et menus ---------- */
+.offcanvas, .bottom-sidebar, .filters-sidebar { background-color: var(--lcv-page); }
+.offcanvas-header, .sidebar-header, .filters-sidebar-header { background: var(--lcv-page); background-image: none; border-bottom: 1px solid var(--lcv-line); }
+.skeleton-card, .skeleton { background-color: var(--lcv-soft); }
+
+/* ---------- Securite ---------- */
+img, video, canvas, svg { max-width: 100%; }
+@media (min-width: 992px) { body:not(.dark) .header { border-radius: 0 0 28px 28px; } .product-box:hover, .product-card:hover { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .product-box, .product-card, [class*="listing-card"] { transition: none; }
+}
+
+/* ---------- Pseudo-elements decoratifs : couleurs pleines (les elements eux-memes sont aplatis par lcv-vibe.js) ---------- */
+.form-section::before, .form-section.page-header-banner::before, .page-header::before { background: rgb(var(--lcv-navy)) !important; background-image: none !important; }
+body.dark .form-section::before, body.dark .page-header::before { background: rgb(var(--lcv-electric)) !important; }
+.price-separator::before, .price-separator::after, .date-separator::before { background: var(--lcv-line) !important; background-image: none !important; }
+.empty-state::before, .error-state::before { background: none !important; background-image: none !important; }
+.action-coupon-box::before { background: rgb(40, 167, 69) !important; background-image: none !important; }
+.action-coupon-box.delete::before { background: rgb(220, 53, 69) !important; background-image: none !important; }
+.timeline-coupon::before { background: var(--lcv-line) !important; background-image: none !important; }
+.transaction-amount-display::before { background: none !important; background-image: none !important; }
+[data-lcvflat] { background-image: none !important; }
+
+/* ---------- Mode nuit : fenetres et zones restees blanches ---------- */
+body.dark .vc-modal { background: var(--lcv-card); border-color: var(--lcv-line); }
+body.dark .modal-content, body.dark .offcanvas, body.dark .dropdown-menu { background-color: var(--lcv-card); color: rgba(var(--title-color), 1); }
+
+/* ---------- Mode nuit : couleurs de marque lisibles sur fond sombre ---------- */
+body.dark { --theme-color: 59, 130, 246; --secondary-color: 124, 185, 232; }
+body.dark .header, body.dark .main-header { background: #131b26; background-image: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+body.dark .btn-primary, body.dark .btn-solid, body.dark .btn-theme, body.dark .filter-toggle-btn { background-color: rgb(var(--lcv-blue)); }
+body.dark .header .iconsax, body.dark .header .icon-btn, body.dark .main-header .iconsax, body.dark .main-header .icon-btn { --iconsax-Color: #e6ebf2 !important; color: #e6ebf2; }
+body.dark .header .sidebar-btn i, body.dark .main-header .header-panel i { color: #e6ebf2; }
+body.dark .header .iconsax[data-lcvg] svg [stroke]:not([stroke="none"]), body.dark .main-header .iconsax[data-lcvg] svg [stroke]:not([stroke="none"]) { stroke: #e6ebf2 !important; }
+body.dark .header .iconsax[data-lcvg] svg [fill]:not([fill="none"]), body.dark .main-header .iconsax[data-lcvg] svg [fill]:not([fill="none"]) { fill: #e6ebf2 !important; }
+.page-header h1::after { background-image: none !important; background-color: rgba(255,255,255,.45) !important; }
+
+
+/* =====================================================================
+   LIQUID GLASS (style optionnel) : surfaces translucides, flou, reflets.
+   Actif seulement avec body.glass ; le mode Standard reste blanc uni.
+   ===================================================================== */
+body.glass { --lg-blur: 24px; }
+body.glass:not(.dark) {
+  --lg-bg: rgba(255, 255, 255, .34); --lg-bg2: rgba(255, 255, 255, .22); --lg-bar: rgba(255, 255, 255, .46);
+  --lg-brd: rgba(255, 255, 255, .70); --lg-hi: rgba(255, 255, 255, .90);
+  --lg-drop: 0 10px 32px rgba(20, 50, 110, .14), 0 1px 2px rgba(20, 50, 110, .06);
+}
+body.glass.dark {
+  --lg-bg: rgba(44, 58, 82, .34); --lg-bg2: rgba(44, 58, 82, .22); --lg-bar: rgba(20, 28, 42, .52);
+  --lg-brd: rgba(255, 255, 255, .14); --lg-hi: rgba(255, 255, 255, .30);
+  --lg-drop: 0 12px 34px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .3);
+}
+body.glass.glass-tinted:not(.dark) { --lg-bg: rgba(255, 255, 255, .66); --lg-bg2: rgba(255, 255, 255, .5); --lg-bar: rgba(255, 255, 255, .78); }
+body.glass.glass-tinted.dark { --lg-bg: rgba(24, 33, 48, .66); --lg-bg2: rgba(24, 33, 48, .5); --lg-bar: rgba(14, 20, 32, .8); }
+body.glass {
+  --lcv-page: transparent; --lcv-card: var(--lg-bg); --lcv-soft: var(--lg-bg2); --lcv-line: var(--lg-brd);
+  --lcv-shadow: var(--lg-drop); --lcv-shadow-sm: var(--lg-drop);
+}
+
+/* Fond d'ecran : nappes de couleur floues derriere le verre */
+html:has(body.glass:not(.dark)) { background: #e8f0fb; }
+html:has(body.glass.dark) { background: #060a12; }
+body.glass:not(.dark), body.glass.dark { background: transparent !important; }
+body.glass::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 38% at 12% 6%, rgba(0, 122, 255, .42), transparent 70%),
+    radial-gradient(52% 36% at 94% 22%, rgba(255, 85, 115, .34), transparent 70%),
+    radial-gradient(62% 40% at 22% 98%, rgba(52, 199, 189, .38), transparent 70%),
+    radial-gradient(50% 34% at 96% 88%, rgba(175, 130, 255, .30), transparent 70%);
+}
+body.glass.dark::before {
+  background:
+    radial-gradient(60% 38% at 12% 6%, rgba(10, 132, 255, .38), transparent 70%),
+    radial-gradient(52% 36% at 94% 22%, rgba(191, 90, 242, .30), transparent 70%),
+    radial-gradient(62% 40% at 22% 98%, rgba(48, 209, 190, .22), transparent 70%),
+    radial-gradient(50% 34% at 96% 88%, rgba(255, 69, 58, .20), transparent 70%);
+}
+
+/* Surfaces en verre */
+body.glass :is(.product-box, .product-card, .helper-card, .request-card, .deme-card, [class*="listing-card"]:not([class*="skeleton"]),
+  .quick-filter-chip, .chip, [class*="filter-chip"], .search-box, .sira-search-box, .search-bar, .category-box-img, .jago-card, .lcv-gl),
+body.glass .modal-content, body.glass .dropdown-menu, body.glass .vc-modal {
+  background: var(--lg-bg) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(180%); backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+  border-color: var(--lg-brd) !important;
+  box-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 rgba(255, 255, 255, .08), var(--lg-drop) !important;
+}
+body.glass :is(.quick-filter-chip, .chip, [class*="filter-chip"]).active { background: rgba(var(--lcv-blue), .78) !important; color: #fff; }
+body.glass .skeleton-card, body.glass .skeleton { background-color: var(--lg-bg2); }
+body.glass :is(.product-card, .product-box) :is(.product-image, .product-img) { background: transparent; }
+
+/* En-tete, menu du bas, panneaux */
+body.glass .header, body.glass .main-header, body.glass.dark .header, body.glass.dark .main-header,
+body.glass:not(.dark) .header, body.glass:not(.dark) .main-header {
+  background: var(--lg-bar) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%);
+  box-shadow: inset 0 -1px 0 var(--lg-brd), inset 0 1px 0 var(--lg-hi), var(--lg-drop);
+  border-radius: 0 0 26px 26px;
+}
+body.glass .bottom-menu {
+  background: var(--lg-bar) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%);
+  border-top: 1px solid var(--lg-brd); box-shadow: inset 0 1px 0 var(--lg-hi), var(--lg-drop);
+  border-radius: 24px 24px 0 0;
+}
+body.glass .offcanvas, body.glass .bottom-sidebar, body.glass .filters-sidebar, body.glass .offcanvas-header, body.glass .sidebar-header {
+  background: var(--lg-bar) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%);
+}
+body.glass .search-header-section { background: transparent; border-bottom: 1px solid var(--lg-brd); }
+body.glass:not(.dark) header.header .head-content a.sidebar-btn,
+body.glass:not(.dark) header.header .head-content a.header-icon-wrapper {
+  background: rgba(255, 255, 255, .55) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 12px rgba(20, 50, 110, .16);
+}
+body.glass.dark header.header .head-content a.sidebar-btn,
+body.glass.dark header.header .head-content a.header-icon-wrapper {
+  background: rgba(255, 255, 255, .10) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+
+/* Boutons et blocs de marque : verre teinte */
+body.glass :is(.btn-primary, .btn-solid, .btn.btn-theme, .btn-theme, .filter-toggle-btn, .product-card .view-button) {
+  background-color: rgba(var(--lcv-blue), .80) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 8px 20px rgba(10, 79, 180, .28);
+}
+html body.glass .deposit-card {
+  background: rgba(var(--lcv-navy), .78) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(170%); backdrop-filter: blur(var(--lg-blur)) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), var(--lg-drop);
+}
+body.glass .category-box-img { border-color: var(--lg-hi); }
+/* Les degrades de cette section sont voulus (reflets et nappes) : aucune regle d'aplatissement n'est appliquee ici. */
+
+/* Encoches de coupon (SVG blancs) : couleur du fond en nuit, masquees en Liquid Glass */
+body.dark:not(.glass) :is(.coupon-left, .coupon-right) { filter: brightness(0) invert(.07); }
+body.glass :is(.coupon-left, .coupon-right) { display: none; }
+
+
+/* ---------- Chargements : blocs doux sans balayage lumineux ---------- */
+:root { --lcv-sk: #eceff3; --lcv-sk2: #e1e6ec; }
+body.dark { --lcv-sk: #1f2937; --lcv-sk2: #283343; }
+body.glass:not(.dark) { --lcv-sk: rgba(255, 255, 255, .5); --lcv-sk2: rgba(255, 255, 255, .72); }
+body.glass.dark { --lcv-sk: rgba(70, 86, 114, .35); --lcv-sk2: rgba(70, 86, 114, .55); }
+@keyframes lcv-calm { 0%, 100% { background-color: var(--lcv-sk); } 50% { background-color: var(--lcv-sk2); } }
+.lcv-sk { background-color: var(--lcv-sk) !important; background-image: none !important; animation: lcv-calm 1.8s ease-in-out infinite !important; }
+[class*="skeleton"]::before, [class*="skeleton"]::after, .shimmer::before, .shimmer::after { animation: none !important; background-image: none !important; }
+.transaction-amount-display::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .lcv-sk, .skeleton-filler { animation: none !important; } }
+
+/* ---------- Liquid Glass : lisibilite au-dessus des photos ---------- */
+body.glass:not(.dark) { --lg-bg-ph: rgba(255, 255, 255, .74); --lg-bar-ph: rgba(255, 255, 255, .82); }
+body.glass.dark { --lg-bg-ph: rgba(16, 22, 34, .74); --lg-bar-ph: rgba(12, 18, 28, .84); }
+body.glass.glass-tinted:not(.dark) { --lg-bg-ph: rgba(255, 255, 255, .88); --lg-bar-ph: rgba(255, 255, 255, .92); }
+body.glass.glass-tinted.dark { --lg-bg-ph: rgba(16, 22, 34, .88); --lg-bar-ph: rgba(12, 18, 28, .92); }
+body.glass [data-lcvph]:not(.header):not(.main-header):not(.bottom-menu) { background: var(--lg-bg-ph) !important; -webkit-backdrop-filter: blur(30px) saturate(150%); backdrop-filter: blur(30px) saturate(150%); }
+body.glass :is(.header, .main-header, .bottom-menu)[data-lcvph] { background: var(--lg-bar-ph) !important; -webkit-backdrop-filter: blur(30px) saturate(150%); backdrop-filter: blur(30px) saturate(150%); }
+/* Pastilles posees directement sur une photo : fond sombre fixe, texte blanc */
+body.glass :is(.image-counter, .gallery-counter, .photo-count, .img-count, [class*="image-badge"], [class*="photo-badge"], [class*="img-badge"]) {
+  background: rgba(8, 14, 24, .66) !important; color: #fff !important; text-shadow: none;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+
+/* ---------- Favoris : pastille de baisse de prix ---------- */
+.price-drop-chip { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: rgb(var(--lcv-red-deep)); color: #fff; font-size: 10px; font-weight: 800; line-height: 1.6; vertical-align: middle; white-space: nowrap; }

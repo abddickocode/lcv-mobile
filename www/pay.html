@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes - Transactions</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+        <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    
+    <style>
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+            --cash-color: 255, 152, 0;
+            --urgent-color: 244, 67, 54;
+            --purple-color: 123, 51, 157;
+            --blue-dark-color: 30, 60, 110;
+            --brown-color: 173, 110, 51;
+            --dashed-line: 229, 229, 229;
+            --box-bg: 245, 246, 247;
+            --orange-money: #FF6600;
+            --moov-money: #00A859;
+            --sama-money: #0033A0;
+            --wave-money: #00AEEF;
+            
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+
+        .transactions-page {
+            padding: 20px 0 90px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+
+        /* Style coupon pour le solde */
+        .wallet-coupon-box {
+            position: relative;
+            display: flex;
+            height: auto;
+            overflow: hidden;
+            box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            background: white;
+            border: 1px solid rgba(var(--border-color), 0.3);
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .wallet-coupon-box .coupon-left {
+            position: absolute;
+            left: -1px;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+        }
+
+        .wallet-coupon-box .coupon-right {
+            position: absolute;
+            right: -1px;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+        }
+
+        .wallet-coupon-box .coupon-discount {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 25px 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 55px;
+        }
+
+        .wallet-coupon-box .coupon-discount.cash-color {
+            background: linear-gradient(135deg, rgb(var(--cash-color)), rgb(230, 81, 0));
+        }
+
+        .wallet-coupon-box .coupon-discount.cash-color::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .wallet-coupon-box .coupon-details {
+            width: calc(100% - 55px);
+            padding: 20px;
+        }
+
+        .wallet-coupon-box .coupon-details .coupon-content {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .wallet-coupon-box .coupon-details .coupon-content .coupon-name {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .wallet-coupon-box .coupon-details .coupon-content .coupon-name .coupon-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(var(--cash-color), 0.1), rgba(var(--cash-color), 0.05));
+            border-radius: 12px;
+            border: 2px solid rgba(var(--cash-color), 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wallet-coupon-box .coupon-details .coupon-content .coupon-name .coupon-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .wallet-coupon-box .coupon-details .coupon-content .coupon-name h5 {
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .wallet-coupon-box .coupon-details .coupon-content .coupon-name h6 {
+            color: rgb(var(--content-color));
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .wallet-coupon-box .coupon-details .balance-display {
+            text-align: right;
+        }
+
+        .wallet-coupon-box .coupon-details .balance-display h3 {
+            color: rgb(var(--cash-color));
+            font-weight: 800;
+            font-size: 28px;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .wallet-coupon-box .coupon-details .balance-display p {
+            color: rgb(var(--content-color));
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .wallet-coupon-box .coupon-details .balance-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(var(--dashed-line), 1);
+        }
+
+        .wallet-coupon-box .coupon-details .balance-details .balance-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .wallet-coupon-box .coupon-details .balance-details .balance-item-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 3px;
+        }
+
+        .wallet-coupon-box .coupon-details .balance-details .balance-item-label {
+            font-size: 11px;
+            color: rgb(var(--content-color));
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .wallet-coupon-box .coupon-details .coupon-note {
+            margin: 15px 0 0 0;
+            padding: 12px;
+            background: rgba(var(--cash-color), 0.05);
+            border-radius: 8px;
+            border-left: 4px solid rgb(var(--cash-color));
+            font-size: 12px;
+            color: rgb(var(--title-color));
+        }
+
+        /* En-tête amélioré */
+        .page-header {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, rgb(var(--theme-color)), rgb(var(--cash-color)));
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            color: rgb(var(--cash-color));
+            font-size: 28px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: rgb(var(--content-color));
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Transactions liste améliorée */
+        .transactions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Carte de transaction style coupon */
+        .transaction-coupon-card {
+            position: relative;
+            display: flex;
+            height: auto;
+            overflow: hidden;
+            box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.08);
+            border-radius: 14px;
+            background: white;
+            border: 1px solid rgba(var(--border-color), 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .transaction-coupon-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .transaction-coupon-card .coupon-discount {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 20px 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 50px;
+        }
+
+        .transaction-coupon-card.cash .coupon-discount {
+            background: linear-gradient(135deg, rgb(var(--cash-color)), rgb(230, 81, 0));
+        }
+
+        .transaction-coupon-card.urgent .coupon-discount {
+            background: linear-gradient(135deg, rgb(var(--urgent-color)), rgb(183, 28, 28));
+        }
+
+        .transaction-coupon-card.paid .coupon-discount {
+            background: linear-gradient(135deg, rgb(var(--success-color)), rgb(46, 125, 50));
+        }
+
+        .transaction-coupon-card.digital .coupon-discount {
+            background: linear-gradient(135deg, rgb(var(--theme-color)), rgb(13, 71, 161));
+        }
+
+        .transaction-coupon-card.orange-money .coupon-discount {
+            background: linear-gradient(135deg, var(--orange-money), #E65100);
+        }
+
+        .transaction-coupon-card.moov-money .coupon-discount {
+            background: linear-gradient(135deg, var(--moov-money), #00796B);
+        }
+
+        .transaction-coupon-card.sama-money .coupon-discount {
+            background: linear-gradient(135deg, var(--sama-money), #1565C0);
+        }
+
+        .transaction-coupon-card.wave .coupon-discount {
+            background: linear-gradient(135deg, var(--wave-money), #0277BD);
+        }
+
+        .transaction-coupon-card .coupon-discount::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .transaction-coupon-card .coupon-details {
+            width: calc(100% - 50px);
+            padding: 20px;
+        }
+
+        .transaction-coupon-card .coupon-details .coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .transaction-coupon-card .coupon-details .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-coupon-card .coupon-details .transaction-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            margin: 0 0 8px 0;
+            line-height: 1.3;
+        }
+
+        .transaction-coupon-card .coupon-details .transaction-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .transaction-coupon-card .coupon-details .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .transaction-coupon-card.cash .badge.cash-badge {
+            background: rgba(var(--cash-color), 0.1);
+            color: rgb(var(--cash-color));
+            border: 1px solid rgba(var(--cash-color), 0.3);
+        }
+
+        .transaction-coupon-card.urgent .badge.urgent-badge {
+            background: rgba(var(--urgent-color), 0.1);
+            color: rgb(var(--urgent-color));
+            border: 1px solid rgba(var(--urgent-color), 0.3);
+        }
+
+        .transaction-coupon-card .coupon-details .transaction-amount {
+            text-align: right;
+        }
+
+        .transaction-coupon-card .coupon-details .amount-value {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .transaction-coupon-card.cash .amount-value {
+            color: rgb(var(--cash-color));
+        }
+
+        .transaction-coupon-card.urgent .amount-value {
+            color: rgb(var(--urgent-color));
+        }
+
+        .transaction-coupon-card.digital .amount-value {
+            color: rgb(var(--theme-color));
+        }
+
+        .transaction-coupon-card.orange-money .amount-value {
+            color: var(--orange-money);
+        }
+
+        .transaction-coupon-card .coupon-details .amount-label {
+            font-size: 11px;
+            color: rgb(var(--content-color));
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .transaction-coupon-card .coupon-details .transaction-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px dashed rgba(var(--dashed-line), 1);
+            border-bottom: 1px dashed rgba(var(--dashed-line), 1);
+        }
+
+        .transaction-coupon-card .coupon-details .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .transaction-coupon-card .coupon-details .detail-item i {
+            color: rgb(var(--theme-color));
+            font-size: 14px;
+            opacity: 0.8;
+            width: 16px;
+            text-align: center;
+        }
+
+        .transaction-coupon-card .coupon-details .detail-item strong {
+            color: rgb(var(--title-color));
+            font-weight: 500;
+        }
+
+        .transaction-coupon-card .coupon-details .transaction-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transaction-coupon-card .coupon-details .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .transaction-coupon-card .coupon-details .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(var(--border-color), 0.5);
+            padding: 2px;
+            background: white;
+        }
+
+        .transaction-coupon-card .coupon-details .user-details h5 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+        }
+
+        .transaction-coupon-card .coupon-details .user-details p {
+            margin: 2px 0 0 0;
+            font-size: 11px;
+            color: rgb(var(--content-color));
+        }
+
+        .transaction-coupon-card .coupon-details .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-cash {
+            background: linear-gradient(135deg, rgb(var(--cash-color)), rgb(230, 81, 0));
+            color: white;
+        }
+
+        .btn-cash:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--cash-color), 0.3);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, var(--orange-money), #E65100);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+        }
+
+        .btn-urgent {
+            background: linear-gradient(135deg, rgb(var(--urgent-color)), rgb(183, 28, 28));
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, rgb(var(--secondary-color)), rgb(33, 150, 243));
+            color: white;
+        }
+
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--secondary-color), 0.3);
+        }
+
+        /* Badge paiement actif */
+        .active-payment-badge {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Tabs améliorés */
+        .tabs-container {
+            background: white;
+            border-radius: 14px;
+            padding: 5px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            display: flex;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 90px;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: rgb(var(--content-color));
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: rgb(var(--theme-color));
+            background: rgba(var(--theme-color), 0.05);
+        }
+
+        .tab-btn.active {
+            background: rgb(var(--theme-color));
+            color: white;
+            box-shadow: 0 4px 12px rgba(var(--theme-color), 0.3);
+        }
+
+        .tab-btn.urgent-tab.active {
+            background: rgb(var(--urgent-color));
+            box-shadow: 0 4px 12px rgba(var(--urgent-color), 0.3);
+        }
+
+        .tab-btn.cash-tab.active {
+            background: rgb(var(--cash-color));
+            box-shadow: 0 4px 12px rgba(var(--cash-color), 0.3);
+        }
+
+        .tab-btn.orange-tab.active {
+            background: var(--orange-money);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+        }
+
+        .tab-btn .tab-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: rgb(var(--urgent-color));
+            color: white;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        /* Modal amélioré */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: rgb(var(--content-color));
+            cursor: pointer;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(var(--border-color), 0.2);
+        }
+
+        .modal-body {
+            padding: 25px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(var(--border-color), 0.3);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #f8f9fa;
+        }
+
+        /* Formulaire Cash amélioré avec style coupon */
+        .cash-coupon-form {
+            position: relative;
+            background: white;
+            border: 2px dashed rgba(var(--cash-color), 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .cash-coupon-form::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, rgb(var(--cash-color)), #E65100);
+        }
+
+        .cash-coupon-form .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(var(--cash-color), 0.3);
+        }
+
+        .cash-coupon-form .form-section-title img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .cash-coupon-form .form-section-title h5 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: #E65100;
+        }
+
+        .cash-coupon-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .cash-coupon-form .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: rgb(var(--title-color));
+        }
+
+        .cash-coupon-form .form-group input,
+        .cash-coupon-form .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid rgba(var(--cash-color), 0.3);
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .cash-coupon-form .form-group input:focus,
+        .cash-coupon-form .form-group select:focus {
+            border-color: rgb(var(--cash-color));
+            box-shadow: 0 0 0 3px rgba(var(--cash-color), 0.1);
+            outline: none;
+        }
+
+        .cash-coupon-form .coupon-perforation {
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            border: 2px solid rgba(var(--cash-color), 0.3);
+        }
+
+        .cash-coupon-form .coupon-perforation.right {
+            left: auto;
+            right: -10px;
+        }
+
+        /* État vide amélioré */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            margin: 20px 0;
+        }
+
+        .empty-state-icon {
+            font-size: 72px;
+            color: rgba(var(--border-color), 0.8);
+            margin-bottom: 25px;
+            opacity: 0.7;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            font-size: 15px;
+            color: rgb(var(--content-color));
+            margin-bottom: 25px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .wallet-coupon-box .coupon-details .coupon-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .wallet-coupon-box .coupon-details .balance-display {
+                text-align: left;
+                width: 100%;
+            }
+            
+            .transaction-coupon-card .coupon-details .coupon-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .transaction-coupon-card .coupon-details .transaction-amount {
+                text-align: left;
+                width: 100%;
+            }
+            
+            .transaction-coupon-card .coupon-details .transaction-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .transaction-coupon-card .coupon-details .transaction-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .transaction-coupon-card .coupon-details .user-info {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .transaction-coupon-card .coupon-details .action-buttons {
+                flex-direction: column;
+            }
+            
+            .tabs-container {
+                padding: 3px;
+            }
+            
+            .tab-btn {
+                min-width: 70px;
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 20px;
+            }
+            
+            .page-title {
+                font-size: 20px;
+            }
+            
+            .wallet-coupon-box .coupon-discount {
+                min-width: 45px;
+                padding: 20px 8px;
+                font-size: 13px;
+            }
+            
+            .transaction-coupon-card .coupon-discount {
+                min-width: 40px;
+                padding: 15px 6px;
+                font-size: 12px;
+            }
+            
+            .modal-container {
+                max-height: 90vh;
+                border-radius: 16px;
+            }
+        }
+
+        /* Badge priorité */
+        .priority-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, rgb(var(--urgent-color)), rgb(183, 28, 28));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(var(--urgent-color), 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        /* Notification */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 9999;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            max-width: 350px;
+            border-left: 4px solid rgb(var(--success-color));
+        }
+
+        .notification-toast.show {
+            transform: translateX(0);
+        }
+
+        .notification-toast.success {
+            border-left-color: rgb(var(--success-color));
+        }
+
+        .notification-toast.error {
+            border-left-color: rgb(var(--danger-color));
+        }
+
+        .notification-toast.warning {
+            border-left-color: rgb(var(--warning-color));
+        }
+
+        .notification-toast.info {
+            border-left-color: rgb(var(--secondary-color));
+        }
+
+        .notification-toast .notification-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .notification-toast.success .notification-icon {
+            background: rgba(var(--success-color), 0.1);
+            color: rgb(var(--success-color));
+        }
+
+        .notification-toast.error .notification-icon {
+            background: rgba(var(--danger-color), 0.1);
+            color: rgb(var(--danger-color));
+        }
+
+        .notification-toast.info .notification-icon {
+            background: rgba(var(--secondary-color), 0.1);
+            color: rgb(var(--secondary-color));
+        }
+
+        .notification-toast .notification-content {
+            flex: 1;
+        }
+
+        .notification-toast .notification-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+
+        .notification-toast .notification-message {
+            font-size: 12px;
+            color: rgb(var(--content-color));
+        }
+
+        .notification-toast .notification-close {
+            background: none;
+            border: none;
+            color: rgb(var(--content-color));
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+    
+/* Correctif : logo Orange Money (icone carree, jamais plus grande que prevu) */
+:where(img[src$="om-mark.svg"]) { width: 24px; height: 24px; object-fit: contain; flex: 0 0 auto; vertical-align: middle; }
+img[src$="om-mark.svg"] { max-width: 64px; max-height: 64px; flex-shrink: 0; min-width: 0; }
+</style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Main Content -->
+    <main class="transactions-page">
+        <div class="custom-container">
+            <!-- En-tête -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Transactions en attente
+                </h1>
+                <p class="page-subtitle">Les transactions sont triées par priorité. Payez rapidement pour éviter les retards.</p>
+            </div>
+
+            <!-- Section Cash en style coupon -->
+            <div class="wallet-coupon-box">
+                <div class="coupon-discount cash-color">
+                    CASH
+                </div>
+                <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                
+                <div class="coupon-details">
+                    <div class="coupon-content">
+                        <div class="coupon-name">
+                            <div class="coupon-img">
+                                <img src="assets/images/logo-t.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div>
+                                <h5>Paiement Cash</h5>
+                                <h6>Rendez-vous avec le vendeur</h6>
+                            </div>
+                        </div>
+                        <div class="balance-display">
+                            <h3 id="pendingCashAmount">0</h3>
+                            <p>Transactions en attente</p>
+                        </div>
+                    </div>
+                    
+                    <div class="balance-details">
+                        <div class="balance-item">
+                            <div class="balance-item-value" id="totalTransactions">0</div>
+                            <div class="balance-item-label">Total</div>
+                        </div>
+                        <div class="balance-item">
+                            <div class="balance-item-value" id="urgentTransactions">0</div>
+                            <div class="balance-item-label">Urgentes</div>
+                        </div>
+                        <div class="balance-item">
+                            <div class="balance-item-value" id="pendingAmount">0 FCFA</div>
+                            <div class="balance-item-label">Montant total</div>
+                        </div>
+                    </div>
+                    
+                    <p class="coupon-note">
+                        <strong>Rappel :</strong> Privilégiez les lieux publics pour vos rendez-vous et vérifiez le produit avant de payer.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabs améliorés -->
+            <div class="tabs-container" id="tabsContainer">
+                <button class="tab-btn active" data-filter="all" onclick="filterTransactions('all')">
+                    <i class="fas fa-tasks"></i>
+                    Toutes
+                </button>
+                <button class="tab-btn urgent-tab" data-filter="urgent" onclick="filterTransactions('urgent')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Urgent
+                </button>
+                <button class="tab-btn cash-tab" data-filter="cash" onclick="filterTransactions('cash')">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Cash
+                </button>
+                <button class="tab-btn orange-tab" data-filter="orange" onclick="filterTransactions('orange')">
+                    <img src="assets/images/om-mark.svg" alt="OM" style="width: 16px; height: 16px;">
+                    Orange Money
+                </button>
+                <button class="tab-btn" data-filter="pending" onclick="filterTransactions('pending')">
+                    <i class="fas fa-clock"></i>
+                    En attente
+                </button>
+                <button class="tab-btn" data-filter="paid" onclick="filterTransactions('paid')">
+                    <i class="fas fa-check-circle"></i>
+                    Payées
+                </button>
+            </div>
+
+            <!-- Liste des transactions -->
+            <div class="transactions-list" id="transactionsList">
+                <!-- Les transactions seront chargées dynamiquement -->
+                <div class="loader-container" id="loader">
+                    <div class="loader"></div>
+                </div>
+            </div>
+
+            <!-- État vide -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-check-double"></i>
+                </div>
+                <h3>Aucune transaction en attente</h3>
+                <p>Toutes vos transactions ont été payées.</p>
+                <button class="btn-action btn-view" onclick="goToHome()">
+                    <i class="fas fa-home"></i>
+                    Retour à l'accueil
+                </button>
+            </div>
+
+            <!-- Message d'erreur -->
+            <div class="empty-state" id="errorState" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <h3 id="errorTitle">Erreur de chargement</h3>
+                <p id="errorMessage">Impossible de charger les transactions. Veuillez réessayer.</p>
+                <button class="btn-action btn-view" onclick="loadTransactions()">
+                    <i class="fas fa-sync-alt"></i>
+                    Réessayer
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal pour payer une transaction -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTransactionTitle">Payer la transaction</h3>
+                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalContent">
+                    <!-- Le contenu sera chargé dynamiquement -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-action btn-view" onclick="closePaymentModal()">
+                    Annuler
+                </button>
+                <button class="btn-action btn-cash" id="modalPayButton" onclick="processModalPayment()">
+                    Confirmer le paiement
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification toast -->
+    <div id="notificationToast" class="notification-toast">
+        <div class="notification-icon">
+            <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="notification-content">
+            <div class="notification-title" id="notificationTitle">Notification</div>
+            <div class="notification-message" id="notificationMessage">Message de notification</div>
+        </div>
+        <button class="notification-close" onclick="hideNotification()">&times;</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+        <p>Retrouvez toutes nos boutiques partenaires</p>
+    </footer>
+
+    <script>
+        // Mettre à jour l'année automatiquement
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+
+    <script src="assets/js/connection.js"></script>
+    <script src="assets/js/internet.js"></script>
+    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- Scripts -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/payment.php',
+            AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+            OM_PAY_PAGE: 'om-pay.html'
+        };
+
+        // État de l'application
+        const AppState = {
+            transactions: [],
+            filteredTransactions: [],
+            currentFilter: 'all',
+            currentTransaction: null,
+            isLoading: true,
+            userUuid: null,
+            userId: null,
+            selectedPaymentMethod: null
+        };
+
+        // Méthodes de paiement disponibles (sans Wallet)
+        const PAYMENT_METHODS = {
+            'CASH_OFF_PLATFORM': {
+                id: 'CASH_OFF_PLATFORM',
+                name: 'Cash - Rencontre',
+                icon: 'fa-money-bill-wave',
+                logo: 'assets/images/logo-t.png',
+                color: '#FF9800',
+                fees: 0,
+                isPlatform: false
+            },
+            'ORANGE_MONEY': {
+                id: 'ORANGE_MONEY',
+                name: 'Orange Money',
+                icon: 'fa-mobile-alt',
+                logo: 'assets/images/om-mark.svg',
+                color: '#FF6600',
+                fees: 0.01,
+                isPlatform: false,
+                redirectPage: CONFIG.OM_PAY_PAGE
+            }
+        };
+
+        // Initialiser la page
+        document.addEventListener('DOMContentLoaded', () => {
+            initTransactionsPage();
+        });
+
+        function initTransactionsPage() {
+            try {
+                // Récupérer l'utilisateur
+                const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+                if (!authData.user || !authData.user.uuid) {
+                    showError('Session expirée. Veuillez vous reconnecter.', true);
+                    setTimeout(() => window.location.href = 'login.html', 3000);
+                    return;
+                }
+                
+                AppState.userUuid = authData.user.uuid;
+                AppState.userId = authData.user.user_id;
+                
+                // Charger les transactions
+                loadTransactions();
+                
+            } catch (error) {
+                void ('Erreur d\'initialisation:', error);
+                showError('Erreur lors du chargement de la page');
+            }
+        }
+
+        async function loadTransactions() {
+            try {
+                showLoading(true);
+                hideEmptyState();
+                hideErrorState();
+                
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'get_user_pending_transactions',
+                        user_uuid: AppState.userUuid,
+                        limit: 50,
+                        sort_by: 'priority'
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    AppState.transactions = data.data.transactions || [];
+                    
+                    // Ajouter le flag has_active_payment
+                    AppState.transactions = AppState.transactions.map(t => ({
+                        ...t,
+                        has_active_payment: t.payment_info && 
+                                           t.payment_info.payment_status === 'PENDING' &&
+                                           !isTransactionExpired(t)
+                    }));
+                    
+                    if (AppState.transactions.length === 0) {
+                        showEmptyState();
+                    } else {
+                        AppState.transactions.sort((a, b) => {
+                            const aPriority = calculateTransactionPriority(a);
+                            const bPriority = calculateTransactionPriority(b);
+                            
+                            if (aPriority !== bPriority) {
+                                return aPriority - bPriority;
+                            }
+                            
+                            if (a.payment_deadline && b.payment_deadline) {
+                                return new Date(a.payment_deadline) - new Date(b.payment_deadline);
+                            }
+                            
+                            return new Date(b.created_at) - new Date(a.created_at);
+                        });
+                        
+                        updateSummaryStats();
+                        applyFilter(AppState.currentFilter);
+                    }
+                } else {
+                    throw new Error(data.message || 'Aucune transaction trouvée');
+                }
+                
+            } catch (error) {
+                void ('Erreur chargement transactions:', error);
+                showError('Impossible de charger les transactions: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function isTransactionExpired(transaction) {
+            if (!transaction.payment_info || !transaction.payment_info.expires_at) {
+                return false;
+            }
+            
+            const expiresAt = new Date(transaction.payment_info.expires_at);
+            return expiresAt < new Date();
+        }
+
+        function calculateTransactionPriority(transaction) {
+            const isPaid = transaction.current_step === 'PAYMENT_CONFIRMED' || 
+                          transaction.status === 'COMPLETED' ||
+                          transaction.cash_payment_confirmed_by_seller === true;
+            
+            if (isPaid) return 999;
+            
+            // Si un paiement actif existe, priorité moyenne
+            if (transaction.has_active_payment) return 500;
+            
+            let priority = 100;
+            
+            if (transaction.payment_deadline) {
+                const deadline = new Date(transaction.payment_deadline);
+                const now = new Date();
+                const hoursUntilDeadline = (deadline - now) / (1000 * 60 * 60);
+                
+                if (hoursUntilDeadline <= 24 && hoursUntilDeadline > 0) {
+                    priority = Math.floor(hoursUntilDeadline);
+                } else if (hoursUntilDeadline <= 0) {
+                    priority = 0;
+                }
+            }
+            
+            return priority;
+        }
+
+        function updateSummaryStats() {
+            const pendingTransactions = AppState.transactions.filter(t => !isTransactionPaid(t));
+            const urgentTransactions = pendingTransactions.filter(t => calculateTransactionPriority(t) < 24);
+            const totalAmount = pendingTransactions.reduce((sum, t) => sum + (parseFloat(t.amount) || 0), 0);
+            
+            document.getElementById('pendingCashAmount').textContent = pendingTransactions.length;
+            document.getElementById('totalTransactions').textContent = pendingTransactions.length;
+            document.getElementById('urgentTransactions').textContent = urgentTransactions.length;
+            document.getElementById('pendingAmount').textContent = totalAmount.toLocaleString('fr-FR') + ' FCFA';
+        }
+
+        function applyFilter(filter) {
+            AppState.currentFilter = filter;
+            
+            // Mettre à jour les tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.querySelector(`.tab-btn[data-filter="${filter}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            
+            switch(filter) {
+                case 'all':
+                    AppState.filteredTransactions = [...AppState.transactions];
+                    break;
+                    
+                case 'urgent':
+                    AppState.filteredTransactions = AppState.transactions.filter(t => {
+                        const priority = calculateTransactionPriority(t);
+                        return priority < 24 && !isTransactionPaid(t) && !t.has_active_payment;
+                    });
+                    break;
+                    
+                case 'cash':
+                    AppState.filteredTransactions = AppState.transactions.filter(t => 
+                        (t.is_off_platform_payment || 
+                        (t.payment_info && t.payment_info.payment_method === 'CASH_OFF_PLATFORM')) &&
+                        !isTransactionPaid(t) && !t.has_active_payment
+                    );
+                    break;
+                    
+                case 'orange':
+                    AppState.filteredTransactions = AppState.transactions.filter(t => 
+                        !isTransactionPaid(t) && !t.has_active_payment
+                    );
+                    break;
+                    
+                case 'pending':
+                    AppState.filteredTransactions = AppState.transactions.filter(t => 
+                        (t.current_step === 'PAYMENT_PENDING' || 
+                        t.current_step === 'INITIATED' ||
+                        t.current_step === 'TERMS_AGREED' ||
+                        t.current_step === 'NEGOTIATING' ||
+                        t.status === 'PENDING' ||
+                        t.status === 'AWAITING_CONFIRMATION') &&
+                        !isTransactionPaid(t) && !t.has_active_payment
+                    );
+                    break;
+                    
+                case 'paid':
+                    AppState.filteredTransactions = AppState.transactions.filter(t => 
+                        isTransactionPaid(t)
+                    );
+                    break;
+                    
+                default:
+                    AppState.filteredTransactions = [...AppState.transactions];
+            }
+            
+            renderTransactions();
+        }
+
+        function isTransactionPaid(transaction) {
+            return transaction.current_step === 'PAYMENT_CONFIRMED' || 
+                   transaction.current_step === 'COMPLETED' ||
+                   transaction.status === 'COMPLETED' ||
+                   transaction.cash_payment_confirmed_by_seller === true;
+        }
+
+        function filterTransactions(filter) {
+            applyFilter(filter);
+        }
+
+        function renderTransactions() {
+            const container = document.getElementById('transactionsList');
+            if (!container) return;
+            
+            if (AppState.filteredTransactions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="margin: 20px 0; padding: 40px;">
+                        <div class="empty-state-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Aucune transaction trouvée</h3>
+                        <p>Aucune transaction ne correspond à ce filtre.</p>
+                        <button class="btn-action btn-view" onclick="filterTransactions('all')">
+                            Voir toutes les transactions
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            
+            AppState.filteredTransactions.forEach((transaction, index) => {
+                const isCash = transaction.is_off_platform_payment || 
+                              (transaction.payment_info && transaction.payment_info.payment_method === 'CASH_OFF_PLATFORM');
+                const isPaid = isTransactionPaid(transaction);
+                const hasActivePayment = transaction.has_active_payment;
+                const isPending = !isPaid && !hasActivePayment && (transaction.current_step === 'PAYMENT_PENDING' || 
+                             transaction.current_step === 'INITIATED' ||
+                             transaction.current_step === 'TERMS_AGREED' ||
+                             transaction.current_step === 'NEGOTIATING' ||
+                             transaction.status === 'PENDING' ||
+                             transaction.status === 'AWAITING_CONFIRMATION');
+                const priority = calculateTransactionPriority(transaction);
+                const isUrgent = priority < 24 && !isPaid && !hasActivePayment;
+                const amount = parseFloat(transaction.amount) || 0;
+                
+                let paymentMethodClass = '';
+                if (isCash) {
+                    paymentMethodClass = 'cash';
+                } else if (isUrgent) {
+                    paymentMethodClass = 'urgent';
+                } else if (isPaid) {
+                    paymentMethodClass = 'paid';
+                } else if (hasActivePayment) {
+                    paymentMethodClass = 'orange-money';
+                } else {
+                    paymentMethodClass = 'orange-money';
+                }
+                
+                let cardClass = `transaction-coupon-card ${paymentMethodClass}`;
+                
+                let discountText = '';
+                if (isPaid) discountText = 'PAYÉ';
+                else if (hasActivePayment) discountText = 'EN COURS';
+                else if (isUrgent) discountText = 'URGENT';
+                else if (isCash) discountText = 'CASH';
+                else discountText = 'ORANGE';
+                
+                const date = new Date(transaction.created_at);
+                const formattedDate = date.toLocaleDateString('fr-FR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const formattedAmount = amount.toLocaleString('fr-FR');
+                
+                let specialMessage = '';
+                if (hasActivePayment) {
+                    specialMessage = `
+                        <div style="background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 152, 0, 0.05)); border: 1px solid rgba(255, 152, 0, 0.2); border-left: 4px solid rgb(255, 152, 0); border-radius: 8px; padding: 12px 15px; margin: 0 0 15px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-clock" style="color: rgb(255, 152, 0); font-size: 16px;"></i>
+                            <strong style="color: rgb(255, 152, 0); font-size: 12px;">Paiement en cours - Veuillez patienter</strong>
+                        </div>
+                    `;
+                } else if (isUrgent && transaction.payment_deadline) {
+                    const deadline = new Date(transaction.payment_deadline);
+                    const hoursLeft = Math.round((deadline - new Date()) / (1000 * 60 * 60));
+                    specialMessage = `
+                        <div style="background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(244, 67, 54, 0.05)); border: 1px solid rgba(244, 67, 54, 0.2); border-left: 4px solid rgb(244, 67, 54); border-radius: 8px; padding: 12px 15px; margin: 0 0 15px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-clock" style="color: rgb(244, 67, 54); font-size: 16px;"></i>
+                            <strong style="color: rgb(244, 67, 54); font-size: 12px;">Délai de paiement: ${hoursLeft} heure${hoursLeft > 1 ? 's' : ''} restante${hoursLeft > 1 ? 's' : ''}</strong>
+                        </div>
+                    `;
+                }
+                
+                let actionButton = '';
+                if (isPaid) {
+                    actionButton = `
+                        <button class="btn-action btn-view" onclick="viewTransaction('${transaction.transaction_uuid}')">
+                            <i class="fas fa-eye"></i>
+                            Voir
+                        </button>
+                    `;
+                } else if (hasActivePayment) {
+                    actionButton = `
+                        <button class="btn-action" style="background: linear-gradient(135deg, #FF9800, #F57C00); color: white;" onclick="checkActivePayment('${transaction.transaction_uuid}')">
+                            <i class="fas fa-clock"></i>
+                            Paiement en cours
+                        </button>
+                    `;
+                } else if (isPending) {
+                    if (isUrgent) {
+                        actionButton = `
+                            <button class="btn-action btn-urgent" onclick="showPaymentOptions('${transaction.transaction_uuid}')">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                PAYER URGENT
+                            </button>
+                        `;
+                    } else {
+                        actionButton = `
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                ${transaction.is_service ? '' : `<button class="btn-action btn-cash" onclick="initiateCashPayment('${transaction.transaction_uuid}')">
+                                    <img src="assets/images/logo-t.png" alt="Cash" style="width: 16px; height: 16px; object-fit: contain;">
+                                    Cash
+                                </button>`}
+                                
+                                <button class="btn-action btn-orange" onclick="redirectToOrangeMoney('${transaction.transaction_uuid}')">
+                                    <img src="assets/images/om-mark.svg" alt="OM" style="width: 16px; height: 16px;">
+                                    Orange Money
+                                </button>
+                            </div>
+                        `;
+                    }
+                } else {
+                    actionButton = `
+                        <button class="btn-action btn-view" onclick="viewTransaction('${transaction.transaction_uuid}')">
+                            <i class="fas fa-eye"></i>
+                            Détails
+                        </button>
+                    `;
+                }
+                
+                html += `
+                    <div class="${cardClass}" style="animation-delay: ${index * 0.1}s;">
+                        ${isUrgent ? '<div class="priority-badge">URGENT</div>' : ''}
+                        ${hasActivePayment ? '<div class="priority-badge" style="background: linear-gradient(135deg, #FF9800, #F57C00); animation: none;">EN COURS</div>' : ''}
+                        
+                        <div class="coupon-discount">
+                            ${discountText}
+                        </div>
+                        
+                        <div class="coupon-details">
+                            ${specialMessage}
+                            
+                            <div class="coupon-header">
+                                <div class="transaction-info">
+                                    <h4>${transaction.listing_title || 'Transaction sans titre'}</h4>
+                                    <div class="transaction-badges">
+                                        ${isCash ? '<span class="badge cash-badge"><i class="fas fa-money-bill-wave"></i> CASH</span>' : ''}
+                                        ${isUrgent ? '<span class="badge urgent-badge"><i class="fas fa-exclamation-triangle"></i> URGENT</span>' : ''}
+                                        ${hasActivePayment ? '<span class="active-payment-badge"><i class="fas fa-clock"></i> EN COURS</span>' : ''}
+                                    </div>
+                                </div>
+                                <div class="transaction-amount">
+                                    <div class="amount-value">${formattedAmount} FCFA</div>
+                                    <div class="amount-label">Montant à payer</div>
+                                </div>
+                            </div>
+                            
+                            <div class="transaction-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Date: <strong>${formattedDate}</strong></span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Réf: <strong>${transaction.transaction_uuid?.substring(0, 8).toUpperCase() || 'N/A'}</strong></span>
+                                </div>
+                            </div>
+                            
+                            <div class="transaction-footer">
+                                <div class="user-info">
+                                    <img src="${transaction.seller_info?.profile_picture || 'assets/images/user/default-avatar.png'}" 
+                                         alt="Vendeur" class="user-avatar" 
+                                         onerror="this.src='assets/images/user/default-avatar.png'">
+                                    <div class="user-details">
+                                        <h5>${transaction.seller_info?.name || 'Vendeur'}</h5>
+                                        <p>${isCash ? 'Paiement en personne' : hasActivePayment ? 'Paiement en cours' : 'Paiement sécurisé'}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="action-buttons">
+                                    ${actionButton}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Vérifier le paiement actif
+        async function checkActivePayment(transactionUuid) {
+            const transaction = AppState.transactions.find(t => t.transaction_uuid === transactionUuid);
+            if (!transaction || !transaction.payment_info || !transaction.payment_info.payment_uuid) {
+                showNotification('Information', 'Aucun paiement actif trouvé', 'info');
+                return;
+            }
+            
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'get_transaction_status',
+                        transaction_uuid: transactionUuid
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.data.payment) {
+                    const payment = data.data.payment;
+                    
+                    if (payment.status === 'COMPLETED') {
+                        showNotification('Succès', 'Le paiement a été confirmé!', 'success');
+                        loadTransactions();
+                    } else if (payment.status === 'PENDING') {
+                        showNotification('Information', 'Le paiement est toujours en cours de traitement.', 'info');
+                    } else if (payment.status === 'EXPIRED' || payment.status === 'FAILED') {
+                        showNotification('Attention', 'Le paiement a expiré. Vous pouvez réessayer.', 'warning');
+                        loadTransactions();
+                    }
+                }
+            } catch (error) {
+                void ('Erreur vérification paiement:', error);
+                showNotification('Erreur', 'Impossible de vérifier le paiement', 'error');
+            }
+        }
+
+        // Redirection vers Orange Money
+        function redirectToOrangeMoney(transactionUuid) {
+            const transaction = AppState.transactions.find(t => t.transaction_uuid === transactionUuid);
+            if (!transaction) {
+                showNotification('Erreur', 'Transaction non trouvée', 'error');
+                return;
+            }
+            
+            // Un paiement Orange Money en attente n'empêche plus d'ouvrir om-pay.html :
+            // la page reprend le suivi de la demande déjà envoyée au téléphone.
+            
+            if (isTransactionPaid(transaction)) {
+                showNotification('Information', 'Cette transaction est déjà payée.', 'info');
+                return;
+            }
+            
+            // Construire l'URL avec tous les paramètres nécessaires
+            const params = new URLSearchParams({
+                user_uuid: AppState.userUuid,
+                transaction_uuid: transaction.transaction_uuid,
+                amount: transaction.amount,
+                currency: transaction.currency || 'FCFA',
+                listing_title: transaction.listing_title || '',
+                seller_id: transaction.seller_id || '',
+                seller_name: transaction.seller_info?.name || ''
+            });
+            
+            // Rediriger vers la page om-pay.html
+            window.location.href = `${CONFIG.OM_PAY_PAGE}?${params.toString()}`;
+        }
+
+        // Afficher les options de paiement
+        function showPaymentOptions(transactionUuid) {
+            const transaction = AppState.transactions.find(t => t.transaction_uuid === transactionUuid);
+            if (!transaction) {
+                showNotification('Erreur', 'Transaction non trouvée', 'error');
+                return;
+            }
+            
+            if (transaction.has_active_payment) {
+                showNotification('Information', 'Un paiement est déjà en cours pour cette transaction.', 'info');
+                return;
+            }
+            
+            if (isTransactionPaid(transaction)) {
+                showNotification('Information', 'Cette transaction est déjà payée.', 'info');
+                return;
+            }
+            
+            AppState.currentTransaction = transaction;
+            
+            const amount = parseFloat(transaction.amount);
+            const isUrgent = calculateTransactionPriority(transaction) < 24;
+            
+            let modalContent = `
+                <div style="margin-bottom: 25px;">
+                    <h4 style="margin: 0 0 20px 0; font-size: 20px; font-weight: 700; color: rgb(var(--title-color)); display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, rgba(var(--theme-color), 0.1), rgba(var(--theme-color), 0.05)); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-wallet" style="color: rgb(var(--theme-color)); font-size: 24px;"></i>
+                        </div>
+                        Choisissez votre méthode de paiement
+                    </h4>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(var(--theme-color), 0.05), rgba(var(--theme-color), 0.02)); border-radius: 12px; padding: 20px; border-left: 4px solid rgb(var(--theme-color));">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span style="color: rgb(var(--content-color)); font-size: 14px;">Transaction:</span>
+                            <strong style="color: rgb(var(--title-color)); font-size: 14px;">${transaction.listing_title?.substring(0, 30) || 'Transaction'}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: rgb(var(--content-color)); font-size: 14px;">Montant:</span>
+                            <strong style="font-size: 24px; color: rgb(var(--theme-color)); font-weight: 800;">${amount.toLocaleString('fr-FR')} FCFA</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                ${isUrgent ? `
+                <div style="background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(244, 67, 54, 0.05)); border: 1px solid rgba(244, 67, 54, 0.2); border-radius: 12px; padding: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; border-left: 4px solid rgb(244, 67, 54);">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: rgb(244, 67, 54); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div>
+                        <strong style="color: rgb(211, 47, 47); font-size: 14px;">PAIEMENT URGENT</strong>
+                        <p style="margin: 5px 0 0 0; color: #666; font-size: 12px; line-height: 1.4;">
+                            Cette transaction approche de sa date limite. Veuillez régler rapidement.
+                        </p>
+                    </div>
+                </div>
+                ` : ''}
+                
+                <div style="margin: 25px 0;">
+                    <h5 style="font-size: 15px; font-weight: 600; color: rgb(var(--title-color)); margin-bottom: 15px; display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(var(--border-color), 0.3);">
+                        <i class="fas fa-credit-card" style="color: rgb(var(--theme-color));"></i>
+                        Méthodes de paiement disponibles
+                    </h5>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; margin-bottom: 20px;">
+            `;
+            
+            // Afficher toutes les méthodes de paiement (sans Wallet)
+            Object.values(PAYMENT_METHODS).forEach(method => {
+                if (method.id === 'CASH_OFF_PLATFORM' && transaction.is_service) { return; }
+                const fees = amount * method.fees;
+                
+                let cardStyle = `border: 2px solid ${method.color}; border-radius: 12px; padding: 20px; text-align: center; background: white; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;`;
+                
+                modalContent += `
+                    <div data-method="${method.id}"
+                         onclick="selectPaymentMethodOption('${method.id}')"
+                         id="methodCard_${method.id}"
+                         style="${cardStyle}">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: ${method.color};"></div>
+                        <div style="font-size: 32px; color: ${method.color}; margin-bottom: 12px; display: flex; align-items: center; justify-content: center;">
+                            <img src="${method.logo}" alt="${method.name}" style="width: 40px; height: 40px; object-fit: contain;">
+                        </div>
+                        <h5 style="margin: 0 0 8px 0; color: #333; font-size: 14px; font-weight: 600;">${method.name}</h5>
+                        <p style="margin: 0; font-size: 11px; color: #666;">
+                            ${method.fees > 0 ? `${fees.toLocaleString('fr-FR')} FCFA frais` : 'Aucun frais'}
+                        </p>
+                    </div>
+                `;
+            });
+            
+            modalContent += `
+                    </div>
+                </div>
+                
+                <div id="cashForm" style="display: none; margin-top: 25px;">
+                    <!-- Formulaire cash avec style coupon -->
+                    <div class="cash-coupon-form">
+                        <div class="coupon-perforation"></div>
+                        <div class="coupon-perforation right"></div>
+                        
+                        <div class="form-section-title">
+                            <img src="assets/images/logo-t.png" alt="Cash">
+                            <h5>Détails du rendez-vous Cash</h5>
+                        </div>
+                        
+                        <div style="background: #FFF3E0; border: 1px solid #FFB74D; border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+                            <p style="margin: 0; font-size: 13px; color: #5D4037; line-height: 1.5;">
+                                <strong>Instructions importantes :</strong> Rencontrez le vendeur dans un lieu public, vérifiez le produit avant de payer, et payez en espèces selon le montant convenu.
+                            </p>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-calendar"></i> Date *
+                                </label>
+                                <input type="date" id="cashDeliveryDate" 
+                                       min="${new Date().toISOString().split('T')[0]}">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-clock"></i> Heure *
+                                </label>
+                                <input type="time" id="cashDeliveryTime">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label>
+                                <i class="fas fa-map-marker-alt"></i> Lieu de rencontre *
+                            </label>
+                            <input type="text" id="cashDeliveryLocation" placeholder="Ex: Place de l'Indépendance, Bamako">
+                            <small style="color: #666; font-size: 12px; display: block; margin-top: 5px;">
+                                Privilégiez les lieux publics et bien fréquentés pour votre sécurité
+                            </small>
+                        </div>
+                        
+                        <div style="padding: 15px; background: #FFF3E0; border-radius: 8px; border: 1px solid #FFB74D;">
+                            <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                                <input type="checkbox" id="cashAgreement" style="margin-top: 3px; transform: scale(1.2);">
+                                <span style="font-size: 13px; color: #5D4037; line-height: 1.4;">
+                                    <strong>Je comprends et j'accepte :</strong> Ce paiement est hors plateforme. Le Coin Ventes ne garantit pas cette transaction. Je m'engage à vérifier le produit avant de payer et à respecter les instructions de sécurité.
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modalTransactionTitle').innerHTML = `
+                <i class="fas fa-wallet"></i>
+                Payer la transaction
+            `;
+            document.getElementById('modalContent').innerHTML = modalContent;
+            document.getElementById('paymentModal').style.display = 'flex';
+            
+            // Pré-remplir les valeurs par défaut
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateInput = document.getElementById('cashDeliveryDate');
+            if (dateInput) dateInput.valueAsDate = tomorrow;
+            
+            const timeInput = document.getElementById('cashDeliveryTime');
+            if (timeInput) timeInput.value = '14:00';
+        }
+
+        function selectPaymentMethodOption(methodId) {
+            const method = PAYMENT_METHODS[methodId];
+            if (!method) return;
+            
+            AppState.selectedPaymentMethod = method;
+            
+            // Réinitialiser toutes les cartes
+            document.querySelectorAll('[data-method]').forEach(card => {
+                card.style.boxShadow = 'none';
+                card.style.transform = 'none';
+                card.style.background = 'white';
+            });
+            
+            // Mettre en surbrillance la carte sélectionnée
+            const selectedCard = document.getElementById(`methodCard_${methodId}`);
+            if (selectedCard) {
+                selectedCard.style.boxShadow = `0 8px 25px ${method.color}40`;
+                selectedCard.style.transform = 'translateY(-2px)';
+                selectedCard.style.background = `linear-gradient(135deg, ${method.color}10, ${method.color}05)`;
+            }
+            
+            // Afficher/Masquer les formulaires
+            const cashForm = document.getElementById('cashForm');
+            const modalPayButton = document.getElementById('modalPayButton');
+            
+            if (methodId === 'CASH_OFF_PLATFORM') {
+                if (cashForm) cashForm.style.display = 'block';
+                if (modalPayButton) {
+                    modalPayButton.style.display = 'flex';
+                    modalPayButton.innerHTML = `
+                        <img src="assets/images/logo-t.png" alt="Cash" style="width: 16px; height: 16px; object-fit: contain; filter: brightness(0) invert(1);">
+                        Confirmer le rendez-vous Cash
+                    `;
+                    modalPayButton.className = 'btn-action btn-cash';
+                    modalPayButton.onclick = processModalPayment;
+                }
+            } else if (methodId === 'ORANGE_MONEY') {
+                // Pour Orange Money, on redirige directement
+                if (cashForm) cashForm.style.display = 'none';
+                if (modalPayButton) {
+                    modalPayButton.style.display = 'flex';
+                    modalPayButton.innerHTML = `
+                        <img src="assets/images/om-mark.svg" alt="OM" style="width: 16px; height: 16px;">
+                        Payer avec Orange Money
+                    `;
+                    modalPayButton.className = 'btn-action btn-orange';
+                    modalPayButton.onclick = () => {
+                        const transactionUuid = AppState.currentTransaction?.transaction_uuid;
+                        if (transactionUuid) {
+                            closePaymentModal();
+                            redirectToOrangeMoney(transactionUuid);
+                        }
+                    };
+                }
+            }
+        }
+
+        function processModalPayment() {
+            if (!AppState.selectedPaymentMethod) {
+                showNotification('Erreur', 'Veuillez sélectionner une méthode de paiement', 'error');
+                return;
+            }
+            
+            const method = AppState.selectedPaymentMethod;
+            
+            if (method.id === 'CASH_OFF_PLATFORM') {
+                if (!validateCashForm()) {
+                    return;
+                }
+                processCashPayment();
+            }
+            // Orange Money est géré par la redirection dans selectPaymentMethodOption
+        }
+
+        function validateCashForm() {
+            const deliveryDate = document.getElementById('cashDeliveryDate');
+            const deliveryTime = document.getElementById('cashDeliveryTime');
+            const deliveryLocation = document.getElementById('cashDeliveryLocation');
+            const agreement = document.getElementById('cashAgreement');
+            
+            if (!deliveryDate || !deliveryDate.value) {
+                showNotification('Erreur', 'Veuillez sélectionner une date de rencontre', 'error');
+                return false;
+            }
+            
+            if (!deliveryTime || !deliveryTime.value) {
+                showNotification('Erreur', 'Veuillez sélectionner une heure de rencontre', 'error');
+                return false;
+            }
+            
+            if (!deliveryLocation || !deliveryLocation.value.trim()) {
+                showNotification('Erreur', 'Veuillez spécifier un lieu de rencontre', 'error');
+                return false;
+            }
+            
+            if (!agreement || !agreement.checked) {
+                showNotification('Erreur', 'Veuillez accepter les conditions du paiement hors plateforme', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Garde anti double clic : un seul envoi a la fois, boutons verrouilles pendant le traitement
+        async function processCashPayment() {
+            if (window.__lcvPayBusy) { return; }
+            window.__lcvPayBusy = true;
+            const lockBtns = Array.prototype.slice.call(document.querySelectorAll('[onclick*="processCashPayment"]'));
+            lockBtns.forEach(function (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); });
+            try { await processCashPaymentNow(); }
+            finally {
+                window.__lcvPayBusy = false;
+                lockBtns.forEach(function (b) { b.disabled = false; b.removeAttribute('aria-busy'); });
+            }
+        }
+
+        async function processCashPaymentNow() {
+            try {
+                const transaction = AppState.currentTransaction;
+                const deliveryDate = document.getElementById('cashDeliveryDate').value;
+                const deliveryTime = document.getElementById('cashDeliveryTime').value;
+                const deliveryLocation = document.getElementById('cashDeliveryLocation').value;
+                
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'process_payment',
+                        transaction_uuid: transaction.transaction_uuid,
+                        user_uuid: AppState.userUuid,
+                        method: 'CASH_OFF_PLATFORM',
+                        amount: parseFloat(transaction.amount),
+                        currency: transaction.currency || 'FCFA',
+                        cash_payment_details: {
+                            deliveryDate: deliveryDate,
+                            deliveryTime: deliveryTime,
+                            deliveryLocation: deliveryLocation,
+                            agreedAmount: parseFloat(transaction.amount)
+                        }
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    closePaymentModal();
+                    showNotification('Succès', 'Rendez-vous cash programmé avec succès!', 'success');
+                    loadTransactions();
+                } else {
+                    throw new Error(data.message || 'Erreur lors du traitement');
+                }
+                
+            } catch (error) {
+                void ('Erreur paiement cash:', error);
+                showNotification('Erreur', 'Erreur: ' + error.message, 'error');
+            }
+        }
+
+        function initiateCashPayment(transactionUuid) {
+            const transaction = AppState.transactions.find(t => t.transaction_uuid === transactionUuid);
+            if (!transaction) {
+                showNotification('Erreur', 'Transaction non trouvée', 'error');
+                return;
+            }
+            if (transaction.is_service) {
+                showNotification('Paiement', 'Les services DEME se paient uniquement dans l\'application (Orange Money).', 'info');
+                return;
+            }
+            
+            if (transaction.has_active_payment) {
+                showNotification('Information', 'Un paiement est déjà en cours pour cette transaction.', 'info');
+                return;
+            }
+            
+            AppState.currentTransaction = transaction;
+            AppState.selectedPaymentMethod = PAYMENT_METHODS['CASH_OFF_PLATFORM'];
+            
+            let modalContent = `
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 152, 0, 0.05)); display: flex; align-items: center; justify-content: center;">
+                            <img src="assets/images/logo-t.png" alt="Cash" style="width: 32px; height: 32px; object-fit: contain;">
+                        </div>
+                        <div>
+                            <h4 style="margin: 0 0 5px 0; color: #E65100; font-size: 18px;">Paiement Cash</h4>
+                            <p style="margin: 0; color: #666; font-size: 14px;">Programmez votre rendez-vous</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(255, 152, 0, 0.05), rgba(255, 152, 0, 0.02)); border-radius: 12px; padding: 20px; border-left: 4px solid rgb(255, 152, 0);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color: #666;">Transaction:</span>
+                            <strong style="color: #333;">${transaction.listing_title?.substring(0, 25) || 'Transaction'}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #666;">Montant:</span>
+                            <strong style="font-size: 24px; color: #E65100; font-weight: 700;">
+                                ${parseFloat(transaction.amount).toLocaleString('fr-FR')} FCFA
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulaire cash avec style coupon -->
+                <div class="cash-coupon-form">
+                    <div class="coupon-perforation"></div>
+                    <div class="coupon-perforation right"></div>
+                    
+                    <div class="form-section-title">
+                        <img src="assets/images/logo-t.png" alt="Cash">
+                        <h5>Détails du rendez-vous Cash</h5>
+                    </div>
+                    
+                    <div style="background: #FFF3E0; border: 1px solid #FFB74D; border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+                        <p style="margin: 0; font-size: 13px; color: #5D4037; line-height: 1.5;">
+                            <strong>Instructions importantes :</strong> Rencontrez le vendeur dans un lieu public, vérifiez le produit avant de payer, et payez en espèces selon le montant convenu.
+                        </p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-calendar"></i> Date *
+                            </label>
+                            <input type="date" id="cashDeliveryDate" 
+                                   min="${new Date().toISOString().split('T')[0]}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-clock"></i> Heure *
+                            </label>
+                            <input type="time" id="cashDeliveryTime">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i> Lieu de rencontre *
+                        </label>
+                        <input type="text" id="cashDeliveryLocation" placeholder="Ex: Place de l'Indépendance, Bamako">
+                        <small style="color: #666; font-size: 12px; display: block; margin-top: 5px;">
+                            Privilégiez les lieux publics et bien fréquentés pour votre sécurité
+                        </small>
+                    </div>
+                    
+                    <div style="padding: 15px; background: #FFF3E0; border-radius: 8px; border: 1px solid #FFB74D;">
+                        <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                            <input type="checkbox" id="cashAgreement" style="margin-top: 3px; transform: scale(1.2);">
+                            <span style="font-size: 13px; color: #5D4037; line-height: 1.4;">
+                                <strong>Je comprends et j'accepte :</strong> Ce paiement est hors plateforme. Le Coin Ventes ne garantit pas cette transaction. Je m'engage à vérifier le produit avant de payer et à respecter les instructions de sécurité.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modalTransactionTitle').innerHTML = `
+                <i class="fas fa-money-bill-wave"></i>
+                Programmez le paiement Cash
+            `;
+            document.getElementById('modalContent').innerHTML = modalContent;
+            document.getElementById('modalPayButton').style.display = 'flex';
+            document.getElementById('modalPayButton').innerHTML = `
+                <img src="assets/images/logo-t.png" alt="Cash" style="width: 16px; height: 16px; object-fit: contain; filter: brightness(0) invert(1);">
+                Confirmer le rendez-vous Cash
+            `;
+            document.getElementById('modalPayButton').className = 'btn-action btn-cash';
+            document.getElementById('modalPayButton').onclick = processModalPayment;
+            document.getElementById('paymentModal').style.display = 'flex';
+            
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateInput = document.getElementById('cashDeliveryDate');
+            if (dateInput) dateInput.valueAsDate = tomorrow;
+            
+            const timeInput = document.getElementById('cashDeliveryTime');
+            if (timeInput) timeInput.value = '14:00';
+        }
+
+        function viewTransaction(transactionUuid) {
+            window.location.href = `deal.html?id=${transactionUuid}`;
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+            document.getElementById('modalContent').innerHTML = '';
+            AppState.selectedPaymentMethod = null;
+            AppState.currentTransaction = null;
+            
+            // Restaurer le bouton de paiement
+            const modalPayButton = document.getElementById('modalPayButton');
+            if (modalPayButton) {
+                modalPayButton.style.display = 'flex';
+                modalPayButton.onclick = processModalPayment;
+            }
+        }
+
+        // Fonctions utilitaires
+        function showLoading(show) {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.display = show ? 'flex' : 'none';
+            }
+        }
+
+        function showEmptyState() {
+            const emptyState = document.getElementById('emptyState');
+            if (emptyState) {
+                emptyState.style.display = 'block';
+            }
+        }
+
+        function hideEmptyState() {
+            const emptyState = document.getElementById('emptyState');
+            if (emptyState) {
+                emptyState.style.display = 'none';
+            }
+        }
+
+        function showErrorState() {
+            const errorState = document.getElementById('errorState');
+            if (errorState) {
+                errorState.style.display = 'block';
+            }
+        }
+
+        function hideErrorState() {
+            const errorState = document.getElementById('errorState');
+            if (errorState) {
+                errorState.style.display = 'none';
+            }
+        }
+
+        function showError(message, redirectHome = false) {
+            const errorTitle = document.getElementById('errorTitle');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (errorTitle) errorTitle.textContent = 'Erreur';
+            if (errorMessage) errorMessage.textContent = message;
+            
+            showErrorState();
+            hideEmptyState();
+            showLoading(false);
+            
+            if (redirectHome) {
+                setTimeout(() => window.location.href = 'home.html', 5000);
+            }
+        }
+
+        function showNotification(title, message, type = 'info') {
+            const toast = document.getElementById('notificationToast');
+            const toastTitle = document.getElementById('notificationTitle');
+            const toastMessage = document.getElementById('notificationMessage');
+            const toastIcon = toast.querySelector('.notification-icon i');
+            
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            toast.className = `notification-toast ${type}`;
+            
+            // Mettre à jour l'icône selon le type
+            if (toastIcon) {
+                if (type === 'success') {
+                    toastIcon.className = 'fas fa-check-circle';
+                } else if (type === 'error') {
+                    toastIcon.className = 'fas fa-exclamation-circle';
+                } else if (type === 'warning') {
+                    toastIcon.className = 'fas fa-exclamation-triangle';
+                } else {
+                    toastIcon.className = 'fas fa-info-circle';
+                }
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            const toast = document.getElementById('notificationToast');
+            toast.classList.remove('show');
+        }
+
+        function goToHome() {
+            window.location.href = 'home.html';
+        }
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+<script src="assets/js/lcv-security.js"></script>
+</body>
+</html>

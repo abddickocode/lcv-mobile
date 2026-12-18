@@ -1,0 +1,125 @@
+/* Page vouchers : aligne la page sur le theme commun (variables, mode nuit, responsive).
+   Charge apres le CSS inline de voucher.html. */
+body.lcv-voucher {
+    --lv-theme: var(--theme-color, 0, 49, 83);
+    --lv-title: var(--title-color, 32, 35, 38);
+    --lv-content: var(--content-color, 153, 153, 153);
+    --lv-border: var(--border-color, 220, 223, 226);
+    --lv-white: var(--white, 255, 255, 255);
+    --lv-success: var(--success-color, 40, 167, 69);
+    --lv-warning: var(--warning-color, 255, 193, 7);
+    --lv-danger: var(--danger-color, 220, 53, 69);
+    --lv-info: 59, 130, 246;
+    --lv-card-shadow: var(--card-shadow, 0 2px 6px rgba(0,0,0,.08));
+    --lv-soft: 245, 246, 247;
+}
+body.lcv-voucher.dark { --lv-soft: 40, 49, 64; }
+
+body.lcv-voucher .voucher-page { padding: 15px 15px 100px; min-height: calc(100vh - 160px); background: transparent; }
+body.lcv-voucher .custom-container { max-width: 1280px; margin: 0 auto; padding: 0; }
+
+/* Titre de page (comme Mes annonces, Favoris...) */
+body.lcv-voucher .page-header { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0 0 20px; overflow: visible; }
+body.lcv-voucher .page-header::before { display: none; }
+body.lcv-voucher .page-header h1 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 0; text-align: left; font-size: 20px; font-weight: 700; letter-spacing: 0; color: rgba(var(--lv-theme), 1); }
+body.lcv-voucher .page-header h1::after { display: none; }
+body.lcv-voucher .page-header h1 i { font-size: 22px; }
+body.lcv-voucher .page-header p { margin: 0; text-align: left; font-size: 13px; line-height: 1.5; color: rgba(var(--lv-content), 1); }
+
+/* Filtres */
+body.lcv-voucher .filters-section { background: rgba(var(--lv-white), 1); border: 1px solid rgba(var(--lv-border), 1); border-radius: 8px; box-shadow: var(--lv-card-shadow); padding: 16px; margin-bottom: 20px; }
+body.lcv-voucher .filter-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+body.lcv-voucher .filter-group { min-width: 0; }
+body.lcv-voucher .filter-label { margin-bottom: 6px; font-size: 12px; font-weight: 600; color: rgba(var(--lv-title), 1); }
+body.lcv-voucher .filter-select,
+body.lcv-voucher .filter-input { height: 42px; padding: 0 12px; font: inherit; font-size: 14px; color: rgba(var(--lv-title), 1); background-color: rgba(var(--lv-white), 1); border: 1px solid rgba(var(--lv-border), 1); border-radius: 6px; box-shadow: none; }
+body.lcv-voucher .filter-select:focus,
+body.lcv-voucher .filter-input:focus { outline: none; border-color: rgba(var(--lv-theme), 1); box-shadow: 0 0 0 3px rgba(var(--lv-theme), .12); }
+body.lcv-voucher.dark .filter-input { color-scheme: dark; }
+body.lcv-voucher input[type="date"].filter-input { font-family: inherit !important; font-size: 14px !important; line-height: 1.2; }
+body.lcv-voucher input[type="date"].filter-input::-webkit-datetime-edit { font-size: 14px; padding: 0; }
+body.lcv-voucher .btn-filter { height: 42px; padding: 0 22px; align-self: end; justify-content: center; font: inherit; font-size: 13px; font-weight: 600; color: #fff; background: rgba(var(--lv-theme), 1); border: 0; border-radius: 6px; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,.05)); }
+body.lcv-voucher .btn-filter:hover { background: rgba(var(--lv-theme), .9); transform: translateY(-1px); }
+
+/* Liste : grille de coupons */
+body.lcv-voucher .vouchers-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+body.lcv-voucher .voucher-coupon-box { background: rgba(var(--lv-white), 1); border: 1px solid rgba(var(--lv-border), .6); border-radius: 8px; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,.05)); }
+body.lcv-voucher .voucher-coupon-box:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg, 0 4px 12px rgba(0,0,0,.1)); border-color: rgba(var(--lv-theme), .25); }
+body.lcv-voucher .voucher-discount-badge { font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+body.lcv-voucher .voucher-discount-badge::after { background-color: rgba(var(--lv-white), 1); }
+body.lcv-voucher .voucher-status-pending .voucher-discount-badge { background-color: #b45309; }
+body.lcv-voucher .voucher-status-completed .voucher-discount-badge { background-color: rgb(var(--lv-success)); }
+body.lcv-voucher .voucher-status-confirmed .voucher-discount-badge { background-color: rgb(var(--lv-theme)); }
+body.lcv-voucher .voucher-status-cancelled .voucher-discount-badge { background-color: rgb(var(--lv-danger)); }
+body.lcv-voucher .voucher-icon { background-color: rgba(var(--lv-soft), 1); }
+body.lcv-voucher .voucher-info h5 { color: rgba(var(--lv-title), 1); }
+body.lcv-voucher .voucher-info h6 { color: rgba(var(--lv-content), 1); }
+body.lcv-voucher .voucher-code-display { color: rgba(var(--lv-title), 1); background: rgba(var(--lv-soft), 1); border-color: rgba(var(--lv-border), 1); }
+body.lcv-voucher .voucher-desc { color: rgba(var(--lv-content), 1); border-bottom-color: rgba(var(--lv-border), 1); }
+body.lcv-voucher .voucher-desc span { color: rgba(var(--lv-theme), 1); font-weight: 600; cursor: pointer; }
+body.lcv-voucher .voucher-actions-coupon { flex-wrap: wrap; gap: 10px; }
+body.lcv-voucher .voucher-amount { white-space: nowrap; color: rgba(var(--lv-theme), 1); font-size: 1.1rem; font-weight: 700; }
+body.lcv-voucher .btn-coupon-action { font: inherit; font-size: 12px; font-weight: 600; border-radius: 6px; }
+body.lcv-voucher .btn-coupon-view { background: rgba(var(--lv-theme), 1); color: #fff; }
+body.lcv-voucher .btn-coupon-view:hover { background: rgba(var(--lv-theme), .9); }
+body.lcv-voucher .btn-coupon-print { background: rgba(var(--lv-warning), .18); color: #92400e; }
+body.lcv-voucher.dark .btn-coupon-print { color: rgb(var(--lv-warning)); }
+body.lcv-voucher .btn-coupon-download { background: rgba(var(--lv-success), .12); color: rgb(var(--lv-success)); }
+body.lcv-voucher .btn-coupon-print:hover { background: rgba(var(--lv-warning), .28); }
+body.lcv-voucher .btn-coupon-download:hover { background: rgba(var(--lv-success), .2); }
+
+/* Etats vide / chargement / pagination */
+body.lcv-voucher .no-vouchers,
+body.lcv-voucher .loading-spinner,
+body.lcv-voucher .pagination { background: rgba(var(--lv-white), 1); border: 1px solid rgba(var(--lv-border), 1); border-radius: 8px; box-shadow: var(--lv-card-shadow); }
+body.lcv-voucher .no-vouchers-icon { color: rgba(var(--lv-content), .6); }
+body.lcv-voucher .no-vouchers h3 { color: rgba(var(--lv-title), 1); font-size: 1.1rem; font-weight: 700; }
+body.lcv-voucher .no-vouchers p, body.lcv-voucher .page-info { color: rgba(var(--lv-content), 1); }
+body.lcv-voucher .spinner { border-color: rgba(var(--lv-border), 1); border-top-color: rgba(var(--lv-theme), 1); }
+body.lcv-voucher .pagination { flex-wrap: wrap; gap: 10px; }
+body.lcv-voucher .page-info { white-space: nowrap; padding: 0 8px; }
+body.lcv-voucher .page-btn { font: inherit; font-size: 13px; color: rgba(var(--lv-title), 1); background: rgba(var(--lv-white), 1); border: 1px solid rgba(var(--lv-border), 1); border-radius: 6px; box-shadow: none; }
+body.lcv-voucher .page-btn:hover:not(:disabled) { background: rgba(var(--lv-theme), 1); border-color: rgba(var(--lv-theme), 1); color: #fff; }
+
+/* Fenetre de detail */
+body.lcv-voucher .modal-overlay { z-index: 3000; }
+body.lcv-voucher .modal-container { background: rgba(var(--lv-white), 1); color: rgba(var(--lv-title), 1); border: 1px solid rgba(var(--lv-border), 1); border-radius: 12px; }
+body.lcv-voucher .modal-header { background: rgba(var(--lv-theme), 1); border-bottom: 0; }
+body.lcv-voucher .modal-footer { background: rgba(var(--lv-soft), 1); border-top: 1px solid rgba(var(--lv-border), 1); }
+body.lcv-voucher .modal-btn { font: inherit; font-size: 13px; border-radius: 6px; }
+body.lcv-voucher .modal-btn.primary { background: rgba(var(--lv-theme), 1); border-color: rgba(var(--lv-theme), 1); }
+body.lcv-voucher .modal-btn.primary:hover { background: rgba(var(--lv-theme), .9); }
+body.lcv-voucher .modal-btn.secondary { background: rgba(var(--lv-soft), 1); color: rgba(var(--lv-title), 1); border: 1px solid rgba(var(--lv-border), 1); }
+body.lcv-voucher .modal-btn.secondary:hover { background: rgba(var(--lv-border), .6); }
+body.lcv-voucher .modal-btn.success { background: rgb(var(--lv-success)); border-color: rgb(var(--lv-success)); }
+body.lcv-voucher .modal-btn.warning { background: #b45309; border-color: #b45309; }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    body.lcv-voucher .filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.lcv-voucher .btn-filter { grid-column: 1 / -1; width: 100%; }
+}
+@media (max-width: 575.98px) {
+    body.lcv-voucher .voucher-page { padding: 12px 12px 100px; }
+    body.lcv-voucher .filter-row { grid-template-columns: 1fr; }
+    body.lcv-voucher .vouchers-list { grid-template-columns: 1fr; }
+    body.lcv-voucher .page-header h1 { font-size: 18px; }
+}
+@media (max-width: 380px) {
+    body.lcv-voucher .voucher-actions-coupon { flex-direction: column; align-items: stretch; gap: 10px; }
+    body.lcv-voucher .voucher-action-buttons { justify-content: stretch; }
+    body.lcv-voucher .btn-coupon-action { flex: 1; justify-content: center; }
+}
+@media print { body.lcv-voucher .voucher-page { padding: 0; } }
+
+/* Recu affiche dans la fenetre : papier clair, lisible en mode nuit comme au theme clair (il sert aussi a l'impression et au PDF) */
+body.lcv-voucher .voucher-details-container { background: #fff; color: #111827; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; }
+body.lcv-voucher .voucher-details-container .voucher-header-section { text-align: center; margin-bottom: 14px; }
+body.lcv-voucher .voucher-details-container .voucher-title { font-size: 1.05rem; font-weight: 700; letter-spacing: .5px; color: #111827; }
+body.lcv-voucher .voucher-details-container .voucher-subtitle { font-size: .8rem; color: #6b7280; margin: 4px 0 10px; }
+body.lcv-voucher .voucher-details-container .voucher-code-display { display: inline-block; background: #f3f4f6; color: #111827; border-color: #e5e7eb; }
+body.lcv-voucher .voucher-details-container .voucher-status { padding: 4px 12px; border-radius: 100vmax; font-size: 12px; font-weight: 700; color: #fff; background: #6b7280; }
+body.lcv-voucher .voucher-details-container .voucher-status.status-completed { background: #16a34a; }
+body.lcv-voucher .voucher-details-container .voucher-status.status-pending { background: #b45309; }
+body.lcv-voucher .voucher-details-container .voucher-status.status-confirmed { background: rgb(var(--lv-theme)); }
+body.lcv-voucher .voucher-details-container .voucher-status.status-cancelled { background: #dc2626; }

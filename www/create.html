@@ -1,0 +1,3476 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes - Créer une annonce">
+    <meta name="keywords" content="achat, vente, annonce, créer">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Créer une annonce - Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#003153">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- font link -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" type="text/css" id="rtl-link" href="assets/css/vendors/bootstrap.css">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/swiper-bundle.min.css">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" id="change-link" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link href="https://iconsax.gitlab.io/i/icons.css" rel="stylesheet">
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+    <script src="https://unpkg.com/iconsax-icon@latest/dist/iconsax-icon.js"></script>
+
+    <!-- Styles spécifiques création d'annonce (design aligné sur l'enrôlement agent) -->
+    <style>
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 90, 98, 104;
+            --primary-color: 0, 49, 83;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 255, 107, 107;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+
+            --border-radius-sm: 4px;
+            --border-radius-md: 6px;
+            --border-radius-lg: 8px;
+            --border-radius-xl: 10px;
+            --border-radius-2xl: 12px;
+            --transition-speed: 0.2s;
+
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+            --gradient-primary: linear-gradient(135deg, rgba(0, 49, 83, 1) 0%, rgba(0, 70, 117, 1) 100%);
+            --gradient-success: linear-gradient(135deg, rgba(40, 167, 69, 1) 0%, rgba(32, 201, 151, 1) 100%);
+            --gradient-danger: linear-gradient(135deg, rgba(255, 107, 107, 1) 0%, rgba(255, 135, 135, 1) 100%);
+            --gradient-warning: linear-gradient(135deg, rgba(255, 193, 7, 1) 0%, rgba(255, 217, 102, 1) 100%);
+            --gradient-purple: linear-gradient(135deg, rgba(111, 66, 193, 1) 0%, rgba(156, 77, 204, 1) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8edf3 100%);
+            min-height: 100vh;
+        }
+
+        .create-listing-container {
+            padding: 8px 0 90px 0;
+        }
+
+        .custom-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        /* ===== Header aligné ===== */
+
+        /* ===== Page header banner ===== */
+        .page-header-banner {
+            margin: 12px 0 15px 0;
+            padding: 18px 20px;
+        }
+
+        .page-header-banner h4 {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+        }
+
+        .page-header-banner p {
+            margin: 0;
+            font-size: 13px;
+            color: rgb(var(--content-color));
+        }
+
+        /* ===== Coupon design (solde / abonnement / images / formulaire) ===== */
+        .coupon-section {
+            padding: 8px 0;
+        }
+
+        .coupon-box {
+            position: relative;
+            display: flex;
+            height: auto;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: white;
+            border: 1px solid rgba(var(--border-color), 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .coupon-box:hover {
+            box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .coupon-box .coupon-discount {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 20px 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 50px;
+        }
+
+        .coupon-box .coupon-discount::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .coupon-box.wallet .coupon-discount {
+            background: linear-gradient(135deg, rgba(var(--success-color), 1), rgb(46, 125, 50));
+        }
+
+        .coupon-box.subscription .coupon-discount {
+            background: var(--gradient-primary);
+        }
+
+        .coupon-box.images .coupon-discount {
+            background: linear-gradient(135deg, rgba(156, 77, 204, 1), rgba(111, 66, 193, 1));
+        }
+
+        .coupon-box.form .coupon-discount {
+            background: linear-gradient(135deg, rgba(253, 126, 20, 1), rgba(230, 81, 0, 1));
+        }
+
+        .coupon-box .coupon-details {
+            width: calc(100% - 50px);
+            padding: 20px;
+        }
+
+        .coupon-box .coupon-details .coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .coupon-box .coupon-details .coupon-content {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .coupon-box .coupon-details .coupon-content .coupon-name {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .coupon-box .coupon-details .coupon-content .coupon-name .coupon-img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            padding: 10px;
+            background: rgba(var(--light-color), 1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .coupon-box.wallet .coupon-name .coupon-img {
+            background: linear-gradient(135deg, rgba(var(--success-color), 0.1), rgba(var(--success-color), 0.05));
+            border: 2px solid rgba(var(--success-color), 0.2);
+            color: rgb(var(--success-color));
+        }
+
+        .coupon-box.subscription .coupon-name .coupon-img {
+            background: linear-gradient(135deg, rgba(var(--theme-color), 0.1), rgba(var(--theme-color), 0.05));
+            border: 2px solid rgba(var(--theme-color), 0.2);
+            color: rgb(var(--theme-color));
+        }
+
+        .coupon-box.images .coupon-name .coupon-img {
+            background: linear-gradient(135deg, rgba(156, 77, 204, 0.1), rgba(111, 66, 193, 0.05));
+            border: 2px solid rgba(111, 66, 193, 0.2);
+            color: rgb(111, 66, 193);
+        }
+
+        .coupon-box.form .coupon-name .coupon-img {
+            background: linear-gradient(135deg, rgba(253, 126, 20, 0.1), rgba(230, 81, 0, 0.05));
+            border: 2px solid rgba(253, 126, 20, 0.2);
+            color: rgb(230, 81, 0);
+        }
+
+        .coupon-box .coupon-details .coupon-content .coupon-name h5 {
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .coupon-box .coupon-details .coupon-content .coupon-name h6 {
+            color: rgb(var(--content-color));
+            font-size: 12px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .wallet-balance-display {
+            text-align: right;
+        }
+
+        .wallet-balance-display h3 {
+            color: rgb(var(--success-color));
+            font-weight: 800;
+            font-size: 22px;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .wallet-balance-display p {
+            color: rgb(var(--content-color));
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .wallet-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(var(--border-color), 1);
+        }
+
+        .wallet-details .balance-item {
+            text-align: center;
+        }
+
+        .wallet-details .balance-item-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 3px;
+        }
+
+        .wallet-details .balance-item-label {
+            font-size: 10px;
+            color: rgb(var(--content-color));
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subscription-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .subscription-stat {
+            text-align: center;
+            padding: 12px 8px;
+            background: rgba(var(--theme-color), 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(var(--theme-color), 0.1);
+        }
+
+        .subscription-stat-value {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .subscription-stat-label {
+            font-size: 10px;
+            color: rgb(var(--content-color));
+            text-transform: uppercase;
+        }
+
+        .subscription-progress {
+            background: rgba(var(--border-color), 0.5);
+            border-radius: 4px;
+            height: 4px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .subscription-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, rgba(var(--success-color), 1), rgba(32, 201, 151, 1));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .subscription-features {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(var(--border-color), 1);
+        }
+
+        .subscription-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .subscription-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: rgb(var(--title-color));
+        }
+
+        .subscription-features li i {
+            color: rgb(var(--theme-color));
+            font-size: 14px;
+        }
+
+        /* ===== Upload d'images ===== */
+        .image-upload-coupon {
+            margin-top: 15px;
+        }
+
+        .image-upload-box {
+            border: 2px dashed rgba(var(--border-color), 0.5);
+            border-radius: 10px;
+            padding: 25px 15px;
+            text-align: center;
+            background: rgba(var(--light-color), 0.5);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            margin-bottom: 15px;
+        }
+
+        .image-upload-box:hover {
+            border-color: rgba(var(--theme-color), 0.5);
+            background: rgba(var(--theme-color), 0.02);
+        }
+
+        .image-upload-box i {
+            font-size: 32px;
+            color: rgba(var(--theme-color), 1);
+            margin-bottom: 12px;
+            opacity: 0.8;
+        }
+
+        .image-upload-box h5 {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 14px;
+        }
+
+        .image-upload-box p {
+            color: rgb(var(--content-color));
+            margin-bottom: 15px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .image-preview-item {
+            width: 100%;
+            height: 70px;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-remove-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(255, 107, 107, 0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            transition: all var(--transition-speed);
+        }
+
+        .image-remove-btn:hover {
+            background: rgb(var(--danger-color));
+            transform: scale(1.1);
+        }
+
+        .image-upload-note {
+            background: rgba(var(--theme-color), 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 12px;
+            border-left: 3px solid rgba(var(--theme-color), 0.5);
+            font-size: 11px;
+            color: rgb(var(--content-color));
+        }
+
+        /* ===== Sections du formulaire ===== */
+        .form-coupon {
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 12px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: rgb(var(--title-color));
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .section-title i {
+            color: rgb(var(--theme-color));
+            font-size: 18px;
+            background: rgba(var(--theme-color), 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .form-label .required {
+            color: rgb(var(--danger-color));
+            font-size: 16px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid rgba(var(--border-color), 1);
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all var(--transition-speed);
+            background: rgba(var(--light-color), 1);
+            color: rgb(var(--title-color));
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: rgba(var(--theme-color), 1);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(var(--theme-color), 0.1);
+        }
+
+        .form-control.is-invalid {
+            border-color: rgb(var(--danger-color));
+            background: rgba(var(--danger-color), 0.02);
+        }
+
+        .invalid-feedback {
+            display: none;
+            color: rgb(var(--danger-color));
+            font-size: 12px;
+            margin-top: 6px;
+            font-weight: 500;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .invalid-feedback.show {
+            display: flex;
+        }
+
+        .invalid-feedback.show::before {
+            content: "!";
+        }
+
+        .category-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 10px;
+            background: rgba(var(--theme-color), 0.05);
+            border-radius: 8px;
+            border-left: 3px solid rgba(var(--theme-color), 0.5);
+            font-size: 12px;
+            color: rgb(var(--content-color));
+        }
+
+        .category-hint i {
+            color: rgba(var(--theme-color), 1);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .delivery-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: rgb(var(--content-color));
+        }
+
+        /* ===== Attributs dynamiques ===== */
+        .attributes-section {
+            background: rgba(var(--theme-color), 0.02);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 10px;
+            border: 1px solid rgba(var(--theme-color), 0.1);
+        }
+
+        .attributes-section h5 {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: rgb(var(--theme-color));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .attribute-group {
+            margin-bottom: 15px;
+        }
+
+        .attribute-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 13px;
+        }
+
+        .attribute-group .form-control {
+            background: white;
+        }
+
+        .attribute-group select.form-control {
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23003153' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 15px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .attribute-group .unit {
+            position: absolute;
+            right: 12px;
+            top: 40px;
+            color: rgb(var(--content-color));
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .enum-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .enum-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .enum-option input[type="checkbox"],
+        .enum-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+
+        .enum-option label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* ===== Mini coupons: catégorie ===== */
+        .category-coupons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 480px) {
+            .category-coupons-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .category-coupon {
+            background: white;
+            border-radius: 10px;
+            padding: 14px 10px;
+            border: 2px solid rgba(var(--border-color), 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-coupon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border-color: rgba(var(--theme-color), 0.3);
+        }
+
+        .category-coupon.selected {
+            border-color: rgb(var(--theme-color));
+            background: rgba(var(--theme-color), 0.05);
+            box-shadow: 0 6px 15px rgba(var(--theme-color), 0.15);
+        }
+
+        .category-coupon .category-icon {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: rgba(var(--theme-color), 0.7);
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-coupon.selected .category-icon {
+            color: rgb(var(--theme-color));
+        }
+
+        .category-coupon .category-name {
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            font-size: 12px;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .category-coupon .category-count {
+            font-size: 10px;
+            color: rgb(var(--content-color));
+            background: rgba(var(--border-color), 0.3);
+            padding: 2px 7px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .category-coupon.selected .category-count {
+            background: rgba(var(--theme-color), 0.2);
+            color: rgb(var(--theme-color));
+        }
+
+        /* ===== Mini coupons: type d'annonce ===== */
+        .ad-type-coupons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (min-width: 480px) {
+            .ad-type-coupons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .ad-type-coupon {
+            background: white;
+            border-radius: 10px;
+            padding: 16px 10px;
+            border: 2px solid rgba(var(--border-color), 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-type-coupon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .ad-type-coupon.selected {
+            border-color: transparent;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            color: white !important;
+        }
+
+        .ad-type-coupon .type-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-type-coupon .type-name {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .ad-type-coupon .type-desc {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .ad-type-coupon[data-type="SELL"] {
+            border-color: rgba(var(--success-color), 0.3);
+        }
+
+        .ad-type-coupon[data-type="SELL"]:hover {
+            border-color: rgba(var(--success-color), 0.6);
+        }
+
+        .ad-type-coupon[data-type="SELL"].selected {
+            background: var(--gradient-success);
+        }
+
+        .ad-type-coupon[data-type="RENT"] {
+            border-color: rgba(var(--warning-color), 0.3);
+        }
+
+        .ad-type-coupon[data-type="RENT"]:hover {
+            border-color: rgba(var(--warning-color), 0.6);
+        }
+
+        .ad-type-coupon[data-type="RENT"].selected {
+            background: var(--gradient-warning);
+        }
+
+        .ad-type-coupon[data-type="EXCHANGE"] {
+            border-color: rgba(111, 66, 193, 0.3);
+        }
+
+        .ad-type-coupon[data-type="EXCHANGE"]:hover {
+            border-color: rgba(111, 66, 193, 0.6);
+        }
+
+        .ad-type-coupon[data-type="EXCHANGE"].selected {
+            background: var(--gradient-purple);
+        }
+
+        .ad-type-coupon[data-type="SERVICE"] {
+            border-color: rgba(253, 126, 20, 0.3);
+        }
+
+        .ad-type-coupon[data-type="SERVICE"]:hover {
+            border-color: rgba(253, 126, 20, 0.6);
+        }
+
+        .ad-type-coupon[data-type="SERVICE"].selected {
+            background: linear-gradient(135deg, rgba(253, 126, 20, 1), rgba(230, 81, 0, 1));
+        }
+
+        /* ===== Mini coupons: livraison ===== */
+        .delivery-coupons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        @media (min-width: 480px) {
+            .delivery-coupons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .delivery-coupon {
+            background: white;
+            border-radius: 10px;
+            padding: 14px 8px;
+            border: 2px solid rgba(var(--border-color), 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .delivery-coupon:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border-color: rgba(var(--theme-color), 0.3);
+        }
+
+        .delivery-coupon.selected {
+            border-color: rgb(var(--theme-color));
+            background: rgba(var(--theme-color), 0.05);
+            box-shadow: 0 6px 15px rgba(var(--theme-color), 0.15);
+        }
+
+        .delivery-coupon .delivery-icon {
+            font-size: 22px;
+            margin-bottom: 6px;
+            color: rgba(var(--theme-color), 0.8);
+        }
+
+        .delivery-coupon.selected .delivery-icon {
+            color: rgb(var(--theme-color));
+        }
+
+        .delivery-coupon .delivery-name {
+            font-weight: 600;
+            font-size: 11px;
+            color: rgb(var(--title-color));
+            line-height: 1.3;
+        }
+
+        .delivery-coupon .delivery-desc {
+            font-size: 9px;
+            color: rgb(var(--content-color));
+            margin-top: 2px;
+        }
+
+        .delivery-coupon.selected .delivery-desc {
+            color: rgb(var(--theme-color));
+        }
+
+        /* ===== Prix : séparateur et fourchette ===== */
+        .price-separator {
+            display: flex;
+            align-items: center;
+            margin: 18px 0;
+            position: relative;
+        }
+
+        .price-separator::before,
+        .price-separator::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(var(--border-color), 0.5), transparent);
+        }
+
+        .separator-text {
+            padding: 0 18px;
+            color: rgb(var(--content-color));
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: white;
+        }
+
+        .price-option-indicator {
+            background: rgba(var(--theme-color), 0.05);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-left: 3px solid rgba(var(--theme-color), 0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: rgb(var(--theme-color));
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .price-option-indicator i {
+            font-size: 14px;
+        }
+
+        .price-option-active {
+            border-color: rgba(var(--theme-color), 0.5) !important;
+            background: rgba(var(--theme-color), 0.02) !important;
+            box-shadow: 0 0 0 2px rgba(var(--theme-color), 0.1) !important;
+        }
+
+        /* ===== Boutons d'action ===== */
+        .action-buttons-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 160px;
+            text-decoration: none;
+            line-height: 1.3;
+        }
+
+        .btn-back {
+            background: rgba(var(--content-color), 1);
+            color: white;
+        }
+
+        .btn-back:hover {
+            background: rgba(var(--content-color), 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--content-color), 0.3);
+        }
+
+        .btn-submit {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(var(--theme-color), 0.4);
+        }
+
+        .btn-submit:disabled {
+            background: rgba(var(--content-color), 0.4);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ===== Modals ===== */
+        .service-note { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 4px; padding: 14px 16px; border: 1px solid rgb(var(--border-color)); border-radius: var(--border-radius-xl); background: #fff; }
+        .service-note b { display: block; font-size: 14px; color: rgb(var(--title-color)); }
+        .service-note p { margin: 2px 0 0; font-size: 13px; color: rgb(var(--content-color)); }
+        .service-note-dot { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: rgb(var(--success-color)); flex: none; }
+        .service-note.off .service-note-dot { background: rgb(var(--danger-color)); }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 14px;
+            max-width: 450px;
+            width: 100%;
+            max-height: 70vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(var(--light-color), 1);
+            border-radius: 14px 14px 0 0;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(var(--title-color), 1);
+        }
+
+        .modal-body {
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(var(--light-color), 1);
+            border-radius: 0 0 14px 14px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: rgba(var(--content-color), 1);
+            transition: all var(--transition-speed);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: rgba(var(--border-color), 0.3);
+            color: rgb(var(--danger-color));
+        }
+
+        /* ===== Squelettes de chargement ===== */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 10px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-coupon {
+            height: 180px;
+        }
+
+        .skeleton-form {
+            height: 400px;
+        }
+
+        /* ===== Animations ===== */
+        .fade-in {
+            animation: fadeInUp 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(var(--border-color), 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(var(--content-color), 0.3);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--content-color), 0.5);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .wallet-balance-display {
+                text-align: left;
+                width: 100%;
+            }
+
+            .subscription-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-action {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .coupon-box .coupon-discount {
+                min-width: 45px;
+                padding: 18px 10px;
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 14px;
+            }
+
+            .section-title i {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+
+            .btn-action {
+                padding: 12px 20px;
+                min-width: 120px;
+                font-size: 13px;
+            }
+
+            .coupon-box .coupon-details {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-group > div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+
+            .separator-text {
+                padding: 0 15px;
+                font-size: 12px;
+            }
+        }
+
+        /* ===== Mode annonce / demande DEME ===== */
+        .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+        .mode-btn { border: 2px solid rgba(var(--theme-color), 0.2); background: #fff; border-radius: 12px; padding: 12px 10px;
+            text-align: center; cursor: pointer; font-weight: 600; font-size: 13px; color: rgb(var(--title-color)); transition: all .2s ease; }
+        .mode-btn i { display: block; font-size: 20px; margin-bottom: 6px; color: rgb(var(--theme-color)); }
+        .mode-btn small { display: block; font-weight: 400; font-size: 11px; color: rgb(var(--content-color)); margin-top: 2px; }
+        .mode-btn.active { border-color: rgb(var(--theme-color)); background: rgba(var(--theme-color), 0.06); }
+        .sr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .sr-chip { padding: 7px 14px; border: 1px dashed rgba(var(--theme-color), .4); border-radius: 999px; font-size: 13px; cursor: pointer; user-select: none; }
+        .sr-chip.selected { background: rgb(var(--theme-color)); color: #fff; border-style: solid; }
+        .sr-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .sr-note { background: rgba(var(--theme-color), .06); border-left: 4px solid rgb(var(--theme-color)); border-radius: 8px; padding: 10px 12px; font-size: 12px; margin-bottom: 14px; }
+        .sr-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+        .sr-check input { width: 18px; height: 18px; }
+        @media (max-width: 480px) { .sr-grid-2 { grid-template-columns: 1fr; } }
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+<script>
+        // Anciens liens : la demande de service a sa propre page.
+        (function () {
+            var p = new URLSearchParams(location.search);
+            if (p.get('mode') === 'service') {
+                var h = p.get('helper');
+                location.replace('create-deme.html' + (h ? '?helper=' + encodeURIComponent(h) : ''));
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- header start -->
+    <header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+    <!-- header end -->
+
+    <!-- Main Content -->
+    <main class="create-listing-container">
+        <div class="custom-container">
+            <!-- Page Header -->
+            <div class="form-section page-header-banner">
+                <h4 class="section-title">
+                    <i class="fas fa-plus-circle"></i> Créer une annonce
+                </h4>
+                <p id="pageSubtitle">Remplissez le formulaire ci-dessous pour publier votre annonce</p>
+            </div>
+        </div>
+
+        <!-- Section Solde -->
+        <section class="coupon-section" id="walletSection">
+            <div class="custom-container">
+                <div id="balancesSkeleton" class="coupon-box wallet skeleton skeleton-coupon">
+                    <div class="coupon-discount">SOLDE</div>
+                    <div class="coupon-details">
+                        <div class="coupon-content">
+                            <div class="coupon-name">
+                                <div class="coupon-img">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div>
+                                    <h5 class="skeleton" style="width: 120px; height: 20px;"></h5>
+                                    <h6 class="skeleton" style="width: 80px; height: 15px; margin-top: 5px;"></h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="balancesContainer" style="display: none;">
+                    <div class="coupon-box wallet">
+                        <div class="coupon-discount">SOLDE</div>
+                        <div class="coupon-details">
+                            <div class="coupon-content">
+                                <div class="coupon-name">
+                                    <div class="coupon-img">
+                                        <i class="fas fa-wallet"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Mon Solde</h5>
+                                        <h6>Wallet sécurisé</h6>
+                                    </div>
+                                </div>
+                                <div class="wallet-balance-display">
+                                    <h3 id="walletBalanceAmount">0,00 FCFA</h3>
+                                    <p>Disponible</p>
+                                </div>
+                            </div>
+
+                            <div class="wallet-details">
+                                <div class="balance-item">
+                                    <div class="balance-item-value" id="totalBalance">0 FCFA</div>
+                                    <div class="balance-item-label">Total</div>
+                                </div>
+                                <div class="balance-item">
+                                    <div class="balance-item-value" id="availableBalance">0 FCFA</div>
+                                    <div class="balance-item-label">Disponible</div>
+                                </div>
+                                <div class="balance-item">
+                                    <div class="balance-item-value" id="lockedBalance">0 FCFA</div>
+                                    <div class="balance-item-label">Bloqué</div>
+                                </div>
+                            </div>
+
+                            <div class="image-upload-note">
+                                <i class="fas fa-info-circle" style="font-size: 10px; margin-right: 5px;"></i>
+                                Paiements sécurisés et transactions instantanées
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Abonnement -->
+        <section class="coupon-section" id="subscriptionWrapper">
+            <div class="custom-container">
+                <div id="subscriptionSkeleton" class="coupon-box subscription skeleton skeleton-coupon">
+                    <div class="coupon-discount">PREMIUM</div>
+                    <div class="coupon-details">
+                        <div class="coupon-content">
+                            <div class="coupon-name">
+                                <div class="coupon-img">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div>
+                                    <h5 class="skeleton" style="width: 150px; height: 20px;"></h5>
+                                    <h6 class="skeleton" style="width: 100px; height: 15px; margin-top: 5px;"></h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="subscriptionSection" style="display: none;">
+                    <div class="coupon-box subscription">
+                        <div class="coupon-discount">PREMIUM</div>
+                        <div class="coupon-details">
+                            <div class="coupon-content">
+                                <div class="coupon-name">
+                                    <div class="coupon-img">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                    <div>
+                                        <h5 id="subscriptionPlanName">Plan Premium</h5>
+                                        <h6 id="subscriptionEndDate">Valide jusqu'au ...</h6>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="badge" style="background: rgba(var(--theme-color), 0.1); color: rgb(var(--theme-color)); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                        ACTIF
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="subscription-stats">
+                                <div class="subscription-stat">
+                                    <div class="subscription-stat-value" id="totalAds">0</div>
+                                    <div class="subscription-stat-label">Annonces totales</div>
+                                </div>
+                                <div class="subscription-stat">
+                                    <div class="subscription-stat-value" id="usedAds">0</div>
+                                    <div class="subscription-stat-label">Utilisées</div>
+                                </div>
+                                <div class="subscription-stat">
+                                    <div class="subscription-stat-value" id="remainingAds" style="color: rgb(var(--success-color));">0</div>
+                                    <div class="subscription-stat-label">Restantes</div>
+                                </div>
+                            </div>
+
+                            <div class="subscription-progress">
+                                <div class="subscription-progress-bar" id="subscriptionProgress" style="width: 0%"></div>
+                            </div>
+
+                            <div class="subscription-features">
+                                <ul>
+                                    <li><i class="fas fa-check-circle"></i> Visibilité maximale</li>
+                                    <li><i class="fas fa-check-circle"></i> Analytics détaillés</li>
+                                    <li><i class="fas fa-check-circle"></i> Validation prioritaire</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Images -->
+        <section class="coupon-section">
+            <div class="custom-container">
+                <div class="coupon-box images">
+                    <div class="coupon-discount">IMAGES</div>
+                    <div class="coupon-details">
+                        <div class="coupon-content">
+                            <div class="coupon-name">
+                                <div class="coupon-img">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                                <div>
+                                    <h5 id="imagesTitle">Photos de l'annonce</h5>
+                                    <h6>Ajoutez jusqu'à 10 images</h6>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="badge" style="background: rgba(156, 77, 204, 0.1); color: rgb(111, 66, 193); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                    <span id="imageCount">0</span>/10
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="image-upload-coupon">
+                            <div class="image-upload-box" id="imageUploadBox">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h5>Ajoutez vos photos</h5>
+                                <p>Glissez-déposez vos images ici ou cliquez pour parcourir</p>
+                                <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                                <button type="button" class="btn-action btn-back" onclick="document.getElementById('imageInput').click()" style="padding: 10px 20px; font-size: 12px; min-width: auto;">
+                                    <i class="fas fa-folder-open"></i> Parcourir les fichiers
+                                </button>
+                            </div>
+
+                            <div id="imagePreviewContainer" class="image-preview-grid"></div>
+
+                            <div class="image-upload-note">
+                                <i class="fas fa-info-circle" style="font-size: 10px; margin-right: 5px;"></i>
+                                Formats acceptés: JPG, PNG, GIF, WebP (max 10MB par image)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Formulaire -->
+        <section class="coupon-section">
+            <div class="custom-container">
+                <div id="formSkeleton" class="form-section skeleton skeleton-form"></div>
+
+
+                <div id="listingFormContainer" style="display: none;">
+                    <div class="coupon-box form">
+                        <div class="coupon-discount">FORMULAIRE</div>
+                        <div class="coupon-details">
+                            <div class="coupon-content">
+                                <div class="coupon-name">
+                                    <div class="coupon-img">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Détails de l'annonce</h5>
+                                        <h6>Remplissez tous les champs requis</h6>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form id="listingForm">
+                                <!-- Informations de base -->
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-info-circle"></i>
+                                        Informations de base
+                                    </h4>
+
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            Titre de l'annonce
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input type="text" id="listingTitle" class="form-control"
+                                               placeholder="Ex: iPhone 13 Pro Max 256GB en parfait état" maxlength="255">
+                                        <div class="invalid-feedback" id="titleError"></div>
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Soyez précis et descriptif pour attirer plus d'acheteurs
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            Description détaillée
+                                            <span class="required">*</span>
+                                        </label>
+                                        <textarea id="listingDescription" class="form-control" rows="5"
+                                                  placeholder="Décrivez votre produit ou service en détail..."></textarea>
+                                        <div class="invalid-feedback" id="descriptionError"></div>
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Détails importants: état, caractéristiques, raisons de la vente, accessoires inclus
+                                        </small>
+                                    </div>
+
+                                    <!-- Catégorie -->
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            Catégorie
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div id="categoryCouponsContainer" class="category-coupons-container"></div>
+                                        <input type="hidden" id="categorySelect" value="">
+                                        <div class="invalid-feedback" id="categoryError"></div>
+                                        <div class="category-hint">
+                                            <i class="fas fa-info-circle"></i>
+                                            Choisissez la catégorie qui correspond le mieux à votre annonce
+                                        </div>
+                                    </div>
+
+                                    <!-- Attributs dynamiques -->
+                                    <div id="attributesSection" class="attributes-section" style="display: none;">
+                                        <h5>
+                                            <i class="fas fa-list"></i>
+                                            Attributs spécifiques
+                                        </h5>
+                                        <div id="attributesContainer"></div>
+                                    </div>
+
+                                    <!-- Type d'annonce -->
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            Type d'annonce
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div class="ad-type-coupons">
+                                            <div class="ad-type-coupon" data-type="SELL">
+                                                <div class="type-icon"><i class="fas fa-shopping-cart"></i></div>
+                                                <div class="type-name">À vendre</div>
+                                                <div class="type-desc">Vente définitive</div>
+                                            </div>
+                                            <div class="ad-type-coupon" data-type="RENT">
+                                                <div class="type-icon"><i class="fas fa-home"></i></div>
+                                                <div class="type-name">Location</div>
+                                                <div class="type-desc">Louer temporairement</div>
+                                            </div>
+                                            <div class="ad-type-coupon" data-type="EXCHANGE">
+                                                <div class="type-icon"><i class="fas fa-exchange-alt"></i></div>
+                                                <div class="type-name">Échange</div>
+                                                <div class="type-desc">Troc contre autre</div>
+                                            </div>
+                                            <div class="ad-type-coupon" data-type="SERVICE">
+                                                <div class="type-icon"><i class="fas fa-briefcase"></i></div>
+                                                <div class="type-name">Service</div>
+                                                <div class="type-desc">Prestation de service</div>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="adType">
+                                        <div class="invalid-feedback" id="adTypeError"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Prix et conditions -->
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-tag"></i>
+                                        Prix et conditions
+                                    </h4>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Prix fixe (FCFA)</label>
+                                        <input type="number" id="price" class="form-control"
+                                            placeholder="Ex: 50000" min="0" step="100">
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 12px;">
+                                            Prix unique pour la vente
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group" id="negotiationGroup">
+                                        <label class="form-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:0">
+                                            <input type="checkbox" id="isNegotiable" checked onchange="document.getElementById('minOfferWrap').style.display = this.checked ? 'block' : 'none'">
+                                            Prix négociable
+                                        </label>
+                                        <div id="minOfferWrap" style="margin-top:10px">
+                                            <label class="form-label">Offre minimale acceptée (FCFA, facultatif)</label>
+                                            <input type="number" id="minOfferPrice" class="form-control" placeholder="Ex: 40000" min="0" step="100">
+                                            <small class="text-muted" style="display:block;margin-top:5px;font-size:12px">Les acheteurs ne pourront pas proposer moins. Sans valeur, le minimum est de 50 % du prix.</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="price-separator">
+                                        <span class="separator-text">ou</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Fourchette de prix (FCFA)</label>
+                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                            <div>
+                                                <input type="number" id="priceMin" class="form-control"
+                                                    placeholder="Minimum" min="0" step="100">
+                                            </div>
+                                            <div>
+                                                <input type="number" id="priceMax" class="form-control"
+                                                    placeholder="Maximum" min="0" step="100">
+                                            </div>
+                                        </div>
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 12px;">
+                                            Prix minimum et maximum pour négociation
+                                        </small>
+                                    </div>
+
+                                    <div class="price-option-indicator" id="priceOptionIndicator" style="display: none;">
+                                        <i class="fas fa-info-circle"></i>
+                                        <span id="priceOptionText"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Quantité disponible</label>
+                                        <input type="number" id="quantityAvailable" class="form-control" value="1" min="1" max="9999">
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Nombre d'exemplaires en vente. Les acheteurs peuvent en commander plusieurs, le stock baisse à chaque vente.
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">État du produit</label>
+                                        <select id="condition" class="form-control">
+                                            <option value="NOT_APPLICABLE">Non applicable (services, etc.)</option>
+                                            <option value="NEW">Neuf - Jamais utilisé</option>
+                                            <option value="USED">Occasion - En bon état</option>
+                                            <option value="REFURBISHED">Reconditionné - Comme neuf</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Livraison et localisation -->
+                                <div class="form-section">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-truck"></i>
+                                        Livraison et localisation
+                                    </h4>
+
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            Mode de livraison
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div class="delivery-coupons">
+                                            <div class="delivery-coupon" data-value="PICKUP_ONLY">
+                                                <div class="delivery-icon"><i class="fas fa-home"></i></div>
+                                                <div class="delivery-name">Retrait uniquement</div>
+                                                <div class="delivery-desc">Venez chercher sur place</div>
+                                            </div>
+                                            <div class="delivery-coupon" data-value="DELIVERY_AVAILABLE">
+                                                <div class="delivery-icon"><i class="fas fa-truck"></i></div>
+                                                <div class="delivery-name">Livraison possible</div>
+                                                <div class="delivery-desc">Option de livraison</div>
+                                            </div>
+                                            <div class="delivery-coupon" data-value="DELIVERY_ONLY">
+                                                <div class="delivery-icon"><i class="fas fa-shipping-fast"></i></div>
+                                                <div class="delivery-name">Livraison uniquement</div>
+                                                <div class="delivery-desc">Livraison obligatoire</div>
+                                            </div>
+                                            <div class="delivery-coupon" data-value="NOT_APPLICABLE">
+                                                <div class="delivery-icon"><i class="fas fa-ban"></i></div>
+                                                <div class="delivery-name">Non applicable</div>
+                                                <div class="delivery-desc">Services sur place</div>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="deliveryStatus">
+                                        <div class="invalid-feedback" id="deliveryError"></div>
+                                        <small class="delivery-hint">
+                                            <i class="fas fa-info-circle" style="font-size: 10px;"></i>
+                                            Sélectionnez comment vous souhaitez que l'article soit livré
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            Région
+                                            <span class="required">*</span>
+                                        </label>
+                                        <select id="locationRegion" class="form-control">
+                                            <option value="">Sélectionnez votre région</option>
+                                            <option value="Bamako">Bamako</option>
+                                            <option value="Kayes">Kayes</option>
+                                            <option value="Koulikoro">Koulikoro</option>
+                                            <option value="Sikasso">Sikasso</option>
+                                            <option value="Ségou">Ségou</option>
+                                            <option value="Mopti">Mopti</option>
+                                            <option value="Tombouctou">Tombouctou</option>
+                                            <option value="Gao">Gao</option>
+                                            <option value="Kidal">Kidal</option>
+                                            <option value="Ménaka">Ménaka</option>
+                                            <option value="Taoudénit">Taoudénit</option>
+                                        </select>
+                                        <div class="invalid-feedback" id="regionError"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Ville / Commune</label>
+                                        <input type="text" id="locationCity" class="form-control"
+                                               placeholder="Ex: Bamako, Commune III">
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Localisation précise
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Mots-clés</label>
+                                        <input type="text" id="tags" class="form-control"
+                                               placeholder="Ex: iPhone, smartphone, apple, 256gb">
+                                        <small class="text-muted" style="display: block; margin-top: 5px; font-size: 13px;">
+                                            Séparez par des virgules pour améliorer la visibilité
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Boutons d'action -->
+                                <div class="action-buttons-section">
+                                    <div class="buttons-container">
+                                        <button type="button" class="btn-action btn-back" onclick="history.back()">
+                                            <i class="fas fa-arrow-left"></i> Retour
+                                        </button>
+                                        <button type="submit" class="btn-action btn-submit" id="submitBtn">
+                                            <i class="fas fa-paper-plane"></i>
+                                            <span id="btnText">Publier l'annonce</span>
+                                        </button>
+                                    </div>
+                                    <p style="text-align: center; margin-top: 15px; font-size: 11px; color: rgb(var(--content-color));">
+                                        <i class="fas fa-shield-alt" style="margin-right: 4px;"></i>
+                                        Votre annonce sera soumise à modération avant publication
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <ul class="bottom-menu">
+        <li>
+            <a href="home.html">
+                <i class="iconsax text-content" data-icon="home-2"></i>
+                <h6>Accueil</h6>
+            </a>
+        </li>
+        <li>
+            <a href="search.html">
+                <i class="iconsax text-content" data-icon="search-normal-1"></i>
+                <h6>Explore</h6>
+            </a>
+        </li>
+        <li>
+            <a href="create.html" class="active">
+                <i class="iconsax text-content" data-icon="add-square"></i>
+                <h6>Déposer</h6>
+            </a>
+        </li>
+        <li>
+            <a href="activity.html">
+                <i class="iconsax text-content" data-icon="driver-1"></i>
+                <h6>Suivi</h6>
+            </a>
+        </li>
+        <li>
+            <a href="account.html">
+                <i class="iconsax text-content" data-icon="user-2"></i>
+                <h6>Compte</h6>
+            </a>
+        </li>
+    </ul>
+
+    
+
+    <!-- Modals -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" style="color: rgb(var(--success-color));">
+                    <i class="fas fa-check-circle"></i> Annonce publiée !
+                </h4>
+                <button aria-label="Fermer" class="close-modal" onclick="hideModal('successModal')">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage" style="font-size: 15px; line-height: 1.6;"></p>
+                <div style="background: rgba(40, 167, 69, 0.05); border-radius: 10px; padding: 16px; margin: 16px 0;">
+                    <p style="margin: 0; font-weight: 700; color: rgb(var(--dark-color)); font-size: 14px;">
+                        <i class="fas fa-file-alt"></i> Détails de l'annonce :
+                    </p>
+                    <div style="margin-top: 10px;" id="listingDetails"></div>
+                </div>
+                <div style="text-align: center; margin-top: 20px; padding: 16px; background: rgba(var(--light-color), 1); border-radius: 10px;">
+                    <p style="margin: 0; color: rgb(var(--content-color)); font-size: 13px;">
+                        <i class="fas fa-clock" style="margin-right: 5px;"></i>
+                        Redirection dans <span id="countdown" style="font-weight: 800; color: rgb(var(--theme-color)); font-size: 16px;">5</span> secondes...
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-action btn-back" onclick="hideModal('successModal')">
+                    <i class="fas fa-times-circle"></i> Rester sur la page
+                </button>
+                <button class="btn-action btn-submit" onclick="redirectToDashboard()">
+                    Voir mon tableau de bord <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="errorModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" style="color: rgb(var(--danger-color));">
+                    <i class="fas fa-exclamation-triangle"></i> Oups, une erreur !
+                </h4>
+                <button aria-label="Fermer" class="close-modal" onclick="hideModal('errorModal')">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage" style="font-size: 15px; line-height: 1.6; color: rgb(var(--dark-color));"></p>
+                <div style="margin-top: 16px; padding: 14px; background: #fff5f5; border-radius: 10px; border-left: 4px solid rgb(var(--danger-color));">
+                    <p style="margin: 0; font-size: 13px; color: rgb(var(--content-color));">
+                        <i class="fas fa-info-circle" style="margin-right: 5px;"></i>
+                        Suggestions : Vérifiez votre connexion internet ou réessayez dans quelques instants.
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-action btn-back" onclick="hideModal('errorModal')">
+                    <i class="fas fa-times-circle"></i> Fermer
+                </button>
+                <button class="btn-action btn-submit" onclick="location.reload()">
+                    <i class="fas fa-redo"></i> Rafraîchir la page
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="noSubscriptionModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" style="color: rgb(var(--warning-color));">
+                    <i class="fas fa-exclamation-triangle"></i> Abonnement requis
+                </h4>
+                <button aria-label="Fermer" class="close-modal" onclick="hideModal('noSubscriptionModal')">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 15px; line-height: 1.6; color: rgb(var(--dark-color));">
+                    Pour créer des annonces, vous devez avoir un abonnement actif.
+                </p>
+                <div style="background: #fff8e1; border-radius: 10px; padding: 16px; margin: 16px 0;">
+                    <p style="margin: 0 0 10px 0; font-weight: 600; color: rgb(var(--dark-color));">
+                        <i class="fas fa-chart-pie"></i> Statistiques actuelles :
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center;" id="subscriptionStats"></div>
+                </div>
+                <p style="margin-top: 16px; color: rgb(var(--content-color)); font-size: 13px; line-height: 1.6;">
+                    <i class="fas fa-crown" style="margin-right: 5px;"></i>
+                    Notre système d'abonnement premium vous permet de publier plusieurs annonces
+                    avec des fonctionnalités avancées pour maximiser vos ventes et votre visibilité.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-action btn-back" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <button class="btn-action btn-submit" onclick="redirectToSubscription()">
+                    <i class="fas fa-crown"></i> Gérer mon abonnement
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- add js -->
+    <script src="assets/js/connection.js"></script>
+    <script src="assets/js/internet.js"></script>
+    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- Scripts -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+
+    <!-- Script principal (logique inchangée par rapport à l'original) -->
+    <script>
+        // Configuration
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/create.php',
+            AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+            MAX_IMAGES: 10,
+            MAX_IMAGE_SIZE: 10 * 1024 * 1024,
+            CURRENCY_SYMBOL: 'FCFA'
+        };
+
+        // État de l'application
+        const AppState = {
+            userUuid: null,
+            userData: null,
+            subscription: null,
+            walletBalance: null,
+            categories: [],
+            categoryAttributes: {},
+            uploadedImages: [],
+            selectedAdType: '',
+            selectedDelivery: '',
+            selectedCategory: '',
+            isLoading: false,
+            imageCount: 0,
+            noSubscription: false,
+            canCreate: false,
+            listingService: null,
+            redirectUrl: 'catalog.html',
+        };
+
+        // Éléments DOM
+        const DOM = {
+            balancesContainer: document.getElementById('balancesContainer'),
+            balancesSkeleton: document.getElementById('balancesSkeleton'),
+            subscriptionSection: document.getElementById('subscriptionSection'),
+            subscriptionSkeleton: document.getElementById('subscriptionSkeleton'),
+            listingFormContainer: document.getElementById('listingFormContainer'),
+            formSkeleton: document.getElementById('formSkeleton'),
+            formContent: document.getElementById('listingForm'),
+            attributesSection: document.getElementById('attributesSection'),
+            attributesContainer: document.getElementById('attributesContainer'),
+            categoryCouponsContainer: document.getElementById('categoryCouponsContainer'),
+
+            walletBalanceAmount: document.getElementById('walletBalanceAmount'),
+            totalBalance: document.getElementById('totalBalance'),
+            availableBalance: document.getElementById('availableBalance'),
+            lockedBalance: document.getElementById('lockedBalance'),
+
+            subscriptionPlanName: document.getElementById('subscriptionPlanName'),
+            subscriptionEndDate: document.getElementById('subscriptionEndDate'),
+            totalAds: document.getElementById('totalAds'),
+            usedAds: document.getElementById('usedAds'),
+            remainingAds: document.getElementById('remainingAds'),
+            subscriptionProgress: document.getElementById('subscriptionProgress'),
+
+            imageUploadBox: document.getElementById('imageUploadBox'),
+            imageInput: document.getElementById('imageInput'),
+            imagePreviewContainer: document.getElementById('imagePreviewContainer'),
+            imageCount: document.getElementById('imageCount'),
+
+            listingTitle: document.getElementById('listingTitle'),
+            listingDescription: document.getElementById('listingDescription'),
+            categorySelect: document.getElementById('categorySelect'),
+            price: document.getElementById('price'),
+            priceMin: document.getElementById('priceMin'),
+            priceMax: document.getElementById('priceMax'),
+            quantityAvailable: document.getElementById('quantityAvailable'),
+            condition: document.getElementById('condition'),
+            locationRegion: document.getElementById('locationRegion'),
+            locationCity: document.getElementById('locationCity'),
+            tags: document.getElementById('tags'),
+            adType: document.getElementById('adType'),
+            deliveryStatus: document.getElementById('deliveryStatus'),
+
+            submitBtn: document.getElementById('submitBtn'),
+            btnText: document.getElementById('btnText'),
+
+            successModal: document.getElementById('successModal'),
+            errorModal: document.getElementById('errorModal'),
+            noSubscriptionModal: document.getElementById('noSubscriptionModal'),
+            successMessage: document.getElementById('successMessage'),
+            errorMessage: document.getElementById('errorMessage'),
+            listingDetails: document.getElementById('listingDetails'),
+            countdown: document.getElementById('countdown'),
+            subscriptionStats: document.getElementById('subscriptionStats')
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+        });
+
+        async function initializeApp() {
+            try {
+                const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+                if (!authData.user || !authData.user.uuid) {
+                    showModalError('Session expirée', 'Veuillez vous reconnecter pour continuer.', true);
+                    return;
+                }
+
+                AppState.userUuid = authData.user.uuid;
+                AppState.userData = authData.user;
+
+                await Promise.all([
+                    loadUserBalances(),
+                    loadUserSubscription(),
+                    loadCategories()
+                ]);
+
+                initializeEventListeners();
+
+
+                setTimeout(() => {
+                    DOM.formSkeleton.style.display = 'none';
+                    applyMode();
+                }, 500);
+
+            } catch (error) {
+                showModalError('Erreur d\'initialisation', 'Impossible de charger l\'application. Veuillez rafraîchir la page.');
+            }
+        }
+
+        // ========== GESTION DES SOLDES ==========
+        async function loadUserBalances() {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_user_balances',
+                        user_uuid: AppState.userUuid
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    let primaryBalance;
+
+                    if (data.data.balances && Array.isArray(data.data.balances)) {
+                        primaryBalance = data.data.balances[0] || {
+                            balance: 0, available_balance: 0, locked_balance: 0, currency: 'FCFA'
+                        };
+                    } else if (data.data.primary_balance) {
+                        primaryBalance = data.data.primary_balance;
+                    } else {
+                        primaryBalance = {
+                            balance: data.data.total_balance || data.data.balance || 0,
+                            available_balance: data.data.available_balance || data.data.available || 0,
+                            locked_balance: data.data.locked_balance || data.data.locked || 0,
+                            currency: 'FCFA'
+                        };
+                    }
+
+                    displayWalletBalance(primaryBalance);
+
+                    DOM.balancesSkeleton.style.display = 'none';
+                    DOM.balancesContainer.style.display = 'block';
+
+                    DOM.balancesContainer.style.opacity = '0';
+                    DOM.balancesContainer.style.transform = 'translateY(10px)';
+                    DOM.balancesContainer.style.transition = 'all 0.3s ease-out';
+
+                    setTimeout(() => {
+                        DOM.balancesContainer.style.opacity = '1';
+                        DOM.balancesContainer.style.transform = 'translateY(0)';
+                    }, 100);
+
+                } else {
+                    displayDefaultBalances();
+                }
+
+            } catch (error) {
+                displayDefaultBalances();
+            }
+        }
+
+        function displayWalletBalance(balance) {
+            AppState.walletBalance = balance;
+
+            const available = balance.available_balance || 0;
+            const total = balance.balance || 0;
+            const locked = balance.locked_balance || 0;
+
+            DOM.walletBalanceAmount.textContent = `${available.toLocaleString('fr-FR')} FCFA`;
+            DOM.totalBalance.textContent = `${total.toLocaleString('fr-FR')} FCFA`;
+            DOM.availableBalance.textContent = `${available.toLocaleString('fr-FR')} FCFA`;
+            DOM.lockedBalance.textContent = `${locked.toLocaleString('fr-FR')} FCFA`;
+        }
+
+        function displayDefaultBalances() {
+            DOM.walletBalanceAmount.textContent = '0,00 FCFA';
+            DOM.totalBalance.textContent = '0 FCFA';
+            DOM.availableBalance.textContent = '0 FCFA';
+            DOM.lockedBalance.textContent = '0 FCFA';
+
+            DOM.balancesSkeleton.style.display = 'none';
+            DOM.balancesContainer.style.display = 'block';
+
+            DOM.balancesContainer.style.opacity = '0';
+            DOM.balancesContainer.style.transform = 'translateY(10px)';
+            DOM.balancesContainer.style.transition = 'all 0.3s ease-out';
+
+            setTimeout(() => {
+                DOM.balancesContainer.style.opacity = '1';
+                DOM.balancesContainer.style.transform = 'translateY(0)';
+            }, 100);
+        }
+
+        // ========== GESTION DE L'ABONNEMENT ==========
+        async function loadUserSubscription() {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_user_subscription',
+                        user_uuid: AppState.userUuid
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    AppState.subscription = data.data.subscription;
+                    AppState.listingService = data.data.service || null;
+                    AppState.canCreate = !!data.data.can_create_listing;
+                    const svc = AppState.listingService;
+
+                    if (svc && svc.enabled === false) {
+                        // Service suspendu par l'administration
+                        displayServiceNote('Publication momentanément indisponible', svc.message, 'off');
+                        AppState.noSubscription = false;
+                        showModalError('Publication indisponible', svc.message || 'La publication d\'annonces est momentanément suspendue.');
+                    } else if (data.data.can_create_listing && !data.data.subscription) {
+                        // Gratuit (période ou promotion) : aucun abonnement requis
+                        displayServiceNote('Publication gratuite', svc && svc.message ? svc.message : 'Publiez sans abonnement.', 'free');
+                    } else if (data.data.can_create_listing) {
+                        displaySubscription(data.data);
+
+                        DOM.subscriptionSkeleton.style.display = 'none';
+                        DOM.subscriptionSection.style.display = 'block';
+
+                        DOM.subscriptionSection.style.opacity = '0';
+                        DOM.subscriptionSection.style.transform = 'translateY(10px)';
+                        DOM.subscriptionSection.style.transition = 'all 0.3s ease-out';
+
+                        setTimeout(() => {
+                            DOM.subscriptionSection.style.opacity = '1';
+                            DOM.subscriptionSection.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        displayNoSubscription(data.data);
+                        AppState.noSubscription = true;
+                        showModal('noSubscriptionModal');
+                    }
+                } else {
+                    showModalError('Erreur d\'abonnement', data.message || 'Impossible de charger votre abonnement');
+                }
+
+            } catch (error) {
+                displaySubscriptionError();
+            }
+        }
+
+        function displayServiceNote(title, text, tone) {
+            DOM.subscriptionSkeleton.style.display = 'none';
+            DOM.subscriptionSection.style.display = 'none';
+            let box = document.getElementById('serviceNote');
+            if (!box) {
+                box = document.createElement('div');
+                box.id = 'serviceNote';
+                box.className = 'service-note';
+                DOM.subscriptionSection.parentNode.appendChild(box);
+            }
+            box.className = 'service-note ' + (tone || '');
+            box.innerHTML = '<span class="service-note-dot"></span><div><b></b><p></p></div>';
+            box.querySelector('b').textContent = title;
+            box.querySelector('p').textContent = text || '';
+        }
+
+        function displaySubscription(data) {
+            const subscription = data.subscription;
+            const usedAds = data.listings_count || 0;
+            const remainingAds = data.remaining_ads || 0;
+            const totalAds = data.ad_limit || 0;
+            const usagePercentage = Math.min(100, Math.round((usedAds / totalAds) * 100));
+
+            let endDateText = 'Non défini';
+            if (subscription.end_date) {
+                const endDate = new Date(subscription.end_date);
+                endDateText = endDate.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+            }
+
+            DOM.subscriptionPlanName.textContent = subscription.plan_name || 'Plan Premium';
+            DOM.subscriptionEndDate.textContent = `Valide jusqu'au ${endDateText}`;
+            DOM.totalAds.textContent = totalAds;
+            DOM.usedAds.textContent = usedAds;
+            DOM.remainingAds.textContent = remainingAds;
+            DOM.subscriptionProgress.style.width = `${usagePercentage}%`;
+
+            if (remainingAds === 0) {
+                document.querySelector('.coupon-box.subscription .badge').style.backgroundColor = 'rgba(var(--danger-color), 0.1)';
+                document.querySelector('.coupon-box.subscription .badge').style.color = 'rgb(var(--danger-color))';
+                document.querySelector('.coupon-box.subscription .badge').textContent = 'LIMITE ATTEINTE';
+            }
+        }
+
+        function displayNoSubscription(data) {
+            const usedAds = data.listings_count || 0;
+            const remainingAds = data.remaining_ads || 0;
+            const totalAds = data.ad_limit || 0;
+
+            DOM.subscriptionStats.innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 22px; font-weight: 800; color: rgb(var(--warning-color));">${usedAds}/${totalAds}</div>
+                    <div style="font-size: 12px; color: rgb(var(--content-color));">Annonces utilisées</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 22px; font-weight: 800; color: rgb(var(--danger-color));">${remainingAds}</div>
+                    <div style="font-size: 12px; color: rgb(var(--content-color));">Restantes</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 22px; font-weight: 800; color: rgb(var(--theme-color));">${totalAds}</div>
+                    <div style="font-size: 12px; color: rgb(var(--content-color));">Limite totale</div>
+                </div>
+            `;
+        }
+
+        function displaySubscriptionError() {
+            DOM.subscriptionPlanName.textContent = 'Erreur de chargement';
+            DOM.subscriptionEndDate.textContent = 'Impossible de charger les informations';
+            DOM.totalAds.textContent = '0';
+            DOM.usedAds.textContent = '0';
+            DOM.remainingAds.textContent = '0';
+            DOM.subscriptionProgress.style.width = '0%';
+
+            DOM.subscriptionSkeleton.style.display = 'none';
+            DOM.subscriptionSection.style.display = 'block';
+        }
+
+        // ========== GESTION DES CATÉGORIES ==========
+        async function loadCategories() {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'get_categories' })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    AppState.categories = data.data.categories;
+                    populateCategoryCoupons();
+                } else {
+                    showModalError('Erreur de chargement', 'Impossible de charger les catégories');
+                }
+            } catch (error) {
+                showModalError('Erreur réseau', 'Vérifiez votre connexion internet');
+            }
+        }
+
+        function populateCategoryCoupons() {
+            if (!DOM.categoryCouponsContainer) return;
+
+            DOM.categoryCouponsContainer.innerHTML = '';
+
+            const categoryIcons = {
+                'Électronique': 'fas fa-tv', 'Mode': 'fas fa-tshirt', 'Maison': 'fas fa-home',
+                'Véhicules': 'fas fa-car', 'Immobilier': 'fas fa-building', 'Services': 'fas fa-tools',
+                'Emploi': 'fas fa-briefcase', 'Loisirs': 'fas fa-gamepad', 'Animaux': 'fas fa-paw',
+                'Autres': 'fas fa-ellipsis-h'
+            };
+
+            function getCategoryIcon(categoryName) {
+                for (const [key, icon] of Object.entries(categoryIcons)) {
+                    if (categoryName.toLowerCase().includes(key.toLowerCase())) {
+                        return icon;
+                    }
+                }
+                return 'fas fa-folder';
+            }
+
+            AppState.categories.forEach(parentCategory => {
+                const coupon = createCategoryCoupon(
+                    parentCategory.category_id,
+                    parentCategory.name,
+                    parentCategory.subcategory_count,
+                    getCategoryIcon(parentCategory.name)
+                );
+                DOM.categoryCouponsContainer.appendChild(coupon);
+
+                if (parentCategory.subcategories && parentCategory.subcategories.length > 0) {
+                    parentCategory.subcategories.forEach(subcategory => {
+                        const subCoupon = createCategoryCoupon(
+                            subcategory.category_id, subcategory.name, 0, getCategoryIcon(subcategory.name)
+                        );
+                        DOM.categoryCouponsContainer.appendChild(subCoupon);
+                    });
+                }
+            });
+        }
+
+        function createCategoryCoupon(id, name, count, icon) {
+            const coupon = document.createElement('div');
+            coupon.className = 'category-coupon';
+            coupon.dataset.categoryId = id;
+            coupon.dataset.categoryName = name;
+
+            coupon.innerHTML = `
+                <div class="category-icon"><i class="${icon}"></i></div>
+                <div class="category-name">${name}</div>
+                ${count > 0 ? `<div class="category-count">${count} sous-cat</div>` : ''}
+            `;
+
+            coupon.addEventListener('click', () => selectCategory(id, name, coupon));
+            return coupon;
+        }
+
+        // Règles spéciales catégorie Emploi
+        function applyEmploymentCategoryRules() {
+            hidePriceSection();
+            hideDeliverySections();
+            setAndHideAdType();
+            setAndHideCondition();
+            showEmploymentInfoMessage();
+            forcePriceToZero();
+        }
+
+        function hidePriceSection() {
+            const priceSections = document.querySelectorAll('.form-section');
+            let priceSection = null;
+            priceSections.forEach(section => {
+                const title = section.querySelector('.section-title');
+                if (title && title.textContent.includes('Prix et conditions')) priceSection = section;
+            });
+            if (priceSection) priceSection.style.display = 'none';
+        }
+
+        function hideDeliverySections() {
+            document.querySelectorAll('.delivery-coupon').forEach(c => c.classList.remove('selected'));
+
+            const deliveryCoupon = document.querySelector('.delivery-coupon[data-value="NOT_APPLICABLE"]');
+            if (deliveryCoupon) {
+                deliveryCoupon.classList.add('selected');
+                AppState.selectedDelivery = 'NOT_APPLICABLE';
+                if (DOM.deliveryStatus) DOM.deliveryStatus.value = 'NOT_APPLICABLE';
+            }
+
+            const deliveryContainer = document.querySelector('.delivery-coupons');
+            if (deliveryContainer) {
+                if (!deliveryContainer.dataset.originalHtml) {
+                    deliveryContainer.dataset.originalHtml = deliveryContainer.innerHTML;
+                }
+
+                deliveryContainer.innerHTML = `
+                    <div class="delivery-coupon selected" data-value="NOT_APPLICABLE">
+                        <div class="delivery-icon"><i class="fas fa-ban"></i></div>
+                        <div class="delivery-name">Non applicable</div>
+                        <div class="delivery-desc">Offre d'emploi / Service</div>
+                    </div>
+                `;
+            }
+
+            const deliveryHint = document.querySelector('.delivery-hint');
+            if (deliveryHint) deliveryHint.style.display = 'none';
+        }
+
+        function setAndHideAdType() {
+            document.querySelectorAll('.ad-type-coupon').forEach(c => c.classList.remove('selected'));
+
+            AppState.selectedAdType = 'SERVICE';
+            if (DOM.adType) DOM.adType.value = 'SERVICE';
+
+            const adTypeContainer = document.querySelector('.ad-type-coupons');
+            if (adTypeContainer) {
+                if (!adTypeContainer.dataset.originalHtml) {
+                    adTypeContainer.dataset.originalHtml = adTypeContainer.innerHTML;
+                }
+
+                adTypeContainer.innerHTML = `
+                    <div class="ad-type-coupon selected" data-type="SERVICE" style="background: linear-gradient(135deg, rgba(253, 126, 20, 1), rgba(230, 81, 0, 1)); color: white; border-color: transparent;">
+                        <div class="type-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="type-name">Service</div>
+                        <div class="type-desc">Offre d'emploi</div>
+                    </div>
+                `;
+            }
+        }
+
+        function setAndHideCondition() {
+            if (DOM.condition) {
+                DOM.condition.value = "NOT_APPLICABLE";
+                const conditionGroup = DOM.condition.closest('.form-group');
+                if (conditionGroup) conditionGroup.style.display = 'none';
+            }
+        }
+
+        function resetEmploymentCategoryRules() {
+            showPriceSection();
+            resetDeliverySections();
+            resetAdTypeSection();
+            showConditionSection();
+            enablePriceFields();
+            resetForcedPriceZero();
+            hideEmploymentInfoMessage();
+        }
+
+        function showPriceSection() {
+            const priceSections = document.querySelectorAll('.form-section');
+            priceSections.forEach(section => {
+                const title = section.querySelector('.section-title');
+                if (title && title.textContent.includes('Prix et conditions')) section.style.display = 'block';
+            });
+        }
+
+        function resetDeliverySections() {
+            const deliveryContainer = document.querySelector('.delivery-coupons');
+            if (deliveryContainer && deliveryContainer.dataset.originalHtml) {
+                deliveryContainer.innerHTML = deliveryContainer.dataset.originalHtml;
+            }
+
+            const deliveryHint = document.querySelector('.delivery-hint');
+            if (deliveryHint) deliveryHint.style.display = 'block';
+
+            AppState.selectedDelivery = '';
+            if (DOM.deliveryStatus) DOM.deliveryStatus.value = '';
+        }
+
+        function resetAdTypeSection() {
+            const adTypeContainer = document.querySelector('.ad-type-coupons');
+            if (adTypeContainer && adTypeContainer.dataset.originalHtml) {
+                adTypeContainer.innerHTML = adTypeContainer.dataset.originalHtml;
+            }
+            AppState.selectedAdType = '';
+            if (DOM.adType) DOM.adType.value = '';
+        }
+
+        function showConditionSection() {
+            if (DOM.condition) {
+                const conditionGroup = DOM.condition.closest('.form-group');
+                if (conditionGroup) conditionGroup.style.display = 'block';
+                DOM.condition.disabled = false;
+            }
+        }
+
+        function forcePriceToZero() {
+            if (DOM.price) {
+                DOM.price.value = "0";
+                DOM.price.dataset.forcedZero = "true";
+            }
+            if (DOM.priceMin) DOM.priceMin.value = "";
+            if (DOM.priceMax) DOM.priceMax.value = "";
+            delete DOM.priceMin?.dataset?.forcedZero;
+            delete DOM.priceMax?.dataset?.forcedZero;
+        }
+
+        function resetForcedPriceZero() {
+            if (DOM.price) {
+                DOM.price.value = "";
+                delete DOM.price.dataset.forcedZero;
+            }
+            if (DOM.priceMin) DOM.priceMin.value = "";
+            if (DOM.priceMax) DOM.priceMax.value = "";
+        }
+
+        function enablePriceFields() {
+            if (DOM.price) {
+                DOM.price.disabled = false;
+                DOM.price.placeholder = "Ex: 50000";
+                DOM.price.style.backgroundColor = "";
+                DOM.price.style.cursor = "";
+            }
+            if (DOM.priceMin) {
+                DOM.priceMin.disabled = false;
+                DOM.priceMin.placeholder = "Minimum";
+                DOM.priceMin.style.backgroundColor = "";
+                DOM.priceMin.style.cursor = "";
+            }
+            if (DOM.priceMax) {
+                DOM.priceMax.disabled = false;
+                DOM.priceMax.placeholder = "Maximum";
+                DOM.priceMax.style.backgroundColor = "";
+                DOM.priceMax.style.cursor = "";
+            }
+            const priceIndicator = document.getElementById('priceOptionIndicator');
+            if (priceIndicator) priceIndicator.style.display = 'none';
+        }
+
+        function showEmploymentInfoMessage() {
+            let infoMessage = document.getElementById('employmentInfoMessage');
+
+            if (!infoMessage) {
+                infoMessage = document.createElement('div');
+                infoMessage.id = 'employmentInfoMessage';
+                infoMessage.className = 'employment-info-message';
+                infoMessage.style.cssText = `
+                    background: linear-gradient(135deg, rgba(var(--theme-color), 0.05), rgba(var(--theme-color), 0.02));
+                    border-radius: 12px;
+                    padding: 20px;
+                    margin: 15px 0;
+                    border-left: 4px solid rgba(var(--theme-color), 0.6);
+                    animation: fadeIn 0.3s ease-out;
+                `;
+
+                const categorySection = document.querySelector('.form-section');
+                if (categorySection) categorySection.parentNode.insertBefore(infoMessage, categorySection.nextSibling);
+            }
+
+            infoMessage.innerHTML = `
+                <div style="display: flex; align-items: flex-start; gap: 15px;">
+                    <div style="background: rgba(var(--theme-color), 0.1); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-briefcase" style="color: rgb(var(--theme-color)); font-size: 22px;"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <h5 style="margin: 0 0 10px 0; color: rgb(var(--title-color)); font-size: 16px; font-weight: 700;">
+                            <i class="fas fa-info-circle" style="margin-right: 5px;"></i>
+                            Mode offre d'emploi activé
+                        </h5>
+                        <p style="margin: 0; color: rgb(var(--content-color)); font-size: 14px; line-height: 1.6;">
+                            Pour les offres d'emploi, les sections suivantes ont été automatiquement configurées :
+                        </p>
+                        <ul style="margin: 12px 0 0 0; padding-left: 20px; color: rgb(var(--content-color)); font-size: 13px;">
+                            <li style="margin-bottom: 6px;"><i class="fas fa-check-circle" style="color: rgb(var(--success-color)); margin-right: 8px;"></i><strong>Prix :</strong> Défini à 0 (salaire à discuter)</li>
+                            <li style="margin-bottom: 6px;"><i class="fas fa-check-circle" style="color: rgb(var(--success-color)); margin-right: 8px;"></i><strong>Type d'annonce :</strong> Service</li>
+                            <li style="margin-bottom: 6px;"><i class="fas fa-check-circle" style="color: rgb(var(--success-color)); margin-right: 8px;"></i><strong>État :</strong> Non applicable</li>
+                            <li style="margin-bottom: 6px;"><i class="fas fa-check-circle" style="color: rgb(var(--success-color)); margin-right: 8px;"></i><strong>Livraison :</strong> Non applicable</li>
+                        </ul>
+                        <div style="margin-top: 15px; padding: 12px; background: rgba(var(--theme-color), 0.03); border-radius: 8px;">
+                            <small style="color: rgb(var(--theme-color)); display: block;">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Seul le prix fixe à 0 sera envoyé à l'API pour cette offre d'emploi.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function hideEmploymentInfoMessage() {
+            const infoMessage = document.getElementById('employmentInfoMessage');
+            if (infoMessage) {
+                infoMessage.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => { if (infoMessage.parentNode) infoMessage.parentNode.removeChild(infoMessage); }, 300);
+            }
+        }
+
+        function checkIfEmploymentCategory() {
+            if (!AppState.selectedCategory) return false;
+
+            const selectedCoupon = document.querySelector(`.category-coupon[data-category-id="${AppState.selectedCategory}"]`);
+            if (selectedCoupon) {
+                const categoryName = selectedCoupon.dataset.categoryName;
+                if (categoryName) {
+                    const lowerName = categoryName.toLowerCase();
+                    return lowerName.includes('emploi') || lowerName.includes('travail') ||
+                           lowerName.includes('job') || lowerName.includes('recrutement') ||
+                           (lowerName.includes('offre') && lowerName.includes('d\'emploi'));
+                }
+            }
+            return false;
+        }
+
+        function selectCategory(categoryId, categoryName, couponElement) {
+            AppState.selectedCategory = categoryId;
+            DOM.categorySelect.value = categoryId;
+
+            document.querySelectorAll('.category-coupon').forEach(c => c.classList.remove('selected'));
+
+            couponElement.classList.add('selected');
+            couponElement.classList.add('shake');
+            setTimeout(() => couponElement.classList.remove('shake'), 500);
+
+            const isEmploymentCategory = categoryName.toLowerCase().includes('emploi') ||
+                                         categoryName.toLowerCase().includes('travail') ||
+                                         categoryName.toLowerCase().includes('job') ||
+                                         categoryName.toLowerCase().includes('recrutement');
+
+            if (isEmploymentCategory) {
+                applyEmploymentCategoryRules();
+            } else {
+                resetEmploymentCategoryRules();
+            }
+
+            loadCategoryAttributes(categoryId);
+        }
+
+        // Styles additionnels pour animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(-10px); }
+            }
+            .employment-info-message { transition: all 0.3s ease; }
+            input:disabled, select:disabled {
+                opacity: 0.7;
+                background-color: rgba(var(--border-color), 0.1) !important;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ========== GESTION DES ATTRIBUTS ==========
+        async function loadCategoryAttributes(categoryId) {
+            try {
+                if (AppState.categoryAttributes[categoryId]) {
+                    displayCategoryAttributes(AppState.categoryAttributes[categoryId]);
+                    return;
+                }
+
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'get_category_attributes', category_id: categoryId })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.data.attributes.length > 0) {
+                    AppState.categoryAttributes[categoryId] = data.data.attributes;
+                    displayCategoryAttributes(data.data.attributes);
+                } else {
+                    hideAttributesSection();
+                }
+            } catch (error) {
+                hideAttributesSection();
+            }
+        }
+
+        function displayCategoryAttributes(attributes) {
+            DOM.attributesContainer.innerHTML = '';
+
+            attributes.forEach(attribute => {
+                const attributeGroup = createAttributeField(attribute);
+                DOM.attributesContainer.appendChild(attributeGroup);
+            });
+
+            DOM.attributesSection.style.display = 'block';
+            DOM.attributesSection.classList.add('fade-in');
+        }
+
+        function createAttributeField(attribute) {
+            const group = document.createElement('div');
+            group.className = 'attribute-group';
+            group.dataset.attributeId = attribute.attribute_id;
+
+            const label = document.createElement('label');
+            label.textContent = attribute.attribute_name;
+            if (attribute.is_required) label.innerHTML += ' <span class="required">*</span>';
+
+            group.appendChild(label);
+
+            let inputField;
+
+            switch (attribute.attribute_type) {
+                case 'STRING':
+                    inputField = document.createElement('input');
+                    inputField.type = 'text';
+                    inputField.className = 'form-control attribute-input';
+                    inputField.placeholder = `Entrez ${attribute.attribute_name.toLowerCase()}`;
+                    if (attribute.validation_rule) {
+                        const minMatch = attribute.validation_rule.match(/min:(\d+)/);
+                        const maxMatch = attribute.validation_rule.match(/max:(\d+)/);
+                        if (minMatch) inputField.minLength = minMatch[1];
+                        if (maxMatch) inputField.maxLength = maxMatch[1];
+                    }
+                    break;
+
+                case 'NUMBER':
+                    inputField = document.createElement('input');
+                    inputField.type = 'number';
+                    inputField.className = 'form-control attribute-input';
+                    inputField.placeholder = `Entrez ${attribute.attribute_name.toLowerCase()}`;
+                    if (attribute.validation_rule) {
+                        const minMatch = attribute.validation_rule.match(/min:(\d+)/);
+                        const maxMatch = attribute.validation_rule.match(/max:(\d+)/);
+                        if (minMatch) inputField.min = minMatch[1];
+                        if (maxMatch) inputField.max = maxMatch[1];
+                    }
+                    break;
+
+                case 'BOOLEAN':
+                    inputField = document.createElement('select');
+                    inputField.className = 'form-control attribute-input';
+                    inputField.innerHTML = `
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="true">Oui</option>
+                        <option value="false">Non</option>
+                    `;
+                    break;
+
+                case 'DATE':
+                    inputField = document.createElement('input');
+                    inputField.type = 'date';
+                    inputField.className = 'form-control attribute-input';
+                    break;
+
+                case 'ENUM':
+                    if (attribute.possible_values && Array.isArray(attribute.possible_values)) {
+                        const values = attribute.possible_values;
+                        inputField = document.createElement('div');
+                        inputField.className = 'enum-options';
+
+                        values.forEach(value => {
+                            const optionContainer = document.createElement('div');
+                            optionContainer.className = 'enum-option';
+
+                            const input = document.createElement('input');
+                            input.type = 'checkbox';
+                            input.id = `attr_${attribute.attribute_id}_${value.replace(/\s+/g, '_')}`;
+                            input.name = `attributes[${attribute.attribute_id}]`;
+                            input.value = value;
+                            input.className = 'attribute-input';
+
+                            const labelElement = document.createElement('label');
+                            labelElement.htmlFor = input.id;
+                            labelElement.textContent = value;
+
+                            optionContainer.appendChild(input);
+                            optionContainer.appendChild(labelElement);
+                            inputField.appendChild(optionContainer);
+                        });
+                    } else if (typeof attribute.possible_values === 'string') {
+                        const values = attribute.possible_values.split(',').map(v => v.trim());
+                        inputField = document.createElement('div');
+                        inputField.className = 'enum-options';
+
+                        values.forEach(value => {
+                            const optionContainer = document.createElement('div');
+                            optionContainer.className = 'enum-option';
+
+                            const input = document.createElement('input');
+                            input.type = 'checkbox';
+                            input.id = `attr_${attribute.attribute_id}_${value.replace(/\s+/g, '_')}`;
+                            input.name = `attributes[${attribute.attribute_id}]`;
+                            input.value = value;
+                            input.className = 'attribute-input';
+
+                            const labelElement = document.createElement('label');
+                            labelElement.htmlFor = input.id;
+                            labelElement.textContent = value;
+
+                            optionContainer.appendChild(input);
+                            optionContainer.appendChild(labelElement);
+                            inputField.appendChild(optionContainer);
+                        });
+                    } else {
+                        inputField = document.createElement('input');
+                        inputField.type = 'text';
+                        inputField.className = 'form-control attribute-input';
+                        inputField.placeholder = `Entrez ${attribute.attribute_name.toLowerCase()}`;
+                    }
+                    break;
+
+                default:
+                    inputField = document.createElement('input');
+                    inputField.type = 'text';
+                    inputField.className = 'form-control attribute-input';
+                    inputField.placeholder = `Entrez ${attribute.attribute_name.toLowerCase()}`;
+            }
+
+            group.appendChild(inputField);
+
+            if (attribute.unit) {
+                const unitSpan = document.createElement('span');
+                unitSpan.className = 'unit';
+                unitSpan.textContent = attribute.unit;
+                group.appendChild(unitSpan);
+            }
+
+            return group;
+        }
+
+        function hideAttributesSection() {
+            DOM.attributesSection.style.display = 'none';
+        }
+
+        // ========== GESTION DES TYPES D'ANNONCE ==========
+        function initializeAdTypeCoupons() {
+            document.querySelectorAll('.ad-type-coupon').forEach(coupon => {
+                coupon.addEventListener('click', () => {
+                    const type = coupon.dataset.type;
+                    selectAdType(type, coupon);
+                });
+            });
+        }
+
+        function selectAdType(type, couponElement) {
+            AppState.selectedAdType = type;
+            DOM.adType.value = type;
+
+            document.querySelectorAll('.ad-type-coupon').forEach(c => c.classList.remove('selected'));
+
+            couponElement.classList.add('selected');
+            couponElement.classList.add('shake');
+            setTimeout(() => couponElement.classList.remove('shake'), 500);
+        }
+
+        // ========== GESTION DES MODES DE LIVRAISON ==========
+        function initializeDeliveryCoupons() {
+            document.querySelectorAll('.delivery-coupon').forEach(coupon => {
+                coupon.addEventListener('click', () => {
+                    const value = coupon.dataset.value;
+                    selectDeliveryOption(value, coupon);
+                });
+            });
+        }
+
+        function selectDeliveryOption(value, couponElement) {
+            AppState.selectedDelivery = value;
+            if (DOM.deliveryStatus) DOM.deliveryStatus.value = value;
+
+            document.querySelectorAll('.delivery-coupon').forEach(c => c.classList.remove('selected'));
+
+            couponElement.classList.add('selected');
+            couponElement.classList.add('shake');
+            setTimeout(() => couponElement.classList.remove('shake'), 500);
+        }
+
+        // ========== GESTION DES IMAGES ==========
+        function handleImageUpload(e) {
+            const files = e.target.files;
+            if (!files || files.length === 0) return;
+
+            Array.from(files).forEach(file => {
+                if (AppState.uploadedImages.length >= CONFIG.MAX_IMAGES) {
+                    showModalError('Limite atteinte', `Maximum ${CONFIG.MAX_IMAGES} images autorisées.`);
+                    return;
+                }
+
+                if (!file.type.startsWith('image/')) {
+                    showModalError('Format invalide', 'Seules les images sont autorisées.');
+                    return;
+                }
+
+                if (file.size > CONFIG.MAX_IMAGE_SIZE) {
+                    showModalError('Fichier trop lourd', 'Maximum 10MB par image.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const imageData = {
+                        id: Date.now() + Math.random(),
+                        file: file,
+                        url: event.target.result,
+                        name: file.name,
+                        size: file.size,
+                        type: file.type
+                    };
+
+                    AppState.uploadedImages.push(imageData);
+                    AppState.imageCount = AppState.uploadedImages.length;
+                    updateImagePreview();
+                    updateImageCount();
+                };
+                reader.readAsDataURL(file);
+            });
+
+            if (DOM.imageInput) DOM.imageInput.value = '';
+        }
+
+        function updateImagePreview() {
+            if (!DOM.imagePreviewContainer) return;
+
+            DOM.imagePreviewContainer.innerHTML = '';
+
+            AppState.uploadedImages.forEach((image, index) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'image-preview-item';
+                previewItem.dataset.imageId = image.id;
+
+                const img = document.createElement('img');
+                img.src = image.url;
+                img.alt = `Image ${index + 1}`;
+                img.loading = 'lazy';
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'image-remove-btn';
+                removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                removeBtn.onclick = () => removeImage(image.id);
+
+                const indexBadge = document.createElement('div');
+                indexBadge.style.position = 'absolute';
+                indexBadge.style.bottom = '4px';
+                indexBadge.style.left = '4px';
+                indexBadge.style.background = 'rgba(0,0,0,0.7)';
+                indexBadge.style.color = 'white';
+                indexBadge.style.fontSize = '10px';
+                indexBadge.style.padding = '2px 6px';
+                indexBadge.style.borderRadius = '10px';
+                indexBadge.textContent = index + 1;
+
+                previewItem.appendChild(img);
+                previewItem.appendChild(removeBtn);
+                previewItem.appendChild(indexBadge);
+                DOM.imagePreviewContainer.appendChild(previewItem);
+            });
+
+            const uploadText = DOM.imageUploadBox.querySelector('h5');
+            const uploadDesc = DOM.imageUploadBox.querySelector('p');
+            if (uploadText && AppState.uploadedImages.length > 0) {
+                uploadText.textContent = `${AppState.uploadedImages.length} image(s) téléchargée(s)`;
+            }
+            if (uploadDesc && AppState.uploadedImages.length > 0) {
+                uploadDesc.textContent = 'Ajoutez plus d\'images ou modifiez celles existantes';
+            }
+        }
+
+        function updateImageCount() {
+            DOM.imageCount.textContent = AppState.imageCount;
+
+            if (AppState.imageCount >= CONFIG.MAX_IMAGES) {
+                document.querySelector('.coupon-box.images .badge').style.backgroundColor = 'rgba(var(--danger-color), 0.1)';
+                document.querySelector('.coupon-box.images .badge').style.color = 'rgb(var(--danger-color))';
+            } else {
+                document.querySelector('.coupon-box.images .badge').style.backgroundColor = 'rgba(156, 77, 204, 0.1)';
+                document.querySelector('.coupon-box.images .badge').style.color = 'rgb(111, 66, 193)';
+            }
+        }
+
+        function removeImage(imageId) {
+            AppState.uploadedImages = AppState.uploadedImages.filter(img => img.id !== imageId);
+            AppState.imageCount = AppState.uploadedImages.length;
+            updateImagePreview();
+            updateImageCount();
+        }
+
+        // ========== INITIALISATION DES ÉCOUTEURS ==========
+        function initializeEventListeners() {
+            initializeAdTypeCoupons();
+            initializeDeliveryCoupons();
+
+            DOM.imageInput?.addEventListener('change', handleImageUpload);
+
+            if (DOM.imageUploadBox) {
+                DOM.imageUploadBox.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    DOM.imageUploadBox.style.borderColor = 'rgb(var(--theme-color))';
+                    DOM.imageUploadBox.style.background = 'rgba(var(--theme-color), 0.03)';
+                });
+
+                DOM.imageUploadBox.addEventListener('dragleave', () => {
+                    DOM.imageUploadBox.style.borderColor = '';
+                    DOM.imageUploadBox.style.background = '';
+                });
+
+                DOM.imageUploadBox.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    DOM.imageUploadBox.style.borderColor = '';
+                    DOM.imageUploadBox.style.background = '';
+                    handleImageUpload({ target: { files: e.dataTransfer.files } });
+                });
+            }
+
+            DOM.formContent.addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitListing();
+            });
+
+            DOM.listingTitle.addEventListener('input', validateTitle);
+            DOM.listingDescription.addEventListener('input', validateDescription);
+            DOM.locationRegion.addEventListener('change', validateRegion);
+        }
+
+        // ========== VALIDATION DU FORMULAIRE ==========
+        function validateTitle() {
+            const title = DOM.listingTitle.value.trim();
+            const errorElement = document.getElementById('titleError');
+
+            if (title.length < 10) {
+                errorElement.textContent = 'Le titre doit contenir au moins 10 caractères';
+                errorElement.classList.add('show');
+                DOM.listingTitle.classList.add('is-invalid');
+                return false;
+            } else if (title.length > 255) {
+                errorElement.textContent = 'Le titre ne doit pas dépasser 255 caractères';
+                errorElement.classList.add('show');
+                DOM.listingTitle.classList.add('is-invalid');
+                return false;
+            } else {
+                errorElement.classList.remove('show');
+                DOM.listingTitle.classList.remove('is-invalid');
+                return true;
+            }
+        }
+
+        function validateDescription() {
+            const description = DOM.listingDescription.value.trim();
+            const errorElement = document.getElementById('descriptionError');
+
+            if (description.length < 20) {
+                errorElement.textContent = 'La description doit contenir au moins 20 caractères';
+                errorElement.classList.add('show');
+                DOM.listingDescription.classList.add('is-invalid');
+                return false;
+            } else if (description.length > 5000) {
+                errorElement.textContent = 'La description ne doit pas dépasser 5000 caractères';
+                errorElement.classList.add('show');
+                DOM.listingDescription.classList.add('is-invalid');
+                return false;
+            } else {
+                errorElement.classList.remove('show');
+                DOM.listingDescription.classList.remove('is-invalid');
+                return true;
+            }
+        }
+
+        function validateRegion() {
+            const region = DOM.locationRegion.value;
+            const errorElement = document.getElementById('regionError');
+
+            if (!region) {
+                errorElement.textContent = 'La région est requise';
+                errorElement.classList.add('show');
+                DOM.locationRegion.classList.add('is-invalid');
+                return false;
+            } else {
+                errorElement.classList.remove('show');
+                DOM.locationRegion.classList.remove('is-invalid');
+                return true;
+            }
+        }
+
+        function validateForm() {
+            const errors = [];
+
+            if (!validateTitle()) errors.push('Titre invalide');
+            if (!validateDescription()) errors.push('Description invalide');
+            if (!validateRegion()) errors.push('Région non sélectionnée');
+            if (!AppState.selectedCategory) errors.push('Catégorie non sélectionnée');
+
+            const isEmploymentCategory = checkIfEmploymentCategory();
+
+            if (!isEmploymentCategory) {
+                if (!AppState.selectedAdType) errors.push('Type d\'annonce non sélectionné');
+                if (!AppState.selectedDelivery) errors.push('Mode de livraison non sélectionné');
+            }
+
+            const attributeInputs = DOM.attributesContainer.querySelectorAll('.attribute-input');
+            attributeInputs.forEach(input => {
+                const attributeGroup = input.closest('.attribute-group');
+                const isRequired = attributeGroup.querySelector('.required') !== null;
+
+                if (isRequired) {
+                    let value;
+                    if (input.type === 'checkbox') {
+                        const checkboxes = attributeGroup.querySelectorAll('input[type="checkbox"]');
+                        const isChecked = Array.from(checkboxes).some(cb => cb.checked);
+                        if (!isChecked) errors.push(`L'attribut "${attributeGroup.querySelector('label').textContent.replace(' *', '')}" est requis`);
+                    } else if (input.type === 'text' || input.type === 'number' || input.type === 'date') {
+                        value = input.value.trim();
+                        if (!value) errors.push(`L'attribut "${attributeGroup.querySelector('label').textContent.replace(' *', '')}" est requis`);
+                    } else if (input.tagName === 'SELECT') {
+                        value = input.value;
+                        if (!value) errors.push(`L'attribut "${attributeGroup.querySelector('label').textContent.replace(' *', '')}" est requis`);
+                    }
+                }
+            });
+
+            if (!isEmploymentCategory) {
+                const hasPrice = DOM.price.value && DOM.price.value !== '' && DOM.price.value !== "0";
+                const hasPriceMin = DOM.priceMin.value && DOM.priceMin.value !== '' && DOM.priceMin.value !== "0";
+                const hasPriceMax = DOM.priceMax.value && DOM.priceMax.value !== '' && DOM.priceMax.value !== "0";
+                const hasPriceRange = hasPriceMin || hasPriceMax;
+
+                if (!hasPrice && !hasPriceRange) errors.push('Veuillez spécifier un prix ou une fourchette de prix');
+                if (hasPrice && hasPriceRange) errors.push('Vous ne pouvez pas spécifier à la fois un prix fixe et une fourchette de prix');
+
+                if (hasPriceMin && hasPriceMax) {
+                    const min = parseFloat(DOM.priceMin.value);
+                    const max = parseFloat(DOM.priceMax.value);
+                    if (min > max) errors.push('Le prix minimum doit être inférieur au prix maximum');
+                }
+            }
+
+            return errors;
+        }
+
+        // ========== SOUMISSION DU FORMULAIRE ==========
+        async function submitListing() {
+            if (AppState.isLoading) return;
+
+            const errors = validateForm();
+            if (errors.length > 0) {
+                showModalError('Formulaire incomplet', errors.join('\n'));
+                return;
+            }
+
+            if (!AppState.canCreate && (!AppState.subscription || !AppState.subscription.can_create_listing)) {
+                if (AppState.listingService && AppState.listingService.enabled === false) {
+                    showModalError('Publication indisponible', AppState.listingService.message || 'La publication d\'annonces est momentanément suspendue.');
+                } else {
+                    showModal('noSubscriptionModal');
+                }
+                return;
+            }
+
+            try {
+                AppState.isLoading = true;
+                DOM.submitBtn.disabled = true;
+                DOM.btnText.textContent = 'Publication en cours...';
+
+                const attributes = {};
+                const attributeInputs = DOM.attributesContainer.querySelectorAll('.attribute-input');
+
+                attributeInputs.forEach(input => {
+                    const attributeGroup = input.closest('.attribute-group');
+                    const attributeId = attributeGroup.dataset.attributeId;
+
+                    if (input.type === 'checkbox') {
+                        const checkboxes = attributeGroup.querySelectorAll('input[type="checkbox"]:checked');
+                        if (checkboxes.length > 0) attributes[attributeId] = Array.from(checkboxes).map(cb => cb.value).join(', ');
+                    } else if (input.type === 'text' || input.type === 'number' || input.type === 'date') {
+                        const value = input.value.trim();
+                        if (value) attributes[attributeId] = value;
+                    } else if (input.tagName === 'SELECT') {
+                        const value = input.value;
+                        if (value) attributes[attributeId] = value;
+                    }
+                });
+
+                const tags = DOM.tags.value.split(',').map(t => t.trim()).filter(t => t);
+                const isEmploymentCategory = checkIfEmploymentCategory();
+
+                let price = null, priceMin = null, priceMax = null;
+
+                if (isEmploymentCategory) {
+                    price = 0;
+                    priceMin = null;
+                    priceMax = null;
+                } else {
+                    const priceValue = DOM.price.value.trim();
+                    const priceMinValue = DOM.priceMin.value.trim();
+                    const priceMaxValue = DOM.priceMax.value.trim();
+
+                    price = priceValue && priceValue !== "" && priceValue !== "0" ? parseFloat(priceValue) : null;
+                    priceMin = priceMinValue && priceMinValue !== "" && priceMinValue !== "0" ? parseFloat(priceMinValue) : null;
+                    priceMax = priceMaxValue && priceMaxValue !== "" && priceMaxValue !== "0" ? parseFloat(priceMaxValue) : null;
+                }
+
+                const formData = {
+                    action: 'create_listing',
+                    user_uuid: AppState.userUuid,
+                    title: DOM.listingTitle.value.trim(),
+                    description: DOM.listingDescription.value.trim(),
+                    category_id: AppState.selectedCategory,
+                    ad_type: AppState.selectedAdType,
+                    price: price,
+                    price_min: priceMin,
+                    price_max: priceMax,
+                    is_negotiable: document.getElementById('isNegotiable') ? document.getElementById('isNegotiable').checked : true,
+                    min_offer_price: (document.getElementById('minOfferPrice') && document.getElementById('minOfferPrice').value !== '') ? parseFloat(document.getElementById('minOfferPrice').value) : null,
+                    quantity_available: parseInt(DOM.quantityAvailable.value) || 1,
+                    condition: isEmploymentCategory ? 'NOT_APPLICABLE' : DOM.condition.value,
+                    delivery_status: AppState.selectedDelivery,
+                    location_city: DOM.locationCity.value.trim() || null,
+                    location_region: DOM.locationRegion.value,
+                    tags: tags,
+                    attributes: attributes
+                };
+
+                const createResponse = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const createData = await createResponse.json();
+
+                if (!createData.success) throw new Error(createData.message || 'Erreur lors de la création de l\'annonce');
+
+                if (AppState.uploadedImages.length > 0) {
+                    const listingUuid = createData.data.listing.uuid;
+                    for (const image of AppState.uploadedImages) {
+                        const imageFormData = new FormData();
+                        imageFormData.append('action', 'upload_listing_image');
+                        imageFormData.append('listing_uuid', listingUuid);
+                        imageFormData.append('user_uuid', AppState.userUuid);
+                        imageFormData.append('image', image.file);
+
+                        await fetch(CONFIG.API_URL, { method: 'POST', body: imageFormData });
+                    }
+                }
+
+                showSuccess(createData);
+
+            } catch (error) {
+                showModalError('Erreur de publication', error.message || 'Une erreur est survenue lors de la publication');
+            } finally {
+                AppState.isLoading = false;
+                DOM.submitBtn.disabled = false;
+                DOM.btnText.textContent = 'Publier l\'annonce';
+            }
+        }
+
+
+        // ========== AFFICHAGE DU FORMULAIRE ==========
+        function applyMode() {
+            const box = DOM.listingFormContainer;
+            if (!box) return;
+            box.style.display = 'block';
+            box.style.opacity = '0';
+            box.style.transition = 'opacity .3s ease';
+            setTimeout(() => { box.style.opacity = '1'; }, 50);
+        }
+
+        // ========== GESTION DES MODALS ==========
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function hideModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function showModalError(title, message, redirectLogin = false) {
+            DOM.errorMessage.textContent = message;
+            showModal('errorModal');
+
+            if (redirectLogin) {
+                setTimeout(() => { window.location.href = 'login.html'; }, 3000);
+            }
+        }
+
+        function showSuccess(data) {
+            DOM.successMessage.textContent = data.message || 'Annonce créée avec succès !';
+
+            const listing = data.data.listing;
+            DOM.listingDetails.innerHTML = `
+                <div style="margin-bottom: 10px;">
+                    <strong>${listing.title}</strong><br>
+                    <small>Référence: #${listing.id}</small>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px;">
+                    <div><i class="fas fa-calendar" style="font-size: 12px;"></i> Expire le: ${new Date(listing.expires_at).toLocaleDateString('fr-FR')}</div>
+                    <div><i class="fas fa-image" style="font-size: 12px;"></i> Images: ${AppState.uploadedImages.length}</div>
+                </div>
+            `;
+
+            showModal('successModal');
+            startCountdown();
+        }
+
+        function startCountdown() {
+            let countdown = 5;
+            DOM.countdown.textContent = countdown;
+
+            const interval = setInterval(() => {
+                countdown--;
+                DOM.countdown.textContent = countdown;
+
+                if (countdown <= 0) {
+                    clearInterval(interval);
+                    redirectToDashboard();
+                }
+            }, 1000);
+        }
+
+        function redirectToDashboard() {
+            window.location.href = AppState.redirectUrl || 'catalog.html';
+        }
+
+        function redirectToSubscription() {
+            window.location.href = 'subscription.html';
+        }
+
+        function animateCoupons() {
+            const coupons = document.querySelectorAll('.coupon-box');
+            coupons.forEach((coupon, index) => {
+                coupon.style.opacity = '0';
+                coupon.style.transform = 'translateY(20px)';
+                coupon.style.transition = 'all 0.3s ease-out';
+
+                setTimeout(() => {
+                    coupon.style.opacity = '1';
+                    coupon.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        setTimeout(animateCoupons, 500);
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+<script src="assets/js/lcv-security.js"></script>
+</body>
+</html>

@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <script src="assets/js/lcv-ui.js?v=1"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Importation de Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bibliothèque Print.js pour l'impression -->
+    <link rel="stylesheet" type="text/css" href="https://printjs-4de6.kxcdn.com/print.min.css">
+    <script src="https://printjs-4de6.kxcdn.com/print.min.js"></script>
+
+    <!-- Bibliothèque html2pdf pour génération PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+    <!-- iconsax icon css (conservé pour header, sidebar et nav button) -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/iconsax.css">
+    <link href="https://iconsax.gitlab.io/i/icons.css" rel="stylesheet">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+
+    <!-- Feuille de style pour le design coupon -->
+    <style>
+        /* ===== STYLE COUPON POUR LES VOUCHERS ===== */
+        .voucher-page *, .voucher-page *::before, .voucher-page *::after,
+        .modal-overlay *, .modal-overlay *::before, .modal-overlay *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* Header et Bottom Navigation gardent leur style original depuis style.css */
+
+        /* Conteneur principal - SUPPRIMÉ LA LIMITATION DE LARGEUR */
+        .voucher-page {
+            padding: 16px 12px 100px;
+            background: transparent;
+        }
+
+        .custom-container {
+            /* SUPPRIMÉ: max-width: 425px; */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Page Header - Style minimal pour le titre */
+        .page-header {
+            background-color: #111827;
+            border-radius: 1em;
+            padding: 20px 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 25px 0 rgba(0, 0, 0, 0.25);
+            border: 2px solid #1b1b1b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 80px;
+            left: 0;
+            top: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.1) 10%,
+                rgba(255, 255, 255, 0.05) 25%,
+                transparent 60%
+            );
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .page-header h1::after {
+            content: "";
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            bottom: 0;
+            left: 0;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #fff,
+                #fff 8px,
+                transparent 8px,
+                transparent 16px
+            );
+        }
+
+        .page-header p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Filters Section - Style minimal */
+        .filters-section {
+            background-color: #fff;
+            border-radius: 0.75em;
+            padding: 20px 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 25px 0 rgba(0, 0, 0, 0.15);
+            border: 1px solid #eee;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1b1b1b;
+            font-size: 0.85rem;
+        }
+
+        .filter-select, .filter-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 0.5em;
+            font-size: 0.9rem;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus, .filter-input:focus {
+            outline: none;
+            border-color: #111827;
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1);
+        }
+
+        /* Bouton de filtre */
+        .btn-filter {
+            padding: 10px 20px;
+            background-color: #111827;
+            color: white;
+            border: 1px solid #1b1b1b;
+            border-radius: 100vmax;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            align-self: flex-end;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-filter:hover {
+            background-color: #1f2937;
+            transform: translateY(-2px);
+        }
+
+        .btn-filter:active {
+            transform: translateY(0);
+        }
+
+        /* Vouchers List - Style coupon */
+        .vouchers-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        /* Coupon Box Style pour les vouchers */
+        .voucher-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.06);
+            border-radius: 8px;
+            background: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .voucher-coupon-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Bande latérale avec couleur selon le statut */
+        .voucher-discount-badge {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 15px 8px;
+            color: rgb(255, 255, 255);
+            font-size: 14px;
+            font-weight: 600;
+            min-width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .voucher-discount-badge::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -7px;
+            width: 15px;
+            height: 15px;
+            border-radius: 100%;
+            background-color: white;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        /* Couleurs selon le statut */
+        .voucher-status-pending .voucher-discount-badge {
+            background-color: #d97706; /* Orange */
+        }
+
+        .voucher-status-completed .voucher-discount-badge {
+            background-color: #22c55e; /* Vert */
+        }
+
+        .voucher-status-confirmed .voucher-discount-badge {
+            background-color: #3b82f6; /* Bleu */
+        }
+
+        .voucher-status-cancelled .voucher-discount-badge {
+            background-color: #ef4444; /* Rouge */
+        }
+
+        /* Bordures décoratives */
+        .voucher-coupon-left,
+        .voucher-coupon-right {
+            position: absolute;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+        }
+
+        .voucher-coupon-left {
+            left: 0;
+        }
+
+        .voucher-coupon-right {
+            right: 0;
+        }
+
+        /* Détails du coupon */
+        .voucher-coupon-details {
+            width: calc(100% - 40px);
+            padding: 15px 20px 15px 15px;
+            flex: 1;
+        }
+
+        .voucher-coupon-content {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .voucher-coupon-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .voucher-icon {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            padding: 8px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .voucher-icon i {
+            font-size: 20px;
+        }
+
+        /* Couleurs des icônes selon le mode de paiement */
+        .payment-orange .voucher-icon {
+            background-color: rgba(255, 87, 34, 0.1);
+        }
+
+        .payment-orange .voucher-icon i {
+            color: #ff5722;
+        }
+
+        .payment-moov .voucher-icon {
+            background-color: rgba(0, 150, 136, 0.1);
+        }
+
+        .payment-moov .voucher-icon i {
+            color: #009688;
+        }
+
+        .payment-wave .voucher-icon {
+            background-color: rgba(63, 81, 181, 0.1);
+        }
+
+        .payment-wave .voucher-icon i {
+            color: #3f51b5;
+        }
+
+        .payment-card .voucher-icon {
+            background-color: rgba(103, 58, 183, 0.1);
+        }
+
+        .payment-card .voucher-icon i {
+            color: #673ab7;
+        }
+
+        .payment-cash .voucher-icon {
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+
+        .payment-cash .voucher-icon i {
+            color: #4caf50;
+        }
+
+        .voucher-info h5 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .voucher-info h6 {
+            margin: 4px 0 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .voucher-code-display {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #111827;
+            border: 1px solid #e5e7eb;
+        }
+
+        .voucher-desc {
+            margin: 0;
+            padding: 10px 0;
+            color: #6b7280;
+            font-size: 0.85rem;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+
+        .voucher-desc span {
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .voucher-actions-coupon {
+            padding: 15px 0 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .voucher-amount {
+            color: #111827;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .voucher-action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-coupon-action {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-coupon-view {
+            background: #111827;
+            color: white;
+        }
+
+        .btn-coupon-view:hover {
+            background: #1f2937;
+        }
+
+        .btn-coupon-print {
+            background: rgba(217, 119, 6, 0.1);
+            color: #d97706;
+        }
+
+        .btn-coupon-print:hover {
+            background: rgba(217, 119, 6, 0.2);
+        }
+
+        .btn-coupon-download {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .btn-coupon-download:hover {
+            background: rgba(34, 197, 94, 0.2);
+        }
+
+        /* No Vouchers */
+        .no-vouchers {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 0.75em;
+            box-shadow: 0 5px 25px 0 rgba(0, 0, 0, 0.15);
+            border: 1px solid #eee;
+        }
+
+        .no-vouchers-icon {
+            font-size: 48px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .no-vouchers h3 {
+            color: #1b1b1b;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .no-vouchers p {
+            color: #6b7280;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 0.75em;
+            box-shadow: 0 5px 25px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #111827;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 0.75em;
+            box-shadow: 0 5px 25px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .page-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 0.5em;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: #111827;
+            color: white;
+            border-color: #111827;
+            transform: translateY(-2px);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .page-info {
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0 20px;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Modal Container */
+        .modal-container {
+            background: white;
+            border-radius: 1em;
+            width: 100%;
+            max-width: 425px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #111827;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #f8f9fa;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 0.5em;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-btn.primary {
+            background: #111827;
+            color: white;
+            border: 1px solid #1b1b1b;
+        }
+
+        .modal-btn.primary:hover {
+            background: #1f2937;
+            transform: translateY(-2px);
+        }
+
+        .modal-btn.secondary {
+            background: #6b7280;
+            color: white;
+            border: 1px solid #4b5563;
+        }
+
+        .modal-btn.secondary:hover {
+            background: #4b5563;
+            transform: translateY(-2px);
+        }
+
+        .modal-btn.success {
+            background: #22c55e;
+            color: white;
+            border: 1px solid #16a34a;
+        }
+
+        .modal-btn.success:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+        }
+
+        .modal-btn.warning {
+            background: #d97706;
+            color: white;
+            border: 1px solid #b45309;
+        }
+
+        .modal-btn.warning:hover {
+            background: #b45309;
+            transform: translateY(-2px);
+        }
+
+        /* Animation d'entrée */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .voucher-coupon-box {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                min-width: 100%;
+            }
+            
+            .btn-filter {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .voucher-coupon-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .voucher-code-display {
+                align-self: flex-start;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+            
+            .modal-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .voucher-action-buttons {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 16px 12px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .voucher-coupon-details {
+                padding: 12px;
+            }
+            
+            .btn-coupon-action {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .modal-container {
+                max-height: 95vh;
+            }
+        }
+    </style>
+
+    <!-- Feuille de style spécifique pour l'impression -->
+    <style media="print" id="print-styles">
+        /* Styles optimisés pour l'impression */
+        body {
+            background: white !important;
+            font-size: 12pt;
+            color: #000 !important;
+        }
+        
+        .voucher-details-container {
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 15px !important;
+            box-shadow: none !important;
+            border: 1px solid #ddd !important;
+        }
+        
+        .voucher-title {
+            font-size: 18pt !important;
+            color: #000 !important;
+        }
+        
+        .voucher-subtitle {
+            font-size: 10pt !important;
+        }
+        
+        .detail-value {
+            font-size: 11pt !important;
+        }
+        
+        .detail-value.amount {
+            font-size: 14pt !important;
+        }
+        
+        /* Masquer les éléments inutiles à l'impression */
+        .no-print,
+        .modal-footer,
+        .modal-header,
+        .voucher-actions-section,
+        .btn-action,
+        button {
+            display: none !important;
+        }
+        
+        /* Optimiser les sauts de page */
+        .voucher-content {
+            page-break-inside: avoid;
+        }
+        
+        .detail-item {
+            page-break-inside: avoid;
+        }
+        
+        /* Forcer les marges d'impression */
+        @page {
+            margin: 1.5cm;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+    <link rel="stylesheet" href="assets/css/lcv-voucher.css?v=1">
+</head>
+
+<body class="lcv-voucher">
+    <!-- header start (conservé avec Iconsax) -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Main Content -->
+    <main class="voucher-page">
+        <div class="custom-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1><i class="iconsax" icon-name="receipt-2"></i> Vouchers et reçus</h1>
+                <p>Consultez et gérez tous vos reçus de paiement et transactions</p>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label class="filter-label">Statut</label>
+                        <select class="filter-select" id="filterStatus">
+                            <option value="all">Tous les statuts</option>
+                            <option value="pending">En attente</option>
+                            <option value="completed">Complété</option>
+                            <option value="confirmed">Confirmé</option>
+                            <option value="cancelled">Annulé</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Type de paiement</label>
+                        <select class="filter-select" id="filterPaymentMethod">
+                            <option value="all">Toutes les méthodes</option>
+                            <option value="CASH_OFF_PLATFORM">Cash hors plateforme</option>
+                            <option value="ORANGE_MONEY">Orange Money</option>
+                            <option value="MOOV_MONEY">Moov Money</option>
+                            <option value="SAMA_MONEY">Sama Money</option>
+                            <option value="WAVE">Wave</option>
+                            <option value="CREDIT_CARD">Carte bancaire</option>
+                            <option value="BANK_TRANSFER">Virement</option>
+                            <option value="WALLET">Portefeuille</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Date de début</label>
+                        <input type="date" class="filter-input" id="filterDateStart">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Date de fin</label>
+                        <input type="date" class="filter-input" id="filterDateEnd">
+                    </div>
+                    
+                    <button class="btn-filter" onclick="loadVouchers()">
+                        <i class="fas fa-filter"></i>
+                        Filtrer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vouchers List -->
+            <div class="vouchers-list" id="vouchersList">
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p>Chargement des vouchers...</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination" style="display: none;">
+                <button class="page-btn" onclick="changePage(-1)" id="prevPage" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                    Précédent
+                </button>
+                
+                <span class="page-info" id="pageInfo">Page 1 de 1</span>
+                
+                <button class="page-btn" onclick="changePage(1)" id="nextPage" disabled>
+                    Suivant
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- No Vouchers Message -->
+            <div class="no-vouchers" id="noVouchers" style="display: none;">
+                <div class="no-vouchers-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <h3>Aucun voucher trouvé</h3>
+                <p>Vous n'avez pas encore de reçus de paiement.</p>
+                <p>Les vouchers apparaîtront ici après vos transactions.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Voucher Details -->
+    <div id="voucherModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Détails du voucher</h3>
+                <button class="modal-close" onclick="closeVoucherModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Conteneur pour le contenu imprimable -->
+                <div id="printableVoucher">
+                    <div id="voucherDetailsContent">
+                        <!-- Voucher details will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeVoucherModal()">
+                    <i class="fas fa-times-circle"></i>
+                    Fermer
+                </button>
+                <button class="modal-btn warning" onclick="printVoucher()" id="btnPrint">
+                    <i class="fas fa-print"></i>
+                    Imprimer
+                </button>
+                <button class="modal-btn success" onclick="generatePDF()" id="btnDownload">
+                    <i class="fas fa-file-pdf"></i>
+                    Télécharger PDF
+                </button>
+            </div>
+        </div>
+    </div>
+<!-- Footer -->
+<footer class="page-footer">
+    <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+    <p>Retrouvez toutes nos boutiques partenaires</p>
+</footer>
+
+<script>
+    // Mettre à jour l'année automatiquement
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+    <!-- swiper js -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/custom-swiper.js"></script>
+
+    <!-- bootstrap js -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- iconsax icon (conservé pour header, sidebar et nav button) -->
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- template-setting js -->
+    <script src="assets/js/template-setting.js"></script>
+
+    <!-- range slider js -->
+    <script src="assets/js/range-slider.js"></script>
+
+    <!-- timer js -->
+    <script src="assets/js/timer.js"></script>
+    
+    <script>
+        // Configuration
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/voucher.php',
+            AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+            ITEMS_PER_PAGE: 10
+        };
+
+        // État de l'application
+        const AppState = {
+            userUuid: null,
+            userId: null,
+            vouchers: [],
+            currentPage: 1,
+            totalPages: 1,
+            totalItems: 0,
+            currentFilters: {
+                status: 'all',
+                paymentMethod: 'all',
+                dateStart: '',
+                dateEnd: ''
+            },
+            selectedVoucher: null,
+            availablePayments: [],
+            isLoading: false,
+            isPageInitialized: false
+        };
+
+        // Initialiser la page
+        document.addEventListener('DOMContentLoaded', () => {
+            initVoucherPage();
+        });
+
+        function initVoucherPage() {
+            try {
+                // Récupérer l'utilisateur
+                const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+                if (!authData.user || !authData.user.uuid) {
+                    showError('Session expirée. Veuillez vous reconnecter.', true);
+                    setTimeout(() => window.location.href = 'login.html', 3000);
+                    return;
+                }
+                
+                AppState.userUuid = authData.user.uuid;
+                AppState.userId = authData.user.user_id;
+                
+                // Configurer les filtres par défaut
+                setupFilters();
+                
+                // Marquer la page comme initialisée
+                AppState.isPageInitialized = true;
+                
+                // Charger les vouchers
+                loadVouchers();
+                
+            } catch (error) {
+                void ('Erreur d\'initialisation:', error);
+                showError('Erreur lors du chargement de la page');
+            }
+        }
+
+        function setupFilters() {
+            try {
+                // Définir la date d'aujourd'hui comme date de fin par défaut
+                const today = new Date().toISOString().split('T')[0];
+                const dateEndInput = document.getElementById('filterDateEnd');
+                if (dateEndInput) {
+                    dateEndInput.value = today;
+                }
+                
+                // Définir la date de début (il y a 30 jours)
+                const thirtyDaysAgo = new Date();
+                thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+                const dateStartInput = document.getElementById('filterDateStart');
+                if (dateStartInput) {
+                    dateStartInput.value = thirtyDaysAgo.toISOString().split('T')[0];
+                }
+                
+                // Mettre à jour les filtres dans l'état
+                AppState.currentFilters.dateEnd = today;
+                AppState.currentFilters.dateStart = thirtyDaysAgo.toISOString().split('T')[0];
+                
+                // Écouter les changements de filtres
+                const filterStatus = document.getElementById('filterStatus');
+                if (filterStatus) {
+                    filterStatus.addEventListener('change', function() {
+                        AppState.currentFilters.status = this.value;
+                    });
+                }
+                
+                const filterPaymentMethod = document.getElementById('filterPaymentMethod');
+                if (filterPaymentMethod) {
+                    filterPaymentMethod.addEventListener('change', function() {
+                        AppState.currentFilters.paymentMethod = this.value;
+                    });
+                }
+                
+                const filterDateStart = document.getElementById('filterDateStart');
+                if (filterDateStart) {
+                    filterDateStart.addEventListener('change', function() {
+                        AppState.currentFilters.dateStart = this.value;
+                    });
+                }
+                
+                const filterDateEnd = document.getElementById('filterDateEnd');
+                if (filterDateEnd) {
+                    filterDateEnd.addEventListener('change', function() {
+                        AppState.currentFilters.dateEnd = this.value;
+                    });
+                }
+                
+            } catch (error) {
+                void ('Erreur configuration filtres:', error);
+            }
+        }
+
+        function showLoading(show) {
+            try {
+                const loadingSpinner = document.getElementById('loadingSpinner');
+                const vouchersList = document.getElementById('vouchersList');
+                
+                if (!loadingSpinner || !vouchersList) {
+                    void ('Éléments de chargement non trouvés');
+                    return;
+                }
+                
+                if (show) {
+                    loadingSpinner.style.display = 'flex';
+                    vouchersList.style.display = 'none';
+                    AppState.isLoading = true;
+                } else {
+                    loadingSpinner.style.display = 'none';
+                    AppState.isLoading = false;
+                }
+            } catch (error) {
+                void ('Erreur showLoading:', error);
+            }
+        }
+
+        async function loadVouchers() {
+            try {
+                if (!AppState.isPageInitialized) {
+                    void ('Page non initialisée, attente...');
+                    setTimeout(loadVouchers, 100);
+                    return;
+                }
+                
+                showLoading(true);
+                
+                void ('Chargement vouchers avec filtres:', AppState.currentFilters);
+                
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'get_user_vouchers',
+                        user_uuid: AppState.userUuid,
+                        page: AppState.currentPage,
+                        limit: CONFIG.ITEMS_PER_PAGE,
+                        filters: AppState.currentFilters
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erreur réseau: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                void ('Données vouchers reçues:', data);
+                
+                if (data.success) {
+                    AppState.vouchers = data.data.vouchers || [];
+                    AppState.totalPages = data.data.pagination?.total_pages || 1;
+                    AppState.totalItems = data.data.pagination?.total_items || 0;
+                    
+                    displayVouchers();
+                    updatePagination();
+                } else {
+                    throw new Error(data.message || 'Erreur lors du chargement des vouchers');
+                }
+                
+            } catch (error) {
+                void ('Erreur chargement vouchers:', error);
+                showError(error.message || 'Impossible de charger les vouchers');
+                showNoVouchers();
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function displayVouchers() {
+            try {
+                const vouchersList = document.getElementById('vouchersList');
+                if (!vouchersList) {
+                    void ('Élément vouchersList non trouvé');
+                    return;
+                }
+                
+                if (!AppState.vouchers || AppState.vouchers.length === 0) {
+                    showNoVouchers();
+                    return;
+                }
+                
+                let vouchersHTML = '';
+                
+                AppState.vouchers.forEach(voucher => {
+                    const statusClass = getStatusClass(voucher.status);
+                    const statusText = getStatusText(voucher.status);
+                    const formattedDate = formatDate(voucher.created_at);
+                    const formattedAmount = formatCurrency(voucher.amount, voucher.currency);
+                    const paymentMethodClass = getPaymentMethodClass(voucher.payment_method);
+                    const paymentMethodText = getPaymentMethodText(voucher.payment_method);
+                    const paymentIcon = getPaymentIcon(voucher.payment_method);
+                    
+                    vouchersHTML += `
+                        <div class="voucher-coupon-box voucher-${statusClass}" onclick="viewVoucherDetails('${voucher.uuid || voucher.payment_uuid}')">
+                            <div class="voucher-discount-badge">
+                                ${statusText}
+                            </div>
+                            
+                            <div class="voucher-coupon-details">
+                                <div class="voucher-coupon-content">
+                                    <div class="voucher-coupon-name">
+                                        <div class="voucher-icon ${paymentMethodClass}">
+                                            <i class="${paymentIcon}"></i>
+                                        </div>
+                                        <div class="voucher-info">
+                                            <h5>${paymentMethodText}</h5>
+                                            <h6>${formattedDate}</h6>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="voucher-code-display">
+                                        ${voucher.code || voucher.payment_uuid?.substring(0, 8) || 'N/A'}
+                                    </div>
+                                </div>
+                                
+                                <p class="voucher-desc">
+                                    Transaction: ${voucher.transaction_uuid ? voucher.transaction_uuid.substring(0, 8).toUpperCase() : 'N/A'}
+                                    <span onclick="event.stopPropagation(); viewVoucherDetails('${voucher.uuid || voucher.payment_uuid}')">Voir détails</span>
+                                </p>
+                                
+                                <div class="voucher-actions-coupon">
+                                    <div class="voucher-amount">
+                                        ${formattedAmount}
+                                    </div>
+                                    
+                                    <div class="voucher-action-buttons">
+                                        <button class="btn-coupon-action btn-coupon-view" onclick="event.stopPropagation(); viewVoucherDetails('${voucher.uuid || voucher.payment_uuid}')">
+                                            <i class="fas fa-eye"></i>
+                                            Voir
+                                        </button>
+                                        
+                                        ${voucher.receipt_id || voucher.receipt_number ? `
+                                        <button class="btn-coupon-action btn-coupon-print" onclick="event.stopPropagation(); printVoucherFromList('${voucher.uuid || voucher.payment_uuid}')">
+                                            <i class="fas fa-print"></i>
+                                            Print
+                                        </button>
+                                        
+                                        <button class="btn-coupon-action btn-coupon-download" onclick="event.stopPropagation(); downloadVoucherFromList('${voucher.uuid || voucher.payment_uuid}')">
+                                            <i class="fas fa-file-pdf"></i>
+                                            PDF
+                                        </button>
+                                        ` : `
+                                        <button class="btn-coupon-action btn-coupon-view" onclick="event.stopPropagation(); generateVoucherForPayment('${voucher.payment_uuid}', '${voucher.code}')">
+                                            <i class="fas fa-plus"></i>
+                                            Générer
+                                        </button>
+                                        `}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                vouchersList.innerHTML = vouchersHTML;
+                vouchersList.style.display = 'grid';
+                
+                const pagination = document.getElementById('pagination');
+                if (pagination) {
+                    pagination.style.display = 'flex';
+                }
+                
+                const noVouchers = document.getElementById('noVouchers');
+                if (noVouchers) {
+                    noVouchers.style.display = 'none';
+                }
+                
+            } catch (error) {
+                void ('Erreur displayVouchers:', error);
+                showNoVouchers();
+            }
+        }
+
+        function showNoVouchers() {
+            try {
+                const vouchersList = document.getElementById('vouchersList');
+                const pagination = document.getElementById('pagination');
+                const noVouchers = document.getElementById('noVouchers');
+                
+                if (vouchersList) vouchersList.style.display = 'none';
+                if (pagination) pagination.style.display = 'none';
+                if (noVouchers) noVouchers.style.display = 'block';
+            } catch (error) {
+                void ('Erreur showNoVouchers:', error);
+            }
+        }
+
+        function getStatusClass(status) {
+            switch(status?.toLowerCase()) {
+                case 'pending': return 'status-pending';
+                case 'completed': return 'status-completed';
+                case 'confirmed': return 'status-confirmed';
+                case 'cancelled': return 'status-cancelled';
+                default: return 'status-pending';
+            }
+        }
+
+        function getStatusText(status) {
+            switch(status?.toLowerCase()) {
+                case 'pending': return 'En attente';
+                case 'completed': return 'Complété';
+                case 'confirmed': return 'Confirmé';
+                case 'cancelled': return 'Annulé';
+                default: return status || 'Inconnu';
+            }
+        }
+
+        function getPaymentMethodClass(method) {
+            switch(method) {
+                case 'ORANGE_MONEY': return 'payment-orange';
+                case 'MOOV_MONEY': return 'payment-moov';
+                case 'SAMA_MONEY': return 'payment-wave';
+                case 'WAVE': return 'payment-wave';
+                case 'CREDIT_CARD': return 'payment-card';
+                case 'BANK_TRANSFER': return 'payment-card';
+                case 'WALLET': return 'payment-card';
+                case 'CASH_OFF_PLATFORM': return 'payment-cash';
+                default: return 'payment-cash';
+            }
+        }
+
+        function getPaymentMethodText(method) {
+            const methods = {
+                'ORANGE_MONEY': 'Orange Money',
+                'MOOV_MONEY': 'Moov Money',
+                'SAMA_MONEY': 'Sama Money',
+                'WAVE': 'Wave',
+                'CREDIT_CARD': 'Carte bancaire',
+                'BANK_TRANSFER': 'Virement bancaire',
+                'WALLET': 'Portefeuille',
+                'CASH_OFF_PLATFORM': 'Cash hors plateforme'
+            };
+            return methods[method] || method || 'Inconnu';
+        }
+
+        function getPaymentIcon(method) {
+            switch(method) {
+                case 'ORANGE_MONEY': return 'fas fa-mobile-alt';
+                case 'MOOV_MONEY': return 'fas fa-mobile-alt';
+                case 'SAMA_MONEY': return 'fas fa-mobile-alt';
+                case 'WAVE': return 'fas fa-wave-square';
+                case 'CREDIT_CARD': return 'fas fa-credit-card';
+                case 'BANK_TRANSFER': return 'fas fa-university';
+                case 'WALLET': return 'fas fa-wallet';
+                case 'CASH_OFF_PLATFORM': return 'fas fa-money-bill-wave';
+                default: return 'fas fa-money-bill';
+            }
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return 'N/A';
+                
+                return date.toLocaleDateString('fr-FR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                });
+            } catch (error) {
+                return 'N/A';
+            }
+        }
+
+        function formatCurrency(amount, currency) {
+            try {
+                const numAmount = parseFloat(amount);
+                if (isNaN(numAmount)) return '0.00 FCFA';
+                
+                const formattedAmount = numAmount.toLocaleString('fr-FR', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                return `${formattedAmount} ${currency || 'FCFA'}`;
+            } catch (error) {
+                return '0.00 FCFA';
+            }
+        }
+
+        function updatePagination() {
+            try {
+                const pageInfo = document.getElementById('pageInfo');
+                const prevBtn = document.getElementById('prevPage');
+                const nextBtn = document.getElementById('nextPage');
+                
+                if (pageInfo) {
+                    pageInfo.textContent = `Page ${AppState.currentPage} de ${AppState.totalPages}`;
+                }
+                
+                if (prevBtn) {
+                    prevBtn.disabled = AppState.currentPage <= 1;
+                }
+                
+                if (nextBtn) {
+                    nextBtn.disabled = AppState.currentPage >= AppState.totalPages;
+                }
+            } catch (error) {
+                void ('Erreur updatePagination:', error);
+            }
+        }
+
+        function changePage(delta) {
+            const newPage = AppState.currentPage + delta;
+            if (newPage >= 1 && newPage <= AppState.totalPages) {
+                AppState.currentPage = newPage;
+                loadVouchers();
+            }
+        }
+
+        async function viewVoucherDetails(voucherUuid) {
+            try {
+                if (!voucherUuid) {
+                    showError('ID de voucher manquant');
+                    return;
+                }
+                
+                showLoading(true);
+                
+                void ('Chargement détails voucher:', voucherUuid);
+                
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'get_voucher_details',
+                        voucher_uuid: voucherUuid,
+                        user_uuid: AppState.userUuid
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erreur réseau: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                void ('Données détails voucher reçues:', data);
+                
+                if (data.success) {
+                    AppState.selectedVoucher = data.data;
+                    displayVoucherDetails(data.data);
+                    openVoucherModal();
+                } else {
+                    throw new Error(data.message || 'Erreur lors du chargement des détails');
+                }
+                
+            } catch (error) {
+                void ('Erreur chargement détails voucher:', error);
+                showError(error.message || 'Impossible de charger les détails du voucher');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function displayVoucherDetails(voucherData) {
+            try {
+                const contentDiv = document.getElementById('voucherDetailsContent');
+                if (!contentDiv) {
+                    void ('Élément voucherDetailsContent non trouvé');
+                    return;
+                }
+                
+                const voucher = voucherData.voucher || {};
+                const transaction = voucherData.transaction || {};
+                const parties = voucherData.parties || { seller: {}, buyer: {} };
+                const cashDetails = voucherData.cash_details || {};
+                
+                const formattedAmount = formatCurrency(voucher.amount, voucher.currency);
+                const formattedFees = formatCurrency(voucher.fees || 0, voucher.currency);
+                const formattedTotal = formatCurrency((voucher.amount || 0) + (voucher.fees || 0), voucher.currency);
+                const createdDate = formatDate(voucher.created_at);
+                const expiresDate = formatDate(voucher.expires_at);
+                
+                contentDiv.innerHTML = `
+                    <div class="voucher-details-container">
+                        <div class="voucher-header-section">
+                            <h2 class="voucher-title">RECU DE PAIEMENT</h2>
+                            <p class="voucher-subtitle">Le Coin Ventes - Transaction sécurisée</p>
+                            <div class="voucher-code-display">${voucher.code || voucher.payment_uuid || 'N/A'}</div>
+                            <div class="voucher-status ${getStatusClass(voucher.status)}" style="display: inline-block; margin-top: 8px;">
+                                ${getStatusText(voucher.status)}
+                            </div>
+                        </div>
+                        
+                        <div class="voucher-content" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                            <div class="voucher-section" style="background: #f8f9fa; border-radius: 0.5em; padding: 16px;">
+                                <h4 class="section-title" style="font-size: 1rem; font-weight: 600; color: #111827; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #ddd;">
+                                    Informations de transaction
+                                </h4>
+                                <div class="info-grid" style="display: grid; gap: 10px;">
+                                    <div class="info-item" style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee;">
+                                        <span class="info-label" style="color: #6b7280; font-weight: 500; font-size: 0.85rem;">
+                                            Référence voucher
+                                        </span>
+                                        <span class="info-value" style="color: #111827; font-weight: 600; text-align: right; font-size: 0.85rem;">
+                                            ${voucher.code || voucher.payment_uuid || 'N/A'}
+                                        </span>
+                                    </div>
+                                    <div class="info-item" style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee;">
+                                        <span class="info-label" style="color: #6b7280; font-weight: 500; font-size: 0.85rem;">
+                                            Date de création
+                                        </span>
+                                        <span class="info-value" style="color: #111827; font-weight: 600; text-align: right; font-size: 0.85rem;">
+                                            ${createdDate}
+                                        </span>
+                                    </div>
+                                    <div class="info-item" style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee;">
+                                        <span class="info-label" style="color: #6b7280; font-weight: 500; font-size: 0.85rem;">
+                                            Date d'expiration
+                                        </span>
+                                        <span class="info-value" style="color: #111827; font-weight: 600; text-align: right; font-size: 0.85rem;">
+                                            ${expiresDate}
+                                        </span>
+                                    </div>
+                                    <div class="info-item" style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee;">
+                                        <span class="info-label" style="color: #6b7280; font-weight: 500; font-size: 0.85rem;">
+                                            Statut
+                                        </span>
+                                        <span class="info-value" style="color: #111827; font-weight: 600; text-align: right; font-size: 0.85rem;">
+                                            ${getStatusText(voucher.status)}
+                                        </span>
+                                    </div>
+                                    <div class="info-item" style="display: flex; justify-content: space-between; padding: 6px 0;">
+                                        <span class="info-label" style="color: #6b7280; font-weight: 500; font-size: 0.85rem;">
+                                            Méthode de paiement
+                                        </span>
+                                        <span class="info-value" style="color: #111827; font-weight: 600; text-align: right; font-size: 0.85rem;">
+                                            ${getPaymentMethodText(voucher.payment_method)}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="voucher-section" style="background: #f8f9fa; border-radius: 0.5em; padding: 16px;">
+                                <h4 class="section-title" style="font-size: 1rem; font-weight: 600; color: #111827; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #ddd;">
+                                    Détails financiers
+                                </h4>
+                                <div class="info-grid" style="display: grid; gap: 10px;">
+                                    <div class="info-item" style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee;">
+                                        <span class="info-label" style="color: #6b7280; font-weight: 500; font-size: 0.85rem;">
+                                            Montant de la transaction
+                                        </span>
+                                        <span class="info-value" style="color: #111827; font-weight: 600; text-align: right; font-size: 0.85rem;">
+                                            ${formattedAmount}
+                                        </span>
+                                    </div>
+                                    <div class="info-item" style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee;">
+                                        <span class="info-label" style="color: #6b7280; font-weight: 500; font-size: 0.85rem;">
+                                            Frais de service
+                                        </span>
+                                        <span class="info-value" style="color: #111827; font-weight: 600; text-align: right; font-size: 0.85rem;">
+                                            ${formattedFees}
+                                        </span>
+                                    </div>
+                                    <div class="info-item" style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 2px solid #111827;">
+                                        <span class="info-label" style="color: #111827; font-weight: 700; font-size: 1rem;">
+                                            Total payé
+                                        </span>
+                                        <span class="info-value amount" style="color: #111827; font-weight: 700; text-align: right; font-size: 1.2rem;">
+                                            ${formattedTotal}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="voucher-actions-section no-print" style="display: flex; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 2px dashed #eee;">
+                            <button class="btn-action btn-print" onclick="printVoucher()" style="flex: 1; background: rgba(217, 119, 6, 0.1); color: #d97706; border: 1px solid rgba(217, 119, 6, 0.3); padding: 10px 16px; border-radius: 0.5em; font-weight: 600; cursor: pointer;">
+                                <i class="fas fa-print"></i>
+                                Imprimer ce reçu
+                            </button>
+                            <button class="btn-action btn-download" onclick="generatePDF()" style="flex: 1; background: rgba(34, 197, 94, 0.1); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); padding: 10px 16px; border-radius: 0.5em; font-weight: 600; cursor: pointer;">
+                                <i class="fas fa-file-pdf"></i>
+                                Télécharger PDF
+                            </button>
+                        </div>
+                        
+                        <div style="margin-top: 30px; padding-top: 20px; border-top: 2px dashed #e0e0e0; text-align: center;">
+                            <p style="color: #666; font-size: 0.85rem; line-height: 1.4;">
+                                Ce document constitue une preuve de transaction sur la plateforme Le Coin Ventes.<br>
+                                En cas de litige, veuillez contacter le support avec cette référence.
+                            </p>
+                            <p style="color: #999; font-size: 0.75rem; margin-top: 10px;">
+                                Généré le ${new Date().toLocaleDateString('fr-FR')} • ID: ${voucher.code || voucher.payment_uuid || 'N/A'}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                void ('Erreur displayVoucherDetails:', error);
+                showError('Erreur lors de l\'affichage des détails');
+            }
+        }
+
+        function openVoucherModal() {
+            try {
+                const modal = document.getElementById('voucherModal');
+                if (modal) {
+                    modal.style.display = 'flex';
+                }
+            } catch (error) {
+                void ('Erreur openVoucherModal:', error);
+            }
+        }
+
+        function closeVoucherModal() {
+            try {
+                const modal = document.getElementById('voucherModal');
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            } catch (error) {
+                void ('Erreur closeVoucherModal:', error);
+            }
+        }
+
+        function printVoucher() {
+            try {
+                const printableElement = document.getElementById('printableVoucher');
+                if (!printableElement) {
+                    showError('Élément à imprimer non trouvé');
+                    return;
+                }
+
+                printJS({
+                    printable: 'printableVoucher',
+                    type: 'html',
+                    header: 'Reçu de paiement - Le Coin Ventes',
+                    headerStyle: 'font-weight: 300; font-size: 16pt; text-align: center; margin-bottom: 20px;',
+                    css: [
+                        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
+                    ],
+                    style: `
+                        @media print {
+                            body { 
+                                background: white !important; 
+                                font-size: 12pt !important;
+                                color: #000 !important;
+                                margin: 0 !important;
+                                padding: 20px !important;
+                            }
+                            .voucher-details-container {
+                                max-width: 100% !important;
+                                margin: 0 !important;
+                                padding: 15px !important;
+                                box-shadow: none !important;
+                                border: 1px solid #ddd !important;
+                                page-break-inside: avoid !important;
+                            }
+                            .voucher-title {
+                                font-size: 18pt !important;
+                                color: #000 !important;
+                                margin-bottom: 10px !important;
+                            }
+                            .voucher-subtitle {
+                                font-size: 10pt !important;
+                                margin-bottom: 20px !important;
+                            }
+                            .detail-value {
+                                font-size: 11pt !important;
+                            }
+                            .detail-value.amount {
+                                font-size: 14pt !important;
+                            }
+                            .no-print, .modal-footer, .modal-header, .voucher-actions-section, 
+                            .btn-action, button {
+                                display: none !important;
+                            }
+                            .voucher-content {
+                                page-break-inside: avoid !important;
+                            }
+                            .detail-item {
+                                page-break-inside: avoid !important;
+                            }
+                            @page {
+                                margin: 1.5cm !important;
+                            }
+                        }
+                        .voucher-details-container {
+                            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                            color: #111827;
+                        }
+                    `,
+                    documentTitle: 'Reçu de paiement',
+                    onPrintDialogClose: function() {
+                        void ('Dialogue d\'impression fermé');
+                    }
+                });
+                
+            } catch (error) {
+                void ('Erreur printVoucher:', error);
+                window.print();
+            }
+        }
+
+        function generatePDF() {
+            try {
+                const element = document.getElementById('printableVoucher');
+                if (!element) {
+                    showError('Élément pour PDF non trouvé');
+                    return;
+                }
+
+                const options = {
+                    margin: [15, 15, 15, 15],
+                    filename: `recu-${AppState.selectedVoucher?.voucher?.code || 'paiement'}-${new Date().getTime()}.pdf`,
+                    image: { 
+                        type: 'jpeg', 
+                        quality: 0.98 
+                    },
+                    html2canvas: { 
+                        scale: 2,
+                        useCORS: true,
+                        logging: false,
+                        backgroundColor: '#ffffff'
+                    },
+                    jsPDF: { 
+                        unit: 'mm', 
+                        format: 'a4', 
+                        orientation: 'portrait',
+                        compress: true
+                    },
+                    pagebreak: { 
+                        mode: ['avoid-all', 'css', 'legacy'] 
+                    }
+                };
+
+                const originalContent = document.getElementById('btnDownload').innerHTML;
+                document.getElementById('btnDownload').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Génération...';
+                document.getElementById('btnDownload').disabled = true;
+
+                html2pdf().set(options).from(element).save().then(() => {
+                    document.getElementById('btnDownload').innerHTML = originalContent;
+                    document.getElementById('btnDownload').disabled = false;
+                    showSuccess('PDF généré avec succès !');
+                }).catch(error => {
+                    void ('Erreur génération PDF:', error);
+                    document.getElementById('btnDownload').innerHTML = originalContent;
+                    document.getElementById('btnDownload').disabled = false;
+                    showError('Erreur lors de la génération du PDF');
+                });
+                
+            } catch (error) {
+                void ('Erreur generatePDF:', error);
+                showError('Impossible de générer le PDF');
+            }
+        }
+
+        function printVoucherFromList(voucherUuid) {
+            try {
+                viewVoucherDetails(voucherUuid);
+            } catch (error) {
+                void ('Erreur printVoucherFromList:', error);
+            }
+        }
+
+        function downloadVoucherFromList(voucherUuid) {
+            try {
+                viewVoucherDetails(voucherUuid);
+            } catch (error) {
+                void ('Erreur downloadVoucherFromList:', error);
+            }
+        }
+
+        function generateVoucherForPayment(paymentUuid, voucherCode) {
+            try {
+                if (confirm('Souhaitez-vous générer un reçu officiel pour ce voucher ?')) {
+                    generateReceiptForVoucher(paymentUuid, voucherCode);
+                }
+            } catch (error) {
+                void ('Erreur generateVoucherForPayment:', error);
+            }
+        }
+
+        async function generateReceiptForVoucher(paymentUuid, voucherCode) {
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'generate_receipt',
+                        payment_uuid: paymentUuid,
+                        voucher_code: voucherCode,
+                        user_uuid: AppState.userUuid
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Erreur réseau: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('Reçu généré avec succès !');
+                    loadVouchers();
+                } else {
+                    throw new Error(data.message || 'Erreur lors de la génération du reçu');
+                }
+                
+            } catch (error) {
+                void ('Erreur génération reçu:', error);
+                showError(error.message || 'Impossible de générer le reçu');
+            }
+        }
+
+        // Fonctions utilitaires
+        function showError(message, redirectHome = false) {
+            try {
+                lcvAlert(message, { title: 'Erreur' });
+                if (redirectHome) {
+                    setTimeout(() => window.location.href = 'home.html', 3000);
+                }
+            } catch (error) {
+                void ('Erreur showError:', error);
+            }
+        }
+
+        function showSuccess(message) {
+            try {
+                lcvAlert(message, { title: 'Terminé' });
+            } catch (error) {
+                void ('Erreur showSuccess:', error);
+            }
+        }
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+</body>
+</html>

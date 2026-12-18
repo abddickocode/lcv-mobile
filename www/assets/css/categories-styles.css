@@ -1,0 +1,628 @@
+/* assets/css/categories-styles.css - VERSION BADGES AMÉLIORÉE */
+/* Styles pour les catégories avec badges premium */
+
+#categories-container {
+    transition: opacity 0.3s ease;
+}
+
+.categories-slider {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 5px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.categories-slider::-webkit-scrollbar {
+    height: 6px;
+}
+
+.categories-slider::-webkit-scrollbar-track {
+    background: rgba(var(--theme-color), 0.1);
+    border-radius: 10px;
+}
+
+.categories-slider::-webkit-scrollbar-thumb {
+    background: rgba(var(--theme-color), 0.3);
+    border-radius: 10px;
+}
+
+.categories-slider::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--theme-color), 0.5);
+}
+
+.categories-slider li {
+    flex: 0 0 auto;
+    list-style: none;
+}
+
+.category-box {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    width: 100px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.category-box:hover {
+    transform: translateY(-5px);
+}
+
+.category-box:hover .category-box-img {
+    box-shadow: 0 8px 20px rgba(var(--theme-color), 0.15);
+}
+
+.category-box-img {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(var(--theme-color), 0.05) 0%, rgba(var(--theme-color), 0.1) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 8px rgba(var(--theme-color), 0.1);
+}
+
+.category-box-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-box h5 {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgb(var(--title-color));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+}
+
+/* BADGES DE CATÉGORIES - VERSION PREMIUM */
+.category-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: linear-gradient(135deg, 
+        rgb(var(--theme-color)) 0%, 
+        rgba(var(--theme-color), 0.9) 50%, 
+        rgb(var(--theme-color)) 100%);
+    color: white !important;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 12px;
+    min-width: 28px;
+    height: 24px;
+    text-align: center;
+    line-height: 16px;
+    border: 2px solid white;
+    box-shadow: 
+        0 4px 12px rgba(var(--theme-color), 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+        0 1px 0 rgba(255, 255, 255, 0.1) inset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    letter-spacing: -0.3px;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Animation au survol */
+.category-box:hover .category-badge {
+    transform: scale(1.15) translateY(-2px);
+    box-shadow: 
+        0 6px 16px rgba(var(--theme-color), 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset,
+        0 1px 0 rgba(255, 255, 255, 0.2) inset;
+}
+
+/* Badge pour les grands nombres (3 chiffres) */
+.category-badge.large-number {
+    font-size: 0.7rem;
+    padding: 4px 7px;
+    min-width: 34px;
+    border-radius: 16px;
+}
+
+/* Badge pour les très grands nombres */
+.category-badge.xlarge-number {
+    font-size: 0.65rem;
+    padding: 4px 6px;
+    min-width: 38px;
+    border-radius: 16px;
+}
+
+/* Style pour les catégories populaires (100+ annonces) */
+.category-badge.popular {
+    background: linear-gradient(135deg, 
+        #FF6B6B 0%, 
+        #FF5252 50%, 
+        #FF4040 100%);
+    box-shadow: 
+        0 4px 12px rgba(255, 64, 64, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+.category-badge.popular::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    border-radius: 18px;
+    border: 2px solid rgba(255, 107, 107, 0.4);
+    animation: badge-pulse 1.5s ease-in-out infinite;
+    z-index: -1;
+}
+
+/* Style pour les catégories très populaires (500+ annonces) */
+.category-badge.hot {
+    background: linear-gradient(135deg, 
+        #FF9966 0%, 
+        #FF5E62 50%, 
+        #FF9966 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+    box-shadow: 
+        0 4px 12px rgba(255, 94, 98, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+/* Style pour les catégories neuves (moins de 10 annonces) */
+.category-badge.new {
+    background: linear-gradient(135deg, 
+        #4CAF50 0%, 
+        #45a049 50%, 
+        #4CAF50 100%);
+    box-shadow: 
+        0 4px 12px rgba(76, 175, 80, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+/* Badge avec indicateur "Nouveau" */
+.category-badge.new-label {
+    background: linear-gradient(135deg, 
+        #FF4081 0%, 
+        #F50057 50%, 
+        #FF4081 100%);
+    font-size: 0.7rem;
+    padding: 4px 9px;
+    min-width: 42px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Badge avec indicateur "Top" */
+.category-badge.top-label {
+    background: linear-gradient(135deg, 
+        #FFD700 0%, 
+        #FFC400 50%, 
+        #FFD700 100%);
+    color: #333 !important;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    font-size: 0.7rem;
+    padding: 4px 9px;
+    min-width: 38px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    font-weight: 900;
+    box-shadow: 
+        0 4px 12px rgba(255, 215, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+/* Style pour les badges avec nombre 0 ou cachés */
+.category-badge.empty {
+    display: none;
+}
+
+.category-badge.zero {
+    opacity: 0.6;
+    background: rgba(128, 128, 128, 0.3);
+    color: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: none;
+    transform: scale(0.9);
+}
+
+/* Effet de brillance sur les badges */
+.category-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.2), 
+        transparent);
+    transform: skewX(-15deg);
+    transition: left 0.6s ease;
+}
+
+.category-box:hover .category-badge::before {
+    left: 150%;
+}
+
+/* Animations */
+@keyframes badge-pulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+@keyframes gradient-shift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Badge avec indicateur de tendance */
+.category-badge.trending {
+    background: linear-gradient(135deg, 
+        #9C27B0 0%, 
+        #7B1FA2 50%, 
+        #9C27B0 100%);
+    box-shadow: 
+        0 4px 12px rgba(156, 39, 176, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+.category-badge.trending::after {
+    content: '↑';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    background: #FF4081;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    font-size: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Dropdown pour sous-catégories */
+.category-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(var(--theme-color), 0.15);
+    min-width: 200px;
+    padding: 12px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.category-box.show-dropdown .category-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.category-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
+}
+
+.category-dropdown ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-dropdown li {
+    margin-bottom: 8px;
+}
+
+.category-dropdown li:last-child {
+    margin-bottom: 0;
+}
+
+.category-dropdown a {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    color: rgb(var(--title-color));
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.category-dropdown a:hover {
+    background: rgba(var(--theme-color), 0.05);
+    color: rgb(var(--theme-color));
+}
+
+.subcategory-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: linear-gradient(135deg, rgba(var(--theme-color), 0.05) 0%, rgba(var(--theme-color), 0.1) 100%);
+}
+
+/* Badge dans le dropdown */
+.category-dropdown .subcategory-badge {
+    margin-left: auto;
+    background: rgba(var(--theme-color), 0.1);
+    color: rgb(var(--theme-color));
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    min-width: 24px;
+    height: 20px;
+    text-align: center;
+    line-height: 16px;
+    border: 1px solid rgba(var(--theme-color), 0.2);
+}
+
+/* Styles pour le skeleton */
+#categories-skeleton {
+    transition: opacity 0.3s ease;
+}
+
+.skeleton-categories {
+    gap: 15px;
+    padding: 10px 5px;
+}
+
+.skeleton-categories li {
+    flex: 0 0 auto;
+}
+
+.skeleton-categories .category-box {
+    width: 100px;
+}
+
+.skeleton-categories .skeleton-img {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, rgba(var(--theme-color), 0.1) 25%, rgba(var(--theme-color), 0.05) 50%, rgba(var(--theme-color), 0.1) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+.skeleton-categories .skeleton-text {
+    width: 70px;
+    height: 16px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, rgba(var(--theme-color), 0.1) 25%, rgba(var(--theme-color), 0.05) 50%, rgba(var(--theme-color), 0.1) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Mode sombre */
+[data-bs-theme="dark"] .category-box-img {
+    background: linear-gradient(135deg, rgba(var(--theme-color), 0.1) 0%, rgba(var(--theme-color), 0.2) 100%);
+    border-color: rgba(var(--theme-color), 0.3);
+}
+
+[data-bs-theme="dark"] .category-box h5 {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+[data-bs-theme="dark"] .category-badge {
+    border-color: rgba(var(--theme-color), 0.5);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+[data-bs-theme="dark"] .category-badge.hot,
+[data-bs-theme="dark"] .category-badge.popular,
+[data-bs-theme="dark"] .category-badge.trending {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-bs-theme="dark"] .category-dropdown {
+    background: rgba(30, 30, 30, 0.95);
+    border: 1px solid rgba(var(--theme-color), 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+[data-bs-theme="dark"] .category-dropdown::before {
+    border-bottom-color: rgba(30, 30, 30, 0.95);
+}
+
+[data-bs-theme="dark"] .category-dropdown a {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+[data-bs-theme="dark"] .category-dropdown a:hover {
+    background: rgba(var(--theme-color), 0.15);
+    color: rgb(var(--secondary-color));
+}
+
+[data-bs-theme="dark"] .subcategory-icon {
+    background: linear-gradient(135deg, rgba(var(--theme-color), 0.1) 0%, rgba(var(--theme-color), 0.2) 100%);
+}
+
+[data-bs-theme="dark"] .category-dropdown .subcategory-badge {
+    background: rgba(var(--theme-color), 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(var(--theme-color), 0.3);
+}
+
+[data-bs-theme="dark"] .skeleton-categories .skeleton-img,
+[data-bs-theme="dark"] .skeleton-categories .skeleton-text {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.05) 75%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .categories-slider {
+        gap: 12px;
+        padding: 8px 4px;
+    }
+    
+    .category-box {
+        width: 85px;
+    }
+    
+    .category-box-img {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .category-box h5 {
+        font-size: 0.8rem;
+        max-width: 85px;
+    }
+    
+    .category-badge {
+        font-size: 0.7rem;
+        padding: 3px 7px;
+        min-width: 26px;
+        height: 22px;
+        line-height: 16px;
+    }
+    
+    .category-badge.large-number {
+        font-size: 0.65rem;
+        min-width: 30px;
+    }
+    
+    .category-badge.xlarge-number {
+        font-size: 0.6rem;
+        min-width: 34px;
+    }
+    
+    .category-badge.new-label,
+    .category-badge.top-label {
+        font-size: 0.65rem;
+        padding: 3px 8px;
+        min-width: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-slider {
+        gap: 10px;
+        padding: 6px 3px;
+    }
+    
+    .category-box {
+        width: 75px;
+    }
+    
+    .category-box-img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .category-box h5 {
+        font-size: 0.75rem;
+        max-width: 75px;
+    }
+    
+    .category-badge {
+        font-size: 0.65rem;
+        padding: 3px 6px;
+        min-width: 24px;
+        height: 20px;
+        line-height: 14px;
+    }
+    
+    .category-badge.large-number {
+        font-size: 0.6rem;
+        min-width: 28px;
+    }
+    
+    .category-badge.xlarge-number {
+        font-size: 0.55rem;
+        min-width: 32px;
+    }
+    
+    .category-badge.new-label,
+    .category-badge.top-label {
+        font-size: 0.6rem;
+        padding: 3px 6px;
+        min-width: 32px;
+    }
+}
+
+/* Amélioration de l'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .category-box,
+    .category-box-img,
+    .category-dropdown,
+    .category-badge,
+    .category-badge::before,
+    .category-badge.hot,
+    .category-badge.popular::after {
+        transition: none;
+        animation: none;
+    }
+    
+    .skeleton-categories .skeleton-img,
+    .skeleton-categories .skeleton-text {
+        animation: none;
+    }
+}
+
+/* Style pour le scroll horizontal actif */
+.categories-slider.active {
+    cursor: grabbing;
+    cursor: -webkit-grabbing;
+}

@@ -1,0 +1,3731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/logo-t.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="assets/images/logo-t.png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+<style>
+        /* ===== VARIABLES COUPON ===== */
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --border-color: 220, 223, 226;
+            --light-color: 248, 249, 250;
+            --error-color: 239, 68, 68;
+            --success-color: 16, 185, 129;
+            --warning-color: 245, 158, 11;
+            --coupon-1: 153, 153, 153;
+            --coupon-2: 30, 60, 110;
+            --coupon-3: 173, 110, 51;
+            --coupon-4: 123, 51, 157;
+            
+            /* Convertir pour usage pratique */
+            --primary-color: rgb(var(--theme-color));
+            --primary-light: rgba(var(--theme-color), 0.1);
+            --primary-dark: rgba(var(--theme-color), 0.8);
+            --dark-color: rgb(var(--title-color));
+            --text-color: rgb(var(--title-color));
+            --text-light: rgb(var(--content-color));
+            --box-bg: rgb(var(--light-color));
+            
+            /* Utilitaires */
+            --shadow-sm: 0px 2px 4px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0px 4px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0px 8px 16px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0px 16px 32px rgba(0, 0, 0, 0.16);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== MAIN COUPON CONTAINER ===== */
+        .signup-container {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 520px;
+            overflow: hidden;
+            position: relative;
+            animation: couponEntry 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(var(--border-color), 0.5);
+        }
+
+        /* Effet bordure coupon */
+        .signup-container::before,
+        .signup-container::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: radial-gradient(circle at 20px, transparent 15px, white 16px);
+            background-size: 40px 20px;
+            z-index: 2;
+        }
+
+        .signup-container::before {
+            top: -10px;
+            background-position: 20px 0;
+        }
+
+        .signup-container::after {
+            bottom: -10px;
+            background-position: 20px 0;
+        }
+
+        /* ===== COUPON HEADER SECTION ===== */
+        .logo-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, rgba(var(--coupon-2), 1) 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.3) 10px,
+                rgba(255, 255, 255, 0.3) 20px
+            );
+        }
+
+        .logo-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.3) 10px,
+                rgba(255, 255, 255, 0.3) 20px
+            );
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background: white;
+            padding: 0.75rem;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+
+        .logo:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), rgba(var(--coupon-2), 1));
+            color: white;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: var(--radius-md);
+        }
+
+        .logo-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-header p {
+            opacity: 0.95;
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1;
+            max-width: 20rem;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* ===== PROGRESS BAR COUPON STYLE ===== */
+        .progress-container {
+            padding: 1.5rem 2rem 0;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(var(--border-color), 0.5);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+            border: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 33.33%;
+            background: linear-gradient(to right, rgb(var(--coupon-2)), rgb(var(--coupon-4)));
+            border-radius: 3px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 25%, 
+                rgba(255,255,255,0.3) 50%, 
+                transparent 75%);
+            animation: shine 2s infinite;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgb(var(--coupon-1));
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-label.active {
+            color: rgb(var(--coupon-2));
+            font-weight: 700;
+        }
+
+        .progress-label.completed {
+            color: rgb(var(--success-color));
+        }
+
+        /* ===== FORM SECTION STYLE COUPON ===== */
+        .form-container {
+            padding: 2rem 2rem 2.5rem;
+            position: relative;
+        }
+
+        /* Bords perforés */
+        .form-container::before,
+        .form-container::after {
+            content: '';
+            position: absolute;
+            left: -20px;
+            width: 40px;
+            height: 100%;
+            background: radial-gradient(circle, transparent 15px, white 16px);
+            background-size: 40px 40px;
+            background-repeat: repeat-y;
+        }
+
+        .form-container::before {
+            top: 0;
+            background-position: 0 20px;
+        }
+
+        .form-container::after {
+            right: -20px;
+            left: auto;
+            background-position: 0 20px;
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(to right, rgba(var(--coupon-1), 0.1), rgba(var(--coupon-2), 0.1));
+            border-radius: var(--radius-lg);
+            border-left: 4px solid rgb(var(--coupon-2));
+        }
+
+        .form-header p {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== FORM GROUPS COUPON STYLE ===== */
+        .form-group {
+            margin-bottom: 1.75rem;
+            position: relative;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 0.875rem;
+            padding-left: 0.5rem;
+            position: relative;
+        }
+
+        .form-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 4px;
+            height: 16px;
+            background: linear-gradient(to bottom, rgb(var(--coupon-2)), rgb(var(--coupon-4)));
+            border-radius: 2px;
+            transform: translateY(-50%);
+        }
+
+        .required::after {
+            content: ' *';
+            color: rgb(var(--error-color));
+            font-weight: bold;
+        }
+
+        .optional-badge {
+            background: rgba(var(--coupon-1), 0.1);
+            color: rgb(var(--coupon-1));
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: var(--radius-sm);
+            margin-left: 0.5rem;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            border: 2px solid rgba(var(--border-color), 0.8);
+            background: var(--box-bg);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: rgb(var(--coupon-2));
+            box-shadow: 0 0 0 4px rgba(var(--coupon-2), 0.15);
+            transform: translateY(-2px);
+        }
+
+        .input-wrapper.has-error {
+            border-color: rgb(var(--error-color));
+            box-shadow: 0 0 0 4px rgba(var(--error-color), 0.15);
+        }
+
+        .input-wrapper.has-success {
+            border-color: rgb(var(--success-color));
+            box-shadow: 0 0 0 4px rgba(var(--success-color), 0.15);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgb(var(--coupon-2));
+            z-index: 2;
+            font-size: 1.125rem;
+            transition: var(--transition);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--coupon-2), 0.1);
+            border-radius: var(--radius-sm);
+        }
+
+        .input-wrapper:focus-within .input-icon {
+            color: rgb(var(--coupon-4));
+            transform: translateY(-50%) scale(1.1);
+            background: rgba(var(--coupon-4), 0.15);
+        }
+
+        .input-wrapper.has-error .input-icon {
+            color: rgb(var(--error-color));
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.5rem;
+            border: none;
+            background: transparent;
+            font-size: 0.9375rem;
+            transition: var(--transition);
+            font-family: inherit;
+            color: var(--text-color);
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: rgba(var(--content-color), 0.7);
+            font-size: 0.875rem;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(var(--coupon-2), 0.1);
+            border: none;
+            color: rgb(var(--coupon-2));
+            cursor: pointer;
+            padding: 0.375rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            z-index: 2;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .password-toggle:hover {
+            color: rgb(var(--coupon-4));
+            background: rgba(var(--coupon-4), 0.15);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* ===== PASSWORD STRENGTH COUPON STYLE ===== */
+        .password-strength {
+            margin-top: 0.75rem;
+            background: rgba(var(--coupon-1), 0.05);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid rgb(var(--coupon-1));
+        }
+
+        .strength-meter {
+            height: 6px;
+            background: rgba(var(--border-color), 0.5);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.375rem;
+            position: relative;
+            border: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strength-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 25%, 
+                rgba(255,255,255,0.3) 50%, 
+                transparent 75%);
+            animation: shine 2s infinite;
+        }
+
+        .strength-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: right;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== CHECKBOX & RADIO COUPON STYLE ===== */
+        .checkbox-group, .radio-group {
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-label, .radio-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: var(--text-color);
+            font-size: 0.875rem;
+            cursor: pointer;
+            user-select: none;
+            padding: 0.5rem;
+            background: rgba(var(--coupon-1), 0.03);
+            border-radius: var(--radius-md);
+            border: 1px dashed rgba(var(--coupon-1), 0.3);
+            transition: var(--transition);
+        }
+
+        .checkbox-label:hover, .radio-label:hover {
+            background: rgba(var(--coupon-1), 0.08);
+            border-color: rgba(var(--coupon-2), 0.3);
+        }
+
+        .checkbox-input, .radio-input {
+            width: 1.125rem;
+            height: 1.125rem;
+            margin-top: 0.125rem;
+            flex-shrink: 0;
+            cursor: pointer;
+            accent-color: rgb(var(--coupon-2));
+        }
+
+        .checkbox-text, .radio-text {
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .terms-link, .privacy-link {
+            color: rgb(var(--coupon-2));
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .terms-link:hover, .privacy-link:hover {
+            color: rgb(var(--coupon-4));
+            text-decoration: underline;
+        }
+
+        /* ===== INFO BOXES COUPON STYLE ===== */
+        .info-box {
+            background: linear-gradient(135deg, rgba(var(--coupon-1), 0.05), rgba(var(--coupon-2), 0.05));
+            border: 1px dashed rgba(var(--coupon-1), 0.3);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-color);
+            line-height: 1.5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, rgba(var(--warning-color), 0.05), rgba(var(--coupon-3), 0.05));
+            border-color: rgba(var(--warning-color), 0.3);
+        }
+
+        .info-box.success {
+            background: linear-gradient(135deg, rgba(var(--success-color), 0.05), rgba(var(--coupon-2), 0.05));
+            border-color: rgba(var(--success-color), 0.3);
+        }
+
+        .info-icon {
+            color: rgb(var(--coupon-2));
+            margin-right: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .info-box.warning .info-icon {
+            color: rgb(var(--warning-color));
+        }
+
+        .info-box.success .info-icon {
+            color: rgb(var(--success-color));
+        }
+
+
+        /* ===== LOCALISATION & PROFIL DEME ===== */
+        .section-title { font-size: 1rem; font-weight: 700; color: var(--text-color); margin: 1.5rem 0 0.75rem; display:flex; align-items:center; gap:0.5rem; }
+        .helper-panel { display: none; margin-top: 1rem; }
+        .helper-panel.show { display: block; }
+        .chip-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .chip { display:inline-flex; align-items:center; gap:0.4rem; padding:0.4rem 0.75rem; border:1px dashed rgba(var(--coupon-1),0.4); border-radius:999px; font-size:0.8125rem; cursor:pointer; user-select:none; }
+        .chip input { accent-color: rgb(var(--coupon-2)); }
+        .chip:has(input:checked) { background: rgba(var(--coupon-1),0.12); border-style: solid; }
+        .avail-row { display:grid; grid-template-columns: 6.5rem 1fr 1fr; gap:0.5rem; align-items:center; margin-bottom:0.4rem; font-size:0.8125rem; }
+        .avail-row input[type=time] { padding:0.4rem; }
+        .geo-status { font-size:0.8125rem; margin-top:0.4rem; }
+        textarea.form-input { padding-left: 1rem; min-height: 5rem; resize: vertical; }
+        @media (max-width: 480px) { .avail-row { grid-template-columns: 5rem 1fr 1fr; } }
+
+        /* ===== ERROR MESSAGES COUPON STYLE ===== */
+        .error-message {
+            color: rgb(var(--error-color));
+            font-size: 0.8125rem;
+            margin-top: 0.5rem;
+            display: none;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid rgb(var(--error-color));
+            background: rgba(var(--error-color), 0.05);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-message::before {
+            content: '!';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+            padding-left: 2.5rem;
+        }
+
+        .success-message {
+            color: rgb(var(--success-color));
+            font-size: 0.8125rem;
+            margin-top: 0.5rem;
+            display: none;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid rgb(var(--success-color));
+            background: rgba(var(--success-color), 0.05);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-message::before {
+            content: '✓';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+            padding-left: 2.5rem;
+        }
+
+        /* ===== VERIFICATION SECTION COUPON STYLE ===== */
+        .verification-container {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .verification-icon {
+            font-size: 4rem;
+            color: rgb(var(--success-color));
+            margin-bottom: 1.5rem;
+            animation: bounce 1s ease infinite;
+        }
+
+        .verification-inputs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .verification-input {
+            width: 3rem;
+            height: 3rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 2px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-md);
+            background: var(--box-bg);
+            transition: var(--transition);
+        }
+
+        .verification-input:focus {
+            border-color: rgb(var(--coupon-2));
+            box-shadow: 0 0 0 3px rgba(var(--coupon-2), 0.15);
+            outline: none;
+        }
+
+        .verification-input.filled {
+            border-color: rgb(var(--success-color));
+            background: rgba(var(--success-color), 0.05);
+        }
+
+        .resend-link {
+            color: rgb(var(--coupon-2));
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.375rem 0.75rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .resend-link:hover:not(:disabled) {
+            color: rgb(var(--coupon-4));
+            background: rgba(var(--coupon-4), 0.1);
+            text-decoration: none;
+        }
+
+        .resend-link:disabled {
+            color: rgba(var(--content-color), 0.5);
+            cursor: not-allowed;
+        }
+
+        /* ===== BUTTONS COUPON STYLE ===== */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+            flex: 1;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, rgb(var(--coupon-2)) 0%, var(--primary-color) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(var(--coupon-2), 0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--coupon-2), 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-color);
+            border: 2px solid rgba(var(--coupon-1), 0.8);
+            box-shadow: 0 2px 8px rgba(var(--coupon-1), 0.1);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: rgba(var(--coupon-1), 0.05);
+            border-color: rgba(var(--coupon-2), 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--coupon-1), 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn-secondary.loading::after {
+            border: 3px solid rgba(var(--coupon-2), 0.3);
+            border-top-color: rgb(var(--coupon-2));
+        }
+
+        /* ===== BUSINESS TYPE SELECT COUPON STYLE ===== */
+        .business-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .business-type-option {
+            border: 2px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(var(--coupon-1), 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .business-type-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(var(--coupon-2), 0.05), rgba(var(--coupon-4), 0.05));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .business-type-option:hover {
+            border-color: rgb(var(--coupon-2));
+            background: rgba(var(--coupon-2), 0.1);
+        }
+
+        .business-type-option:hover::before {
+            opacity: 1;
+        }
+
+        .business-type-option.selected {
+            border-color: rgb(var(--coupon-2));
+            background: rgba(var(--coupon-2), 0.1);
+            box-shadow: 0 0 0 3px rgba(var(--coupon-2), 0.15);
+        }
+
+        .business-type-icon {
+            font-size: 1.5rem;
+            color: rgb(var(--coupon-2));
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .business-type-label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-color);
+            position: relative;
+            z-index: 1;
+        }
+
+        .business-type-description {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== SKIP LINK COUPON STYLE ===== */
+        .skip-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: rgb(var(--coupon-2));
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px dashed rgba(var(--coupon-2), 0.3);
+            background: rgba(var(--coupon-2), 0.05);
+        }
+
+        .skip-link:hover {
+            color: rgb(var(--coupon-4));
+            background: rgba(var(--coupon-4), 0.1);
+            border-color: rgba(var(--coupon-4), 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* ===== LOGIN LINK COUPON STYLE ===== */
+        .login-section {
+            text-align: center;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(to bottom, rgba(var(--coupon-1), 0.03), transparent);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .login-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(var(--coupon-1), 0.3) 10px,
+                rgba(var(--coupon-1), 0.3) 20px
+            );
+        }
+
+        .login-text {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .login-link {
+            color: rgb(var(--coupon-2));
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.875rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(var(--coupon-2), 0.1);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(var(--coupon-2), 0.2);
+        }
+
+        .login-link:hover {
+            color: rgb(var(--coupon-4));
+            background: rgba(var(--coupon-4), 0.15);
+            border-color: rgba(var(--coupon-4), 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--coupon-2), 0.1);
+        }
+
+        .login-link i {
+            transition: var(--transition);
+        }
+
+        .login-link:hover i {
+            transform: translateX(4px);
+        }
+
+        /* ===== SECURITY BADGE COUPON STYLE ===== */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(var(--success-color), 0.05), rgba(var(--coupon-2), 0.05));
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(var(--success-color), 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .security-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            animation: float 20s linear infinite;
+        }
+
+        .security-icon {
+            color: rgb(var(--success-color));
+            font-size: 1.25rem;
+            z-index: 1;
+        }
+
+        .security-text {
+            font-size: 0.8125rem;
+            color: rgb(var(--success-color));
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+
+        /* ===== MODALS COUPON STYLE ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease-out;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(var(--border-color), 0.5);
+        }
+
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(to right, rgb(var(--coupon-2)), rgb(var(--coupon-4)));
+        }
+
+        .modal.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(var(--coupon-1), 0.1);
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            font-size: 1.125rem;
+            line-height: 1;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--text-color);
+            background: rgba(var(--coupon-1), 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: bounce 0.5s ease;
+        }
+
+        .modal-icon.success {
+            color: rgb(var(--success-color));
+        }
+
+        .modal-icon.error {
+            color: rgb(var(--error-color));
+        }
+
+        .modal-icon.warning {
+            color: rgb(var(--warning-color));
+        }
+
+        .modal-icon.info {
+            color: rgb(var(--coupon-2));
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, rgb(var(--coupon-2)), rgb(var(--coupon-4)));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-message {
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 0.9375rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+            min-width: 120px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, rgb(var(--coupon-2)) 0%, var(--primary-color) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(var(--coupon-2), 0.3);
+        }
+
+        .modal-btn.primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--coupon-2), 0.4);
+        }
+
+        .modal-btn.secondary {
+            background: white;
+            color: var(--text-color);
+            border: 2px solid rgba(var(--coupon-1), 0.5);
+            box-shadow: 0 2px 8px rgba(var(--coupon-1), 0.1);
+        }
+
+        .modal-btn.secondary:hover:not(:disabled) {
+            background: rgba(var(--coupon-1), 0.05);
+            border-color: rgba(var(--coupon-2), 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--coupon-1), 0.2);
+        }
+
+        .modal-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ===== DEBUG NOTIFICATION ===== */
+        .debug-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgb(var(--warning-color));
+            color: white;
+            padding: 10px 15px;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            z-index: 10000;
+            display: none;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes couponEntry {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) rotateX(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(30px, 30px);
+            }
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes countdown {
+            from {
+                width: 100%;
+            }
+            to {
+                width: 0%;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 640px) {
+            .signup-container {
+                max-width: 100%;
+                border-radius: var(--radius-lg);
+            }
+
+            .logo-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .logo-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .progress-container,
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .verification-inputs {
+                gap: 0.5rem;
+            }
+
+            .verification-input {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.25rem;
+            }
+
+            .business-type-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .modal {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+
+            .modal-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .business-type-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .form-header h2 {
+                font-size: 1.25rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .btn:hover,
+            .login-link:hover,
+            .skip-link:hover,
+            .modal-btn:hover,
+            .business-type-option:hover {
+                transform: none !important;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+<body>
+    <!-- Debug Notification -->
+    <div class="debug-notification" id="debugNotification"></div>
+    
+    <!-- Modal pour passer directement à l'inscription finale -->
+    <div class="modal-overlay" id="skipModal" role="dialog" aria-labelledby="skipModalTitle" aria-modal="true" hidden>
+        <div class="modal">
+            <button class="modal-close" id="closeSkipModal" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon info">
+                <i class="fas fa-forward"></i>
+            </div>
+            <h2 class="modal-title" id="skipModalTitle">Passer cette étape ?</h2>
+            <p class="modal-message">
+                Vous pouvez sauter les informations professionnelles, la localisation et le profil DEME, et terminer votre inscription maintenant.
+                <br><br>
+                Vous pourrez ajouter ces informations plus tard depuis votre profil.
+            </p>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" id="cancelSkipBtn">
+                    Continuer l'étape 2
+                </button>
+                <button class="modal-btn primary" id="confirmSkipBtn">
+                    Terminer l'inscription
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal" role="dialog" aria-labelledby="successTitle" aria-modal="true" hidden>
+        <div class="modal">
+            <button class="modal-close" id="closeSuccessModal" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="modal-title" id="successTitle">Inscription réussie !</h2>
+            <p class="modal-message" id="successMessage">Redirection vers la page de connexion...</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="animation: countdown 5s linear forwards;"></div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="continueBtn">
+                    Continuer (<span id="countdown">5</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal-overlay" id="errorModal" role="dialog" aria-labelledby="errorTitle" aria-modal="true" hidden>
+        <div class="modal">
+            <button class="modal-close" id="closeErrorModal" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon error">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h2 class="modal-title" id="errorTitle">Erreur d'inscription</h2>
+            <div class="modal-message" id="errorMessage"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="retryBtn">Réessayer</button>
+                <button class="modal-btn secondary" id="contactSupportBtn">Support</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Signup Container -->
+    <main class="signup-container" id="signupContainer">
+        <!-- Header with Logo -->
+        <header class="logo-header">
+            <div class="logo" id="logoContainer">
+                <div class="logo-fallback">LCV</div>
+            </div>
+            <h1>LeCoinVentes</h1>
+            <p>Rejoignez la plus grande communauté d'acheteurs et vendeurs au Mali</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <section class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-labels">
+                <span class="progress-label active" id="step1Label">Informations personnelles</span>
+                <span class="progress-label" id="step2Label">Profil &amp; services</span>
+                <span class="progress-label" id="step3Label">Terminer</span>
+            </div>
+        </section>
+
+        <!-- Step 1: Personal Information -->
+        <section class="form-container">
+            <form id="signupForm">
+                <!-- Step 1 -->
+                <div class="form-step active" id="step1">
+                    <div class="form-header">
+                        <h2>Informations personnelles</h2>
+                        <p>Créez votre compte en quelques minutes. Tous les champs marqués d'un * sont obligatoires.</p>
+                    </div>
+
+                    <div class="info-box warning">
+                        <i class="fas fa-info-circle info-icon"></i>
+                        Votre numéro de téléphone sera utilisé pour les transactions Mobile Money et pour contacter les autres utilisateurs lors des ventes.
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label required">Prénom</label>
+                            <div class="input-wrapper" id="firstNameWrapper">
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    id="firstName" 
+                                    class="form-input" 
+                                    placeholder="Votre prénom" 
+                                    required 
+                                    minlength="2"
+                                    aria-describedby="firstNameError"
+                                    aria-invalid="false"
+                                >
+                                <div class="error-message" id="firstNameError" role="alert"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName" class="form-label required">Nom</label>
+                            <div class="input-wrapper" id="lastNameWrapper">
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    id="lastName" 
+                                    class="form-input" 
+                                    placeholder="Votre nom" 
+                                    required 
+                                    minlength="2"
+                                    aria-describedby="lastNameError"
+                                    aria-invalid="false"
+                                >
+                                <div class="error-message" id="lastNameError" role="alert"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username" class="form-label required">Nom d'utilisateur</label>
+                        <div class="input-wrapper" id="usernameWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-at"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                class="form-input" 
+                                placeholder="Choisissez un nom d'utilisateur" 
+                                required 
+                                minlength="3"
+                                pattern="[a-zA-Z0-9_]+"
+                                title="Lettres, chiffres et underscores uniquement"
+                                aria-describedby="usernameError usernameSuccess"
+                                aria-invalid="false"
+                            >
+                            <div class="success-message" id="usernameSuccess" role="status"></div>
+                            <div class="error-message" id="usernameError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label required">Adresse email</label>
+                        <div class="input-wrapper" id="emailWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                class="form-input" 
+                                placeholder="votre@email.com" 
+                                required 
+                                aria-describedby="emailError emailSuccess"
+                                aria-invalid="false"
+                            >
+                            <div class="success-message" id="emailSuccess" role="status"></div>
+                            <div class="error-message" id="emailError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber" class="form-label required">Numéro de téléphone</label>
+                        <div class="input-wrapper" id="phoneWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <input 
+                                type="tel" 
+                                id="phoneNumber" 
+                                class="form-input" 
+                                placeholder="Ex: 70000000" 
+                                required 
+                                pattern="^(?:\+223|00223)?[0-9]{8}$"
+                                title="Format accepté: 8 chiffres (ex: 70000000)"
+                                aria-describedby="phoneError phoneSuccess"
+                                aria-invalid="false"
+                            >
+                            <div class="success-message" id="phoneSuccess" role="status"></div>
+                            <div class="error-message" id="phoneError" role="alert"></div>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-info-circle info-icon"></i>
+                            Format accepté: 8 chiffres (ex: 70000000)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label required">Mot de passe</label>
+                        <div class="input-wrapper" id="passwordWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="form-input" 
+                                placeholder="Minimum 8 caractères" 
+                                required 
+                                minlength="8"
+                                aria-describedby="passwordError passwordStrength"
+                                aria-invalid="false"
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle" 
+                                id="togglePassword"
+                                aria-label="Afficher le mot de passe"
+                                aria-controls="password"
+                            >
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <div class="error-message" id="passwordError" role="alert"></div>
+                        </div>
+                        <div class="password-strength" id="passwordStrengthContainer" aria-live="polite">
+                            <div class="strength-meter">
+                                <div class="strength-bar" id="strengthBar"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label required">Confirmer le mot de passe</label>
+                        <div class="input-wrapper" id="confirmPasswordWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                class="form-input" 
+                                placeholder="Retapez votre mot de passe" 
+                                required 
+                                aria-describedby="confirmPasswordError"
+                                aria-invalid="false"
+                            >
+                            <div class="error-message" id="confirmPasswordError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="agreeTerms" 
+                                class="checkbox-input"
+                                required
+                                aria-describedby="termsError"
+                                aria-invalid="false"
+                            >
+                            <span class="checkbox-text">
+                                J'ai 18 ans ou plus et j'accepte les <a href="terms.html" class="terms-link" rel="noopener noreferrer" target="_blank">conditions d'utilisation</a> et la <a href="privacy.html" class="terms-link" rel="noopener noreferrer" target="_blank">politique de confidentialité</a> de LeCoinVentes *
+                            </span>
+                        </label>
+                        <div class="error-message" id="termsError" role="alert"></div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="newsletter" 
+                                class="checkbox-input"
+                            >
+                            <span class="checkbox-text">
+                                Je souhaite recevoir des offres spéciales et des nouvelles de LeCoinVentes
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" id="nextStep1Btn" aria-busy="false">
+                            <span id="step1BtnText">Continuer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Business Information -->
+                <div class="form-step" id="step2">
+                    <div class="form-header">
+                        <h2>Profil, localisation &amp; services <span class="optional-badge">Optionnel</span></h2>
+                        <p>Ces informations sont facultatives. Remplissez-les uniquement si vous souhaitez vendre en tant que professionnel.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <i class="fas fa-info-circle info-icon"></i>
+                        Les informations professionnelles vous permettront d'accéder à des fonctionnalités avancées 
+                        et d'augmenter la confiance de vos clients.
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessName" class="form-label">Nom de l'entreprise</label>
+                        <div class="input-wrapper" id="businessNameWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                id="businessName" 
+                                class="form-input" 
+                                placeholder="Nom de votre entreprise ou marque"
+                                aria-describedby="businessNameError"
+                                aria-invalid="false"
+                            >
+                            <div class="error-message" id="businessNameError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Type d'entreprise</label>
+                        <div class="business-type-grid">
+                            <div class="business-type-option" data-type="INDIVIDUAL">
+                                <div class="business-type-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="business-type-label">Particulier</div>
+                                <div class="business-type-description">Vente occasionnelle</div>
+                            </div>
+                            <div class="business-type-option" data-type="SARL">
+                                <div class="business-type-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <div class="business-type-label">SARL/EURL</div>
+                                <div class="business-type-description">Entreprise formelle</div>
+                            </div>
+                            <div class="business-type-option" data-type="NGO">
+                                <div class="business-type-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div class="business-type-label">Association</div>
+                                <div class="business-type-description">ONG ou association</div>
+                            </div>
+                            <div class="business-type-option" data-type="OTHER">
+                                <div class="business-type-icon">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </div>
+                                <div class="business-type-label">Autre</div>
+                                <div class="business-type-description">Autre structure</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="businessType" value="">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nif" class="form-label">NIF (Numéro d'Identification Fiscale) *8 caractères minimum</label>
+                        <div class="input-wrapper" id="nifWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                id="nif" 
+                                class="form-input" 
+                                placeholder="Votre numéro NIF"
+                                pattern="[A-Z0-9]{8,15}"
+                                title="8 à 15 caractères alphanumériques"
+                                aria-describedby="nifError"
+                                aria-invalid="false"
+                            >
+                            <div class="error-message" id="nifError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessDescription" class="form-label">Description de l'activité</label>
+                        <div class="input-wrapper" id="businessDescriptionWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-align-left"></i>
+                            </div>
+                            <textarea 
+                                id="businessDescription" 
+                                class="form-input" 
+                                rows="3" 
+                                placeholder="Décrivez brièvement votre activité professionnelle..."
+                                aria-describedby="businessDescriptionError"
+                                aria-invalid="false"
+                            ></textarea>
+                            <div class="error-message" id="businessDescriptionError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="address" class="form-label">Adresse</label>
+                            <div class="input-wrapper" id="addressWrapper">
+                                <div class="input-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    id="address" 
+                                    class="form-input" 
+                                    placeholder="Adresse de l'entreprise"
+                                    aria-describedby="addressError"
+                                    aria-invalid="false"
+                                >
+                                <div class="error-message" id="addressError" role="alert"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city" class="form-label">Ville</label>
+                            <div class="input-wrapper" id="cityWrapper">
+                                <div class="input-icon">
+                                    <i class="fas fa-city"></i>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    id="city" 
+                                    class="form-input" 
+                                    placeholder="Ville"
+                                    aria-describedby="cityError"
+                                    aria-invalid="false"
+                                >
+                                <div class="error-message" id="cityError" role="alert"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="region" class="form-label">Région</label>
+                        <div class="input-wrapper" id="regionWrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-map"></i>
+                            </div>
+                            <select id="region" class="form-input" aria-describedby="regionError" aria-invalid="false">
+                                <option value="">Sélectionnez une région</option>
+                                <option value="Bamako">Bamako</option>
+                                <option value="Kayes">Kayes</option>
+                                <option value="Koulikoro">Koulikoro</option>
+                                <option value="Sikasso">Sikasso</option>
+                                <option value="Ségou">Ségou</option>
+                                <option value="Mopti">Mopti</option>
+                                <option value="Tombouctou">Tombouctou</option>
+                                <option value="Gao">Gao</option>
+                                <option value="Kidal">Kidal</option>
+                                <option value="Taoudénit">Taoudénit</option>
+                                <option value="Ménaka">Ménaka</option>
+                            </select>
+                            <div class="error-message" id="regionError" role="alert"></div>
+                        </div>
+                    </div>
+
+
+                    <!-- ===== Localisation (voisinage) ===== -->
+                    <div class="section-title"><i class="fas fa-location-dot"></i> Localisation <span class="optional-badge">Optionnel</span></div>
+                    <div class="form-row">
+                    <div class="form-group">
+                        <label for="neighborhood" class="form-label">Quartier</label>
+                        <div class="input-wrapper" id="neighborhoodWrapper">
+                            <div class="input-icon"><i class="fas fa-house"></i></div>
+                            <input type="text" id="neighborhood" class="form-input" maxlength="100" placeholder="Ex : Hamdallaye ACI 2000" aria-describedby="neighborhoodError" aria-invalid="false">
+                            <div class="error-message" id="neighborhoodError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="landmark" class="form-label">Point de repère</label>
+                        <div class="input-wrapper" id="landmarkWrapper">
+                            <div class="input-icon"><i class="fas fa-flag"></i></div>
+                            <input type="text" id="landmark" class="form-input" maxlength="150" placeholder="Ex : près de la pharmacie" aria-describedby="landmarkError" aria-invalid="false">
+                            <div class="error-message" id="landmarkError" role="alert"></div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn btn-secondary" id="geoBtn"><i class="fas fa-crosshairs"></i> <span>Utiliser ma position</span></button>
+                        <div class="geo-status" id="geoStatus"></div>
+                        <input type="hidden" id="latitude"><input type="hidden" id="longitude">
+                        <div class="error-message" id="latitudeError" role="alert"></div>
+                    </div>
+
+                    <!-- ===== Profil DEME ===== -->
+                    <div class="section-title"><i class="fas fa-handshake-angle"></i> Services DEME <span class="optional-badge">Optionnel</span></div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="isHelper" class="checkbox-input">
+                            <span class="checkbox-text">Je veux proposer mes services aux DEME (ménage, bricolage, déménagement, cours…)</span>
+                        </label>
+                    </div>
+
+                    <div class="helper-panel" id="helperPanel">
+
+                    <div class="form-group">
+                        <label for="helper_headline" class="form-label">Titre de votre profil</label>
+                        <div class="input-wrapper" id="helper_headlineWrapper">
+                            <div class="input-icon"><i class="fas fa-heading"></i></div>
+                            <input type="text" id="helper_headline" class="form-input" maxlength="150" placeholder="Ex : Plombier fiable, 8 ans d&#39;expérience" aria-describedby="helper_headlineError" aria-invalid="false">
+                            <div class="error-message" id="helper_headlineError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="helper_bio" class="form-label">Présentation</label>
+                        <div class="input-wrapper" id="helper_bioWrapper">
+                            <div class="input-icon"><i class="fas fa-align-left"></i></div>
+                            <textarea id="helper_bio" class="form-input" maxlength="2000" placeholder="Parlez de vous, de votre expérience, de votre façon de travailler" aria-describedby="helper_bioError" aria-invalid="false"></textarea>
+                            <div class="error-message" id="helper_bioError" role="alert"></div>
+                        </div>
+                    </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Services proposés</label>
+                            <div class="chip-grid" id="serviceCategories"><span class="geo-status">Chargement…</span></div>
+                            <div class="error-message" id="helper_servicesError" role="alert"></div>
+                        </div>
+
+                        <div class="form-row">
+                    <div class="form-group">
+                        <label for="helper_years_experience" class="form-label">Années d&#39;expérience</label>
+                        <div class="input-wrapper" id="helper_years_experienceWrapper">
+                            <div class="input-icon"><i class="fas fa-briefcase"></i></div>
+                            <input type="number" id="helper_years_experience" class="form-input" min="0" max="60" placeholder="0" aria-describedby="helper_years_experienceError" aria-invalid="false">
+                            <div class="error-message" id="helper_years_experienceError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="helper_service_radius_km" class="form-label">Rayon d&#39;action (km)</label>
+                        <div class="input-wrapper" id="helper_service_radius_kmWrapper">
+                            <div class="input-icon"><i class="fas fa-bullseye"></i></div>
+                            <input type="number" id="helper_service_radius_km" class="form-input" min="1" max="100" step="0.5" value="5" aria-describedby="helper_service_radius_kmError" aria-invalid="false">
+                            <div class="error-message" id="helper_service_radius_kmError" role="alert"></div>
+                        </div>
+                    </div>
+                        </div>
+                        <div class="form-row">
+                    <div class="form-group">
+                        <label for="helper_hourly_rate_min" class="form-label">Tarif horaire min (FCFA)</label>
+                        <div class="input-wrapper" id="helper_hourly_rate_minWrapper">
+                            <div class="input-icon"><i class="fas fa-coins"></i></div>
+                            <input type="number" id="helper_hourly_rate_min" class="form-input" min="0" step="100" placeholder="1000" aria-describedby="helper_hourly_rate_minError" aria-invalid="false">
+                            <div class="error-message" id="helper_hourly_rate_minError" role="alert"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="helper_hourly_rate_max" class="form-label">Tarif horaire max (FCFA)</label>
+                        <div class="input-wrapper" id="helper_hourly_rate_maxWrapper">
+                            <div class="input-icon"><i class="fas fa-coins"></i></div>
+                            <input type="number" id="helper_hourly_rate_max" class="form-input" min="0" step="100" placeholder="5000" aria-describedby="helper_hourly_rate_maxError" aria-invalid="false">
+                            <div class="error-message" id="helper_hourly_rate_maxError" role="alert"></div>
+                        </div>
+                    </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label"><input type="checkbox" id="helper_has_own_equipment" class="checkbox-input"><span class="checkbox-text">J'ai mon propre matériel</span></label>
+                            <label class="checkbox-label" style="margin-top:.4rem"><input type="checkbox" id="helper_has_transport" class="checkbox-input"><span class="checkbox-text">Je suis véhiculé(e)</span></label>
+                            <label class="checkbox-label" style="margin-top:.4rem"><input type="checkbox" id="helper_accepts_urgent" class="checkbox-input"><span class="checkbox-text">J'accepte les demandes urgentes</span></label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Langues parlées</label>
+                            <div class="chip-grid"><label class="chip"><input type="checkbox" class="helper-lang" value="fr" checked> Français</label><label class="chip"><input type="checkbox" class="helper-lang" value="bm"> Bambara</label><label class="chip"><input type="checkbox" class="helper-lang" value="en"> Anglais</label><label class="chip"><input type="checkbox" class="helper-lang" value="ar"> Arabe</label><label class="chip"><input type="checkbox" class="helper-lang" value="ff"> Peul</label><label class="chip"><input type="checkbox" class="helper-lang" value="snk"> Soninké</label></div>
+                            <div class="error-message" id="helper_languagesError" role="alert"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Disponibilités hebdomadaires</label>
+                            <div class="avail-row">
+                                <label class="chip"><input type="checkbox" class="avail-day" data-day="1"> Lundi</label>
+                                <input type="time" class="form-input avail-from" data-day="1" value="08:00">
+                                <input type="time" class="form-input avail-to" data-day="1" value="18:00">
+                            </div>
+                            <div class="avail-row">
+                                <label class="chip"><input type="checkbox" class="avail-day" data-day="2"> Mardi</label>
+                                <input type="time" class="form-input avail-from" data-day="2" value="08:00">
+                                <input type="time" class="form-input avail-to" data-day="2" value="18:00">
+                            </div>
+                            <div class="avail-row">
+                                <label class="chip"><input type="checkbox" class="avail-day" data-day="3"> Mercredi</label>
+                                <input type="time" class="form-input avail-from" data-day="3" value="08:00">
+                                <input type="time" class="form-input avail-to" data-day="3" value="18:00">
+                            </div>
+                            <div class="avail-row">
+                                <label class="chip"><input type="checkbox" class="avail-day" data-day="4"> Jeudi</label>
+                                <input type="time" class="form-input avail-from" data-day="4" value="08:00">
+                                <input type="time" class="form-input avail-to" data-day="4" value="18:00">
+                            </div>
+                            <div class="avail-row">
+                                <label class="chip"><input type="checkbox" class="avail-day" data-day="5"> Vendredi</label>
+                                <input type="time" class="form-input avail-from" data-day="5" value="08:00">
+                                <input type="time" class="form-input avail-to" data-day="5" value="18:00">
+                            </div>
+                            <div class="avail-row">
+                                <label class="chip"><input type="checkbox" class="avail-day" data-day="6"> Samedi</label>
+                                <input type="time" class="form-input avail-from" data-day="6" value="08:00">
+                                <input type="time" class="form-input avail-to" data-day="6" value="18:00">
+                            </div>
+                            <div class="avail-row">
+                                <label class="chip"><input type="checkbox" class="avail-day" data-day="7"> Dimanche</label>
+                                <input type="time" class="form-input avail-from" data-day="7" value="08:00">
+                                <input type="time" class="form-input avail-to" data-day="7" value="18:00">
+                            </div>
+                            <div class="error-message" id="helper_weekly_availabilityError" role="alert"></div>
+                        </div>
+
+                        <div class="info-box"><i class="fas fa-circle-info info-icon"></i>Votre profil DEME sera examiné avant d'être visible. Vous pourrez le compléter plus tard.</div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" id="prevStep2Btn" aria-busy="false">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Retour</span>
+                        </button>
+                        <button type="button" class="btn btn-primary" id="nextStep2Btn" aria-busy="false">
+                            <span id="step2BtnText">Terminer l'inscription</span>
+                        </button>
+                    </div>
+
+                    
+                </div>
+
+                <!-- Step 3: Completion -->
+                <div class="form-step" id="step3">
+                    <div class="form-header">
+                        <h2>Félicitations !</h2>
+                        <p>Votre compte a été créé avec succès.</p>
+                    </div>
+
+                    <div class="verification-container">
+                        <div class="verification-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        
+                        <h3>Bienvenue sur LeCoinVentes !</h3>
+                        <p>Votre compte a été créé avec succès. Vous pouvez maintenant vous connecter.</p>
+                        
+                        <div class="info-box success" style="text-align: left; margin: 2rem 0;">
+                            <i class="fas fa-info-circle info-icon"></i>
+                            <strong>Vos identifiants :</strong>
+                            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                <li>Nom d'utilisateur : <span id="finalUsername"></span></li>
+                                <li>Email : <span id="finalEmail"></span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-box" style="text-align: left;">
+                            <i class="fas fa-lightbulb info-icon"></i>
+                            <strong>Conseil :</strong> Conservez bien vos identifiants. Vous pourrez les modifier depuis votre profil une fois connecté.
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" id="prevStep3Btn" aria-busy="false">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Retour</span>
+                        </button>
+                        <button type="button" class="btn btn-primary" id="completeBtn" aria-busy="false">
+                            <span id="completeBtnText">Se connecter maintenant</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Security Badge -->
+            <div class="security-badge" aria-hidden="true">
+                <i class="fas fa-shield-alt security-icon"></i>
+                <span class="security-text">Inscription sécurisée SSL 256-bit</span>
+            </div>
+
+            <!-- Login Link -->
+            <div class="login-section">
+                <p class="login-text">Vous avez déjà un compte?</p>
+                <a href="login.html" class="login-link" id="loginLink">
+                    <span>Se connecter</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+
+<script>
+        // ============================================================================
+        // CONFIGURATION ET CONSTANTES
+        // ============================================================================
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/signup.php',
+            STEP_DURATION: 400,
+            PASSWORD_MIN_LENGTH: 8,
+            PASSWORD_STRENGTH_LEVELS: {
+                WEAK: { min: 0, max: 2, color: '#ef4444', text: 'Faible' },
+                FAIR: { min: 3, max: 3, color: '#f59e0b', text: 'Moyen' },
+                GOOD: { min: 4, max: 4, color: '#10b981', text: 'Bon' },
+                STRONG: { min: 5, max: 6, color: '#059669', text: 'Fort' }
+            }
+        };
+
+        // ============================================================================
+        // ÉTAT DE L'APPLICATION
+        // ============================================================================
+        let AppState = {
+            currentStep: 1,
+            totalSteps: 3,
+            isLoading: false,
+            registrationData: null,
+            usernameAvailable: null,
+            emailAvailable: null,
+            phoneAvailable: null,
+            redirectTimer: null,
+            skipStep2: false,
+            step1Completed: false // Nouveau flag pour suivre l'état de l'étape 1
+        };
+
+        // ============================================================================
+        // ÉLÉMENTS DOM
+        // ============================================================================
+        const DOM = {};
+
+        // ============================================================================
+        // INITIALISATION
+        // ============================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initApplication();
+        });
+
+        function initApplication() {
+            try {
+                initDOMReferences();
+                
+                if (!DOM.signupContainer) {
+                    throw new Error('Conteneur principal non trouvé');
+                }
+                
+                initEventListeners();
+                initBusinessTypeSelection();
+                initHelperSection();
+                loadLogo();
+                updateProgressBar();
+                
+                void ('Application initialisée avec succès');
+                
+            } catch (error) {
+                void ('Erreur d\'initialisation:', error);
+                showDebugMessage('Erreur d\'initialisation: ' + error.message);
+            }
+        }
+
+        function initDOMReferences() {
+            // Conteneurs principaux
+            DOM.signupContainer = document.getElementById('signupContainer');
+            DOM.progressFill = document.getElementById('progressFill');
+            DOM.debugNotification = document.getElementById('debugNotification');
+            
+            // Labels des étapes
+            DOM.step1Label = document.getElementById('step1Label');
+            DOM.step2Label = document.getElementById('step2Label');
+            DOM.step3Label = document.getElementById('step3Label');
+            
+            // Étapes du formulaire
+            DOM.step1 = document.getElementById('step1');
+            DOM.step2 = document.getElementById('step2');
+            DOM.step3 = document.getElementById('step3');
+            
+            // Champs étape 1
+            DOM.firstName = document.getElementById('firstName');
+            DOM.lastName = document.getElementById('lastName');
+            DOM.username = document.getElementById('username');
+            DOM.email = document.getElementById('email');
+            DOM.phoneNumber = document.getElementById('phoneNumber');
+            DOM.password = document.getElementById('password');
+            DOM.confirmPassword = document.getElementById('confirmPassword');
+            DOM.agreeTerms = document.getElementById('agreeTerms');
+            DOM.newsletter = document.getElementById('newsletter');
+            
+            // Wrappers étape 1
+            DOM.firstNameWrapper = document.getElementById('firstNameWrapper');
+            DOM.lastNameWrapper = document.getElementById('lastNameWrapper');
+            DOM.usernameWrapper = document.getElementById('usernameWrapper');
+            DOM.emailWrapper = document.getElementById('emailWrapper');
+            DOM.phoneWrapper = document.getElementById('phoneWrapper');
+            DOM.passwordWrapper = document.getElementById('passwordWrapper');
+            DOM.confirmPasswordWrapper = document.getElementById('confirmPasswordWrapper');
+            
+            // Messages d'erreur étape 1
+            DOM.firstNameError = document.getElementById('firstNameError');
+            DOM.lastNameError = document.getElementById('lastNameError');
+            DOM.usernameError = document.getElementById('usernameError');
+            DOM.usernameSuccess = document.getElementById('usernameSuccess');
+            DOM.emailError = document.getElementById('emailError');
+            DOM.emailSuccess = document.getElementById('emailSuccess');
+            DOM.phoneError = document.getElementById('phoneError');
+            DOM.phoneSuccess = document.getElementById('phoneSuccess');
+            DOM.passwordError = document.getElementById('passwordError');
+            DOM.confirmPasswordError = document.getElementById('confirmPasswordError');
+            DOM.termsError = document.getElementById('termsError');
+            
+            // Force du mot de passe
+            DOM.strengthBar = document.getElementById('strengthBar');
+            DOM.strengthText = document.getElementById('strengthText');
+            DOM.passwordStrengthContainer = document.getElementById('passwordStrengthContainer');
+            
+            // Boutons étape 1
+            DOM.nextStep1Btn = document.getElementById('nextStep1Btn');
+            DOM.step1BtnText = document.getElementById('step1BtnText');
+            DOM.togglePassword = document.getElementById('togglePassword');
+            
+            // Champs étape 2
+            DOM.businessName = document.getElementById('businessName');
+            DOM.businessType = document.getElementById('businessType');
+            DOM.nif = document.getElementById('nif');
+            DOM.businessDescription = document.getElementById('businessDescription');
+            DOM.address = document.getElementById('address');
+            DOM.city = document.getElementById('city');
+            DOM.region = document.getElementById('region');
+            
+            // Options type d'entreprise
+            DOM.businessTypeOptions = document.querySelectorAll('.business-type-option');
+            
+            // Boutons étape 2
+            DOM.prevStep2Btn = document.getElementById('prevStep2Btn');
+            DOM.nextStep2Btn = document.getElementById('nextStep2Btn');
+            DOM.step2BtnText = document.getElementById('step2BtnText');
+            
+            // Boutons étape 3
+            DOM.prevStep3Btn = document.getElementById('prevStep3Btn');
+            DOM.completeBtn = document.getElementById('completeBtn');
+            DOM.completeBtnText = document.getElementById('completeBtnText');
+            
+            // Champs finaux étape 3
+            DOM.finalUsername = document.getElementById('finalUsername');
+            DOM.finalEmail = document.getElementById('finalEmail');
+            
+            // Modals
+            DOM.skipModal = document.getElementById('skipModal');
+            DOM.successModal = document.getElementById('successModal');
+            DOM.errorModal = document.getElementById('errorModal');
+            
+            // Boutons modals
+            DOM.closeSkipModal = document.getElementById('closeSkipModal');
+            DOM.closeSuccessModal = document.getElementById('closeSuccessModal');
+            DOM.closeErrorModal = document.getElementById('closeErrorModal');
+            
+            // Boutons modal skip
+            DOM.cancelSkipBtn = document.getElementById('cancelSkipBtn');
+            DOM.confirmSkipBtn = document.getElementById('confirmSkipBtn');
+            
+            // Éléments modals
+            DOM.successTitle = document.getElementById('successTitle');
+            DOM.successMessage = document.getElementById('successMessage');
+            DOM.errorTitle = document.getElementById('errorTitle');
+            DOM.errorMessage = document.getElementById('errorMessage');
+            
+            // Boutons modals
+            DOM.continueBtn = document.getElementById('continueBtn');
+            DOM.retryBtn = document.getElementById('retryBtn');
+            DOM.contactSupportBtn = document.getElementById('contactSupportBtn');
+            
+            // Compteurs
+            DOM.countdownElement = document.getElementById('countdown');
+            
+            // Liens
+            DOM.loginLink = document.getElementById('loginLink');
+            
+            // Logo
+            DOM.logoContainer = document.getElementById('logoContainer');
+        }
+
+        function initEventListeners() {
+            // Étape 1
+            if (DOM.firstName) {
+                DOM.firstName.addEventListener('input', () => clearFieldError('firstName'));
+                DOM.firstName.addEventListener('blur', () => validateFirstName());
+            }
+            
+            if (DOM.lastName) {
+                DOM.lastName.addEventListener('input', () => clearFieldError('lastName'));
+                DOM.lastName.addEventListener('blur', () => validateLastName());
+            }
+            
+            if (DOM.username) {
+                DOM.username.addEventListener('input', () => {
+                    clearFieldError('username');
+                    clearSuccess('username');
+                    AppState.usernameAvailable = null;
+                });
+                DOM.username.addEventListener('blur', debounce(checkUsernameAvailability, 500));
+            }
+            
+            if (DOM.email) {
+                DOM.email.addEventListener('input', () => {
+                    clearFieldError('email');
+                    clearSuccess('email');
+                    AppState.emailAvailable = null;
+                });
+                DOM.email.addEventListener('blur', debounce(checkEmailAvailability, 500));
+            }
+            
+            if (DOM.phoneNumber) {
+                DOM.phoneNumber.addEventListener('input', () => {
+                    clearFieldError('phone');
+                    clearSuccess('phone');
+                    AppState.phoneAvailable = null;
+                    formatPhoneNumber();
+                });
+                DOM.phoneNumber.addEventListener('blur', debounce(checkPhoneAvailability, 500));
+            }
+            
+            if (DOM.password) {
+                DOM.password.addEventListener('input', () => {
+                    clearFieldError('password');
+                    updatePasswordStrength(DOM.password.value);
+                    validatePasswordMatch();
+                });
+            }
+            
+            if (DOM.confirmPassword) {
+                DOM.confirmPassword.addEventListener('input', () => {
+                    clearFieldError('confirmPassword');
+                    validatePasswordMatch();
+                });
+            }
+            
+            if (DOM.agreeTerms) {
+                DOM.agreeTerms.addEventListener('change', () => clearFieldError('agreeTerms'));
+            }
+            
+            if (DOM.togglePassword) {
+                DOM.togglePassword.addEventListener('click', togglePasswordVisibility);
+                DOM.togglePassword.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        togglePasswordVisibility();
+                    }
+                });
+            }
+            
+            if (DOM.nextStep1Btn) {
+                DOM.nextStep1Btn.addEventListener('click', handleStep1Submit);
+            }
+            
+            // Étape 2 - CORRECTION: Désactiver le bouton retour
+            if (DOM.prevStep2Btn) {
+                DOM.prevStep2Btn.addEventListener('click', () => {
+                    // Empêcher le retour à l'étape 1
+                    showDebugMessage('Impossible de revenir à l\'étape 1');
+                    // Option: rediriger vers l'étape 3
+                    // completeRegistration();
+                });
+                // Désactiver visuellement le bouton
+                DOM.prevStep2Btn.disabled = true;
+                DOM.prevStep2Btn.style.opacity = '0.5';
+                DOM.prevStep2Btn.style.cursor = 'not-allowed';
+            }
+            
+            if (DOM.nextStep2Btn) {
+                DOM.nextStep2Btn.addEventListener('click', handleStep2Submit);
+            }
+            
+            // Étape 3 - CORRECTION: Désactiver le bouton retour
+            if (DOM.prevStep3Btn) {
+                DOM.prevStep3Btn.addEventListener('click', () => {
+                    // Empêcher le retour en arrière
+                    showDebugMessage('Impossible de revenir en arrière');
+                });
+                // Désactiver visuellement le bouton
+                DOM.prevStep3Btn.disabled = true;
+                DOM.prevStep3Btn.style.opacity = '0.5';
+                DOM.prevStep3Btn.style.cursor = 'not-allowed';
+            }
+            
+            if (DOM.completeBtn) {
+                DOM.completeBtn.addEventListener('click', redirectToLogin);
+            }
+            
+            // Modals
+            if (DOM.closeSkipModal) {
+                DOM.closeSkipModal.addEventListener('click', () => hideModal(DOM.skipModal));
+            }
+            
+            if (DOM.cancelSkipBtn) {
+                DOM.cancelSkipBtn.addEventListener('click', () => {
+                    hideModal(DOM.skipModal);
+                    navigateToStep(2);
+                });
+            }
+            
+            if (DOM.confirmSkipBtn) {
+                DOM.confirmSkipBtn.addEventListener('click', handleSkipStep2);
+            }
+            
+            if (DOM.closeSuccessModal) {
+                DOM.closeSuccessModal.addEventListener('click', () => hideModal(DOM.successModal));
+            }
+            
+            if (DOM.closeErrorModal) {
+                DOM.closeErrorModal.addEventListener('click', () => hideModal(DOM.errorModal));
+            }
+            
+            if (DOM.continueBtn) {
+                DOM.continueBtn.addEventListener('click', redirectToLogin);
+            }
+            
+            if (DOM.retryBtn) {
+                DOM.retryBtn.addEventListener('click', retryProcess);
+            }
+            
+            if (DOM.contactSupportBtn) {
+                DOM.contactSupportBtn.addEventListener('click', redirectToSupport);
+            }
+            
+            // Événements clavier
+            document.addEventListener('keydown', handleKeyboardEvents);
+            
+            // Prévention copier-coller dans mot de passe
+            if (DOM.password) {
+                DOM.password.addEventListener('copy', (e) => e.preventDefault());
+                DOM.password.addEventListener('paste', (e) => e.preventDefault());
+                DOM.password.addEventListener('cut', (e) => e.preventDefault());
+            }
+            
+            if (DOM.confirmPassword) {
+                DOM.confirmPassword.addEventListener('copy', (e) => e.preventDefault());
+                DOM.confirmPassword.addEventListener('paste', (e) => e.preventDefault());
+                DOM.confirmPassword.addEventListener('cut', (e) => e.preventDefault());
+            }
+        }
+
+        function initBusinessTypeSelection() {
+            if (DOM.businessTypeOptions && DOM.businessTypeOptions.length > 0) {
+                DOM.businessTypeOptions.forEach(option => {
+                    option.addEventListener('click', () => {
+                        // Retirer la sélection précédente
+                        DOM.businessTypeOptions.forEach(opt => opt.classList.remove('selected'));
+                        
+                        // Ajouter la sélection
+                        option.classList.add('selected');
+                        const type = option.getAttribute('data-type');
+                        if (DOM.businessType) {
+                            DOM.businessType.value = type;
+                        }
+                    });
+                });
+            }
+        }
+
+        // ============================================================================
+        // FORMATAGE DU NUMÉRO DE TÉLÉPHONE
+        // ============================================================================
+        function formatPhoneNumber() {
+            if (!DOM.phoneNumber) return;
+            
+            let phone = DOM.phoneNumber.value.replace(/\D/g, '');
+            
+            // Si le numéro commence par 223, on le garde
+            if (phone.startsWith('223')) {
+                phone = phone.substring(3);
+            }
+            
+            // Limiter à 8 chiffres maximum
+            if (phone.length > 8) {
+                phone = phone.substring(0, 8);
+            }
+            
+            DOM.phoneNumber.value = phone;
+        }
+
+        function getFormattedPhoneNumber() {
+            if (!DOM.phoneNumber) return '';
+            
+            let phone = DOM.phoneNumber.value.replace(/\D/g, '');
+            
+            // Si le numéro a 8 chiffres, ajouter automatiquement 223
+            if (phone.length === 8) {
+                return '223' + phone;
+            }
+            
+            // Si le numéro a déjà 11 chiffres et commence par 223, le retourner tel quel
+            if (phone.length === 11 && phone.startsWith('223')) {
+                return phone;
+            }
+            
+            return phone;
+        }
+
+        // ============================================================================
+        // NAVIGATION ENTRE LES ÉTAPES
+        // ============================================================================
+        function navigateToStep(step) {
+            if (AppState.isLoading) return;
+            
+            // CORRECTION: Empêcher le retour en arrière après l'étape 1
+            if (AppState.step1Completed && step === 1) {
+                showDebugMessage('Impossible de revenir à l\'étape 1');
+                return;
+            }
+            
+            // Validation avant de quitter l'étape 1
+            if (AppState.currentStep === 1 && step > 1 && !validateStep1()) {
+                return;
+            }
+            
+            AppState.currentStep = step;
+            updateProgressBar();
+            updateStepVisibility();
+            
+            // Focus sur le premier champ de l'étape
+            setTimeout(() => {
+                focusFirstField(step);
+            }, CONFIG.STEP_DURATION);
+        }
+
+        function updateProgressBar() {
+            if (!DOM.progressFill) return;
+            
+            const percentage = (AppState.currentStep / AppState.totalSteps) * 100;
+            DOM.progressFill.style.width = `${percentage}%`;
+            
+            // Mettre à jour les labels
+            if (DOM.step1Label) {
+                DOM.step1Label.classList.toggle('active', AppState.currentStep === 1);
+                DOM.step1Label.classList.toggle('completed', AppState.currentStep > 1);
+            }
+            
+            if (DOM.step2Label) {
+                DOM.step2Label.classList.toggle('active', AppState.currentStep === 2);
+                DOM.step2Label.classList.toggle('completed', AppState.currentStep > 2);
+            }
+            
+            if (DOM.step3Label) {
+                DOM.step3Label.classList.toggle('active', AppState.currentStep === 3);
+                DOM.step3Label.classList.toggle('completed', AppState.currentStep > 3);
+            }
+        }
+
+        function updateStepVisibility() {
+            if (!DOM.step1 || !DOM.step2 || !DOM.step3) return;
+            
+            // Masquer toutes les étapes
+            DOM.step1.classList.remove('active');
+            DOM.step2.classList.remove('active');
+            DOM.step3.classList.remove('active');
+            
+            // Afficher l'étape active
+            const activeStep = document.getElementById(`step${AppState.currentStep}`);
+            if (activeStep) {
+                activeStep.classList.add('active');
+            }
+        }
+
+        function focusFirstField(step) {
+            let firstField;
+            
+            switch(step) {
+                case 1:
+                    firstField = DOM.firstName;
+                    break;
+                case 2:
+                    firstField = DOM.businessName;
+                    break;
+                case 3:
+                    firstField = DOM.completeBtn;
+                    break;
+            }
+            
+            if (firstField) {
+                firstField.focus();
+            }
+        }
+
+        // ============================================================================
+        // VALIDATION DES ÉTAPES
+        // ============================================================================
+        function validateStep1() {
+            let isValid = true;
+            
+            if (!validateFirstName()) isValid = false;
+            if (!validateLastName()) isValid = false;
+            if (!validateUsername()) isValid = false;
+            if (!validateEmail()) isValid = false;
+            if (!validatePhone()) isValid = false;
+            if (!validatePassword()) isValid = false;
+            if (!validatePasswordMatch()) isValid = false;
+            if (!validateTerms()) isValid = false;
+            
+            // Vérifier la disponibilité des identifiants
+            if (AppState.usernameAvailable === false) {
+                showFieldError('username', 'Ce nom d\'utilisateur est déjà pris');
+                isValid = false;
+            }
+            
+            if (AppState.emailAvailable === false) {
+                showFieldError('email', 'Cet email est déjà utilisé');
+                isValid = false;
+            }
+            
+            if (AppState.phoneAvailable === false) {
+                showFieldError('phone', 'Ce numéro de téléphone est déjà utilisé');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        function validateFirstName() {
+            if (!DOM.firstName || !DOM.firstNameWrapper) return false;
+            
+            const firstName = DOM.firstName.value.trim();
+            
+            clearFieldError('firstName');
+            DOM.firstNameWrapper.classList.remove('has-error', 'has-success');
+            DOM.firstName.setAttribute('aria-invalid', 'false');
+            
+            if (!firstName) {
+                showFieldError('firstName', 'Le prénom est requis');
+                return false;
+            }
+            
+            if (firstName.length < 2) {
+                showFieldError('firstName', 'Le prénom doit contenir au moins 2 caractères');
+                return false;
+            }
+            
+            DOM.firstNameWrapper.classList.add('has-success');
+            return true;
+        }
+
+        function validateLastName() {
+            if (!DOM.lastName || !DOM.lastNameWrapper) return false;
+            
+            const lastName = DOM.lastName.value.trim();
+            
+            clearFieldError('lastName');
+            DOM.lastNameWrapper.classList.remove('has-error', 'has-success');
+            DOM.lastName.setAttribute('aria-invalid', 'false');
+            
+            if (!lastName) {
+                showFieldError('lastName', 'Le nom est requis');
+                return false;
+            }
+            
+            if (lastName.length < 2) {
+                showFieldError('lastName', 'Le nom doit contenir au moins 2 caractères');
+                return false;
+            }
+            
+            DOM.lastNameWrapper.classList.add('has-success');
+            return true;
+        }
+
+        function validateUsername() {
+            if (!DOM.username || !DOM.usernameWrapper) return false;
+            
+            const username = DOM.username.value.trim();
+            
+            clearFieldError('username');
+            DOM.usernameWrapper.classList.remove('has-error', 'has-success');
+            DOM.username.setAttribute('aria-invalid', 'false');
+            
+            if (!username) {
+                showFieldError('username', 'Le nom d\'utilisateur est requis');
+                return false;
+            }
+            
+            if (username.length < 3) {
+                showFieldError('username', 'Le nom d\'utilisateur doit contenir au moins 3 caractères');
+                return false;
+            }
+            
+            if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+                showFieldError('username', 'Lettres, chiffres et underscores uniquement');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function validateEmail() {
+            if (!DOM.email || !DOM.emailWrapper) return false;
+            
+            const email = DOM.email.value.trim();
+            
+            clearFieldError('email');
+            DOM.emailWrapper.classList.remove('has-error', 'has-success');
+            DOM.email.setAttribute('aria-invalid', 'false');
+            
+            if (!email) {
+                showFieldError('email', 'L\'email est requis');
+                return false;
+            }
+            
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showFieldError('email', 'Format email invalide');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function validatePhone() {
+            if (!DOM.phoneNumber || !DOM.phoneWrapper) return false;
+            
+            const phone = DOM.phoneNumber.value.trim();
+            
+            clearFieldError('phone');
+            DOM.phoneWrapper.classList.remove('has-error', 'has-success');
+            DOM.phoneNumber.setAttribute('aria-invalid', 'false');
+            
+            if (!phone) {
+                showFieldError('phone', 'Le numéro de téléphone est requis');
+                return false;
+            }
+            
+            // Vérifier si le numéro a 8 chiffres
+            const cleanPhone = phone.replace(/\D/g, '');
+            if (!/^[0-9]{8}$/.test(cleanPhone)) {
+                showFieldError('phone', 'Format invalide. Utilisez 8 chiffres');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function validatePassword() {
+            if (!DOM.password || !DOM.passwordWrapper) return false;
+            
+            const password = DOM.password.value;
+            
+            clearFieldError('password');
+            DOM.passwordWrapper.classList.remove('has-error', 'has-success');
+            DOM.password.setAttribute('aria-invalid', 'false');
+            
+            if (!password) {
+                showFieldError('password', 'Le mot de passe est requis');
+                return false;
+            }
+            
+            if (password.length < CONFIG.PASSWORD_MIN_LENGTH) {
+                showFieldError('password', `Minimum ${CONFIG.PASSWORD_MIN_LENGTH} caractères`);
+                return false;
+            }
+            
+            // Vérifier la force
+            const strength = calculatePasswordStrength(password);
+            if (strength < 3) {
+                showFieldError('password', 'Mot de passe trop faible. Utilisez majuscules, minuscules et chiffres');
+                return false;
+            }
+            
+            DOM.passwordWrapper.classList.add('has-success');
+            return true;
+        }
+
+        function validatePasswordMatch() {
+            if (!DOM.confirmPassword || !DOM.confirmPasswordWrapper) return false;
+            
+            const password = DOM.password ? DOM.password.value : '';
+            const confirm = DOM.confirmPassword.value;
+            
+            clearFieldError('confirmPassword');
+            DOM.confirmPasswordWrapper.classList.remove('has-error', 'has-success');
+            DOM.confirmPassword.setAttribute('aria-invalid', 'false');
+            
+            if (!confirm) {
+                return false;
+            }
+            
+            if (password !== confirm) {
+                showFieldError('confirmPassword', 'Les mots de passe ne correspondent pas');
+                return false;
+            }
+            
+            DOM.confirmPasswordWrapper.classList.add('has-success');
+            return true;
+        }
+
+        function validateTerms() {
+            if (!DOM.agreeTerms) return false;
+            
+            clearFieldError('agreeTerms');
+            DOM.agreeTerms.setAttribute('aria-invalid', 'false');
+            
+            if (!DOM.agreeTerms.checked) {
+                showFieldError('agreeTerms', 'Vous devez accepter les conditions d\'utilisation');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // ============================================================================
+        // VÉRIFICATION EN TEMPS RÉEL
+        // ============================================================================
+        async function checkUsernameAvailability() {
+            if (!DOM.username) return;
+            
+            const username = DOM.username.value.trim();
+            
+            if (!username || username.length < 3 || !/^[a-zA-Z0-9_]+$/.test(username)) {
+                return;
+            }
+            
+            try {
+                const result = await makeApiRequest('check_username', { username: username });
+                
+                if (result.data.success && result.data.data) {
+                    if (result.data.data.available === true) {
+                        AppState.usernameAvailable = true;
+                        showSuccess('username', result.data.data.message || 'Nom d\'utilisateur disponible');
+                        if (DOM.usernameWrapper) {
+                            DOM.usernameWrapper.classList.add('has-success');
+                        }
+                    } else {
+                        AppState.usernameAvailable = false;
+                        let errorMessage = result.data.data.message || 'Ce nom d\'utilisateur est déjà pris';
+                        
+                        if (result.data.data.suggestions && result.data.data.suggestions.length > 0) {
+                            errorMessage += '. Suggestions: ' + result.data.data.suggestions.join(', ');
+                        }
+                        
+                        showFieldError('username', errorMessage);
+                    }
+                } else {
+                    showFieldError('username', result.data.message || 'Erreur de vérification');
+                }
+            } catch (error) {
+                void ('Erreur vérification username:', error);
+                // Ne pas bloquer l'utilisateur si la vérification échoue
+                AppState.usernameAvailable = null;
+            }
+        }
+
+        async function checkEmailAvailability() {
+            if (!DOM.email) return;
+            
+            const email = DOM.email.value.trim();
+            
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                return;
+            }
+            
+            try {
+                const result = await makeApiRequest('check_email', { email: email });
+                
+                if (result.data.success && result.data.data) {
+                    if (result.data.data.available === true) {
+                        AppState.emailAvailable = true;
+                        showSuccess('email', result.data.data.message || 'Email disponible');
+                        if (DOM.emailWrapper) {
+                            DOM.emailWrapper.classList.add('has-success');
+                        }
+                    } else {
+                        AppState.emailAvailable = false;
+                        showFieldError('email', result.data.data.message || 'Cet email est déjà utilisé');
+                    }
+                } else {
+                    showFieldError('email', result.data.message || 'Erreur de vérification');
+                }
+            } catch (error) {
+                void ('Erreur vérification email:', error);
+                // Ne pas bloquer l'utilisateur si la vérification échoue
+                AppState.emailAvailable = null;
+            }
+        }
+
+        async function checkPhoneAvailability() {
+            if (!DOM.phoneNumber) return;
+            
+            const phone = getFormattedPhoneNumber();
+            
+            if (!phone || phone.length < 11) {
+                return;
+            }
+            
+            try {
+                const result = await makeApiRequest('check_phone', { phone_number: phone });
+                
+                if (result.data.success && result.data.data) {
+                    if (result.data.data.available === true) {
+                        AppState.phoneAvailable = true;
+                        showSuccess('phone', result.data.data.message || 'Numéro disponible');
+                        if (DOM.phoneWrapper) {
+                            DOM.phoneWrapper.classList.add('has-success');
+                        }
+                    } else {
+                        AppState.phoneAvailable = false;
+                        showFieldError('phone', result.data.data.message || 'Ce numéro est déjà utilisé');
+                    }
+                } else {
+                    showFieldError('phone', result.data.message || 'Erreur de vérification');
+                }
+            } catch (error) {
+                void ('Erreur vérification téléphone:', error);
+                // Ne pas bloquer l'utilisateur si la vérification échoue
+                AppState.phoneAvailable = null;
+            }
+        }
+
+        // ============================================================================
+        // GESTION DES ÉTAPES
+        // ============================================================================
+        async function handleStep1Submit() {
+            if (AppState.isLoading) return;
+            
+            if (!validateStep1()) {
+                if (DOM.step1) {
+                    DOM.step1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                return;
+            }
+            
+            try {
+                AppState.isLoading = true;
+                if (DOM.nextStep1Btn) {
+                    DOM.nextStep1Btn.classList.add('loading');
+                    DOM.nextStep1Btn.disabled = true;
+                }
+                if (DOM.step1BtnText) {
+                    DOM.step1BtnText.textContent = 'Vérification...';
+                }
+                
+                const formData = {
+                    first_name: DOM.firstName ? DOM.firstName.value.trim() : '',
+                    last_name: DOM.lastName ? DOM.lastName.value.trim() : '',
+                    username: DOM.username ? DOM.username.value.trim() : '',
+                    email: DOM.email ? DOM.email.value.trim() : '',
+                    phone_number: getFormattedPhoneNumber(),
+                    password: DOM.password ? DOM.password.value : '',
+                    agree_terms: DOM.agreeTerms ? DOM.agreeTerms.checked : false,
+                    newsletter: DOM.newsletter ? DOM.newsletter.checked : false
+                };
+                
+                void ('Envoi étape 1:', formData);
+                
+                const result = await makeApiRequest('register_step1', formData);
+                
+                void ('Réponse étape 1:', result);
+                
+                if (result.data.success) {
+                    // Stocker les données d'inscription
+                    AppState.registrationData = result.data.data;
+                    AppState.step1Completed = true;
+                    
+                    // Afficher le modal pour passer à l'étape finale
+                    showModal(DOM.skipModal);
+                    
+                } else {
+                    handleApiError(result.data, 'step1');
+                }
+                
+            } catch (error) {
+                void ('Erreur étape 1:', error);
+                handleNetworkError(error);
+            } finally {
+                AppState.isLoading = false;
+                if (DOM.nextStep1Btn) {
+                    DOM.nextStep1Btn.classList.remove('loading');
+                    DOM.nextStep1Btn.disabled = false;
+                }
+                if (DOM.step1BtnText) {
+                    DOM.step1BtnText.textContent = 'Continuer';
+                }
+            }
+        }
+
+        async function handleStep2Submit() {
+            if (AppState.isLoading) return;
+            
+            try {
+                AppState.isLoading = true;
+                if (DOM.nextStep2Btn) {
+                    DOM.nextStep2Btn.classList.add('loading');
+                    DOM.nextStep2Btn.disabled = true;
+                }
+                if (DOM.step2BtnText) {
+                    DOM.step2BtnText.textContent = 'Enregistrement...';
+                }
+                
+                // Vérifier que nous avons les données d'inscription
+                if (!AppState.registrationData) {
+                    void ('Données d\'inscription manquantes');
+                    showDebugMessage('Session expirée. Veuillez recommencer.');
+                    navigateToStep(1);
+                    return;
+                }
+                
+                const formData = {
+                    user_id: AppState.registrationData.user_id,
+                    uuid: AppState.registrationData.uuid,
+                    business_name: DOM.businessName ? DOM.businessName.value.trim() : '',
+                    business_type: DOM.businessType ? DOM.businessType.value : '',
+                    nif: DOM.nif ? DOM.nif.value.trim() : '',
+                    business_description: DOM.businessDescription ? DOM.businessDescription.value.trim() : '',
+                    address: DOM.address ? DOM.address.value.trim() : '',
+                    city: DOM.city ? DOM.city.value.trim() : '',
+                    region: DOM.region ? DOM.region.value : '',
+                    ...collectProfileData()
+                };
+                
+                void ('Envoi étape 2:', formData);
+                
+                const result = await makeApiRequest('register_step2', formData);
+                
+                void ('Réponse étape 2:', result);
+                
+                if (result.data.success) {
+                    // Naviguer à l'étape 3
+                    completeRegistration();
+                } else {
+                    handleApiError(result.data, 'step2');
+                }
+                
+            } catch (error) {
+                void ('Erreur étape 2:', error);
+                handleNetworkError(error);
+            } finally {
+                AppState.isLoading = false;
+                if (DOM.nextStep2Btn) {
+                    DOM.nextStep2Btn.classList.remove('loading');
+                    DOM.nextStep2Btn.disabled = false;
+                }
+                if (DOM.step2BtnText) {
+                    DOM.step2BtnText.textContent = 'Terminer l\'inscription';
+                }
+            }
+        }
+
+
+        // ============================================================================
+        // LOCALISATION & PROFIL DEME
+        // ============================================================================
+        function initHelperSection() {
+            const toggle = document.getElementById('isHelper');
+            const panel = document.getElementById('helperPanel');
+            const geoBtn = document.getElementById('geoBtn');
+            let loaded = false;
+
+            if (toggle && panel) {
+                toggle.addEventListener('change', () => {
+                    panel.classList.toggle('show', toggle.checked);
+                    if (toggle.checked && !loaded) { loaded = true; loadServiceCategories(); }
+                });
+            }
+            if (geoBtn) {
+                geoBtn.addEventListener('click', () => {
+                    const status = document.getElementById('geoStatus');
+                    if (!navigator.geolocation) { status.textContent = 'Géolocalisation non disponible.'; return; }
+                    status.textContent = 'Recherche de votre position…';
+                    navigator.geolocation.getCurrentPosition(pos => {
+                        document.getElementById('latitude').value = pos.coords.latitude.toFixed(8);
+                        document.getElementById('longitude').value = pos.coords.longitude.toFixed(8);
+                        status.textContent = 'Position enregistrée ✓';
+                    }, () => { status.textContent = 'Position refusée ou indisponible.'; }, { enableHighAccuracy: true, timeout: 10000 });
+                });
+            }
+        }
+
+        async function loadServiceCategories() {
+            const box = document.getElementById('serviceCategories');
+            try {
+                const result = await makeApiRequest('get_service_categories', {});
+                const cats = result.data && result.data.success && result.data.data ? result.data.data.categories : [];
+                if (!cats.length) { box.textContent = 'Aucune catégorie disponible.'; return; }
+                box.innerHTML = '';
+                cats.forEach(c => {
+                    const label = document.createElement('label');
+                    label.className = 'chip';
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.className = 'helper-service';
+                    input.value = c.service_category_id;
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(' ' + c.name));
+                    box.appendChild(label);
+                });
+            } catch (e) {
+                box.textContent = 'Impossible de charger les catégories.';
+            }
+        }
+
+        function collectProfileData() {
+            const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+            const chk = id => { const el = document.getElementById(id); return !!(el && el.checked); };
+            const data = {
+                neighborhood: val('neighborhood'),
+                landmark: val('landmark'),
+                latitude: val('latitude'),
+                longitude: val('longitude'),
+                is_helper: chk('isHelper')
+            };
+            if (!data.is_helper) return data;
+
+            Object.assign(data, {
+                helper_headline: val('helper_headline'),
+                helper_bio: val('helper_bio'),
+                helper_years_experience: val('helper_years_experience'),
+                helper_service_radius_km: val('helper_service_radius_km'),
+                helper_hourly_rate_min: val('helper_hourly_rate_min'),
+                helper_hourly_rate_max: val('helper_hourly_rate_max'),
+                helper_has_own_equipment: chk('helper_has_own_equipment'),
+                helper_has_transport: chk('helper_has_transport'),
+                helper_accepts_urgent: chk('helper_accepts_urgent'),
+                helper_languages: Array.from(document.querySelectorAll('.helper-lang:checked')).map(i => i.value),
+                helper_services: Array.from(document.querySelectorAll('.helper-service:checked')).map(i => parseInt(i.value, 10))
+            });
+            const avail = {};
+            document.querySelectorAll('.avail-day:checked').forEach(cb => {
+                const d = cb.dataset.day;
+                const from = document.querySelector('.avail-from[data-day="' + d + '"]').value;
+                const to = document.querySelector('.avail-to[data-day="' + d + '"]').value;
+                if (from && to) avail[d] = [[from, to]];
+            });
+            data.helper_weekly_availability = avail;
+            return data;
+        }
+
+        function snakeToCamel(s) { return s.replace(/_([a-z])/g, (m, c) => c.toUpperCase()); }
+        function lookupById(field, suffix) {
+            return document.getElementById(field + suffix) || document.getElementById(snakeToCamel(field) + suffix);
+        }
+
+        function handleSkipStep2() {
+            hideModal(DOM.skipModal);
+            AppState.skipStep2 = true;
+            completeRegistration();
+        }
+
+        function completeRegistration() {
+            // CORRECTION: S'assurer que nous avons les données nécessaires
+            if (!AppState.registrationData && !AppState.skipStep2) {
+                void ('Données d\'inscription manquantes dans completeRegistration');
+                showDebugMessage('Erreur: Session expirée. Veuillez recommencer.');
+                navigateToStep(1);
+                return;
+            }
+            
+            // Naviguer à l'étape 3
+            AppState.currentStep = 3;
+            updateProgressBar();
+            updateStepVisibility();
+            
+            // Afficher les informations de l'utilisateur
+            if (DOM.finalUsername) {
+                if (AppState.registrationData && AppState.registrationData.username) {
+                    DOM.finalUsername.textContent = AppState.registrationData.username;
+                } else if (DOM.username) {
+                    DOM.finalUsername.textContent = DOM.username.value;
+                } else {
+                    DOM.finalUsername.textContent = 'Non disponible';
+                }
+            }
+            
+            if (DOM.finalEmail) {
+                if (AppState.registrationData && AppState.registrationData.email) {
+                    DOM.finalEmail.textContent = AppState.registrationData.email;
+                } else if (DOM.email) {
+                    DOM.finalEmail.textContent = DOM.email.value;
+                } else {
+                    DOM.finalEmail.textContent = 'Non disponible';
+                }
+            }
+            
+            // Nettoyer le localStorage (simuler une déconnexion)
+            performLocalCleanup();
+            
+            // Focus sur le bouton de connexion
+            setTimeout(() => {
+                if (DOM.completeBtn) {
+                    DOM.completeBtn.focus();
+                }
+            }, CONFIG.STEP_DURATION);
+        }
+
+        // ============================================================================
+        // FONCTION API PRINCIPALE
+        // ============================================================================
+        async function makeApiRequest(action, data) {
+            try {
+                void (`API Request [${action}]:`, data);
+                
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify({
+                        action: action,
+                        ...data
+                    })
+                });
+                
+                const responseText = await response.text();
+                void (`API Response [${action}] (${response.status}):`, responseText);
+                
+                let jsonData;
+                try {
+                    jsonData = JSON.parse(responseText);
+                } catch (e) {
+                    void ('Erreur parsing JSON:', e);
+                    throw new Error('Réponse serveur invalide (non-JSON)');
+                }
+                
+                return {
+                    ok: response.ok,
+                    status: response.status,
+                    data: jsonData
+                };
+                
+            } catch (error) {
+                void (`API Error [${action}]:`, error);
+                throw error;
+            }
+        }
+
+        // ============================================================================
+        // MODALS ET NOTIFICATIONS
+        // ============================================================================
+        function showModal(modal) {
+            if (!modal) return;
+            
+            modal.removeAttribute('hidden');
+            modal.style.display = 'flex';
+            
+            setTimeout(() => {
+                const modalContent = modal.querySelector('.modal');
+                if (modalContent) {
+                    modalContent.classList.add('show');
+                }
+            }, 10);
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal(modal) {
+            if (!modal) return;
+            
+            const modalContent = modal.querySelector('.modal');
+            if (modalContent) {
+                modalContent.classList.remove('show');
+            }
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+                modal.setAttribute('hidden', 'true');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function showSuccessModal() {
+            if (DOM.successTitle) DOM.successTitle.textContent = 'Inscription réussie !';
+            if (DOM.successMessage) DOM.successMessage.textContent = 'Redirection vers la page de connexion...';
+            if (DOM.countdownElement) DOM.countdownElement.textContent = '5';
+            
+            showModal(DOM.successModal);
+            startRedirectCountdown();
+        }
+
+        function showErrorModal(title, message) {
+            if (DOM.errorTitle) DOM.errorTitle.textContent = title;
+            if (DOM.errorMessage) DOM.errorMessage.textContent = message;
+            
+            showModal(DOM.errorModal);
+        }
+
+        function showDebugMessage(message) {
+            void ('Debug:', message);
+            
+            if (!DOM.debugNotification) return;
+            
+            DOM.debugNotification.textContent = message;
+            DOM.debugNotification.style.display = 'block';
+            
+            setTimeout(() => {
+                DOM.debugNotification.style.display = 'none';
+            }, 3000);
+        }
+
+        function showFieldError(field, message) {
+            void (`Erreur champ ${field}:`, message);
+            
+            const wrapper = getWrapper(field);
+            const errorElement = getErrorElement(field);
+            const inputElement = getInputElement(field);
+            
+            if (wrapper) wrapper.classList.add('has-error');
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+            }
+            if (inputElement) inputElement.setAttribute('aria-invalid', 'true');
+        }
+
+        function clearFieldError(field) {
+            const wrapper = getWrapper(field);
+            const errorElement = getErrorElement(field);
+            const inputElement = getInputElement(field);
+            
+            if (wrapper) wrapper.classList.remove('has-error');
+            if (errorElement) errorElement.classList.remove('show');
+            if (inputElement) inputElement.setAttribute('aria-invalid', 'false');
+        }
+
+        function showSuccess(field, message) {
+            const successElement = getSuccessElement(field);
+            if (successElement) {
+                successElement.textContent = message;
+                successElement.classList.add('show');
+            }
+        }
+
+        function clearSuccess(field) {
+            const successElement = getSuccessElement(field);
+            if (successElement) successElement.classList.remove('show');
+        }
+
+        function getWrapper(field) {
+            const wrappers = {
+                'firstName': DOM.firstNameWrapper,
+                'lastName': DOM.lastNameWrapper,
+                'username': DOM.usernameWrapper,
+                'email': DOM.emailWrapper,
+                'phone': DOM.phoneWrapper,
+                'password': DOM.passwordWrapper,
+                'confirmPassword': DOM.confirmPasswordWrapper,
+                'agreeTerms': null
+            };
+            return wrappers[field] || lookupById(field, 'Wrapper');
+        }
+
+        function getErrorElement(field) {
+            const errors = {
+                'firstName': DOM.firstNameError,
+                'lastName': DOM.lastNameError,
+                'username': DOM.usernameError,
+                'email': DOM.emailError,
+                'phone': DOM.phoneError,
+                'password': DOM.passwordError,
+                'confirmPassword': DOM.confirmPasswordError,
+                'agreeTerms': DOM.termsError
+            };
+            return errors[field] || lookupById(field, 'Error');
+        }
+
+        function getSuccessElement(field) {
+            const successes = {
+                'username': DOM.usernameSuccess,
+                'email': DOM.emailSuccess,
+                'phone': DOM.phoneSuccess
+            };
+            return successes[field];
+        }
+
+        function getInputElement(field) {
+            const inputs = {
+                'firstName': DOM.firstName,
+                'lastName': DOM.lastName,
+                'username': DOM.username,
+                'email': DOM.email,
+                'phone': DOM.phoneNumber,
+                'password': DOM.password,
+                'confirmPassword': DOM.confirmPassword,
+                'agreeTerms': DOM.agreeTerms
+            };
+            return inputs[field] || lookupById(field, '');
+        }
+
+        // ============================================================================
+        // UTILITAIRES
+        // ============================================================================
+        function updatePasswordStrength(password) {
+            if (!DOM.strengthBar || !DOM.strengthText || !DOM.passwordStrengthContainer) return;
+            
+            let strength = 0;
+            
+            // Longueur
+            if (password.length >= CONFIG.PASSWORD_MIN_LENGTH) strength += 1;
+            if (password.length >= 12) strength += 1;
+            
+            // Complexité
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[a-z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            // Déterminer le niveau
+            let levelConfig = CONFIG.PASSWORD_STRENGTH_LEVELS.WEAK;
+            
+            if (strength >= 5) {
+                levelConfig = CONFIG.PASSWORD_STRENGTH_LEVELS.STRONG;
+            } else if (strength >= 4) {
+                levelConfig = CONFIG.PASSWORD_STRENGTH_LEVELS.GOOD;
+            } else if (strength >= 3) {
+                levelConfig = CONFIG.PASSWORD_STRENGTH_LEVELS.FAIR;
+            }
+            
+            // Mettre à jour l'affichage
+            const percentage = (strength / 6) * 100;
+            DOM.strengthBar.style.width = `${percentage}%`;
+            DOM.strengthBar.style.backgroundColor = levelConfig.color;
+            DOM.strengthText.textContent = levelConfig.text;
+            DOM.strengthText.style.color = levelConfig.color;
+            
+            // Masquer/afficher le conteneur
+            DOM.passwordStrengthContainer.style.display = password ? 'block' : 'none';
+        }
+
+        function calculatePasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            return strength;
+        }
+
+        function togglePasswordVisibility() {
+            if (!DOM.password || !DOM.togglePassword) return;
+            
+            const type = DOM.password.type === 'password' ? 'text' : 'password';
+            const icon = type === 'text' ? 'fa-eye-slash' : 'fa-eye';
+            const label = type === 'text' ? 'Masquer le mot de passe' : 'Afficher le mot de passe';
+            
+            DOM.password.type = type;
+            if (DOM.confirmPassword) {
+                DOM.confirmPassword.type = type;
+            }
+            DOM.togglePassword.innerHTML = `<i class="fas ${icon}"></i>`;
+            DOM.togglePassword.setAttribute('aria-label', label);
+            
+            // Animation
+            DOM.togglePassword.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                DOM.togglePassword.style.transform = '';
+            }, 150);
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function handleApiError(data, step) {
+            void (`Erreur API (${step}):`, data);
+            
+            let title = 'Erreur d\'inscription';
+            let message = data.message || 'Une erreur est survenue.';
+            
+            // Si des erreurs de champ sont présentes
+            if (data.data && typeof data.data === 'object' && Object.keys(data.data).length > 0) {
+                // Afficher les erreurs de champ
+                Object.entries(data.data).forEach(([field, error]) => {
+                    showFieldError(field, error);
+                });
+                
+                // Faire défiler vers la première erreur
+                setTimeout(() => {
+                    const firstError = document.querySelector('.error-message.show');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }, 100);
+                
+                return;
+            }
+            
+            // Afficher un message d'erreur général
+            showErrorModal(title, message);
+        }
+
+        function handleNetworkError(error) {
+            void ('Erreur réseau:', error);
+            
+            let title = 'Erreur de connexion';
+            let message = 'Impossible de se connecter au serveur. ';
+            
+            if (!navigator.onLine) {
+                message += 'Vérifiez votre connexion internet.';
+            } else {
+                message += 'Le serveur peut être temporairement indisponible.';
+            }
+            
+            message += ' Veuillez réessayer dans quelques instants.';
+            
+            showErrorModal(title, message);
+        }
+
+        function startRedirectCountdown() {
+            if (!DOM.countdownElement) return;
+            
+            let countdown = 5;
+            DOM.countdownElement.textContent = countdown;
+            
+            const timer = setInterval(() => {
+                countdown--;
+                DOM.countdownElement.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(timer);
+                    redirectToLogin();
+                }
+            }, 1000);
+            
+            // Stocker le timer pour nettoyage
+            AppState.redirectTimer = timer;
+        }
+
+        function redirectToLogin() {
+            // Arrêter tous les timers
+            if (AppState.redirectTimer) {
+                clearInterval(AppState.redirectTimer);
+            }
+            
+            void ('Redirection vers la page de connexion');
+            
+            // Rediriger vers la page de connexion
+            window.location.href = 'login.html';
+        }
+
+        function redirectToSupport() {
+            window.location.href = 'contact.html';
+        }
+
+        function retryProcess() {
+            hideModal(DOM.errorModal);
+            
+            // Réinitialiser les erreurs
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(error => error.classList.remove('show'));
+            
+            // Focus sur le premier champ
+            setTimeout(() => {
+                if (DOM.firstName) {
+                    DOM.firstName.focus();
+                }
+            }, 100);
+        }
+
+        function handleKeyboardEvents(e) {
+            // Échap pour fermer les modals
+            if (e.key === 'Escape') {
+                if (DOM.skipModal && !DOM.skipModal.hidden) {
+                    hideModal(DOM.skipModal);
+                } else if (DOM.successModal && !DOM.successModal.hidden) {
+                    hideModal(DOM.successModal);
+                } else if (DOM.errorModal && !DOM.errorModal.hidden) {
+                    hideModal(DOM.errorModal);
+                }
+            }
+            
+            // Entrée pour soumettre
+            if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                
+                if (!AppState.isLoading) {
+                    switch (AppState.currentStep) {
+                        case 1:
+                            if (DOM.nextStep1Btn && !DOM.nextStep1Btn.disabled) DOM.nextStep1Btn.click();
+                            break;
+                        case 2:
+                            if (DOM.nextStep2Btn && !DOM.nextStep2Btn.disabled) DOM.nextStep2Btn.click();
+                            break;
+                        case 3:
+                            if (DOM.completeBtn && !DOM.completeBtn.disabled) DOM.completeBtn.click();
+                            break;
+                    }
+                }
+            }
+        }
+
+        function loadLogo() {
+            if (!DOM.logoContainer) return;
+            
+            const logoImg = new Image();
+            logoImg.src = 'assets/images/logo-t.png';
+            logoImg.onload = () => {
+                DOM.logoContainer.innerHTML = '';
+                DOM.logoContainer.appendChild(logoImg);
+                logoImg.style.width = '100%';
+                logoImg.style.height = '100%';
+                logoImg.style.objectFit = 'contain';
+            };
+            logoImg.onerror = () => {
+                void ('Logo non trouvé, utilisation du fallback');
+                // Logo non trouvé, garder le fallback
+            };
+        }
+
+        // ============================================================================
+        // FONCTIONS DE NETTOYAGE (LOGOUT)
+        // ============================================================================
+        function performLocalCleanup() {
+            try {
+                void ('Nettoyage des données locales');
+                
+                // Liste des clés à nettoyer
+                const localStorageKeys = [
+                    'lecoinventes_auth_v2',
+                    'lecoinventes_auth',
+                    'lecoinventes_session',
+                    'lecoinventes_user',
+                    'lecoinventes_email',
+                    'lecoinventes_remember',
+                    'lecoinventes_settings',
+                    'lecoinventes_preferences',
+                    'lecoinventes_recent_searches',
+                    'lecoinventes_favorites',
+                    'lecoinventes_cart',
+                    'lecoinventes_notifications',
+                    'lecoinventes_messages',
+                    'lecoinventes_conversations'
+                ];
+                
+                // Nettoyer localStorage
+                localStorageKeys.forEach(key => {
+                    localStorage.removeItem(key);
+                });
+                
+                // Nettoyer toutes les clés qui commencent par 'lecoinventes_'
+                Object.keys(localStorage).forEach(key => {
+                    if (key.startsWith('lecoinventes_')) {
+                        localStorage.removeItem(key);
+                    }
+                });
+                
+                // Nettoyer sessionStorage
+                sessionStorage.clear();
+                
+                // Nettoyer les cookies
+                clearAllCookies();
+                
+            } catch (error) {
+                void ('Erreur lors du nettoyage:', error);
+            }
+        }
+
+        function clearAllCookies() {
+            try {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i];
+                    const eqPos = cookie.indexOf('=');
+                    const name = eqPos > -1 ? cookie.substr(0, eqPos).trim() : cookie.trim();
+                    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;`;
+                    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${window.location.hostname};`;
+                }
+            } catch (error) {
+                void ('Erreur lors du nettoyage des cookies:', error);
+            }
+        }
+
+        // ============================================================================
+        // INITIALISATION FINALE
+        // ============================================================================
+        void ('Le Coin Ventes - Script d\'inscription chargé');
+        void ('Version: 1.0.0');
+        void ('API URL:', CONFIG.API_URL);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <script src="assets/js/lcv-ui.js?v=1"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+    <style>
+        /* Styles de base pour la page d'historique */
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --dashed-line: 222, 226, 230;
+            --dark-text: 52, 58, 64;
+            --box-bg: 248, 249, 250;
+            --light-text: 173, 181, 189;
+            --timeline-color: 233, 236, 239;
+        }
+
+        .history-page {
+            padding: 15px 15px 100px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .custom-container {
+            /* SUPPRIMÉ LA LIMITATION DE LARGEUR */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .page-header {
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Filtres */
+        .filters-section {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 20px;
+            background: #f8f9fa;
+            color: rgb(var(--content-color));
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .filter-tab:hover {
+            border-color: rgb(var(--theme-color));
+            color: rgb(var(--theme-color));
+            background: white;
+        }
+
+        .filter-tab.active {
+            background: rgb(var(--theme-color));
+            border-color: rgb(var(--theme-color));
+            color: white;
+        }
+
+        /* Coupon Box Style pour l'historique */
+        .history-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.06);
+            border-radius: 8px;
+            background: white;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .history-coupon-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Bande latérale avec couleur selon le type/statut */
+        .history-type-badge {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 15px 8px;
+            color: rgb(255, 255, 255);
+            font-size: 14px;
+            font-weight: 600;
+            min-width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .history-type-badge::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -7px;
+            width: 15px;
+            height: 15px;
+            border-radius: 100%;
+            background-color: white;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        /* Couleurs selon le type */
+        .history-type-transaction .history-type-badge {
+            background-color: #003153; /* Bleu foncé */
+        }
+
+        .history-type-purchase .history-type-badge {
+            background-color: #20c997; /* Vert */
+        }
+
+        .history-type-sale .history-type-badge {
+            background-color: #fd7e14; /* Orange */
+        }
+
+        .history-type-payment .history-type-badge {
+            background-color: #28a745; /* Vert foncé */
+        }
+
+        .history-type-receipt .history-type-badge {
+            background-color: #6f42c1; /* Violet */
+        }
+
+        .history-type-service .history-type-badge {
+            background-color: #0d9488; /* Turquoise */
+        }
+
+        .history-type-balance .history-type-badge {
+            background-color: #6c757d; /* Gris */
+        }
+
+        /* Détails du coupon historique */
+        .history-coupon-details {
+            width: calc(100% - 40px);
+            padding: 15px;
+            flex: 1;
+        }
+
+        .history-coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .history-coupon-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-icon {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .history-icon i {
+            font-size: 18px;
+            color: white;
+        }
+
+        /* Couleurs des icônes */
+        .transaction-icon {
+            background: linear-gradient(135deg, #003153, #124185);
+        }
+
+        .purchase-icon {
+            background: linear-gradient(135deg, #20c997, #17a2b8);
+        }
+
+        .sale-icon {
+            background: linear-gradient(135deg, #fd7e14, #dc3545);
+        }
+
+        .payment-icon {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .receipt-icon {
+            background: linear-gradient(135deg, #6f42c1, #e83e8c);
+        }
+
+        .service-icon {
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+        }
+
+        .balance-icon {
+            background: linear-gradient(135deg, #6c757d, #495057);
+        }
+
+        .history-info h5 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            line-height: 1.3;
+        }
+
+        .history-info h6 {
+            margin: 4px 0 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgb(var(--content-color));
+        }
+
+        .history-amount {
+            font-weight: 700;
+            font-size: 18px;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .amount-credit {
+            color: #28a745;
+        }
+
+        .amount-debit {
+            color: #dc3545;
+        }
+
+        .amount-neutral {
+            color: rgb(var(--theme-color));
+        }
+
+        /* Description et détails */
+        .history-description {
+            font-size: 13px;
+            color: rgb(var(--content-color));
+            margin-bottom: 15px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Footer du coupon */
+        .history-coupon-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .history-date {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: rgb(var(--content-color));
+            font-weight: 500;
+        }
+
+        .history-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background-color: rgba(var(--success-color), 0.1);
+            color: rgb(var(--success-color));
+            border: 1px solid rgba(var(--success-color), 0.3);
+        }
+
+        .status-pending {
+            background-color: rgba(var(--warning-color), 0.1);
+            color: rgb(var(--warning-color));
+            border: 1px solid rgba(var(--warning-color), 0.3);
+        }
+
+        .status-cancelled {
+            background-color: rgba(var(--danger-color), 0.1);
+            color: rgb(var(--danger-color));
+            border: 1px solid rgba(var(--danger-color), 0.3);
+        }
+
+        .status-failed {
+            background-color: rgba(var(--danger-color), 0.1);
+            color: rgb(var(--danger-color));
+            border: 1px solid rgba(var(--danger-color), 0.3);
+        }
+
+        /* Boutons d'action */
+        .history-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            justify-content: flex-end;
+        }
+
+        .history-action-btn {
+            background: rgb(var(--theme-color));
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .history-action-btn:hover {
+            background: rgba(var(--theme-color), 0.9);
+            transform: translateY(-1px);
+        }
+
+        .history-action-btn.details {
+            background: rgb(var(--theme-color));
+        }
+
+        .history-action-btn.receipt {
+            background: #28a745; /* Vert pour le bouton reçu */
+        }
+
+        .history-action-btn.receipt:hover {
+            background: #218838;
+        }
+
+        /* Groupes par date */
+        .history-date-group {
+            margin-bottom: 25px;
+        }
+
+        .history-date-header {
+            background: rgb(var(--theme-color));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* Container principal */
+        .history-container {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .history-header {
+            margin-bottom: 20px;
+        }
+
+        .history-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            margin: 0 0 5px 0;
+        }
+
+        .history-subtitle {
+            font-size: 13px;
+            color: rgb(var(--content-color));
+            margin: 0;
+        }
+
+        /* État vide */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+
+        .empty-state h4 {
+            color: rgb(var(--title-color));
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: rgb(var(--content-color));
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: rgb(var(--theme-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: rgba(var(--theme-color), 0.9);
+            color: white;
+        }
+
+        /* Squelette de chargement */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 12px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-item {
+            height: 120px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .page-link {
+            min-width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(var(--content-color));
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .page-link:hover {
+            background: #f8f9fa;
+            border-color: rgb(var(--theme-color));
+            color: rgb(var(--theme-color));
+        }
+
+        .page-link.active {
+            background: rgb(var(--theme-color));
+            border-color: rgb(var(--theme-color));
+            color: white;
+        }
+
+        .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Animation d'entrée */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .history-coupon-box {
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .history-coupon-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .history-amount {
+                align-self: flex-start;
+                font-size: 16px;
+            }
+            
+            .history-coupon-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .history-actions {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .history-page {
+                padding: 10px 10px 100px;
+            }
+            
+            .history-coupon-details {
+                padding: 12px;
+            }
+            
+            .history-info h5 {
+                font-size: 14px;
+            }
+            
+            .history-info h6 {
+                font-size: 12px;
+            }
+            
+            .history-description {
+                font-size: 12px;
+            }
+            
+            .history-action-btn {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- header start -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li class="active">
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Main Content -->
+    <main class="history-page">
+        <div class="custom-container">
+            <!-- Titre -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-receipt"></i>
+                    Mon historique
+                </h1>
+            </div>
+            
+            <!-- Filtres -->
+            <div class="filters-section">
+                <div class="filter-row">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-type="all">Tout</button>
+                        <button class="filter-tab" data-type="transactions">Transactions</button>
+                        <button class="filter-tab" data-type="purchases">Achats</button>
+                        <button class="filter-tab" data-type="sales">Ventes</button>
+                        <button class="filter-tab" data-type="payments">Paiements</button>
+                        <button class="filter-tab" data-type="receipts">Reçus</button>
+                        <button class="filter-tab" data-type="services">Services</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Squelette de chargement -->
+            <div id="historySkeleton">
+                <div class="history-container">
+                    <div class="history-header">
+                        <div class="skeleton" style="width: 150px; height: 20px; margin-bottom: 10px;"></div>
+                        <div class="skeleton" style="width: 200px; height: 15px;"></div>
+                    </div>
+                    <div class="skeleton-item"></div>
+                    <div class="skeleton-item"></div>
+                    <div class="skeleton-item"></div>
+                </div>
+            </div>
+            
+            <!-- Container de l'historique -->
+            <div id="historyContainer" style="display: none;">
+                <div class="history-container">
+                    <div class="history-header">
+                        <div class="history-title">Historique des activités</div>
+                        <div class="history-subtitle" id="historyCount">Chargement...</div>
+                    </div>
+                    
+                    <div id="historyList">
+                        <!-- L'historique sera chargé ici -->
+                    </div>
+                    
+                    <!-- État vide -->
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <i class="fas fa-search" style="font-size: 64px; color: #e9ecef; margin-bottom: 20px;"></i>
+                        <h4>Aucun historique trouvé</h4>
+                        <p>Vous n'avez pas encore d'activité ou aucune activité ne correspond à ces filtres.</p>
+                        <a href="home.html" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i>
+                            Parcourir les annonces
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div id="paginationContainer" class="pagination-container" style="display: none;">
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<!-- Footer -->
+<footer class="page-footer">
+    <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+    <p>Retrouvez toutes nos boutiques partenaires</p>
+</footer>
+
+<script>
+    // Mettre à jour l'année automatiquement
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+
+    <!-- Scripts -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/history.php',
+            AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+            ITEMS_PER_PAGE: 15
+        };
+
+        // État de l'application
+        const AppState = {
+            userUuid: null,
+            currentType: 'all',
+            currentPage: 1,
+            totalPages: 1,
+            totalItems: 0,
+            historyItems: [],
+            isLoading: false
+        };
+
+        // Initialiser l'application
+        document.addEventListener('DOMContentLoaded', function() {
+            initApplication();
+        });
+
+        function initApplication() {
+            try {
+                // Récupérer l'utilisateur
+                const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+                if (!authData.user || !authData.user.uuid) {
+                    showError('Session expirée', 'Veuillez vous reconnecter.');
+                    setTimeout(function() { window.location.href = 'login.html'; }, 3000);
+                    return;
+                }
+                
+                AppState.userUuid = authData.user.uuid;
+                
+                // Initialiser les événements
+                initEventListeners();
+                
+                // Charger l'historique
+                loadHistory();
+                
+            } catch (error) {
+                showError('Erreur', 'Impossible de charger l\'application.');
+            }
+        }
+
+        function initEventListeners() {
+            // Filtres par type
+            document.querySelectorAll('[data-type]').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const type = btn.dataset.type;
+                    if (AppState.currentType === type) return;
+                    
+                    // Mettre à jour l'état
+                    AppState.currentType = type;
+                    AppState.currentPage = 1;
+                    
+                    // Mettre à jour l'interface
+                    document.querySelectorAll('[data-type]').forEach(function(b) {
+                        b.classList.toggle('active', b.dataset.type === type);
+                    });
+                    
+                    // Recharger
+                    loadHistory();
+                });
+            });
+        }
+
+        function loadHistory() {
+            if (AppState.isLoading) return;
+            
+            try {
+                AppState.isLoading = true;
+                
+                // Afficher le squelette
+                document.getElementById('historySkeleton').style.display = 'block';
+                document.getElementById('historyContainer').style.display = 'none';
+                
+                fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'get_complete_history',
+                        user_uuid: AppState.userUuid,
+                        type: AppState.currentType,
+                        page: AppState.currentPage,
+                        limit: CONFIG.ITEMS_PER_PAGE
+                    })
+                })
+                .then(function(response) {
+                    if (!response.ok) {
+                        throw new Error('Erreur réseau');
+                    }
+                    return response.json();
+                })
+                .then(function(data) {
+                    if (data.success) {
+                        AppState.historyItems = data.data.history || [];
+                        AppState.totalItems = data.data.total || 0;
+                        AppState.totalPages = Math.ceil(AppState.totalItems / CONFIG.ITEMS_PER_PAGE);
+                        
+                        // Mettre à jour le compteur
+                        updateHistoryCount();
+                        
+                        // Afficher la timeline
+                        displayHistory();
+                        
+                        updatePagination();
+                    } else {
+                        throw new Error(data.message || 'Erreur de chargement');
+                    }
+                })
+                .catch(function(error) {
+                    void ('Erreur:', error);
+                    showError('Erreur', 'Impossible de charger votre historique.');
+                    showEmptyState();
+                })
+                .finally(function() {
+                    AppState.isLoading = false;
+                    document.getElementById('historySkeleton').style.display = 'none';
+                    document.getElementById('historyContainer').style.display = 'block';
+                });
+                
+            } catch (error) {
+                void ('Erreur:', error);
+                showError('Erreur', 'Erreur lors du chargement.');
+                showEmptyState();
+            }
+        }
+
+        function updateHistoryCount() {
+            const countElement = document.getElementById('historyCount');
+            if (AppState.totalItems === 0) {
+                countElement.textContent = 'Aucune activité';
+            } else if (AppState.totalItems === 1) {
+                countElement.textContent = '1 activité trouvée';
+            } else {
+                countElement.textContent = `${AppState.totalItems} activités trouvées`;
+            }
+        }
+
+        function displayHistory() {
+            const container = document.getElementById('historyList');
+            container.innerHTML = '';
+            
+            if (AppState.historyItems.length === 0) {
+                showEmptyState();
+                return;
+            }
+            
+            document.getElementById('emptyState').style.display = 'none';
+            
+            // Grouper les activités par date
+            const groupedItems = groupItemsByDate(AppState.historyItems);
+            
+            // Créer les groupes de dates
+            Object.keys(groupedItems).forEach(function(date) {
+                const dateGroup = createDateGroup(date, groupedItems[date]);
+                container.appendChild(dateGroup);
+            });
+        }
+
+        function groupItemsByDate(items) {
+            const groups = {};
+            
+            items.forEach(function(item) {
+                const date = item.created_date || item.created_at?.split(' ')[0] || 'Sans date';
+                
+                if (!groups[date]) {
+                    groups[date] = [];
+                }
+                
+                groups[date].push(item);
+            });
+            
+            return groups;
+        }
+
+        function createDateGroup(date, items) {
+            const groupDiv = document.createElement('div');
+            groupDiv.className = 'history-date-group';
+            
+            // En-tête de date
+            if (date !== 'Sans date') {
+                const dateHeader = document.createElement('div');
+                dateHeader.className = 'history-date-header';
+                dateHeader.textContent = formatDateHeader(date);
+                groupDiv.appendChild(dateHeader);
+            }
+            
+            // Ajouter les coupons
+            items.forEach(function(item) {
+                const historyCoupon = createHistoryCoupon(item);
+                groupDiv.appendChild(historyCoupon);
+            });
+            
+            return groupDiv;
+        }
+
+        function createHistoryCoupon(item) {
+            const couponDiv = document.createElement('div');
+            
+            // Déterminer le type et les classes CSS
+            const itemType = item.type || item.sub_type || 'transaction';
+            const typeClass = getTypeClass(itemType);
+            const statusClass = getStatusClass(item.status);
+            const activityInfo = getActivityInfo(itemType);
+            const amountClass = getAmountClass(item);
+            
+            // Vérifier si la transaction est terminée
+            const isCompleted = isTransactionCompleted(item);
+            
+            // Formater la date et l'heure
+            const formattedDateTime = formatDateTime(item.created_date, item.created_time, item.created_at);
+            
+            // Créer le coupon
+            couponDiv.className = `history-coupon-box history-type-${typeClass}`;
+            couponDiv.innerHTML = `
+                <div class="history-type-badge">
+                    ${activityInfo.text}
+                </div>
+                
+                <div class="history-coupon-details">
+                    <div class="history-coupon-header">
+                        <div class="history-coupon-title">
+                            <div class="history-icon ${activityInfo.iconClass}">
+                                <i class="${activityInfo.icon}"></i>
+                            </div>
+                            <div class="history-info">
+                                <h5>${escapeHtml(item.title)}</h5>
+                                <h6>${getTransactionReference(item)}</h6>
+                            </div>
+                        </div>
+                        <div class="history-amount ${amountClass}">
+                            ${formatAmount(item.amount, item.currency, item)}
+                        </div>
+                    </div>
+                    
+                    <div class="history-description">
+                        ${escapeHtml(item.description || 'Aucune description disponible')}
+                    </div>
+                    
+                    <div class="history-coupon-footer">
+                        <div class="history-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            ${formattedDateTime}
+                        </div>
+                        <div class="history-status ${statusClass}">
+                            ${item.status_label ? escapeHtml(item.status_label) : getStatusText(item.status)}
+                        </div>
+                    </div>
+                    
+                    ${getActionButtons(item, isCompleted)}
+                </div>
+            `;
+            
+            return couponDiv;
+        }
+
+        function getTypeClass(type) {
+            const typeStr = type.toString().toLowerCase();
+            
+            if (typeStr.includes('service')) {
+                return 'service';
+            } else if (typeStr.includes('purchase') || typeStr.includes('achat')) {
+                return 'purchase';
+            } else if (typeStr.includes('sale') || typeStr.includes('vente')) {
+                return 'sale';
+            } else if (typeStr.includes('payment') || typeStr.includes('paiement')) {
+                return 'payment';
+            } else if (typeStr.includes('receipt') || typeStr.includes('reçu')) {
+                return 'receipt';
+            } else if (typeStr.includes('balance')) {
+                return 'balance';
+            } else {
+                return 'transaction';
+            }
+        }
+
+        function getActivityInfo(type) {
+            const typeStr = type.toString().toLowerCase();
+            
+            if (typeStr.includes('service')) {
+                return {
+                    iconClass: 'service-icon',
+                    icon: 'fas fa-hands-helping',
+                    text: 'Service'
+                };
+            } else if (typeStr.includes('purchase') || typeStr.includes('achat')) {
+                return {
+                    iconClass: 'purchase-icon',
+                    icon: 'fas fa-shopping-bag',
+                    text: 'Achat'
+                };
+            } else if (typeStr.includes('sale') || typeStr.includes('vente')) {
+                return {
+                    iconClass: 'sale-icon',
+                    icon: 'fas fa-store',
+                    text: 'Vente'
+                };
+            } else if (typeStr.includes('payment') || typeStr.includes('paiement')) {
+                return {
+                    iconClass: 'payment-icon',
+                    icon: 'fas fa-credit-card',
+                    text: 'Paiement'
+                };
+            } else if (typeStr.includes('receipt') || typeStr.includes('reçu')) {
+                return {
+                    iconClass: 'receipt-icon',
+                    icon: 'fas fa-file-invoice',
+                    text: 'Reçu'
+                };
+            } else if (typeStr.includes('balance')) {
+                return {
+                    iconClass: 'balance-icon',
+                    icon: 'fas fa-wallet',
+                    text: 'Balance'
+                };
+            } else {
+                return {
+                    iconClass: 'transaction-icon',
+                    icon: 'fas fa-exchange-alt',
+                    text: 'Transaction'
+                };
+            }
+        }
+
+        function getTransactionReference(item) {
+            if (item.metadata?.request_uuid) {
+                return item.metadata.request_uuid.substring(0, 8).toUpperCase();
+            } else if (item.metadata?.transaction_uuid) {
+                return item.metadata.transaction_uuid.substring(0, 8).toUpperCase();
+            } else if (item.metadata?.payment_uuid) {
+                return item.metadata.payment_uuid.substring(0, 8).toUpperCase();
+            } else if (item.metadata?.voucher_code) {
+                return item.metadata.voucher_code;
+            } else {
+                return 'N/A';
+            }
+        }
+
+        function getAmountClass(item) {
+            // Pour les transactions de balance, déterminer crédit/débit
+            if (item.type === 'balance') {
+                const ledgerType = item.metadata?.ledger_type || item.status;
+                if (ledgerType === 'CREDIT' || ledgerType === 'credit') {
+                    return 'amount-credit';
+                } else if (ledgerType === 'DEBIT' || ledgerType === 'debit') {
+                    return 'amount-debit';
+                }
+            }
+            
+            // Pour les achats (débits)
+            if (item.sub_type === 'purchase' || item.sub_type === 'achat') {
+                return 'amount-debit';
+            }
+            
+            // Pour les ventes (crédits)
+            if (item.sub_type === 'sale' || item.sub_type === 'vente') {
+                return 'amount-credit';
+            }
+            
+            return 'amount-neutral';
+        }
+
+        function getStatusClass(status) {
+            if (!status) return 'pending';
+            
+            const statusStr = status.toString().toLowerCase();
+            
+            if (statusStr.includes('completed') || 
+                statusStr.includes('confirmed') || 
+                statusStr.includes('terminated') ||
+                statusStr === 'generated') {
+                return 'completed';
+            } else if (statusStr.includes('pending') || 
+                      statusStr.includes('progress') ||
+                      statusStr.includes('initiated')) {
+                return 'pending';
+            } else if (statusStr.includes('cancelled') || 
+                      statusStr.includes('failed') ||
+                      statusStr.includes('rejected')) {
+                return 'cancelled';
+            }
+            
+            return 'pending';
+        }
+
+        function getStatusText(status) {
+            if (!status) return 'En attente';
+            
+            const statusMap = {
+                'INITIATED': 'Débutée',
+                'NEGOTIATING': 'Négociation',
+                'TERMS_AGREED': 'Termes acceptés',
+                'PAYMENT_PENDING': 'Paiement en attente',
+                'PAYMENT_CONFIRMED': 'Paiement confirmé',
+                'IN_PROGRESS': 'En cours',
+                'COMPLETED': 'Terminée',
+                'DISPUTED': 'En litige',
+                'CANCELLED': 'Annulée',
+                'PENDING': 'En attente',
+                'HELD': 'Bloqué',
+                'RELEASED': 'Libéré',
+                'CREDIT': 'Crédit',
+                'DEBIT': 'Débit',
+                'generated': 'Généré',
+                'APPROVED': 'Approuvé',
+                'REJECTED': 'Rejeté'
+            };
+            
+            return statusMap[status] || status || 'En attente';
+        }
+
+        function isTransactionCompleted(item) {
+            const statusStr = item.status ? item.status.toString().toLowerCase() : '';
+            
+            // Vérifier si la transaction est terminée
+            return statusStr.includes('completed') || 
+                   statusStr.includes('confirmed') || 
+                   statusStr.includes('terminated') ||
+                   statusStr === 'generated';
+        }
+
+        function formatDateTime(dateStr, timeStr, fullDateStr) {
+            let date = '';
+            let time = '';
+            
+            if (dateStr && timeStr) {
+                date = dateStr;
+                time = timeStr;
+            } else if (fullDateStr) {
+                // Extraire la date et l'heure de la chaîne complète
+                const dateObj = new Date(fullDateStr);
+                if (!isNaN(dateObj.getTime())) {
+                    date = dateObj.toLocaleDateString('fr-FR');
+                    time = dateObj.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                }
+            }
+            
+            if (date && time) {
+                return `${date} • ${time}`;
+            } else if (date) {
+                return date;
+            } else {
+                return 'Date inconnue';
+            }
+        }
+
+        function formatAmount(amount, currency, item) {
+            if (!amount || amount === '0' || amount === 0) return '-';
+            
+            const numAmount = parseFloat(amount);
+            if (isNaN(numAmount)) return '-';
+            
+            const formatted = numAmount.toLocaleString('fr-FR', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+            
+            // Ajouter le signe pour les crédits/débits
+            let prefix = '';
+            const amountClass = getAmountClass(item);
+            
+            if (amountClass === 'amount-credit') {
+                prefix = '+';
+            } else if (amountClass === 'amount-debit') {
+                prefix = '-';
+            }
+            
+            return `${prefix}${formatted} ${currency || 'FCFA'}`;
+        }
+
+        function getActionButtons(item, isCompleted) {
+            let buttonsHtml = '<div class="history-actions">';
+            
+            // Services DEME : lien vers "Mes demandes" pour le demandeur
+            if (item.type === 'service') {
+                if (item.metadata?.role === 'requester') {
+                    buttonsHtml += `
+                        <a href="catalog.html?tab=requests" class="history-action-btn details">
+                            <i class="fas fa-eye"></i>
+                            Mes demandes
+                        </a>
+                    `;
+                }
+                buttonsHtml += '</div>';
+                return buttonsHtml;
+            }
+            
+            // Toujours afficher le bouton Détails pour les transactions
+            if (item.type === 'transaction' || 
+                item.sub_type === 'purchase' || 
+                item.sub_type === 'sale') {
+                
+                const transactionId = item.id || item.metadata?.transaction_uuid;
+                if (transactionId) {
+                    buttonsHtml += `
+                        <a href="deal.html?id=${transactionId}" class="history-action-btn details">
+                            <i class="fas fa-eye"></i>
+                            Détails
+                        </a>
+                    `;
+                }
+            } else if (item.type === 'receipt' || item.sub_type === 'receipt') {
+                const receiptId = item.id || item.metadata?.receipt_uuid;
+                if (receiptId) {
+                    buttonsHtml += `
+                        <a href="voucher.html?id=${receiptId}" class="history-action-btn receipt">
+                            <i class="fas fa-file-pdf"></i>
+                            Voir reçu
+                        </a>
+                    `;
+                }
+            }
+            
+            // Ajouter le bouton "Voir le reçu" si la transaction est terminée
+            if (isCompleted && (item.type === 'transaction' || 
+                item.sub_type === 'purchase' || 
+                item.sub_type === 'sale' ||
+                item.type === 'payment')) {
+                
+                // Récupérer l'ID du reçu ou de la transaction
+                const receiptId = item.metadata?.receipt_uuid || 
+                                 item.metadata?.payment_uuid || 
+                                 item.id;
+                
+                if (receiptId) {
+                    buttonsHtml += `
+                        <a href="voucher.html?id=${receiptId}" class="history-action-btn receipt">
+                            <i class="fas fa-receipt"></i>
+                            Voir le reçu
+                        </a>
+                    `;
+                }
+            }
+            
+            buttonsHtml += '</div>';
+            
+            return buttonsHtml;
+        }
+
+        function formatDateHeader(dateStr) {
+            const today = new Date();
+            const yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
+            
+            // Convertir la date string en objet Date
+            let dateObj;
+            if (dateStr.includes('/')) {
+                // Format d/m/Y
+                const parts = dateStr.split('/');
+                dateObj = new Date(parts[2], parts[1] - 1, parts[0]);
+            } else {
+                dateObj = new Date(dateStr);
+            }
+            
+            if (isNaN(dateObj.getTime())) {
+                return dateStr;
+            }
+            
+            if (dateObj.toDateString() === today.toDateString()) {
+                return 'Aujourd\'hui';
+            } else if (dateObj.toDateString() === yesterday.toDateString()) {
+                return 'Hier';
+            } else {
+                return dateObj.toLocaleDateString('fr-FR', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+        }
+
+        function showEmptyState() {
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('historyList').innerHTML = '';
+            document.getElementById('paginationContainer').style.display = 'none';
+            document.getElementById('historyCount').textContent = 'Aucune activité';
+        }
+
+        function updatePagination() {
+            const container = document.getElementById('paginationContainer');
+            const pagination = document.getElementById('pagination');
+            
+            if (AppState.totalPages <= 1) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'flex';
+            let html = '';
+            
+            // Précédent
+            if (AppState.currentPage > 1) {
+                html += '<button class="page-link" onclick="changePage(' + (AppState.currentPage - 1) + ')">&laquo;</button>';
+            } else {
+                html += '<span class="page-link disabled">&laquo;</span>';
+            }
+            
+            // Pages
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, AppState.currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(AppState.totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                if (i === AppState.currentPage) {
+                    html += '<span class="page-link active">' + i + '</span>';
+                } else {
+                    html += '<button class="page-link" onclick="changePage(' + i + ')">' + i + '</button>';
+                }
+            }
+            
+            // Suivant
+            if (AppState.currentPage < AppState.totalPages) {
+                html += '<button class="page-link" onclick="changePage(' + (AppState.currentPage + 1) + ')">&raquo;</button>';
+            } else {
+                html += '<span class="page-link disabled">&raquo;</span>';
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function changePage(page) {
+            if (page < 1 || page > AppState.totalPages || page === AppState.currentPage) return;
+            
+            AppState.currentPage = page;
+            loadHistory();
+            
+            // Scroll vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fonctions utilitaires
+        function showError(title, message) {
+            lcvAlert(message, { title: title });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+</body>
+</html>

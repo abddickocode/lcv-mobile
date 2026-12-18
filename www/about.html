@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes - À propos de notre plateforme">
+    <meta name="keywords" content="à propos, FAQ, questions, plateforme, annonces">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>À Propos - Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- font link -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" type="text/css" id="rtl-link" href="assets/css/vendors/bootstrap.css">
+
+    <!-- iconsax icon css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/iconsax.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" id="change-link" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    
+    <style>
+        :root {
+            --theme-color: 0, 49, 83;       /* Bleu foncé: rgb(0, 49, 83) */
+            --title-color: 32, 35, 38;      /* Gris très foncé: rgb(32, 35, 38) */
+            --content-color: 153, 153, 153; /* Gris moyen: rgb(153, 153, 153) */
+            --secondary-color: 124, 185, 232; /* Bleu clair: rgb(124, 185, 232) */
+            
+            --primary-color: rgb(var(--theme-color));
+            --primary-light: rgba(var(--theme-color), 0.8);
+            --primary-dark: rgba(var(--theme-color), 0.9);
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: rgb(var(--secondary-color));
+            --light-color: #f8f9fa;
+            --dark-color: rgb(var(--title-color));
+            --border-color: rgba(var(--theme-color), 0.2);
+            --shadow: 0 2px 10px rgba(var(--theme-color), 0.1);
+            
+            /* Coupons colors */
+            --coupon-color-1: 123, 51, 157; /* Purple */
+            --coupon-color-2: 30, 60, 110;  /* Blue dark */
+            --coupon-color-3: 173, 110, 51; /* Brown */
+            --coupon-color-4: 76, 175, 80;  /* Wallet green */
+            --coupon-color-5: 255, 152, 0;  /* Cash orange */
+            --coupon-color-6: 244, 67, 54;  /* Urgent red */
+            --dashed-line: 229, 229, 229;
+            --box-bg: 245, 246, 247;
+        }
+        
+        /* Styles généraux */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            color: rgb(var(--content-color));
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Design coupon pour les sections À Propos */
+        .about-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(var(--theme-color), 0.06);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            background-color: rgb(var(--box-bg));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(var(--dashed-line), 0.5);
+        }
+        
+        .about-coupon-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 5px 20px rgba(var(--theme-color), 0.1);
+        }
+        
+        .about-coupon-box .coupon-left {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .about-coupon-box .coupon-right {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .about-coupon-box .about-coupon-tag {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 25px 12px;
+            color: rgb(255, 255, 255);
+            font-size: 16px;
+            font-weight: 600;
+            min-width: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .about-coupon-box .about-coupon-tag::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -7px;
+            width: 15px;
+            height: 15px;
+            border-radius: 100%;
+            background-color: rgb(var(--box-bg));
+            transform: translateY(-50%);
+        }
+        
+        /* Couleurs des coupons */
+        .about-coupon-box .about-coupon-tag.color-mission {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-2)), rgb(var(--theme-color)));
+        }
+        
+        .about-coupon-box .about-coupon-tag.color-values {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-1)), rgba(var(--coupon-color-1), 0.9));
+        }
+        
+        .about-coupon-box .about-coupon-tag.color-history {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-3)), rgba(var(--coupon-color-3), 0.9));
+        }
+        
+        .about-coupon-box .about-coupon-tag.color-team {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-4)), rgba(var(--coupon-color-4), 0.9));
+        }
+        
+        .about-coupon-box .about-coupon-tag.color-vision {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-5)), rgba(var(--coupon-color-5), 0.9));
+        }
+        
+        .about-coupon-box .about-coupon-tag.color-contact {
+            background: linear-gradient(135deg, rgb(var(--coupon-color-6)), rgba(var(--coupon-color-6), 0.9));
+        }
+        
+        .about-coupon-box .about-coupon-content {
+            width: calc(100% - 70px);
+            padding: 25px;
+            z-index: 2;
+            background-color: rgb(var(--box-bg));
+        }
+        
+        .about-coupon-box .about-coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .about-coupon-box .about-coupon-title {
+            font-weight: 700;
+            font-size: 22px;
+            color: rgb(var(--title-color));
+            margin-bottom: 8px;
+        }
+        
+        .about-coupon-box .about-coupon-subtitle {
+            font-size: 14px;
+            color: rgb(var(--content-color));
+        }
+        
+        .about-coupon-box .about-coupon-icon {
+            background-color: rgba(var(--theme-color), 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 24px;
+            color: rgb(var(--theme-color));
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .about-coupon-box .about-coupon-text {
+            color: rgb(var(--content-color));
+            font-size: 15px;
+            line-height: 1.7;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed rgba(var(--dashed-line), 0.8);
+        }
+        
+        .about-coupon-box .about-coupon-text strong {
+            color: rgb(var(--title-color));
+        }
+        
+        .about-coupon-box .about-coupon-footer {
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .about-coupon-box .about-coupon-badge {
+            font-size: 13px;
+            color: rgb(var(--content-color));
+            background-color: rgba(var(--theme-color), 0.05);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        
+        .about-coupon-box .about-coupon-link {
+            color: rgb(var(--theme-color));
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+            border: 1px solid rgba(var(--theme-color), 0.2);
+        }
+        
+        .about-coupon-box .about-coupon-link:hover {
+            background-color: rgba(var(--theme-color), 0.1);
+            text-decoration: none;
+        }
+        
+        /* Catégories en design coupon */
+        .categories-coupon {
+            margin-top: 30px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .category-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(var(--theme-color), 0.05);
+            border-left: 4px solid rgb(var(--theme-color));
+            transition: transform 0.3s ease;
+        }
+        
+        .category-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(var(--theme-color), 0.1);
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(var(--theme-color), 0.1), rgba(var(--secondary-color), 0.1));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .category-icon i {
+            color: rgb(var(--theme-color));
+            font-size: 24px;
+        }
+        
+        .category-name {
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            margin-bottom: 8px;
+        }
+        
+        .category-desc {
+            color: rgb(var(--content-color));
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Statistiques */
+        .stats-section {
+            background: linear-gradient(135deg, rgba(var(--theme-color), 0.03), rgba(var(--secondary-color), 0.03));
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(var(--theme-color), 0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: rgb(var(--theme-color));
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: rgb(var(--content-color));
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* FAQ en design coupon */
+        .faq-coupon {
+            margin: 40px 0;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(var(--theme-color), 0.05);
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active {
+            border-left-color: rgb(var(--theme-color));
+            box-shadow: 0 5px 15px rgba(var(--theme-color), 0.1);
+        }
+        
+        .faq-question {
+            padding: 20px 25px;
+            background: white;
+            color: rgb(var(--title-color));
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: none;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .faq-question:hover {
+            background-color: rgba(var(--theme-color), 0.02);
+        }
+        
+        .faq-question.active {
+            color: rgb(var(--theme-color));
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: rgb(var(--content-color));
+            line-height: 1.6;
+        }
+        
+        .faq-answer.open {
+            padding: 0 25px 25px;
+            max-height: 500px;
+        }
+        
+        /* Contact section */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(var(--theme-color), 0.05), rgba(var(--secondary-color), 0.05));
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+            border: 1px solid rgba(var(--theme-color), 0.1);
+        }
+        
+        .contact-section h3 {
+            color: rgb(var(--title-color));
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .contact-section p {
+            color: rgb(var(--content-color));
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-btn.primary {
+            background: rgb(var(--theme-color));
+            color: white;
+            border: 2px solid rgb(var(--theme-color));
+        }
+        
+        .contact-btn.secondary {
+            background: transparent;
+            color: rgb(var(--theme-color));
+            border: 2px solid rgb(var(--theme-color));
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(var(--theme-color), 0.2);
+        }
+        
+        .contact-btn.primary:hover {
+            background: rgba(var(--theme-color), 0.9);
+        }
+        
+        .contact-btn.secondary:hover {
+            background: rgba(var(--theme-color), 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .about-coupon-box .about-coupon-tag {
+                min-width: 60px;
+                padding: 20px 10px;
+                font-size: 14px;
+            }
+            
+            .about-coupon-box .about-coupon-content {
+                width: calc(100% - 60px);
+                padding: 20px;
+            }
+            
+            .about-coupon-box .about-coupon-title {
+                font-size: 20px;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .stats-section {
+                padding: 30px 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .contact-section {
+                padding: 30px 20px;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- loader start-->
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+    <!-- loader end -->
+
+    <!-- header start -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li class="active">
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- About section start -->
+    <section class="section-lg-b-space">
+        <div class="custom-container">
+            <!-- Page header -->
+            <div class="page-header">
+                <h1>À Propos de Lecoinvente</h1>
+                <p>La plateforme de petites annonces qui connecte les Maliens depuis 2026. Découvrez notre histoire, nos valeurs et notre engagement pour faciliter vos transactions locales.</p>
+            </div>
+            
+            <div class="row gy-4">
+                <!-- Notre Mission Coupon -->
+                <div class="col-12">
+                    <div class="about-coupon-box">
+                        <div class="about-coupon-tag color-mission">MISSION</div>
+                        <div class="about-coupon-content">
+                            <div class="about-coupon-header">
+                                <div>
+                                    <h5 class="about-coupon-title">Notre Mission</h5>
+                                    <h6 class="about-coupon-subtitle">Ce qui nous motive chaque jour</h6>
+                                </div>
+                                <div class="about-coupon-icon">
+                                    <i class="iconsax" data-icon="target"></i>
+                                </div>
+                            </div>
+                            <div class="about-coupon-text">
+                                <p>Chez <strong>Lecoinvente</strong>, notre mission est de faciliter les échanges économiques locaux en offrant une plateforme intuitive, sécurisée et accessible à tous les Maliens.</p>
+                                <p>Nous croyons en une économie circulaire où chacun peut vendre, acheter et échanger en toute confiance. Notre objectif est de devenir la référence des petites annonces au Mali en combinant simplicité d'utilisation et sécurité des transactions.</p>
+                                <p><strong>Notre engagement :</strong> offrir un service de qualité qui répond aux besoins spécifiques du marché malien tout en favorisant le développement économique local.</p>
+                            </div>
+                            <div class="about-coupon-footer">
+                                <div class="about-coupon-badge">Depuis 2026</div>
+                                <a href="#vision" class="about-coupon-link">Voir notre vision</a>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+                
+                <!-- Notre Histoire Coupon -->
+                <div class="col-12">
+                    <div class="about-coupon-box">
+                        <div class="about-coupon-tag color-history">HISTOIRE</div>
+                        <div class="about-coupon-content">
+                            <div class="about-coupon-header">
+                                <div>
+                                    <h5 class="about-coupon-title">Notre Histoire</h5>
+                                    <h6 class="about-coupon-subtitle">De l'idée à la réalité</h6>
+                                </div>
+                                <div class="about-coupon-icon">
+                                    <i class="iconsax" data-icon="buliding-4"></i>
+                                </div>
+                            </div>
+                            <div class="about-coupon-text">
+                                <p>Lancée en 2026, <strong>Lecoinvente</strong> est née d'un constat simple : le marché malien manquait d'une plateforme de petites annonces adaptée aux réalités locales, sécurisée et facile à utiliser.</p>
+                                <p>Fondée par des entrepreneurs maliens passionnés par le développement numérique, notre plateforme a été conçue pour répondre aux besoins spécifiques de notre communauté. Nous avons commencé avec quelques catégories principales et une petite équipe dévouée.</p>
+                                <p>Aujourd'hui, <strong>Lecoinvente</strong> propose plus de 10 catégories, les services DEME et JAGO et l'assistant de recherche SIRA, et continue d'évoluer pour toujours mieux servir notre communauté.</p>
+                            </div>
+                            <div class="about-coupon-footer">
+                                <div class="about-coupon-badge">Fondé au Mali</div>
+                                <a href="#team" class="about-coupon-link">Rencontrer l'équipe</a>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+                
+                <!-- Nos Valeurs Coupon -->
+                <div class="col-12">
+                    <div class="about-coupon-box">
+                        <div class="about-coupon-tag color-values">VALEURS</div>
+                        <div class="about-coupon-content">
+                            <div class="about-coupon-header">
+                                <div>
+                                    <h5 class="about-coupon-title">Nos Valeurs Fondamentales</h5>
+                                    <h6 class="about-coupon-subtitle">Les principes qui nous guident</h6>
+                                </div>
+                                <div class="about-coupon-icon">
+                                    <i class="iconsax" data-icon="shield-tick"></i>
+                                </div>
+                            </div>
+                            <div class="about-coupon-text">
+                                <p><strong>Confiance & Sécurité :</strong> Nous mettons tout en œuvre pour garantir la sécurité des transactions et la protection des données personnelles de nos utilisateurs.</p>
+                                <p><strong>Accessibilité :</strong> Notre plateforme est conçue pour être intuitive et accessible à tous, même aux utilisateurs les moins familiarisés avec le numérique.</p>
+                                <p><strong>Communauté :</strong> Nous favorisons les échanges locaux et le développement économique communautaire. Chaque transaction renforce les liens entre Maliens.</p>
+                                <p><strong>Innovation :</strong> Nous améliorons constamment notre plateforme pour répondre aux besoins changeants de nos utilisateurs.</p>
+                            </div>
+                            <div class="about-coupon-footer">
+                                <div class="about-coupon-badge">4 valeurs clés</div>
+                                <a href="#privacy" class="about-coupon-link">Politique de confidentialité</a>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+                
+                <!-- Notre Vision Coupon -->
+                <div class="col-12">
+                    <div class="about-coupon-box">
+                        <div class="about-coupon-tag color-vision">VISION</div>
+                        <div class="about-coupon-content">
+                            <div class="about-coupon-header">
+                                <div>
+                                    <h5 class="about-coupon-title">Notre Vision</h5>
+                                    <h6 class="about-coupon-subtitle">L'avenir que nous construisons</h6>
+                                </div>
+                                <div class="about-coupon-icon">
+                                    <i class="iconsax" data-icon="eye"></i>
+                                </div>
+                            </div>
+                            <div class="about-coupon-text">
+                                <p>Notre vision pour <strong>Lecoinvente</strong> est de devenir la plateforme incontournable des transactions locales au Mali et dans la sous-région.</p>
+                                <p><strong>À court terme :</strong> Continuer à améliorer l'expérience utilisateur, élargir notre couverture géographique et ajouter de nouvelles fonctionnalités demandées par notre communauté.</p>
+                                <p><strong>À moyen terme :</strong> Intégrer davantage de services de paiement locaux, développer des partenariats stratégiques et renforcer notre impact social.</p>
+                                <p><strong>À long terme :</strong> Contribuer significativement à la digitalisation de l'économie malienne et servir de modèle pour d'autres pays africains.</p>
+                            </div>
+                            <div class="about-coupon-footer">
+                                <div class="about-coupon-badge">Perspective 2030</div>
+                            </div>
+                        </div>
+                        <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                        <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistiques -->
+            <div class="stats-section">
+                <h3 class="text-center mb-4" style="color: rgb(var(--title-color));">Lecoinvente en bref</h3>
+                <div class="stats-grid">
+<div class="stat-item"><div class="stat-number">10+</div><div class="stat-label">Catégories disponibles</div></div>
+<div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Services : DEME, JAGO, SIRA</div></div>
+<div class="stat-item"><div class="stat-number">Orange Money</div><div class="stat-label">Paiement sécurisé</div></div>
+<div class="stat-item"><div class="stat-number">18+</div><div class="stat-label">Réservé aux adultes</div></div>
+</div>
+            </div>
+            
+            <!-- Catégories -->
+            <div class="categories-coupon">
+                <h3 class="mb-4" style="color: rgb(var(--title-color));">Nos Catégories d'Annonces</h3>
+                <p style="color: rgb(var(--content-color)); margin-bottom: 25px;">Parcourez nos différentes catégories spécialisées pour trouver exactement ce que vous cherchez :</p>
+                
+                <div class="category-grid">
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="car"></i>
+                        </div>
+                        <div class="category-name">Véhicules</div>
+                        <div class="category-desc">Voitures, motos, utilitaires, camions, pièces détachées</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="house-2"></i>
+                        </div>
+                        <div class="category-name">Immobilier</div>
+                        <div class="category-desc">Ventes, locations, maisons, terrains, bureaux</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="briefcase"></i>
+                        </div>
+                        <div class="category-name">Emploi & Services</div>
+                        <div class="category-desc">Offres d'emploi, formations, prestations de services</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="bag-2"></i>
+                        </div>
+                        <div class="category-name">Mode & Beauté</div>
+                        <div class="category-desc">Vêtements, chaussures, produits de beauté, accessoires</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="home"></i>
+                        </div>
+                        <div class="category-name">Maison & Jardin</div>
+                        <div class="category-desc">Ameublement, électroménager, décoration, bricolage</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="cpu"></i>
+                        </div>
+                        <div class="category-name">Multimédia</div>
+                        <div class="category-desc">Informatique, téléphonie, TV, consoles, jeux vidéo</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="music"></i>
+                        </div>
+                        <div class="category-name">Loisirs</div>
+                        <div class="category-desc">DVD, livres, sports, hobbies, instruments de musique</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="food"></i>
+                        </div>
+                        <div class="category-name">Alimentation & Produits Locaux</div>
+                        <div class="category-desc">Épicerie, produits frais, artisanat local</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="tree"></i>
+                        </div>
+                        <div class="category-name">Agriculture & Élevage</div>
+                        <div class="category-desc">Produits agricoles, animaux, équipements</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="iconsax" data-icon="baby-carriage"></i>
+                        </div>
+                        <div class="category-name">Enfants & Puériculture</div>
+                        <div class="category-desc">Vêtements bébé, jouets, matériel scolaire</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ -->
+            <div class="faq-coupon">
+                <h3 class="mb-4" style="color: rgb(var(--title-color));">Questions Fréquentes</h3>
+                <p style="color: rgb(var(--content-color)); margin-bottom: 25px;">Trouvez rapidement les réponses à vos questions sur Lecoinvente :</p>
+                
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Qu'est-ce que Lecoinvente ?</span>
+                            <span class="faq-icon">
+                                <i class="iconsax" data-icon="arrow-down-2"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Lecoinvente est une plateforme de petites annonces en ligne qui permet aux particuliers et professionnels maliens de vendre, acheter, louer ou échanger des biens et services. Notre plateforme couvre plus de 10 catégories principales et favorise les transactions locales sécurisées.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Comment publier une annonce sur Lecoinvente ?</span>
+                            <span class="faq-icon">
+                                <i class="iconsax" data-icon="arrow-down-2"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Pour publier une annonce :</p>
+                            <ol>
+                                <li>Créez un compte gratuit sur Lecoinvente</li>
+                                <li>Cliquez sur "Déposer une annonce"</li>
+                                <li>Sélectionnez la catégorie appropriée</li>
+                                <li>Remplissez le formulaire avec les détails de votre annonce</li>
+                                <li>Ajoutez des photos de qualité</li>
+                                <li>Cliquez sur "Publier"</li>
+                            </ol>
+                            <p>Votre annonce sera soumise à modération et apparaîtra généralement en ligne dans les 2 heures suivant sa validation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Lecoinvente est-il gratuit ?</span>
+                            <span class="faq-icon">
+                                <i class="iconsax" data-icon="arrow-down-2"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>La consultation des annonces est entièrement gratuite. La publication d'annonces peut être gratuite ou payante selon les catégories et options choisies. Nous proposons également des services premium (mise en avant, visibilité accrue) pour les professionnels ou les utilisateurs souhaitant maximiser la visibilité de leurs annonces.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Comment garantir la sécurité des transactions ?</span>
+                            <span class="faq-icon">
+                                <i class="iconsax" data-icon="arrow-down-2"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Nous mettons en œuvre plusieurs mesures de sécurité :</p>
+                            <ul>
+                                <li>Modération manuelle des annonces</li>
+                                <li>Système de signalement des annonces suspectes</li>
+                                <li>Messagerie interne sécurisée</li>
+                                <li>Conseils de sécurité pour les rencontres en personne</li>
+                                <li>Protection des données personnelles conformément à la réglementation applicable</li>
+                            </ul>
+                            <p>Nous recommandons toujours de se rencontrer dans des lieux publics pour les transactions en personne.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Quelles sont les méthodes de paiement acceptées ?</span>
+                            <span class="faq-icon">
+                                <i class="iconsax" data-icon="arrow-down-2"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Pour les services payants sur Lecoinvente, nous acceptons :</p>
+                            <ul>
+                                <li>Orange Money</li>
+                                <li>Paiement en espèces auprès de nos points partenaires, lorsque l'option est proposée</li>
+                            </ul>
+                            <p>Entre membres, le paiement peut se faire dans l'application par Orange Money : les fonds sont conservés jusqu'à la confirmation de la transaction. Pour une remise en main propre, rencontrez-vous dans un lieu public.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Comment contacter le support technique ?</span>
+                            <span class="faq-icon">
+                                <i class="iconsax" data-icon="arrow-down-2"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Notre équipe de support est disponible pour vous aider :</p>
+                            <ul>
+                                <li><strong>Email :</strong> support@lecoinventes.com</li>
+                                <li><strong>Formulaire de contact :</strong> Accessible depuis notre site</li>
+                            </ul>
+                            <p>Nous nous engageons à répondre à toutes les demandes dans un délai maximum de 24 heures ouvrables.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h3>Vous avez d'autres questions ?</h3>
+                <p>Notre équipe est à votre écoute pour répondre à toutes vos interrogations concernant Lecoinvente, son fonctionnement, ou pour vous accompagner dans l'utilisation de notre plateforme.</p>
+                
+                <div class="contact-buttons">
+                    <a href="contact.html" class="contact-btn primary">
+                        <i class="iconsax" data-icon="message-text"></i>
+                        Contacter le support
+                    </a>
+                    <a href="home.html" class="contact-btn secondary">
+                        <i class="iconsax" data-icon="undo-square"></i>
+                        Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About section end -->
+<!-- Footer -->
+<footer class="page-footer">
+    <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+    <p>Retrouvez toutes nos boutiques partenaires</p>
+</footer>
+
+<script>
+    // Mettre à jour l'année automatiquement
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+    <!-- bootstrap js -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- iconsax icon -->
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- template-setting js -->
+    <script src="assets/js/template-setting.js"></script>
+
+    <!-- script js -->
+    <script src="assets/js/script.js"></script>
+    
+    <script>
+        // Script pour la page À Propos
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading completion
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 500);
+            
+            // FAQ functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const faqItem = this.parentElement;
+                    const answer = faqItem.querySelector('.faq-answer');
+                    
+                    // Close all other FAQ items
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        if (item !== faqItem) {
+                            item.classList.remove('active');
+                            item.querySelector('.faq-question').classList.remove('active');
+                            item.querySelector('.faq-answer').classList.remove('open');
+                        }
+                    });
+                    
+                    // Toggle current FAQ item
+                    faqItem.classList.toggle('active');
+                    this.classList.toggle('active');
+                    answer.classList.toggle('open');
+                });
+            });
+            
+            // Animation for coupon boxes
+            const couponBoxes = document.querySelectorAll('.about-coupon-box');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            couponBoxes.forEach(box => {
+                box.style.opacity = '0';
+                box.style.transform = 'translateY(20px)';
+                box.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(box);
+            });
+            
+            // Animation for category items
+            const categoryItems = document.querySelectorAll('.category-item');
+            categoryItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('.about-coupon-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    
+                    if (href.startsWith('#')) {
+                        const targetElement = document.querySelector(href);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    } else {
+                        window.location.href = href;
+                    }
+                });
+            });
+            
+            // Open first FAQ item on mobile
+            if (window.innerWidth < 768) {
+                const firstFaqQuestion = document.querySelector('.faq-question');
+                if (firstFaqQuestion) {
+                    setTimeout(() => {
+                        firstFaqQuestion.click();
+                    }, 1000);
+                }
+            }
+        });
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+    <script src="assets/js/lcv-contacts.js?v=1" defer></script>
+</body>
+
+</html>

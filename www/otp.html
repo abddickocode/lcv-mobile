@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- font link -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" type="text/css" id="rtl-link" href="assets/css/vendors/bootstrap.css">
+
+    <!-- iconsax icon css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/iconsax.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" id="change-link" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- loader start-->
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+    <!-- loader end -->
+
+    <!-- header start -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton retour a gauche (meme style que le bouton menu) -->
+    <a href="home.html" class="sidebar-btn" onclick="if (document.referrer) { history.back(); return false; }" style="min-width: 44px;">
+        <i class="iconsax" data-icon="arrow-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+<!-- header end -->
+
+    <!-- otp section starts -->
+    <section class="section-sm-t-space section-b-space">
+        <div class="custom-container">
+            <div class="auth-content">
+                <h1 class="title-color">OTP Verification</h1>
+                <h5 class="fw-normal content-color mt-2">Please enter 4-digit code sent to you at
+                    *******@gmail.com
+                </h5>
+            </div>
+            <form class="otp-form">
+                <div class="form-group">
+                    <div class="form-input">
+                        <input type="number" class="form-control active" placeholder="0" id="five1"
+                            onkeyup="onKeyUpEvent(1, event)" onfocus="onFocusEvent(1)">
+                    </div>
+                    <div class="form-input">
+                        <input type="number" class="form-control" placeholder="0" id="five2"
+                            onkeyup="onKeyUpEvent(2, event)" onfocus="onFocusEvent(2)">
+                    </div>
+                    <div class="form-input">
+                        <input type="number" class="form-control" placeholder="0" id="five3"
+                            onkeyup="onKeyUpEvent(3, event)" onfocus="onFocusEvent(3)">
+                    </div>
+                    <div class="form-input">
+                        <input type="number" class="form-control" placeholder="0" id="five4"
+                            onkeyup="onKeyUpEvent(4, event)" onfocus="onFocusEvent(4)">
+                    </div>
+                </div>
+            </form>
+
+            <a href="recovery.html" class="btn theme-btn w-100 auth-btn">Verify</a>
+
+            <h5 class="content-color fw-normal text-center mt-24"> Did not receive
+                otp? Check your spam filter,
+                or <a href="recovery.html" class="theme-color">try another email address</a>
+            </h5>
+
+        </div>
+    </section>
+    <!-- otp section ends -->
+
+    <!-- bootstrap js -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- iconsax icon -->
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- otp js -->
+    <script src="assets/js/otp.js"></script>
+
+    <!-- template-setting js -->
+    <script src="assets/js/template-setting.js"></script>
+
+    <!-- script js -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

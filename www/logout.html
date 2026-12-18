@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Style coupon identique au login -->
+    <style>
+        /* ===== VARIABLES COUPON ===== */
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --border-color: 220, 223, 226;
+            --light-color: 248, 249, 250;
+            --error-color: 239, 68, 68;
+            --success-color: 16, 185, 129;
+            --warning-color: 245, 158, 11;
+            --coupon-1: 0, 49, 83;
+            --coupon-2: 0, 49, 83;
+            --coupon-3: 0, 49, 83;
+            --coupon-4: 123, 51, 157;
+            
+            /* Convertir pour usage pratique */
+            --primary-color: rgb(var(--theme-color));
+            --primary-light: rgba(var(--theme-color), 0.1);
+            --primary-dark: rgba(var(--theme-color), 0.8);
+            --dark-color: rgb(var(--title-color));
+            --text-color: rgb(var(--title-color));
+            --text-light: rgb(var(--content-color));
+            --box-bg: rgb(var(--light-color));
+            
+            /* Utilitaires */
+            --shadow-sm: 0px 2px 4px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0px 4px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0px 8px 16px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0px 16px 32px rgba(0, 0, 0, 0.16);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== MAIN COUPON CONTAINER ===== */
+        .logout-container {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 420px;
+            overflow: hidden;
+            position: relative;
+            animation: couponEntry 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(var(--border-color), 0.5);
+        }
+
+        /* Effet bordure coupon */
+        .logout-container::before,
+        .logout-container::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: radial-gradient(circle at 20px, transparent 15px, white 16px);
+            background-size: 40px 20px;
+            z-index: 2;
+        }
+
+        .logout-container::before {
+            top: -10px;
+            background-position: 20px 0;
+        }
+
+        .logout-container::after {
+            bottom: -10px;
+            background-position: 20px 0;
+        }
+
+        /* ===== COUPON HEADER SECTION ===== */
+        .logo-header {
+            background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 1) 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.3) 10px,
+                rgba(255, 255, 255, 0.3) 20px
+            );
+        }
+
+        .logo-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.3) 10px,
+                rgba(255, 255, 255, 0.3) 20px
+            );
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background: white;
+            padding: 0.75rem;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+
+        .logo:hover {
+            transform: rotate(-5deg) scale(1.05);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgb(var(--coupon-3)), rgba(var(--coupon-2), 1));
+            color: white;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: var(--radius-md);
+        }
+
+        .logo-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-header p {
+            opacity: 0.95;
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1;
+            max-width: 20rem;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* ===== CONTENT SECTION STYLE COUPON ===== */
+        .content-container {
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        /* Bords perforés */
+        .content-container::before,
+        .content-container::after {
+            content: '';
+            position: absolute;
+            left: -20px;
+            width: 40px;
+            height: 100%;
+            background: radial-gradient(circle, transparent 15px, white 16px);
+            background-size: 40px 40px;
+            background-repeat: repeat-y;
+        }
+
+        .content-container::before {
+            top: 0;
+            background-position: 0 20px;
+        }
+
+        .content-container::after {
+            right: -20px;
+            left: auto;
+            background-position: 0 20px;
+        }
+
+        .status-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .status-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(to right, rgba(var(--coupon-1), 0.1), rgba(var(--coupon-3), 0.1));
+            border-radius: var(--radius-lg);
+            border-left: 4px solid rgb(var(--coupon-3));
+        }
+
+        .status-header p {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== STATUS ICON COUPON STYLE ===== */
+        .status-icon {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: bounce 1s ease;
+        }
+
+        .status-icon i {
+            font-size: 4rem;
+            color: rgb(var(--coupon-3));
+            background: rgba(var(--coupon-3), 0.1);
+            width: 90px;
+            height: 90px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 4px solid rgba(var(--coupon-3), 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-icon i::before {
+            z-index: 2;
+            position: relative;
+        }
+
+        .status-icon i::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        /* ===== CHECKBOX GROUP COUPON STYLE ===== */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding: 1.25rem;
+            background: rgba(var(--coupon-1), 0.03);
+            border-radius: var(--radius-lg);
+            border: 1px dashed rgba(var(--coupon-3), 0.3);
+            transition: var(--transition);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-group:hover {
+            background: rgba(var(--coupon-3), 0.05);
+            border-color: rgba(var(--coupon-3), 0.5);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logout-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-sm);
+            border: 2px solid rgb(var(--coupon-3));
+            background: white;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            appearance: none;
+            -webkit-appearance: none;
+            flex-shrink: 0;
+        }
+
+        .logout-checkbox:checked {
+            background: rgb(var(--coupon-3));
+            border-color: rgb(var(--coupon-3));
+        }
+
+        .logout-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 0.875rem;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logout-checkbox:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(var(--coupon-3), 0.25);
+        }
+
+        .checkbox-group label {
+            color: var(--text-color);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* ===== ACTIONS CONTAINER COUPON STYLE ===== */
+        .actions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 1.125rem;
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .action-btn:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, rgb(var(--coupon-3)) 0%, rgb(var(--coupon-2)) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(var(--coupon-3), 0.3);
+        }
+
+        .action-btn.primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(var(--coupon-3), 0.4);
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: var(--text-color);
+            border: 2px solid rgba(var(--border-color), 0.8);
+            box-shadow: 0 2px 8px rgba(var(--coupon-1), 0.1);
+        }
+
+        .action-btn.secondary:hover:not(:disabled) {
+            background: rgba(var(--coupon-1), 0.05);
+            border-color: rgba(var(--coupon-3), 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--coupon-1), 0.2);
+        }
+
+        .action-btn.warning {
+            background: linear-gradient(135deg, rgb(var(--warning-color)) 0%, rgb(202, 138, 4) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(var(--warning-color), 0.3);
+        }
+
+        .action-btn.warning:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(var(--warning-color), 0.4);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .action-btn.loading {
+            color: transparent;
+        }
+
+        .action-btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ===== NAVIGATION LINKS COUPON STYLE ===== */
+        .navigation-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding-top: 2rem;
+            position: relative;
+        }
+
+        .navigation-links::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(var(--coupon-1), 0.3) 10px,
+                rgba(var(--coupon-1), 0.3) 20px
+            );
+        }
+
+        .nav-link {
+            color: rgb(var(--coupon-3));
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border-radius: var(--radius-lg);
+            background: rgba(var(--coupon-3), 0.1);
+            border: 1px solid rgba(var(--coupon-3), 0.2);
+        }
+
+        .nav-link:hover {
+            color: rgb(var(--coupon-2));
+            background: rgba(var(--coupon-2), 0.15);
+            border-color: rgba(var(--coupon-2), 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--coupon-2), 0.1);
+            text-decoration: none;
+        }
+
+        .nav-link i {
+            transition: var(--transition);
+        }
+
+        .nav-link:hover i {
+            transform: scale(1.1);
+        }
+
+        /* ===== MODALS COUPON STYLE ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease-out;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(var(--border-color), 0.5);
+        }
+
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(to right, rgb(var(--coupon-3)), rgb(var(--coupon-2)));
+        }
+
+        .modal.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(var(--coupon-1), 0.1);
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            font-size: 1.125rem;
+            line-height: 1;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--text-color);
+            background: rgba(var(--coupon-1), 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: bounce 0.5s ease;
+        }
+
+        .modal-icon.success {
+            color: rgb(var(--success-color));
+        }
+
+        .modal-icon.error {
+            color: rgb(var(--error-color));
+        }
+
+        .modal-icon.warning {
+            color: rgb(var(--warning-color));
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, rgb(var(--coupon-3)), rgb(var(--coupon-2)));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-message {
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 0.9375rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+            min-width: 120px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, rgb(var(--coupon-3)) 0%, rgb(var(--coupon-2)) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(var(--coupon-3), 0.3);
+        }
+
+        .modal-btn.primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--coupon-3), 0.4);
+        }
+
+        .modal-btn.secondary {
+            background: white;
+            color: var(--text-color);
+            border: 2px solid rgba(var(--coupon-1), 0.5);
+            box-shadow: 0 2px 8px rgba(var(--coupon-1), 0.1);
+        }
+
+        .modal-btn.secondary:hover:not(:disabled) {
+            background: rgba(var(--coupon-1), 0.05);
+            border-color: rgba(var(--coupon-3), 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--coupon-1), 0.2);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar {
+            height: 6px;
+            background: rgba(var(--border-color), 0.5);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, rgb(var(--coupon-3)), rgb(var(--coupon-2)));
+            border-radius: 3px;
+            animation: countdown 5s linear forwards;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes couponEntry {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) rotateX(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(30px, 30px);
+            }
+        }
+
+        @keyframes countdown {
+            from {
+                width: 100%;
+            }
+            to {
+                width: 0%;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 480px) {
+            .logout-container {
+                max-width: 100%;
+                border-radius: var(--radius-lg);
+            }
+
+            .logo-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .logo-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .content-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .actions-container {
+                gap: 0.75rem;
+            }
+
+            .navigation-links {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 0.875rem;
+            }
+
+            .modal {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+
+            .modal-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .status-header h2 {
+                font-size: 1.25rem;
+                padding: 0.5rem 1rem;
+            }
+            
+            .status-icon i {
+                width: 70px;
+                height: 70px;
+                font-size: 3rem;
+            }
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .action-btn:hover,
+            .nav-link:hover,
+            .modal-btn:hover {
+                transform: none !important;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+<body>
+    <!-- Main Logout Container avec style coupon -->
+    <main class="logout-container" id="logoutContainer">
+        <!-- Header avec Logo style coupon -->
+        <header class="logo-header">
+            <div class="logo" id="logoContainer">
+                <div class="logo-fallback">LCV</div>
+            </div>
+            <h1>LeCoinVentes</h1>
+            <p>Gestion de votre session de connexion</p>
+        </header>
+
+        <!-- Content Container avec bords perforés style coupon -->
+        <section class="content-container" id="contentContainer">
+            <div class="status-header">
+                <h2 id="statusTitle">Déconnexion</h2>
+                <p id="statusMessage">Gérez votre session de connexion</p>
+            </div>
+
+            <div class="status-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+
+            <!-- Checkbox Group style coupon -->
+            <div class="checkbox-group">
+                <input 
+                    type="checkbox" 
+                    id="logoutAllDevices" 
+                    class="logout-checkbox"
+                    aria-checked="false"
+                >
+                <label for="logoutAllDevices">
+                    <strong>Déconnecter toutes mes sessions</strong><br>
+                    <small style="color: var(--text-light);">Terminez toutes vos sessions sur tous les appareils</small>
+                </label>
+            </div>
+
+            <!-- Actions Container style coupon -->
+            <div class="actions-container">
+                <button class="action-btn primary" id="logoutBtn" aria-busy="false">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span id="logoutBtnText">Se déconnecter</span>
+                </button>
+                
+                <button class="action-btn secondary" id="cancelBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Retour à l'accueil</span>
+                </button>
+                
+                <button class="action-btn warning" id="forceLogoutBtn" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Forcer la déconnexion</span>
+                </button>
+            </div>
+
+            <!-- Navigation Links style coupon -->
+            <div class="navigation-links">
+                <a href="home.html" class="nav-link" aria-label="Retour à l'accueil">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="login.html" class="nav-link" aria-label="Se connecter à un compte">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Connexion</span>
+                </a>
+                <a href="contact.html" class="nav-link" aria-label="Obtenir de l'aide">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Aide</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal" role="dialog" aria-labelledby="successTitle" aria-modal="true" hidden>
+        <div class="modal">
+            <button class="modal-close" id="closeSuccessModal" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="modal-title" id="successTitle">Déconnexion réussie !</h2>
+            <p class="modal-message" id="successMessage">Redirection vers la page d'accueil...</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="continueBtn">
+                    Continuer (<span id="countdown">3</span>)
+                </button>
+                <button class="modal-btn secondary" id="loginBtn">
+                    Se connecter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal-overlay" id="errorModal" role="dialog" aria-labelledby="errorTitle" aria-modal="true" hidden>
+        <div class="modal">
+            <button class="modal-close" id="closeErrorModal" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon error">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h2 class="modal-title" id="errorTitle">Erreur de déconnexion</h2>
+            <div class="modal-message" id="errorMessage"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="retryBtn">Réessayer</button>
+                <button class="modal-btn secondary" id="forceLogoutModalBtn">Forcer</button>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+    // Mettre à jour l'année automatiquement
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+    <script>
+        // ============================================================================
+        // CONFIGURATION ET CONSTANTES
+        // ============================================================================
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/logout.php',
+            AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+            REDIRECT_DELAY: 3000,
+            CLEANUP_DELAY: 1000
+        };
+
+        // ============================================================================
+        // ÉTAT DE L'APPLICATION
+        // ============================================================================
+        let AppState = {
+            isLoading: false,
+            logoutAll: false,
+            authData: null,
+            redirectTimer: null,
+            countdown: 3
+        };
+
+        // ============================================================================
+        // ÉLÉMENTS DOM
+        // ============================================================================
+        const DOM = {
+            // Conteneurs principaux
+            logoutContainer: document.getElementById('logoutContainer'),
+            contentContainer: document.getElementById('contentContainer'),
+            
+            // Boutons principaux
+            logoutBtn: document.getElementById('logoutBtn'),
+            cancelBtn: document.getElementById('cancelBtn'),
+            forceLogoutBtn: document.getElementById('forceLogoutBtn'),
+            
+            // Case à cocher
+            logoutAllCheckbox: document.getElementById('logoutAllDevices'),
+            
+            // Éléments de statut
+            statusTitle: document.getElementById('statusTitle'),
+            statusMessage: document.getElementById('statusMessage'),
+            logoutBtnText: document.getElementById('logoutBtnText'),
+            
+            // Logo
+            logoContainer: document.getElementById('logoContainer'),
+            
+            // Modals
+            successModal: document.getElementById('successModal'),
+            errorModal: document.getElementById('errorModal'),
+            
+            // Éléments modals
+            successTitle: document.getElementById('successTitle'),
+            successMessage: document.getElementById('successMessage'),
+            errorTitle: document.getElementById('errorTitle'),
+            errorMessage: document.getElementById('errorMessage'),
+            
+            // Boutons modals
+            closeSuccessModal: document.getElementById('closeSuccessModal'),
+            closeErrorModal: document.getElementById('closeErrorModal'),
+            continueBtn: document.getElementById('continueBtn'),
+            loginBtn: document.getElementById('loginBtn'),
+            retryBtn: document.getElementById('retryBtn'),
+            forceLogoutModalBtn: document.getElementById('forceLogoutModalBtn'),
+            
+            // Compteurs
+            countdownElement: document.getElementById('countdown')
+        };
+
+        // ============================================================================
+        // INITIALISATION
+        // ============================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initApplication();
+        });
+
+        function initApplication() {
+            try {
+                checkAuthenticationStatus();
+                initEventListeners();
+                loadLogo();
+                
+                void ('Page de déconnexion initialisée avec succès');
+            } catch (error) {
+                void ('Erreur lors de l\'initialisation:', error);
+                showError('Erreur d\'initialisation', 'Redirection vers la connexion...');
+                setTimeout(() => window.location.href = 'login.html', 2000);
+            }
+        }
+
+        function checkAuthenticationStatus() {
+            AppState.authData = getAuthData();
+            
+            if (!AppState.authData || !AppState.authData.auth || !AppState.authData.auth.token) {
+                // Utilisateur non connecté
+                DOM.statusTitle.textContent = 'Non connecté';
+                DOM.statusMessage.textContent = 'Vous n\'êtes actuellement pas connecté à un compte.';
+                DOM.logoutBtn.disabled = true;
+                DOM.logoutBtn.innerHTML = '<i class="fas fa-ban"></i><span>Non connecté</span>';
+                
+                DOM.forceLogoutBtn.style.display = 'flex';
+                DOM.forceLogoutBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i><span>Se connecter</span>';
+                DOM.forceLogoutBtn.classList.remove('warning');
+                DOM.forceLogoutBtn.classList.add('primary');
+                DOM.forceLogoutBtn.onclick = () => window.location.href = 'login.html';
+                
+                DOM.logoutAllCheckbox.disabled = true;
+                DOM.logoutAllCheckbox.parentElement.style.display = 'none';
+                return;
+            }
+            
+            // Vérifier l'expiration du token
+            const tokenExpiry = AppState.authData.auth.expires_at * 1000;
+            if (tokenExpiry < Date.now()) {
+                DOM.statusTitle.textContent = 'Session expirée';
+                DOM.statusMessage.textContent = 'Votre session a expiré. Veuillez vous reconnecter.';
+                DOM.logoutBtn.disabled = true;
+                DOM.logoutBtn.innerHTML = '<i class="fas fa-clock"></i><span>Session expirée</span>';
+                
+                DOM.forceLogoutBtn.style.display = 'flex';
+                DOM.forceLogoutBtn.innerHTML = '<i class="fas fa-redo"></i><span>Se reconnecter</span>';
+                DOM.forceLogoutBtn.classList.remove('warning');
+                DOM.forceLogoutBtn.classList.add('primary');
+                DOM.forceLogoutBtn.onclick = () => window.location.href = 'login.html';
+                
+                DOM.logoutAllCheckbox.disabled = true;
+                DOM.logoutAllCheckbox.parentElement.style.display = 'none';
+            }
+        }
+
+        function initEventListeners() {
+            // Boutons principaux
+            DOM.logoutBtn.addEventListener('click', handleLogout);
+            DOM.cancelBtn.addEventListener('click', () => window.location.href = 'home.html');
+            DOM.forceLogoutBtn.addEventListener('click', handleForceLogout);
+            
+            // Case à cocher
+            DOM.logoutAllCheckbox.addEventListener('change', (e) => {
+                AppState.logoutAll = e.target.checked;
+                DOM.logoutAllCheckbox.setAttribute('aria-checked', e.target.checked);
+            });
+            
+            // Modals
+            DOM.closeSuccessModal.addEventListener('click', () => hideModal(DOM.successModal));
+            DOM.closeErrorModal.addEventListener('click', () => hideModal(DOM.errorModal));
+            DOM.continueBtn.addEventListener('click', redirectToHome);
+            DOM.loginBtn.addEventListener('click', () => window.location.href = 'login.html');
+            DOM.retryBtn.addEventListener('click', retryLogout);
+            DOM.forceLogoutModalBtn.addEventListener('click', handleForceLogout);
+            
+            // Événements clavier
+            document.addEventListener('keydown', handleKeyboardEvents);
+        }
+
+        function loadLogo() {
+            const logoImg = new Image();
+            logoImg.src = 'assets/images/logo-t.png';
+            logoImg.onload = () => {
+                if (DOM.logoContainer) {
+                    DOM.logoContainer.innerHTML = '';
+                    DOM.logoContainer.appendChild(logoImg);
+                    logoImg.style.width = '100%';
+                    logoImg.style.height = '100%';
+                    logoImg.style.objectFit = 'contain';
+                }
+            };
+            logoImg.onerror = () => {
+                // Garder le fallback textuel
+                void ('Logo non trouvé, utilisation du fallback');
+            };
+        }
+
+        // ============================================================================
+        // GESTION DE LA DÉCONNEXION
+        // ============================================================================
+        async function handleLogout() {
+            if (AppState.isLoading) return;
+            
+            try {
+                AppState.isLoading = true;
+                DOM.logoutBtn.classList.add('loading');
+                DOM.logoutBtn.disabled = true;
+                DOM.cancelBtn.disabled = true;
+                
+                if (!AppState.authData) {
+                    // Pas de session, nettoyer quand même
+                    performLocalCleanup();
+                    showSuccess('Déjà déconnecté', 'Redirection vers l\'accueil...');
+                    return;
+                }
+                
+                // Préparer les données pour l'API
+                const requestData = {
+                    action: 'logout',
+                    logout_all: AppState.logoutAll,
+                    timestamp: Date.now(),
+                    device_info: getDeviceInfo()
+                };
+                
+                // Ajouter les données d'authentification
+                if (AppState.authData.auth?.token) {
+                    requestData.token = AppState.authData.auth.token;
+                }
+                
+                if (AppState.authData.auth?.session_uuid) {
+                    requestData.session_uuid = AppState.authData.auth.session_uuid;
+                }
+                
+                if (AppState.authData.user?.uuid) {
+                    requestData.user_uuid = AppState.authData.user.uuid;
+                }
+                
+                // Appel API
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify(requestData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    performLocalCleanup();
+                    showSuccess(
+                        data.message || 'Déconnexion réussie',
+                        AppState.logoutAll ? 
+                            'Toutes vos sessions ont été terminées. Redirection vers l\'accueil...' : 
+                            'Redirection vers l\'accueil...'
+                    );
+                    logEvent('logout_success', {
+                        user_id: AppState.authData.user?.uuid,
+                        logout_all: AppState.logoutAll
+                    });
+                } else {
+                    throw new Error(data.message || 'Erreur lors de la déconnexion');
+                }
+                
+            } catch (error) {
+                void ('Erreur lors de la déconnexion:', error);
+                
+                // Même en cas d'erreur API, nettoyer localement
+                performLocalCleanup();
+                showSuccess(
+                    'Déconnexion locale effectuée',
+                    'Votre appareil a été nettoyé localement. Redirection vers l\'accueil...'
+                );
+                logEvent('logout_local', {
+                    user_id: AppState.authData?.user?.uuid,
+                    error: error.message,
+                    logout_all: AppState.logoutAll
+                });
+            } finally {
+                AppState.isLoading = false;
+                DOM.logoutBtn.classList.remove('loading');
+                DOM.logoutBtn.disabled = false;
+                DOM.cancelBtn.disabled = false;
+            }
+        }
+
+        function performLocalCleanup() {
+            try {
+                // Liste des clés à nettoyer
+                const localStorageKeys = [
+                    'lecoinventes_auth_v2',
+                    'lecoinventes_auth',
+                    'lecoinventes_session',
+                    'lecoinventes_user',
+                    'lecoinventes_email',
+                    'lecoinventes_remember',
+                    'lecoinventes_settings',
+                    'lecoinventes_preferences',
+                    'lecoinventes_recent_searches',
+                    'lecoinventes_favorites',
+                    'lecoinventes_cart',
+                    'lecoinventes_notifications',
+                    'lecoinventes_messages',
+                    'lecoinventes_conversations'
+                ];
+                
+                // Nettoyer localStorage
+                localStorageKeys.forEach(key => {
+                    localStorage.removeItem(key);
+                });
+                
+                // Nettoyer toutes les clés qui commencent par 'lecoinventes_'
+                Object.keys(localStorage).forEach(key => {
+                    if (key.startsWith('lecoinventes_')) {
+                        localStorage.removeItem(key);
+                    }
+                });
+                
+                // Nettoyer sessionStorage
+                sessionStorage.clear();
+                
+                // Nettoyer les cookies
+                clearAllCookies();
+                
+                void ('Nettoyage local terminé');
+                
+            } catch (error) {
+                void ('Erreur lors du nettoyage:', error);
+            }
+        }
+
+        function clearAllCookies() {
+            try {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i];
+                    const eqPos = cookie.indexOf('=');
+                    const name = eqPos > -1 ? cookie.substr(0, eqPos).trim() : cookie.trim();
+                    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;`;
+                    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${window.location.hostname};`;
+                }
+            } catch (error) {
+                void ('Erreur lors du nettoyage des cookies:', error);
+            }
+        }
+
+        function handleForceLogout() {
+            if (AppState.isLoading) return;
+            
+            // Nettoyage immédiat sans appel API
+            performLocalCleanup();
+            
+            // Afficher le modal de succès
+            showSuccess(
+                'Déconnexion forcée',
+                'Votre appareil a été nettoyé localement. Redirection vers l\'accueil...'
+            );
+            
+            logEvent('logout_forced', {
+                user_id: AppState.authData?.user?.uuid
+            });
+        }
+
+        function retryLogout() {
+            hideModal(DOM.errorModal);
+            handleLogout();
+        }
+
+        // ============================================================================
+        // MODALS
+        // ============================================================================
+        function showSuccess(title, message) {
+            DOM.successTitle.textContent = title;
+            DOM.successMessage.textContent = message;
+            DOM.countdownElement.textContent = '3';
+            
+            showModal(DOM.successModal);
+            startRedirectCountdown();
+        }
+
+        function showError(title, message) {
+            DOM.errorTitle.textContent = title;
+            DOM.errorMessage.textContent = message;
+            DOM.forceLogoutModalBtn.style.display = 'block';
+            
+            showModal(DOM.errorModal);
+        }
+
+        function showModal(modal) {
+            if (!modal) return;
+            
+            modal.removeAttribute('hidden');
+            modal.style.display = 'flex';
+            
+            setTimeout(() => {
+                const modalContent = modal.querySelector('.modal');
+                if (modalContent) {
+                    modalContent.classList.add('show');
+                }
+            }, 10);
+            
+            // Empêcher le défilement de la page
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal(modal) {
+            if (!modal) return;
+            
+            const modalContent = modal.querySelector('.modal');
+            if (modalContent) {
+                modalContent.classList.remove('show');
+            }
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+                modal.setAttribute('hidden', 'true');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function startRedirectCountdown() {
+            AppState.countdown = 3;
+            DOM.countdownElement.textContent = AppState.countdown;
+            
+            if (AppState.redirectTimer) {
+                clearInterval(AppState.redirectTimer);
+            }
+            
+            AppState.redirectTimer = setInterval(() => {
+                AppState.countdown--;
+                DOM.countdownElement.textContent = AppState.countdown;
+                
+                if (AppState.countdown <= 0) {
+                    clearInterval(AppState.redirectTimer);
+                    redirectToHome();
+                }
+            }, 1000);
+        }
+
+        // ============================================================================
+        // REDIRECTIONS
+        // ============================================================================
+        function redirectToHome() {
+            if (AppState.redirectTimer) {
+                clearInterval(AppState.redirectTimer);
+            }
+            window.location.href = 'home.html';
+        }
+
+        // ============================================================================
+        // UTILITAIRES
+        // ============================================================================
+        function getAuthData() {
+            try {
+                const data = localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || 
+                            localStorage.getItem('lecoinventes_auth');
+                
+                if (!data) return null;
+                return JSON.parse(data);
+            } catch (error) {
+                void ('Erreur lors de la récupération des données:', error);
+                return null;
+            }
+        }
+
+        function getDeviceInfo() {
+            return {
+                user_agent: navigator.userAgent,
+                language: navigator.language,
+                platform: navigator.platform,
+                screen_resolution: screen.width + 'x' + screen.height,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                cookies_enabled: navigator.cookieEnabled,
+                online: navigator.onLine
+            };
+        }
+
+        function logEvent(eventName, data) {
+            void (`[EVENT] ${eventName}:`, data);
+        }
+
+        function handleKeyboardEvents(e) {
+            // Échap pour fermer les modals
+            if (e.key === 'Escape') {
+                if (DOM.successModal && !DOM.successModal.hidden) {
+                    hideModal(DOM.successModal);
+                } else if (DOM.errorModal && !DOM.errorModal.hidden) {
+                    hideModal(DOM.errorModal);
+                }
+            }
+            
+            // Entrée pour déclencher la déconnexion
+            if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+                if (!AppState.isLoading && DOM.logoutBtn && !DOM.logoutBtn.disabled) {
+                    DOM.logoutBtn.click();
+                }
+            }
+        }
+
+        // ============================================================================
+        // NETTOYAGE À LA FERMETURE
+        // ============================================================================
+        window.addEventListener('beforeunload', () => {
+            if (AppState.redirectTimer) {
+                clearInterval(AppState.redirectTimer);
+            }
+        });
+
+        void ('Script de déconnexion chargé avec succès');
+    </script>
+</body>
+</html>

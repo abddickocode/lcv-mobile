@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes - Paiement Orange Money">
+    <meta name="keywords" content="achat, vente, annonce, paiement, orange money, abonnement">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes - Paiement Orange Money</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" id="rtl-link" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+
+    <style>
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+            --cash-color: 255, 152, 0;
+            --wallet-color: 76, 175, 80;
+            --urgent-color: 244, 67, 54;
+            --purple-color: 123, 51, 157;
+            --blue-dark-color: 30, 60, 110;
+            --brown-color: 173, 110, 51;
+            --dashed-line: 229, 229, 229;
+            --box-bg: 245, 246, 247;
+            --orange-money: #FF6600;
+            --orange-money-dark: #E65100;
+            --orange-money-light: #FFF3E6;
+            --moov-money: #00A859;
+            --sama-money: #0033A0;
+            --wave-money: #00AEEF;
+
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+
+        .transactions-page {
+            padding: 20px 0 90px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+
+        /* En-tête amélioré */
+        .page-header {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(var(--border-color), 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange-money), var(--orange-money-dark));
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: rgb(var(--content-color));
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Badge type de paiement */
+        .payment-type-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .payment-type-badge.subscription {
+            background: rgba(var(--purple-color), 0.1);
+            color: rgb(var(--purple-color));
+        }
+
+        .payment-type-badge.transaction {
+            background: rgba(var(--success-color), 0.1);
+            color: rgb(var(--success-color));
+        }
+
+        /* Badge tentatives restantes */
+        .attempts-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-left: 8px;
+            background: rgba(var(--secondary-color), 0.12);
+            color: rgb(33, 100, 160);
+        }
+
+        .attempts-badge.low {
+            background: rgba(var(--warning-color), 0.15);
+            color: #8a6d00;
+        }
+
+        .attempts-badge.none {
+            background: rgba(var(--danger-color), 0.12);
+            color: rgb(var(--danger-color));
+        }
+
+        /* Style coupon pour le paiement Orange Money */
+        .payment-coupon-box {
+            position: relative;
+            display: flex;
+            height: auto;
+            overflow: hidden;
+            box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            margin-bottom: 25px;
+            background: white;
+            border: 1px solid rgba(var(--border-color), 0.3);
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .payment-coupon-box .coupon-left {
+            position: absolute;
+            left: -1px;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+        }
+
+        .payment-coupon-box .coupon-right {
+            position: absolute;
+            right: -1px;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+        }
+
+        .payment-coupon-box .coupon-discount {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 25px 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 55px;
+            background: linear-gradient(135deg, var(--orange-money), var(--orange-money-dark));
+        }
+
+        .payment-coupon-box .coupon-discount::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .payment-coupon-box .coupon-details {
+            width: calc(100% - 55px);
+            padding: 20px;
+        }
+
+        .payment-coupon-box .coupon-details .coupon-content {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .payment-coupon-box .coupon-details .coupon-content .coupon-name {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .payment-coupon-box .coupon-details .coupon-content .coupon-name .coupon-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(255, 102, 0, 0.1), rgba(255, 102, 0, 0.05));
+            border-radius: 12px;
+            border: 2px solid rgba(255, 102, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-coupon-box .coupon-details .coupon-content .coupon-name .coupon-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .payment-coupon-box .coupon-details .coupon-content .coupon-name h5 {
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .payment-coupon-box .coupon-details .coupon-content .coupon-name h6 {
+            color: rgb(var(--content-color));
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .payment-coupon-box .coupon-details .balance-display {
+            text-align: right;
+        }
+
+        .payment-coupon-box .coupon-details .balance-display h3 {
+            color: var(--orange-money);
+            font-weight: 800;
+            font-size: 28px;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-coupon-box .coupon-details .balance-display p {
+            color: rgb(var(--content-color));
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .payment-coupon-box .coupon-details .balance-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(var(--dashed-line), 1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .payment-coupon-box .coupon-details .balance-details .balance-item {
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .payment-coupon-box .coupon-details .balance-details .balance-item-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 3px;
+        }
+
+        .payment-coupon-box .coupon-details .balance-details .balance-item-label {
+            font-size: 11px;
+            color: rgb(var(--content-color));
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-coupon-box .coupon-details .coupon-note {
+            margin: 15px 0 0 0;
+            padding: 12px;
+            background: var(--orange-money-light);
+            border-radius: 8px;
+            border-left: 4px solid var(--orange-money);
+            font-size: 12px;
+            color: rgb(var(--title-color));
+        }
+
+        /* Section procédure */
+        .procedure-section {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .procedure-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .procedure-title img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .procedure-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .procedure-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid var(--orange-money);
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange-money), var(--orange-money-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h5 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+        }
+
+        .step-content p {
+            margin: 0;
+            font-size: 13px;
+            color: rgb(var(--content-color));
+            line-height: 1.5;
+        }
+
+        /* Timer */
+        .timer-section {
+            background: var(--orange-money-light);
+            border: 2px solid rgba(255, 102, 0, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .timer {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--orange-money);
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-label {
+            font-size: 12px;
+            color: rgb(var(--content-color));
+            margin-top: 5px;
+        }
+
+        .timer-section.expired {
+            background: #f8d7da;
+            border-color: var(--danger-color);
+        }
+        .timer-section.expired .timer {
+            color: var(--danger-color);
+        }
+
+        /* Boutons */
+        .btn-action {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, var(--orange-money), var(--orange-money-dark));
+            color: white;
+        }
+        .btn-orange:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+        }
+        .btn-orange:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-orange img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, rgb(var(--secondary-color)), rgb(33, 150, 243));
+            color: white;
+        }
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--secondary-color), 0.3);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 85vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(var(--border-color), 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: rgb(var(--title-color));
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-title img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: rgb(var(--content-color));
+            cursor: pointer;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(var(--border-color), 0.2);
+        }
+
+        .modal-body {
+            padding: 25px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(var(--border-color), 0.3);
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            background: #f8f9fa;
+        }
+
+        /* Icônes d'erreur animées */
+        .error-icon-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        .error-icon-container.warning {
+            background: rgba(var(--warning-color), 0.1);
+            border: 3px solid rgb(var(--warning-color));
+        }
+
+        .error-icon-container.warning i {
+            color: rgb(var(--warning-color));
+            font-size: 40px;
+        }
+
+        .error-icon-container.danger {
+            background: rgba(var(--danger-color), 0.1);
+            border: 3px solid rgb(var(--danger-color));
+        }
+
+        .error-icon-container.danger i {
+            color: rgb(var(--danger-color));
+            font-size: 40px;
+        }
+
+        .error-icon-container.info {
+            background: rgba(var(--secondary-color), 0.1);
+            border: 3px solid rgb(var(--secondary-color));
+        }
+
+        .error-icon-container.info i {
+            color: rgb(var(--secondary-color));
+            font-size: 40px;
+        }
+
+        .error-icon-container.success {
+            background: rgba(var(--success-color), 0.1);
+            border: 3px solid rgb(var(--success-color));
+        }
+
+        .error-icon-container.success i {
+            color: rgb(var(--success-color));
+            font-size: 40px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .error-message-text {
+            text-align: center;
+            color: rgb(var(--title-color));
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .error-message-text strong {
+            color: var(--orange-money-dark);
+        }
+
+        /* Animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            padding: 20px;
+            color: rgb(var(--content-color));
+            font-size: 12px;
+        }
+
+        .page-footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .payment-coupon-box .coupon-details .coupon-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .payment-coupon-box .coupon-details .balance-display {
+                text-align: left;
+                width: 100%;
+            }
+            .payment-coupon-box .coupon-discount {
+                min-width: 45px;
+                padding: 20px 8px;
+                font-size: 13px;
+            }
+            .payment-coupon-box .coupon-details {
+                width: calc(100% - 45px);
+                padding: 15px;
+            }
+            .page-title {
+                font-size: 20px;
+            }
+            .modal-container {
+                max-height: 90vh;
+                border-radius: 16px;
+            }
+            .procedure-step {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Saisie du numéro et attente de confirmation (push USSD) */
+        .phone-section {
+            margin: 18px 0 14px 0;
+        }
+        .phone-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            margin-bottom: 6px;
+        }
+        .phone-input-group {
+            display: flex;
+            align-items: stretch;
+            border: 1.5px solid rgb(var(--border-color));
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .phone-input-group:focus-within {
+            border-color: var(--orange-money);
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.15);
+        }
+        .phone-input-group.invalid {
+            border-color: rgb(var(--danger-color));
+        }
+        .phone-prefix {
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            background: rgb(var(--box-bg));
+            font-size: 14px;
+            font-weight: 600;
+            color: rgb(var(--title-color));
+            border-right: 1px solid rgb(var(--border-color));
+        }
+        .phone-input-group input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 12px 12px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            background: transparent;
+        }
+        .phone-input-group input:disabled {
+            color: rgb(var(--content-color));
+        }
+        .phone-help {
+            font-size: 12px;
+            color: rgb(var(--content-color));
+            margin: 6px 0 0 0;
+        }
+        .phone-help.error {
+            color: rgb(var(--danger-color));
+        }
+        .wait-panel {
+            text-align: center;
+            background: var(--orange-money-light);
+            border-radius: 15px;
+            padding: 20px 16px 6px 16px;
+            margin: 18px 0 14px 0;
+        }
+        .wait-panel h5 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 12px 0 6px 0;
+            color: rgb(var(--title-color));
+        }
+        .wait-panel p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: rgb(var(--title-color));
+            margin: 0;
+        }
+        .wait-panel .timer-section {
+            background: transparent;
+            border: none;
+            margin: 10px 0 4px 0;
+            padding: 8px;
+        }
+        .wait-spinner {
+            width: 38px;
+            height: 38px;
+            margin: 0 auto;
+            border: 4px solid rgba(255, 102, 0, 0.2);
+            border-top-color: var(--orange-money);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+    
+/* Correctif : logo Orange Money (icone carree, jamais plus grande que prevu) */
+:where(img[src$="om-mark.svg"]) { width: 24px; height: 24px; object-fit: contain; flex: 0 0 auto; vertical-align: middle; }
+img[src$="om-mark.svg"] { max-width: 64px; max-height: 64px; flex-shrink: 0; min-width: 0; }
+</style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+    <!-- header end -->
+
+    <!-- Main Content -->
+    <main class="transactions-page">
+        <div class="custom-container">
+            <!-- En-tête -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <img src="assets/images/om-mark.svg" alt="Orange Money">
+                    Paiement Orange Money
+                </h1>
+                <p class="page-subtitle" id="pageSubtitle">Transaction sécurisée via Orange Money</p>
+                <span class="payment-type-badge" id="paymentTypeBadge"></span>
+                <span class="attempts-badge" id="attemptsBadge" style="display:none;"></span>
+            </div>
+
+            <!-- Section procédure -->
+            <div class="procedure-section">
+                <h3 class="procedure-title">
+                    <img src="assets/images/om-mark.svg" alt="Orange Money">
+                    Comment ça marche ?
+                </h3>
+                <div class="procedure-steps">
+                    <div class="procedure-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h5>Vérifiez votre numéro Orange Money</h5>
+                            <p>Saisissez le numéro associé à votre compte Orange Money, puis cliquez sur "Payer avec Orange Money".</p>
+                        </div>
+                    </div>
+                    <div class="procedure-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h5>Recevez la demande sur votre téléphone</h5>
+                            <p>Un message USSD s'affiche directement sur votre téléphone. Vous restez sur cette page.</p>
+                        </div>
+                    </div>
+                    <div class="procedure-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h5>Validez avec votre code secret</h5>
+                            <p>Composez votre code secret Orange Money pour confirmer le paiement.</p>
+                        </div>
+                    </div>
+                    <div class="procedure-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h5>Confirmation automatique</h5>
+                            <p>Dès que le paiement est confirmé, vous êtes redirigé vers la page de résultat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte de paiement style coupon -->
+            <div class="payment-coupon-box">
+                <div class="coupon-discount">
+                    OM
+                </div>
+                <img class="img-fluid coupon-left" src="assets/images/svg/coupon-left.svg" alt="left-border" />
+                <img class="img-fluid coupon-right" src="assets/images/svg/coupon-right.svg" alt="right-border" />
+
+                <div class="coupon-details">
+                    <div class="coupon-content">
+                        <div class="coupon-name">
+                            <div class="coupon-img">
+                                <img src="assets/images/om-mark.svg" alt="Orange Money" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div>
+                                <h5 id="paymentTitle">Paiement Orange Money</h5>
+                                <h6 id="paymentSubtitle">Transaction sécurisée</h6>
+                            </div>
+                        </div>
+                        <div class="balance-display">
+                            <h3 id="amountDisplay">0 FCFA</h3>
+                            <p>Montant à payer</p>
+                        </div>
+                    </div>
+
+                    <div class="balance-details">
+                        <div class="balance-item" id="sellerItem">
+                            <div class="balance-item-value" id="sellerName">-</div>
+                            <div class="balance-item-label">Vendeur</div>
+                        </div>
+                        <div class="balance-item">
+                            <div class="balance-item-value" id="reference">-</div>
+                            <div class="balance-item-label">Référence</div>
+                        </div>
+                        <div class="balance-item">
+                            <div class="balance-item-value">
+                                <img src="assets/images/om-mark.svg" alt="OM" style="width: 20px; height: 20px; vertical-align: middle;">
+                                Orange Money
+                            </div>
+                            <div class="balance-item-label">Méthode</div>
+                        </div>
+                    </div>
+
+                    <p class="coupon-note" id="listingTitle">
+                        Chargement de la transaction...
+                    </p>
+
+                    <!-- Numéro Orange Money -->
+                    <div class="phone-section" id="phoneSection">
+                        <label for="omPhone" class="phone-label">Numéro Orange Money</label>
+                        <div class="phone-input-group">
+                            <span class="phone-prefix">+223</span>
+                            <input type="tel" id="omPhone" inputmode="numeric" autocomplete="tel-national"
+                                   maxlength="14" placeholder="XX XX XX XX">
+                        </div>
+                        <p class="phone-help" id="phoneHelp">La demande de confirmation sera envoyée sur ce numéro.</p>
+                    </div>
+
+                    <!-- Attente de confirmation -->
+                    <div class="wait-panel" id="waitPanel" style="display:none;">
+                        <div class="wait-spinner"></div>
+                        <h5 id="waitTitle">Confirmez sur votre téléphone</h5>
+                        <p id="waitText">Une demande de paiement a été envoyée. Composez votre code secret Orange Money pour valider.</p>
+                        <div class="timer-section" id="timerSection">
+                            <div class="timer" id="timer">10:00</div>
+                            <div class="timer-label">Temps restant pour confirmer sur votre téléphone</div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton de paiement -->
+                    <button class="btn-action btn-orange" id="payButton" onclick="initiatePayment()">
+                        <img src="assets/images/om-mark.svg" alt="OM">
+                        <span id="payButtonText">Payer avec Orange Money</span>
+                    </button>
+
+                    <button class="btn-action btn-view" onclick="cancelPayment()" id="cancelButton">
+                        Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal pour les erreurs -->
+    <div id="errorModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="errorModalTitle">
+                    <img src="assets/images/om-mark.svg" alt="OM">
+                    Orange Money
+                </h3>
+                <button class="modal-close" onclick="closeErrorModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="error-icon-container warning" id="errorIconContainer">
+                    <i class="fas fa-exclamation-triangle" id="errorIcon"></i>
+                </div>
+                <div class="error-message-text" id="errorMessageText">
+                    Message d'erreur
+                </div>
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button class="btn-action btn-orange" onclick="closeErrorModal()" style="width: auto; margin: 0; padding: 10px 30px;">
+                    <img src="assets/images/om-mark.svg" alt="OM" style="width: 16px; height: 16px;">
+                    Compris
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <p>© <span id="current-year">2026</span> Le Coin Ventes - Tous droits réservés</p>
+        <p>Paiement sécurisé par Orange Money</p>
+    </footer>
+
+    <script>
+        // Mettre à jour l'année automatiquement
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+
+    <script src="assets/js/connection.js"></script>
+    <script src="assets/js/internet.js"></script>
+    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- Scripts -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            API_URL: 'https://api.lecoinventes.com/om.php',
+            SUCCESS_URL: 'https://lecoinventes.com/success.html',
+            CANCEL_URL: 'https://lecoinventes.com/success.html',
+            POLL_INTERVAL_MS: 5000,          // fréquence de vérification du statut
+            PROCESSING_GRACE_MS: 180000,     // paiement reçu mais finalisation lente : on redirige après ce délai
+            PUSH_TTL_SECONDS: 600            // valeur par défaut si le serveur n'indique rien
+        };
+
+        // Paramètres de l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const userUuid = urlParams.get('user_uuid');
+        const transactionUuid = urlParams.get('transaction_uuid');
+        const amount = parseFloat(urlParams.get('amount') || '0');
+        const currency = urlParams.get('currency') || 'FCFA';
+        const listingTitle = urlParams.get('listing_title') || '';
+        const sellerName = urlParams.get('seller_name') || '-';
+        const paymentType = urlParams.get('payment_type') || 'transaction'; // 'transaction' ou 'subscription'
+        const planId = urlParams.get('plan_id');
+        const buyerPhone = urlParams.get('buyer_phone') || '';
+
+        const isSubscription = paymentType === 'subscription' || (transactionUuid && transactionUuid.startsWith('SUBSCRIPTION-'));
+
+        // État du paiement en cours
+        const state = {
+            orderId: null,
+            pollTimer: null,
+            countdownTimer: null,
+            expiresAt: 0,
+            processingSince: 0,
+            pollFailures: 0,
+            polling: false,
+            newOperation: false
+        };
+        const STORAGE_KEY = 'lcv_om_order_' + (isSubscription ? ('SUB_' + planId + '_' + userUuid) : transactionUuid);
+
+        function storeOrder(orderId) {
+            try { sessionStorage.setItem(STORAGE_KEY, orderId); } catch (e) { /* stockage indisponible */ }
+        }
+        function loadOrder() {
+            try { return sessionStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+        }
+        function clearOrder() {
+            try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { /* stockage indisponible */ }
+        }
+
+        // ---------------------------------------------------------------- Interface
+
+        function updateInterfaceForPaymentType() {
+            const paymentTitle = document.getElementById('paymentTitle');
+            const paymentSubtitle = document.getElementById('paymentSubtitle');
+            const pageSubtitle = document.getElementById('pageSubtitle');
+            const paymentTypeBadge = document.getElementById('paymentTypeBadge');
+            const sellerItem = document.getElementById('sellerItem');
+
+            if (isSubscription) {
+                paymentTitle.textContent = 'Abonnement Premium';
+                paymentSubtitle.textContent = 'Paiement d\'abonnement sécurisé';
+                pageSubtitle.textContent = 'Activez votre abonnement premium';
+                paymentTypeBadge.textContent = 'Abonnement';
+                paymentTypeBadge.className = 'payment-type-badge subscription';
+                sellerItem.style.display = 'none';
+                setPayButton('idle');
+                document.getElementById('reference').textContent = 'SUB-' + (planId || 'N/A');
+            } else {
+                paymentTitle.textContent = 'Paiement Orange Money';
+                paymentSubtitle.textContent = 'Transaction sécurisée';
+                pageSubtitle.textContent = 'Transaction sécurisée via Orange Money';
+                paymentTypeBadge.textContent = 'Transaction';
+                paymentTypeBadge.className = 'payment-type-badge transaction';
+                sellerItem.style.display = '';
+                setPayButton('idle');
+                document.getElementById('reference').textContent = 'TR-' + (transactionUuid?.substring(0, 8) || 'N/A');
+            }
+        }
+
+        function payLabel(kind) {
+            if (kind === 'retry') return 'Réessayer le paiement';
+            return isSubscription ? 'Payer l\'abonnement' : 'Payer avec Orange Money';
+        }
+
+        // kind : idle | retry | sending | disabled
+        function setPayButton(kind, text) {
+            const btn = document.getElementById('payButton');
+            if (kind === 'sending') {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner"></span><span>Envoi de la demande...</span>';
+            } else if (kind === 'disabled') {
+                btn.disabled = true;
+                btn.innerHTML = '<span>' + (text || 'Indisponible') + '</span>';
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = '<img src="assets/images/om-mark.svg" alt="OM"><span id="payButtonText">' + (text || payLabel(kind)) + '</span>';
+            }
+        }
+
+        function updateAttemptsBadge(attemptsUsed, maxAttempts) {
+            const badge = document.getElementById('attemptsBadge');
+            if (attemptsUsed === undefined || attemptsUsed === null || !maxAttempts) {
+                badge.style.display = 'none';
+                return;
+            }
+            const remaining = Math.max(0, maxAttempts - attemptsUsed);
+            badge.style.display = 'inline-flex';
+            badge.textContent = `Tentative ${attemptsUsed}/${maxAttempts}`;
+            badge.className = 'attempts-badge';
+            if (remaining === 0) {
+                badge.classList.add('none');
+                badge.textContent = 'Plus aucune tentative disponible';
+            } else if (remaining === 1) {
+                badge.classList.add('low');
+            }
+        }
+
+        function showWaiting(maskedPhone) {
+            document.getElementById('phoneSection').style.display = 'none';
+            document.getElementById('payButton').style.display = 'none';
+            document.getElementById('waitPanel').style.display = '';
+            document.getElementById('waitTitle').textContent = 'Confirmez sur votre téléphone';
+            document.getElementById('waitText').textContent = maskedPhone
+                ? 'Une demande de paiement a été envoyée au ' + maskedPhone + '. Composez votre code secret Orange Money pour valider.'
+                : 'Une demande de paiement a été envoyée. Composez votre code secret Orange Money pour valider.';
+            document.getElementById('timerSection').style.display = '';
+        }
+
+        function showIdle() {
+            document.getElementById('waitPanel').style.display = 'none';
+            document.getElementById('phoneSection').style.display = '';
+            document.getElementById('payButton').style.display = '';
+            document.getElementById('omPhone').disabled = false;
+        }
+
+        // Compte à rebours de la demande (10 minutes par défaut)
+        function startCountdown(seconds) {
+            state.expiresAt = Date.now() + Math.max(0, seconds) * 1000;
+            clearInterval(state.countdownTimer);
+            const timerEl = document.getElementById('timer');
+            const section = document.getElementById('timerSection');
+            const tick = () => {
+                const left = Math.max(0, Math.round((state.expiresAt - Date.now()) / 1000));
+                if (left <= 0) {
+                    timerEl.textContent = '00:00';
+                    section.classList.add('expired');
+                    document.getElementById('waitText').textContent = 'Le délai est écoulé. Vérification du résultat en cours...';
+                    clearInterval(state.countdownTimer);
+                    return;
+                }
+                section.classList.remove('expired');
+                const m = Math.floor(left / 60);
+                const sec = left % 60;
+                timerEl.textContent = String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+            };
+            tick();
+            state.countdownTimer = setInterval(tick, 1000);
+        }
+
+        // ---------------------------------------------------------------- Modal
+
+        function showErrorModal(message, type = 'warning') {
+            const modalFooter = document.getElementById('modalFooter');
+            if (modalFooter) {
+                if (modalFooter.dataset.defaultHtml === undefined) {
+                    modalFooter.dataset.defaultHtml = modalFooter.innerHTML;
+                } else {
+                    modalFooter.innerHTML = modalFooter.dataset.defaultHtml;
+                }
+            }
+            const modal = document.getElementById('errorModal');
+            const iconContainer = document.getElementById('errorIconContainer');
+            const icon = document.getElementById('errorIcon');
+            const title = document.getElementById('errorModalTitle');
+            const messageText = document.getElementById('errorMessageText');
+
+            iconContainer.className = 'error-icon-container';
+
+            if (type === 'danger' || type === 'error') {
+                iconContainer.classList.add('danger');
+                icon.className = 'fas fa-times-circle';
+                title.innerHTML = '<img src="assets/images/om-mark.svg" alt="OM" style="width: 28px; height: 28px;"> Erreur';
+            } else if (type === 'info') {
+                iconContainer.classList.add('info');
+                icon.className = 'fas fa-info-circle';
+                title.innerHTML = '<img src="assets/images/om-mark.svg" alt="OM" style="width: 28px; height: 28px;"> Information';
+            } else if (type === 'success') {
+                iconContainer.classList.add('success');
+                icon.className = 'fas fa-check-circle';
+                title.innerHTML = '<img src="assets/images/om-mark.svg" alt="OM" style="width: 28px; height: 28px;"> Succès';
+            } else {
+                iconContainer.classList.add('warning');
+                icon.className = 'fas fa-exclamation-triangle';
+                title.innerHTML = '<img src="assets/images/om-mark.svg" alt="OM" style="width: 28px; height: 28px;"> Orange Money';
+            }
+
+            let cleanMessage = String(message || '').replace(/^Erreur serveur:\s*/i, '');
+            cleanMessage = cleanMessage.replace(/^Erreur:\s*/i, '');
+            messageText.innerHTML = cleanMessage;
+            modal.classList.add('active');
+        }
+
+        function closeErrorModal() {
+            document.getElementById('errorModal').classList.remove('active');
+        }
+
+        document.addEventListener('click', function (event) {
+            if (event.target === document.getElementById('errorModal')) {
+                closeErrorModal();
+            }
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeErrorModal();
+            }
+        });
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ---------------------------------------------------------------- Numéro de téléphone
+
+        // Retourne les 8 chiffres du numéro (indicatif 223 / 00223 accepté) ou null
+        function normalizePhone(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (digits.startsWith('00223')) digits = digits.slice(5);
+            else if (digits.startsWith('223') && digits.length > 8) digits = digits.slice(3);
+            return /^\d{8}$/.test(digits) ? digits : null;
+        }
+
+        function formatPhoneInput(input) {
+            let digits = input.value.replace(/\D/g, '');
+            if (digits.startsWith('00223')) digits = digits.slice(5);
+            else if (digits.startsWith('223') && digits.length > 8) digits = digits.slice(3);
+            digits = digits.slice(0, 8);
+            input.value = digits.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
+        }
+
+        function setPhoneError(message) {
+            const help = document.getElementById('phoneHelp');
+            const group = document.querySelector('.phone-input-group');
+            if (message) {
+                help.textContent = message;
+                help.classList.add('error');
+                group.classList.add('invalid');
+            } else {
+                help.textContent = 'La demande de confirmation sera envoyée sur ce numéro.';
+                help.classList.remove('error');
+                group.classList.remove('invalid');
+            }
+        }
+
+        // ---------------------------------------------------------------- Suivi du paiement
+
+        function stopWatching() {
+            clearTimeout(state.pollTimer);
+            clearInterval(state.countdownTimer);
+            state.pollTimer = null;
+            state.polling = false;
+        }
+
+        function startWatching(orderId, expiresInSeconds, maskedPhone) {
+            stopWatching();
+            state.orderId = orderId;
+            state.processingSince = 0;
+            state.pollFailures = 0;
+            storeOrder(orderId);
+            showWaiting(maskedPhone);
+            startCountdown(expiresInSeconds > 0 ? expiresInSeconds : CONFIG.PUSH_TTL_SECONDS);
+            state.pollTimer = setTimeout(pollStatus, CONFIG.POLL_INTERVAL_MS);
+        }
+
+        async function pollStatus() {
+            if (!state.orderId || state.polling) return;
+            state.polling = true;
+            let nextDelay = CONFIG.POLL_INTERVAL_MS;
+
+            try {
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'check_payment_status',
+                        order_id: state.orderId,
+                        user_uuid: userUuid
+                    })
+                });
+                const json = await response.json();
+                state.pollFailures = 0;
+
+                if (!json.success || !json.data) {
+                    // Commande introuvable ou refusée : on repart d'un état propre
+                    stopWatching();
+                    clearOrder();
+                    state.orderId = null;
+                    showIdle();
+                    setPayButton('idle');
+                    if (json.message) showErrorModal(escapeHtml(json.message), 'warning');
+                    return;
+                }
+
+                handleStatus(json.data);
+            } catch (error) {
+                state.pollFailures++;
+                if (state.pollFailures >= 3) {
+                    document.getElementById('waitText').textContent =
+                        'Connexion instable. Le suivi continue, vérifiez votre connexion internet.';
+                }
+                nextDelay = CONFIG.POLL_INTERVAL_MS * 2;
+            } finally {
+                state.polling = false;
+                if (state.orderId && state.pollTimer !== null) {
+                    state.pollTimer = setTimeout(pollStatus, nextDelay);
+                }
+            }
+        }
+
+        function handleStatus(data) {
+            updateAttemptsBadge(data.attempts_used, data.max_attempts);
+            const status = data.status;
+
+            if (status === 'SUCCESS') {
+                if (data.final) {
+                    paymentSucceeded(data);
+                    return;
+                }
+                // Paiement reçu, finalisation côté serveur en cours
+                if (!state.processingSince) state.processingSince = Date.now();
+                document.getElementById('waitTitle').textContent = 'Paiement reçu';
+                document.getElementById('waitText').textContent = 'Finalisation en cours, veuillez patienter quelques instants.';
+                document.getElementById('timerSection').style.display = 'none';
+                clearInterval(state.countdownTimer);
+                if (Date.now() - state.processingSince > CONFIG.PROCESSING_GRACE_MS) {
+                    paymentSucceeded(data);
+                }
+                return;
+            }
+
+            if (status === 'PENDING') {
+                if (data.expires_in_seconds !== undefined) {
+                    state.expiresAt = Date.now() + data.expires_in_seconds * 1000;
+                }
+                return;
+            }
+
+            // FAILED, CANCELLED ou EXPIRED : le paiement est terminé sans succès
+            paymentFailed(data);
+        }
+
+        function successUrl(data) {
+            if (!isSubscription && transactionUuid) {
+                return CONFIG.SUCCESS_URL + '?id=' + encodeURIComponent(transactionUuid) + '&type=transaction';
+            }
+            const id = data.payment_uuid || state.orderId;
+            return CONFIG.SUCCESS_URL + '?id=' + encodeURIComponent(id) + '&type=' + (data.payment_uuid ? 'payment' : 'om');
+        }
+
+        function paymentSucceeded(data) {
+            stopWatching();
+            clearOrder();
+            document.getElementById('waitTitle').textContent = 'Paiement confirmé';
+            document.getElementById('waitText').textContent = 'Redirection en cours...';
+            document.getElementById('timerSection').style.display = 'none';
+            setTimeout(() => { window.location.href = successUrl(data); }, 1200);
+        }
+
+        function paymentFailed(data) {
+            stopWatching();
+            clearOrder();
+            state.orderId = null;
+            showIdle();
+
+            const reason = data.reason || (data.status === 'EXPIRED'
+                ? 'Le délai pour confirmer le paiement est dépassé.'
+                : 'Le paiement n\'a pas abouti.');
+
+            if (data.can_retry) {
+                setPayButton('retry');
+                showErrorModal('<strong>' + escapeHtml(reason) + '</strong><br><br>Vous pouvez relancer le paiement.', 'warning');
+            } else if (data.can_start_new_operation) {
+                offerNewOperation('<strong>' + escapeHtml(reason) + '</strong><br><br>');
+            } else {
+                setPayButton('disabled', 'Nombre maximum de tentatives atteint');
+                document.getElementById('omPhone').disabled = true;
+                showErrorModal('<strong>' + escapeHtml(reason) + '</strong><br><br>Vous avez utilisé toutes vos tentatives. Veuillez contacter le support.', 'danger');
+            }
+        }
+
+        // Tentatives epuisees : on propose une nouvelle operation de paiement, pour que le client puisse continuer
+        function offerNewOperation(introHtml) {
+            state.newOperation = true;
+            document.getElementById('omPhone').disabled = false;
+            setPayButton('idle', 'Démarrer une nouvelle opération');
+            const badge = document.getElementById('attemptsBadge');
+            if (badge) {
+                badge.style.display = 'inline-flex';
+                badge.className = 'attempts-badge low';
+                badge.textContent = 'Nouvelle opération disponible';
+            }
+            showErrorModal(
+                (introHtml || '') + '<strong>Vous avez utilisé toutes vos tentatives pour cette opération.</strong><br><br>' +
+                'Pour continuer, démarrez une nouvelle opération de paiement : une nouvelle demande sera envoyée sur votre téléphone.',
+                'warning'
+            );
+            const footer = document.getElementById('modalFooter');
+            if (footer) {
+                footer.innerHTML =
+                    '<button class="btn-action btn-orange" onclick="startNewOperation()" style="width: auto; margin: 0; padding: 10px 24px;">' +
+                    '<img src="assets/images/om-mark.svg" alt="OM" style="width: 16px; height: 16px;"> Nouvelle opération</button>' +
+                    '<button class="btn-action" onclick="closeErrorModal()" style="width: auto; margin: 0 0 0 10px; padding: 10px 24px; background: #f1f1f1; color: #333;">Plus tard</button>';
+            }
+        }
+
+        function startNewOperation() {
+            closeErrorModal();
+            initiatePayment();
+        }
+
+        function cancelPayment() {
+            // La demande déjà envoyée au téléphone ne peut pas être annulée ici : elle expirera d'elle-même.
+            stopWatching();
+            if (isSubscription) {
+                window.location.href = CONFIG.CANCEL_URL + '?type=subscription&user_uuid=' + encodeURIComponent(userUuid || '');
+            } else if (transactionUuid) {
+                window.location.href = CONFIG.CANCEL_URL + '?id=' + encodeURIComponent(transactionUuid) + '&type=transaction';
+            } else {
+                window.location.href = CONFIG.CANCEL_URL;
+            }
+        }
+
+        // ---------------------------------------------------------------- Lancement du paiement
+
+        async function initiatePayment() {
+            if (!userUuid || !amount) {
+                showErrorModal('Paramètres manquants dans l\'URL', 'error');
+                return;
+            }
+            if (isSubscription && !planId) {
+                showErrorModal('ID du plan d\'abonnement manquant', 'error');
+                return;
+            }
+            if (!isSubscription && !transactionUuid) {
+                showErrorModal('UUID de transaction manquant', 'error');
+                return;
+            }
+
+            const msisdn = normalizePhone(document.getElementById('omPhone').value);
+            if (!msisdn) {
+                setPhoneError('Saisissez un numéro Orange Money valide (8 chiffres).');
+                document.getElementById('omPhone').focus();
+                return;
+            }
+            setPhoneError(null);
+
+            setPayButton('sending');
+
+            try {
+                const requestData = isSubscription
+                    ? {
+                        action: 'initiate_subscription_payment',
+                        user_uuid: userUuid,
+                        amount: amount,
+                        currency: currency,
+                        plan_id: planId,
+                        msisdn: msisdn
+                    }
+                    : {
+                        action: 'initiate_payment',
+                        user_uuid: userUuid,
+                        transaction_uuid: transactionUuid,
+                        amount: amount,
+                        currency: currency,
+                        msisdn: msisdn
+                    };
+
+                if (state.newOperation) {
+                    requestData.new_operation = true;
+                }
+
+                const response = await fetch(CONFIG.API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                });
+                const data = await response.json();
+                const info = data.data || {};
+                const status = info.status || null;
+
+                if (info.attempts_used !== undefined) {
+                    updateAttemptsBadge(info.attempts_used, info.max_attempts);
+                }
+
+                if (status === 'ALREADY_PAID') {
+                    setPayButton('disabled', 'Déjà payé');
+                    showErrorModal(
+                        '<strong>Cette opération a déjà été payée avec succès.</strong><br><br>Aucune action supplémentaire n\'est nécessaire.',
+                        'success'
+                    );
+                    return;
+                }
+
+                if (status === 'MAX_ATTEMPTS_REACHED' && info.can_start_new_operation) {
+                    offerNewOperation('');
+                    return;
+                }
+
+                if (status === 'MAX_ATTEMPTS_REACHED') {
+                    setPayButton('disabled', 'Nombre maximum de tentatives atteint');
+                    document.getElementById('omPhone').disabled = true;
+                    showErrorModal(
+                        '<strong>Vous avez atteint le nombre maximum de tentatives de paiement.</strong><br><br>Veuillez contacter le support pour obtenir de l\'aide.',
+                        'danger'
+                    );
+                    return;
+                }
+
+                // Demande envoyée (ou déjà en cours) : on suit le paiement sans quitter la page
+                if (info.order_id && (data.success || status === 'IN_PROGRESS')) {
+                    state.newOperation = false;
+                    startWatching(info.order_id, info.expires_in_seconds, info.msisdn);
+                    return;
+                }
+
+                // Refus ou erreur
+                setPayButton('idle');
+                const errorMessage = data.message || 'Erreur lors de l\'initialisation du paiement';
+                showErrorModal(escapeHtml(errorMessage), status === 'OM_REJECTED' ? 'warning' : 'error');
+
+            } catch (error) {
+                void ('Erreur:', error);
+                setPayButton('idle');
+                showErrorModal('Erreur réseau. Veuillez vérifier votre connexion et réessayer.', 'error');
+            }
+        }
+
+        // ---------------------------------------------------------------- Initialisation
+
+        document.getElementById('amountDisplay').textContent = amount.toLocaleString('fr-FR') + ' FCFA';
+        document.getElementById('listingTitle').textContent = listingTitle || (isSubscription ? 'Abonnement à la plateforme' : 'Transaction sans titre');
+        document.getElementById('sellerName').textContent = sellerName;
+        updateInterfaceForPaymentType();
+
+        const phoneInput = document.getElementById('omPhone');
+        phoneInput.addEventListener('input', () => { formatPhoneInput(phoneInput); setPhoneError(null); });
+        phoneInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') initiatePayment(); });
+        if (buyerPhone) {
+            phoneInput.value = buyerPhone;
+            formatPhoneInput(phoneInput);
+        }
+
+        // Reprise après un rafraîchissement de la page : on retrouve la demande en cours
+        const pendingOrder = loadOrder();
+        if (pendingOrder) {
+            state.orderId = pendingOrder;
+            showWaiting(null);
+            startCountdown(CONFIG.PUSH_TTL_SECONDS);
+            state.pollTimer = setTimeout(pollStatus, 300);
+        }
+    </script>
+    <script src="assets/js/sidebar-menu.js"></script>
+</body>
+</html>

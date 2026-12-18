@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- font link -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" type="text/css" id="rtl-link" href="assets/css/vendors/bootstrap.css">
+
+    <!-- swiper css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/swiper-bundle.min.css">
+
+    <!-- iconsax icon css -->
+    <link rel="stylesheet" type="text/css" href="assets/css/vendors/iconsax.css">
+    <!-- CDN Iconsax (à mettre dans le head de votre HTML) -->
+<link rel="stylesheet" href="https://iconsax.gitlab.io/i/icons.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" id="change-link" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+
+    <link rel="stylesheet" href="assets/css/categories-styles.css">
+
+    <style>
+        /*=====================
+            Product Listing CSS
+        ==========================*/
+
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --success-color: 40, 167, 69;
+            --warning-color: 255, 193, 7;
+            --danger-color: 220, 53, 69;
+            --light-color: 248, 249, 250;
+            --dark-color: 33, 37, 41;
+            --border-color: 220, 223, 226;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            
+            /* Variables de compatibilité */
+            --dark-text: var(--title-color);
+            --light-text: var(--content-color);
+            --white: 255, 255, 255;
+            --black: 0, 0, 0;
+            --accent-color: var(--secondary-color);
+            --dashed-line: var(--border-color);
+            --rate-color: var(--warning-color);
+            --border-radius: var(--radius-lg);
+            --card-shadow: var(--shadow-md);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: rgba(var(--light-color), 1);
+            color: rgba(var(--title-color), 1);
+            line-height: 1.4;
+            padding: 20px 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Barre de Recherche */
+        .search-section {
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        .search-container {
+            position: relative;
+            min-width: 0;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(var(--white), 1);
+            border-radius: var(--radius-lg);
+            padding: 12px 16px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid rgba(var(--border-color), 1);
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: rgba(var(--theme-color), 0.5);
+            box-shadow: 0 0 0 3px rgba(var(--theme-color), 0.1);
+        }
+
+        /* Mise en avant SIRA dans la barre de recherche */
+        .sira-search-box {
+            border-color: rgba(var(--theme-color), 0.35);
+            background: linear-gradient(135deg, rgba(var(--white), 1), rgba(var(--theme-color), 0.03));
+        }
+
+        .sira-search-box:focus-within {
+            border-color: rgba(var(--theme-color), 0.7);
+            box-shadow: 0 0 0 4px rgba(var(--theme-color), 0.12);
+        }
+
+        .sira-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px 4px 4px;
+            margin-right: 10px;
+            background: rgba(var(--theme-color), 0.1);
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        .sira-badge-logo {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .sira-badge-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+            letter-spacing: 0.3px;
+        }
+
+        .sira-search-subtitle {
+            text-align: center;
+            font-size: 12px;
+            color: rgba(var(--content-color), 1);
+            margin-top: 8px;
+        }
+
+        .search-icon {
+            color: rgba(var(--content-color), 1);
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: rgba(var(--title-color), 1);
+            background: transparent;
+            padding: 2px 0;
+        }
+
+        .search-input::placeholder {
+            color: rgba(var(--content-color), 0.7);
+        }
+
+        .search-clear {
+            background: none;
+            border: none;
+            color: rgba(var(--content-color), 1);
+            cursor: pointer;
+            padding: 4px;
+            margin-left: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .search-clear.visible {
+            opacity: 1;
+        }
+
+        .search-clear:hover {
+            color: rgba(var(--danger-color), 1);
+        }
+
+        /* Filtres de Recherche */
+        .search-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .filter-select {
+            padding: 8px 16px;
+            border: 1px solid rgba(var(--border-color), 1);
+            border-radius: var(--radius-md);
+            background: rgba(var(--white), 1);
+            color: rgba(var(--title-color), 1);
+            font-size: 14px;
+            cursor: pointer;
+            min-width: 160px;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .filter-select:hover {
+            border-color: rgba(var(--theme-color), 0.5);
+        }
+
+        .filter-select:focus {
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: 0 0 0 2px rgba(var(--theme-color), 0.1);
+        }
+
+        /* Résultats de Recherche */
+        .search-results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 0 15px;
+        }
+
+        .search-results-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+        }
+
+        .search-results-count {
+            font-size: 14px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        .search-results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        @media (min-width: 576px) {
+            .search-results-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .search-results-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .search-results-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* Aucun résultat */
+        .no-search-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            margin: 20px 15px;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .no-search-results i {
+            font-size: 48px;
+            color: rgba(var(--content-color), 0.5);
+            margin-bottom: 20px;
+        }
+
+        .no-search-results h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 10px;
+        }
+
+        .no-search-results p {
+            font-size: 14px;
+            color: rgba(var(--content-color), 1);
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+
+        .search-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .suggestion-tag {
+            padding: 6px 12px;
+            background: rgba(var(--theme-color), 0.1);
+            border: 1px solid rgba(var(--theme-color), 0.2);
+            border-radius: 20px;
+            color: rgba(var(--theme-color), 1);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-tag:hover {
+            background: rgba(var(--theme-color), 0.2);
+        }
+
+        /* Section Styling */
+        .lcv-reco-sub { margin: -6px 0 14px; font-size: 13px; color: rgba(var(--content-color, 153,153,153), 1); }
+        .lcv-reco-sub[hidden] { display: none; }
+        .section-padding {
+            padding: 20px 15px;
+            margin-bottom: 30px;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-heading h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: rgba(var(--theme-color), 1);
+            border-radius: 1px;
+        }
+
+        .view-all-link {
+            font-size: 13px;
+            color: rgba(var(--theme-color), 1);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .view-all-link:hover {
+            color: rgba(var(--theme-color), 0.8);
+            transform: translateX(3px);
+        }
+
+        .view-all-link i {
+            font-size: 12px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* Product Card */
+        .product-card {
+            position: relative;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(var(--theme-color), 0.2);
+        }
+
+        /* Business Grid */
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .business-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .business-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .business-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* Business Card */
+        .business-card {
+            position: relative;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .business-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(var(--theme-color), 0.2);
+        }
+
+        /* Carte "Voir plus" */
+        .view-more-card {
+            position: relative;
+            background: linear-gradient(135deg, 
+                rgba(var(--theme-color), 0.9), 
+                rgba(var(--theme-color), 0.7));
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            border: 1px solid rgba(var(--theme-color), 0.3);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .view-more-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, 
+                rgba(var(--theme-color), 1), 
+                rgba(var(--theme-color), 0.8));
+            border-color: rgba(var(--theme-color), 0.5);
+        }
+
+        .view-more-card .view-more-icon {
+            font-size: 48px;
+            color: rgba(var(--white), 1);
+            margin-bottom: 15px;
+        }
+
+        .view-more-card .view-more-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(var(--white), 1);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .view-more-card .view-more-subtext {
+            font-size: 12px;
+            color: rgba(var(--white), 0.9);
+            text-align: center;
+        }
+
+        /* Image Container */
+        .product-image, .business-image {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+            background: linear-gradient(135deg, 
+                rgba(var(--border-color), 0.3), 
+                rgba(var(--border-color), 0.1));
+        }
+
+        .product-image img, .business-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img,
+        .business-card:hover .business-image img {
+            transform: scale(1.05);
+        }
+
+        /* Badge */
+        .product-badge, .business-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-badge.angle {
+            top: 8px;
+            left: -24px;
+            transform: rotate(-45deg);
+            width: 80px;
+            text-align: center;
+            padding: 4px;
+            font-size: 9px;
+        }
+
+        .product-badge.flash, .business-badge.flash {
+            background: rgba(var(--danger-color), 1);
+        }
+
+        .product-badge.discount, .business-badge.discount {
+            background: rgba(var(--success-color), 1);
+        }
+
+        .product-badge.popular, .business-badge.popular {
+            background: rgba(var(--secondary-color), 1);
+        }
+
+        .product-badge.expiring {
+            background: rgba(var(--warning-color), 1);
+            color: rgba(var(--title-color), 1);
+        }
+
+        .business-badge.verified {
+            background: rgba(var(--success-color), 1);
+        }
+
+        .business-badge.professional {
+            background: rgba(var(--theme-color), 1);
+        }
+
+        .business-badge.premium {
+            background: linear-gradient(135deg, rgba(var(--warning-color), 1), rgba(253, 126, 20, 1));
+        }
+
+        /* Actions */
+        .product-actions, .business-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(var(--white), 0.95);
+            border: 1px solid rgba(var(--border-color), 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(var(--title-color), 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            font-size: 16px;
+        }
+
+        .action-btn:hover {
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            transform: scale(1.1);
+            border-color: rgba(var(--theme-color), 1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .action-btn.favorited {
+            background: rgba(var(--danger-color), 1);
+            color: rgba(var(--white), 1);
+            border-color: rgba(var(--danger-color), 1);
+        }
+
+        .action-btn.favorited:hover {
+            background: rgba(var(--danger-color), 0.9);
+            border-color: rgba(var(--danger-color), 0.9);
+        }
+
+        .action-btn.watched {
+            background: rgba(var(--secondary-color), 1);
+            color: rgba(var(--white), 1);
+            border-color: rgba(var(--secondary-color), 1);
+        }
+
+        /* No Image Placeholder */
+        .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, 
+                rgba(var(--border-color), 0.5), 
+                rgba(var(--border-color), 0.2));
+            color: rgba(var(--content-color), 0.7);
+        }
+
+        .no-image i {
+            font-size: 36px;
+        }
+
+        /* Details Sections */
+        .product-details, .business-details {
+            padding: 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Category */
+        .product-category, .business-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(var(--theme-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(var(--theme-color), 0.08);
+            border-radius: 12px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            border: 1px solid rgba(var(--theme-color), 0.2);
+        }
+
+        /* Title */
+        .product-title, .business-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 10px;
+            line-height: 1.3;
+            height: 34px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .product-title:hover, .business-title:hover {
+            color: rgba(var(--theme-color), 1);
+        }
+
+        /* Meta Info */
+        .product-meta, .business-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(var(--border-color), 1);
+            font-size: 11px;
+        }
+
+        /* Rating */
+        .product-rating, .business-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rating-stars {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+        }
+
+        .rating-stars i {
+            color: rgba(var(--warning-color), 1);
+            font-size: 11px;
+        }
+
+        .rating-value {
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(var(--title-color), 1);
+        }
+
+        .rating-count {
+            font-size: 10px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        /* Views */
+        .product-views, .business-views {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+        }
+
+        .product-views i, .business-views i {
+            font-size: 11px;
+        }
+
+        /* Expiration Timer */
+        .expiration-timer {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: rgba(var(--danger-color), 1);
+            margin-bottom: 8px;
+        }
+
+        .expiration-timer i {
+            font-size: 11px;
+        }
+
+        /* Business Type Badge */
+        .business-type-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: 600;
+            color: rgba(var(--white), 1);
+            margin-bottom: 8px;
+        }
+
+        .business-type-sarl {
+            background: rgba(var(--theme-color), 1);
+        }
+
+        .business-type-ngo {
+            background: rgba(111, 66, 193, 1);
+        }
+
+        .business-type-individual {
+            background: rgba(var(--success-color), 1);
+        }
+
+        .business-type-other {
+            background: rgba(232, 62, 140, 1);
+        }
+
+        /* Business Description */
+        .business-description {
+            color: rgba(var(--content-color), 1);
+            font-size: 11px;
+            margin: 8px 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.3;
+        }
+
+        /* Business Stats */
+        .business-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-top: 1px dashed rgba(var(--border-color), 1);
+            border-bottom: 1px dashed rgba(var(--border-color), 1);
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+            margin-bottom: 2px;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            color: rgba(var(--content-color), 1);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Bottom Panel */
+        .bottom-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid rgba(var(--border-color), 0.5);
+        }
+
+        /* Price */
+        .price-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .current-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(var(--theme-color), 1);
+            line-height: 1.2;
+        }
+
+        .original-price {
+            font-size: 11px;
+            color: rgba(var(--content-color), 1);
+            text-decoration: line-through;
+        }
+
+        .price-range {
+            font-size: 12px;
+            color: rgba(var(--title-color), 0.8);
+            font-weight: 500;
+        }
+
+        /* View Button */
+        .view-button {
+            padding: 7px 14px;
+            background: rgba(var(--theme-color), 1);
+            color: rgba(var(--white), 1);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 65px;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .view-button:hover {
+            background: rgba(var(--theme-color), 0.9);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .view-button:active {
+            transform: translateY(0);
+        }
+
+        .view-button i {
+            font-size: 13px;
+        }
+
+        /* Skeleton Loader */
+        .skeleton {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .skeleton {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .skeleton {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .skeleton {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .skeleton-card {
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .skeleton-image {
+            height: 180px;
+            background: linear-gradient(90deg, 
+                rgba(var(--border-color), 0.6) 25%, 
+                rgba(var(--border-color), 0.3) 50%, 
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .skeleton-content {
+            padding: 12px;
+        }
+
+        .skeleton-text {
+            height: 10px;
+            background: linear-gradient(90deg, 
+                rgba(var(--border-color), 0.6) 25%, 
+                rgba(var(--border-color), 0.3) 50%, 
+                rgba(var(--border-color), 0.6) 75%);
+            background-size: 200% 100%;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            animation: skeleton-loading 1.5s ease-in-out infinite;
+        }
+
+        .skeleton-text.category {
+            width: 40%;
+            height: 16px;
+            border-radius: 12px;
+        }
+
+        .skeleton-text.title {
+            width: 100%;
+            height: 16px;
+            margin-bottom: 8px;
+        }
+
+        .skeleton-text.title-small {
+            width: 80%;
+            height: 16px;
+        }
+
+        .skeleton-text.meta {
+            width: 60%;
+            height: 12px;
+        }
+
+        .skeleton-text.price {
+            width: 50%;
+            height: 20px;
+            margin-top: 15px;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* No Content Message */
+        .no-content-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(var(--white), 1);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(var(--border-color), 1);
+        }
+
+        .no-content-message i {
+            font-size: 40px;
+            color: rgba(var(--content-color), 0.5);
+            margin-bottom: 15px;
+        }
+
+        .no-content-message h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(var(--title-color), 1);
+            margin-bottom: 8px;
+        }
+
+        .no-content-message p {
+            font-size: 14px;
+            color: rgba(var(--content-color), 1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Business Skeleton */
+        .business-skeleton {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .business-skeleton {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .business-skeleton {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .business-skeleton {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+
+
+        #services-section .view-all-link { white-space: nowrap; flex-shrink: 0; margin-left: 12px; }
+
+                /* ===== Carte "Deposer une annonce" : meme gabarit que les cartes JAGO et DEME ===== */
+        .deposit-card { display:flex; align-items:center; flex-wrap:wrap; gap:14px; background: rgba(var(--theme-color),1); color:#fff;
+            border-radius: var(--border-radius); padding:16px; text-decoration:none; box-shadow: var(--shadow-sm); transition: opacity .2s ease; }
+        .deposit-card:hover { opacity:.95; color:#fff; }
+        .deposit-icon { width:46px; height:46px; border-radius:12px; background: rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .deposit-icon i { font-size:24px; color:#fff; line-height:1; display:block; }
+        .deposit-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+        .deposit-title { font-size:16px; font-weight:800; line-height:1.25; color:#fff; }
+        .deposit-sub { font-size:12.5px; line-height:1.4; color: rgba(255,255,255,.82); }
+        .deposit-cta { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:11px 14px; border-radius:10px;
+            background:#fff; color: rgba(var(--theme-color),1); font-size:14px; font-weight:700; }
+        .deposit-cta i { font-size:16px; transition: transform .2s ease; display:block; }
+        .deposit-card:hover .deposit-cta i { transform: translateX(3px); }
+        @media (min-width:768px){
+            .deposit-card { flex-wrap:nowrap; gap:20px; padding:18px 22px; }
+            .deposit-icon { width:52px; height:52px; }
+            .deposit-title { font-size:17px; }
+            .deposit-sub { font-size:13px; }
+            .deposit-cta { width:auto; flex-shrink:0; white-space:nowrap; padding:11px 20px; }
+        }
+
+        /* ===== JAGO : confier la vente d'un bien ===== */
+        .jago-card { background: rgba(var(--white),1); border:1px solid rgba(var(--border-color),1); border-radius: var(--border-radius);
+            padding:18px 16px; box-shadow: var(--shadow-sm); display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
+        .jago-logo { height:34px; width:auto; display:block; }
+        .jago-title { font-size:17px; font-weight:800; line-height:1.25; margin:0; color: rgba(var(--title-color),1); }
+        .jago-sub { font-size:13px; line-height:1.5; color: rgba(var(--content-color),1); margin:4px 0 0; }
+        .jago-actions { display:flex; flex-direction:column; gap:8px; width:100%; }
+        .jago-btn { display:flex; align-items:center; justify-content:center; padding:11px 14px; border-radius:10px; font-size:14px; font-weight:700;
+            text-decoration:none; border:1px solid rgba(var(--theme-color),1); color: rgba(var(--theme-color),1); background: rgba(var(--white),1); }
+        .jago-btn.primary { background: rgba(var(--theme-color),1); color:#fff; }
+        .jago-btn:hover { opacity:.92; }
+        @media (min-width:768px){
+            .jago-card { flex-direction:row; text-align:left; gap:20px; padding:18px 22px; }
+            .jago-logo { height:40px; flex-shrink:0; }
+            .jago-body { flex:1; min-width:0; }
+            .jago-actions { flex-direction:row; width:auto; flex-shrink:0; }
+            .jago-btn { white-space:nowrap; padding:11px 18px; }
+        }
+        .nh-logo { height:30px; width:auto; display:inline-block; vertical-align:middle; }
+
+        /* ===== Hub DEME ===== */
+        /* La section garde le gabarit .section-padding (alignée sur la carte "Déposer une annonce") ;
+           la carte visible est .nh-card. Tout le contenu est centré. */
+        .nh-card { background: rgba(var(--white),1); border:1px solid rgba(var(--border-color),1); border-radius: var(--border-radius);
+            padding:20px 16px 16px; box-shadow: var(--shadow-sm); text-align:center; }
+        .nh-title { font-size:20px; font-weight:800; margin:0 0 4px 0; color: rgba(var(--title-color),1); }
+        .nh-sub { font-size:13px; line-height:1.5; color: rgba(var(--content-color),1); margin:0 auto 16px; max-width:460px; }
+        .nh-alerts:empty { display:none; }
+        .nh-alerts { display:flex; flex-direction:column; gap:8px; margin:0 0 16px; text-align:left; }
+        .nh-alert { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:10px;
+            background: rgba(var(--warning-color),.12); border:1px solid rgba(var(--warning-color),.4); text-decoration:none; color: rgba(var(--title-color),1); }
+        .nh-alert-body { min-width:0; flex:1; }
+        .nh-alert-title { font-size:13px; font-weight:700; margin:0 0 2px 0; }
+        .nh-alert-text { font-size:12px; line-height:1.4; margin:0; color: rgba(var(--title-color),.75); }
+        .nh-alert-cta { flex-shrink:0; font-size:12px; font-weight:700; padding:7px 12px; border-radius:8px; background: rgba(var(--theme-color),1); color:#fff; white-space:nowrap; }
+        .nh-progress { height:6px; border-radius:6px; background: rgba(var(--border-color),1); margin-top:6px; overflow:hidden; }
+        .nh-progress > span { display:block; height:100%; border-radius:6px; background: rgba(var(--theme-color),1); }
+        .nh-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+        @media (min-width:768px){ .nh-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } }
+        .nh-tile { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; gap:6px;
+            padding:16px 10px 14px; border-radius:12px; text-decoration:none;
+            border:1px solid rgba(var(--border-color),1); background: rgba(var(--white),1); color: rgba(var(--title-color),1);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; min-height:124px; }
+        .nh-tile:hover { transform:translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(var(--theme-color),.35); }
+        .nh-tile strong { font-size:14px; line-height:1.25; }
+        .nh-hint { font-size:11.5px; line-height:1.4; color: rgba(var(--content-color),1); }
+        .nh-icon { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+            background: rgba(var(--theme-color),.1); }
+        .nh-icon .iconsax { --iconsax-Size:22px; --iconsax-Color: rgba(var(--theme-color), 1); display:flex; align-items:center; justify-content:center; line-height:0; }
+        .nh-icon .iconsax svg { display:block; }
+        .nh-tile.is-done { background: rgba(var(--theme-color),.05); border-color: rgba(var(--theme-color),.25); }
+        .nh-links { display:flex; justify-content:center; margin-top:14px; }
+        .nh-links a { font-size:12.5px; font-weight:700; color: rgba(var(--theme-color),1); text-decoration:none; }
+        .nh-links a:hover { text-decoration:underline; }
+
+        /* ===== Services DEME ===== */
+        .service-cats { display:flex; gap:8px; overflow-x:auto; padding:2px 0 12px; margin-bottom:6px; scrollbar-width:none; }
+        .service-cats::-webkit-scrollbar { display:none; }
+        .service-cat-chip { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:20px;
+            background: rgba(var(--white),1); border:1px solid rgba(var(--border-color),1); font-size:12px; font-weight:600;
+            color: rgba(var(--title-color),1); cursor:pointer; white-space:nowrap; transition:all .2s ease; }
+        .service-cat-chip:hover, .service-cat-chip.active { background: rgba(var(--theme-color),1); color: rgba(var(--white),1); border-color: rgba(var(--theme-color),1); }
+        .service-cat-chip .chip-count { font-size:10px; opacity:.75; }
+        .deme-geo-hint { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 14px; padding:10px 14px; border:1px solid rgba(var(--border-color),1); border-radius:12px; background:rgba(var(--white),1); font-size:13px; color:rgba(var(--title-color),1); }
+        .deme-geo-hint[hidden] { display:none; }
+        .deme-geo-hint button { border:0; border-radius:10px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; background:rgba(var(--theme-color),1); color:#fff; }
+        .helpers-grid { display:grid; grid-template-columns:repeat(1,1fr); gap:12px; margin-bottom:30px; }
+        @media (min-width:576px){ .helpers-grid{ grid-template-columns:repeat(2,1fr); gap:15px; } }
+        @media (min-width:992px){ .helpers-grid{ grid-template-columns:repeat(3,1fr); gap:18px; } }
+        @media (min-width:1400px){ .helpers-grid{ grid-template-columns:repeat(4,1fr); gap:20px; } }
+        .helper-card { background: rgba(var(--white),1); border:1px solid rgba(var(--border-color),1); border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow); padding:14px; display:flex; flex-direction:column; gap:10px; transition:all .3s ease; }
+        .helper-card:hover { transform:translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(var(--theme-color),.2); }
+        .helper-top { display:flex; gap:12px; align-items:center; }
+        .helper-avatar { width:54px; height:54px; border-radius:50%; background: rgba(var(--theme-color),.1); overflow:hidden; flex-shrink:0;
+            display:flex; align-items:center; justify-content:center; color: rgba(var(--theme-color),1); font-weight:700; font-size:18px; }
+        .helper-avatar img { width:100%; height:100%; object-fit:cover; }
+        .helper-name { font-size:14px; font-weight:700; display:flex; align-items:center; gap:6px; }
+        .helper-headline { font-size:12px; color: rgba(var(--content-color),1); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .helper-badge { font-size:9px; font-weight:700; padding:2px 6px; border-radius:10px; color:#fff; background: rgba(var(--success-color),1); }
+        .helper-badge.off { background: rgba(var(--content-color),1); }
+        .helper-tags { display:flex; flex-wrap:wrap; gap:6px; }
+        .helper-tag { font-size:10px; font-weight:600; padding:3px 8px; border-radius:12px; background: rgba(var(--theme-color),.08);
+            border:1px solid rgba(var(--theme-color),.2); color: rgba(var(--theme-color),1); }
+        .helper-meta { display:flex; justify-content:space-between; align-items:center; font-size:11px; color: rgba(var(--content-color),1);
+            border-top:1px dashed rgba(var(--border-color),1); padding-top:10px; }
+        .helper-meta .helper-rate { font-size:13px; font-weight:700; color: rgba(var(--theme-color),1); }
+
+        /* RTL Support */
+        [dir="rtl"] .product-badge,
+        [dir="rtl"] .product-actions,
+        [dir="rtl"] .business-badge,
+        [dir="rtl"] .business-actions {
+            left: 10px;
+            right: auto;
+        }
+
+        [dir="rtl"] .product-badge.angle {
+            left: auto;
+            right: -24px;
+            transform: rotate(45deg);
+        }
+
+        [dir="rtl"] .section-heading h2::after {
+            left: auto;
+            right: 0;
+        }
+
+/* Responsive */
+@media (max-width: 768px) {
+}
+
+@media (max-width: 576px) {
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Effet de pulse */
+@keyframes subtlePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.15);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+    
+        /* lcv-certified */
+        .business-badge.certified { background: linear-gradient(135deg, #F59E0B, #D97706); color: #fff; }
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+    <link rel="stylesheet" href="assets/css/lcv-card.css?v=3">
+    <script src="assets/js/lcv-card.js?v=3"></script>
+</head>
+
+<body>
+    <!-- loader start-->
+    <div class="loader-wrapper" id="loader">
+        <span class="loader"></span>
+    </div>
+    <!-- loader end -->
+
+
+
+    <!-- header start -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+<!-- header end -->
+
+
+    <!-- categories section starts -->
+<section class="pt-2" id="categories-section">
+    <!-- Skeleton de chargement (toujours visible par défaut) -->
+    <div id="categories-skeleton">
+        <ul class="categories-slider custom-scrollbar skeleton-categories">
+            <li>
+                <div class="category-box skeleton">
+                    <div class="category-box-img skeleton-img"></div>
+                    <h5 class="skeleton-text"></h5>
+                </div>
+            </li>
+            <li>
+                <div class="category-box skeleton">
+                    <div class="category-box-img skeleton-img"></div>
+                    <h5 class="skeleton-text"></h5>
+                </div>
+            </li>
+            <li>
+                <div class="category-box skeleton">
+                    <div class="category-box-img skeleton-img"></div>
+                    <h5 class="skeleton-text"></h5>
+                </div>
+            </li>
+            <li>
+                <div class="category-box skeleton">
+                    <div class="category-box-img skeleton-img"></div>
+                    <h5 class="skeleton-text"></h5>
+                </div>
+            </li>
+            <li>
+                <div class="category-box skeleton">
+                    <div class="category-box-img skeleton-img"></div>
+                    <h5 class="skeleton-text"></h5>
+                </div>
+            </li>
+            <li>
+                <div class="category-box skeleton">
+                    <div class="category-box-img skeleton-img"></div>
+                    <h5 class="skeleton-text"></h5>
+                </div>
+            </li>
+            <li>
+                <div class="category-box skeleton">
+                    <div class="category-box-img skeleton-img"></div>
+                    <h5 class="skeleton-text"></h5>
+                </div>
+            </li>
+            <li>
+                <div class="category-box skeleton">
+                    <div class="category-box-img skeleton-img"></div>
+                    <h5 class="skeleton-text"></h5>
+                </div>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Conteneur des catégories (masqué initialement) -->
+    <div id="categories-container" style="display: none;"></div>
+</section>
+<!-- categories section end -->
+        <!-- Barre de Recherche SIRA -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box sira-search-box">
+                    <div class="sira-badge">
+                        <img src="assets/images/sira-t.png" alt="SIRA" class="sira-badge-logo">
+                        <span class="sira-badge-text">SIRA</span>
+                        
+                    </div>
+                    <i class="iconsax search-icon" icon-name="search-normal-2" onclick="aiSearchAssistant.runInlineSearch()"></i>
+                    <input type="text" 
+                           id="search-input" 
+                           class="search-input" 
+                           placeholder="Demande à SIRA : baskets rouges, un plombier à Hamdallaye, vendre mon terrain..." 
+                           autocomplete="off"
+                           onkeydown="if(event.key === 'Enter') aiSearchAssistant.runInlineSearch();">
+                    <button id="search-clear" class="search-clear" title="Effacer la recherche" onclick="aiSearchAssistant.clearInlineSearch()">
+                        <i class="iconsax" icon-name="x-circle"></i>
+                    </button>
+                    
+                </div>
+                <p class="sira-search-subtitle">Annonces, biens JAGO ou DEME : décris ce que tu cherches, SIRA trouve pour toi.</p>
+                <div id="sira-inline-results" class="ai-inline-results"></div>
+            </div>
+        </section>
+
+        <!-- Résultats de Recherche -->
+        <div id="search-results-section" style="display: none;">
+            <div class="search-results-header">
+                <h2>Résultats de recherche</h2>
+                <div class="search-results-count" id="search-results-count">0 résultat</div>
+            </div>
+            
+            <div id="search-results-grid" class="search-results-grid"></div>
+            
+            <div id="no-search-results" class="no-search-results" style="display: none;">
+                <i class="iconsax" icon-name="search-status-1"></i>
+                <h3>Aucun résultat trouvé</h3>
+                <p>Aucun produit ou entreprise ne correspond à votre recherche. Essayez d'autres mots-clés.</p>
+                <div class="search-suggestions" id="search-suggestions">
+                    <span class="suggestion-tag" data-search="Téléphone">Téléphone</span>
+                    <span class="suggestion-tag" data-search="Meuble">Meuble</span>
+                    <span class="suggestion-tag" data-search="Vêtement">Vêtement</span>
+                    <span class="suggestion-tag" data-search="Électronique">Électronique</span>
+                </div>
+            </div>
+        </div>
+<!-- banner section start -->
+<section class="position-relative" id="advertisements-section">
+    <!-- Squelette de chargement (toujours visible par défaut) -->
+    <div id="ads-skeleton">
+        <div class="swiper banner-slider skeleton">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="banner-box skeleton-banner"></div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="banner-box skeleton-banner"></div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="banner-box skeleton-banner"></div>
+                </div>
+            </div>
+            <div class="swiper-pagination banner-pagination skeleton"></div>
+        </div>
+    </div>
+    
+    <!-- Conteneur des publicités (masqué initialement) -->
+    <div id="ads-container" style="display: none;">
+        <div class="swiper banner-slider" id="advertisements-slider">
+            <div class="swiper-wrapper" id="advertisements-wrapper">
+                <!-- Les publicités seront chargées dynamiquement ici -->
+            </div>
+            <div class="swiper-pagination banner-pagination" id="advertisements-pagination"></div>
+        </div>
+    </div>
+</section>
+<!-- banner section end -->
+    <div class="container">
+
+
+
+        <!-- Deposer une annonce -->
+        <section class="section-padding deposit-hub" id="deposit-hub">
+            <a href="create.html" class="deposit-card">
+                <span class="deposit-icon"><i class="iconsax" icon-name="add-square"></i></span>
+                <span class="deposit-body">
+                    <strong class="deposit-title">Déposer une annonce</strong>
+                    <span class="deposit-sub">Vendez vos produits en quelques clics. C'est gratuit et rapide.</span>
+                </span>
+                <span class="deposit-cta">Commencer <i class="iconsax" icon-name="arrow-right"></i></span>
+            </a>
+        </section>
+
+        <!-- JAGO : le proprietaire nous confie la vente de son bien -->
+        <section class="section-padding jago-hub" id="jago-hub">
+            <div class="jago-card">
+                <img class="jago-logo" src="assets/images/jago.png" alt="JAGO">
+                <div class="jago-body">
+                    <h2 class="jago-title">Confiez-nous directement vos biens à vendre</h2>
+                    <p class="jago-sub">Terrains, maisons, véhicules, articles. Aucun frais d'annonce, 5 % seulement à la vente effective.</p>
+                </div>
+                <div class="jago-actions">
+                    <a class="jago-btn primary" href="jago.html">Confier mon bien</a>
+                    <a class="jago-btn" href="tel:+22371007159">Appeler le 71 00 71 59</a>
+                    <a class="jago-btn" href="#" data-lcv-whatsapp="jago" hidden>WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hub DEME -->
+        <section class="section-padding neighbors-hub" id="neighbors-hub">
+            <div class="nh-card">
+                <h2 class="nh-title"><img class="nh-logo" src="assets/images/deme.png" alt="DEME"></h2>
+                <p class="nh-sub">Des services entre particuliers, près de chez vous. Tout le monde peut devenir DEME.</p>
+
+                <div id="nh-alerts" class="nh-alerts"></div>
+
+                <div class="nh-grid">
+                    <a class="nh-tile" href="services.html" id="nh-find">
+                        <span class="nh-icon"><i class="iconsax" icon-name="search-normal-1"></i></span>
+                        <strong>Trouver un DEME</strong>
+                        <span class="nh-hint">Ménage, bricolage, cours</span>
+                    </a>
+                    <a class="nh-tile" href="create-deme.html" id="nh-request">
+                        <span class="nh-icon"><i class="iconsax" icon-name="note-add"></i></span>
+                        <strong>Publier une demande</strong>
+                        <span class="nh-hint">Décrire mon besoin</span>
+                    </a>
+                    <a class="nh-tile" href="login.html" id="nh-helper">
+                        <span class="nh-icon"><i class="iconsax" icon-name="user-1-add"></i></span>
+                        <strong id="nh-helper-title">Devenir DEME</strong>
+                        <span class="nh-hint" id="nh-helper-hint">Proposer mes services, gratuit</span>
+                    </a>
+                    <a class="nh-tile" href="login.html" id="nh-pro">
+                        <span class="nh-icon"><i class="iconsax" icon-name="briefcase"></i></span>
+                        <strong id="nh-pro-title">Devenir professionnel</strong>
+                        <span class="nh-hint" id="nh-pro-hint">Créer ma boutique</span>
+                    </a>
+                </div>
+
+                <div class="nh-links">
+                    <a href="requests.html">Voir les demandes ouvertes</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- lcv-reco-v1 : section Recommandés placée en premier -->
+        <!-- Recommended Section -->
+        <section class="section-padding">
+            <div class="section-heading">
+                <h2>Recommandés pour vous</h2>
+                <a href="item.html" class="view-all-link">
+                    Voir plus
+                     
+                </a>
+            </div>
+            <p id="recommended-sub" class="lcv-reco-sub" hidden>Selon vos achats, vos consultations et vos favoris.</p>
+            
+            <!-- Skeleton Loader -->
+            <div id="recommended-skeleton" class="skeleton">
+                <!-- Skeleton cards -->
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                        <div class="skeleton-text price"></div>
+                    </div>
+                </div>
+                <!-- Répéter pour 19 autres cartes -->
+            </div>
+            
+            <!-- Products Grid avec "Voir plus" -->
+            <div id="recommended-container" class="products-grid" style="display: none;"></div>
+        </section>
+
+        <!-- Services DEME -->
+        <section class="section-padding" id="services-section">
+            <div class="section-heading">
+                <h2 id="deme-title">DEME proches</h2>
+                <a href="services.html" class="view-all-link">Voir plus</a>
+            </div>
+            <div id="service-cats" class="service-cats"></div>
+            <div id="deme-geo-hint" class="deme-geo-hint" hidden><span>Activez votre position pour voir les DEME les plus proches de vous.</span><button type="button" id="deme-geo-btn">Activer ma position</button></div>
+            <div id="helpers-skeleton" class="business-skeleton">
+                <div class="skeleton-card">
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="helpers-container" class="helpers-grid" style="display:none;"></div>
+        </section>
+
+        <!-- Daily Selection Section -->
+        <section class="section-padding">
+            <div class="section-heading">
+                <h2>Notre Sélection Quotidienne</h2>
+                <a href="item.html" class="view-all-link">
+                    Voir plus
+                     
+                </a>
+            </div>
+            
+            <!-- Skeleton Loader -->
+            <div id="daily_selection-skeleton" class="skeleton">
+                <!-- Skeleton cards -->
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                        <div class="skeleton-text price"></div>
+                    </div>
+                </div>
+                <!-- Répéter pour 19 autres cartes -->
+            </div>
+            
+            <!-- Products Grid avec "Voir plus" -->
+            <div id="daily_selection-container" class="products-grid" style="display: none;"></div>
+            
+        </section>
+
+        <!-- Flash Sale Section -->
+        <div class="custom-container"><div class="lcv-ad-slot" data-placement="HOME_MIDDLE"></div></div>
+        <section class="section-padding">
+            <div class="section-heading">
+                <h2>Ventes Flash</h2>
+                <a href="item.html" class="view-all-link">
+                    Voir plus
+                     
+                </a>
+            </div>
+            
+            <!-- Skeleton Loader -->
+            <div id="flash_sale-skeleton" class="skeleton">
+                <!-- Skeleton cards -->
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                        <div class="skeleton-text price"></div>
+                    </div>
+                </div>
+                <!-- Répéter pour 19 autres cartes -->
+            </div>
+            
+            <!-- Products Grid avec "Voir plus" -->
+            <div id="flash_sale-container" class="products-grid" style="display: none;"></div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section class="section-padding">
+            <div class="section-heading">
+                <h2>Nouveautés</h2>
+                <a href="item.html" class="view-all-link">
+                    Voir plus
+                     
+                </a>
+            </div>
+            
+            <!-- Skeleton Loader -->
+            <div id="new_arrivals-skeleton" class="skeleton">
+                <!-- Skeleton cards -->
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                        <div class="skeleton-text price"></div>
+                    </div>
+                </div>
+                <!-- Répéter pour 19 autres cartes -->
+            </div>
+            
+            <!-- Products Grid avec "Voir plus" -->
+            <div id="new_arrivals-container" class="products-grid" style="display: none;"></div>
+        </section>
+
+        <!-- Most Favorited Section -->
+        <section class="section-padding">
+            <div class="section-heading">
+                <h2>Les plus aimés</h2>
+                <a href="item.html" class="view-all-link">
+                    Voir plus
+                     
+                </a>
+            </div>
+            
+            <!-- Skeleton Loader -->
+            <div id="most_favorited-skeleton" class="skeleton">
+                <!-- Skeleton cards -->
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                        <div class="skeleton-text price"></div>
+                    </div>
+                </div>
+                <!-- Répéter pour 19 autres cartes -->
+            </div>
+            
+            <!-- Products Grid avec "Voir plus" -->
+            <div id="most_favorited-container" class="products-grid" style="display: none;"></div>
+        </section>
+
+        <!-- Verified Businesses Section -->
+        <section class="section-padding">
+            <div class="section-heading">
+                <h2>Boutiques Vérifiées</h2>
+                <a href="market.html" class="view-all-link">
+                    Voir plus
+                    <i class="iconsax" icon-name="arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Business Skeleton Loader -->
+            <div id="verified_business-skeleton" class="business-skeleton">
+                <!-- Skeleton cards -->
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                        <div class="skeleton-text price"></div>
+                    </div>
+                </div>
+                <!-- Répéter pour 3 autres cartes -->
+            </div>
+            
+            <!-- Business Grid avec "Voir plus" -->
+            <div id="verified_business-container" class="business-grid" style="display: none;"></div>
+        </section>
+
+        <!-- Featured Businesses Section -->
+        <section class="section-padding">
+            <div class="section-heading">
+                <h2>Boutiques en Vedette</h2>
+                <a href="market.html" class="view-all-link">
+                    Voir plus
+                     
+                </a>
+            </div>
+            
+            <!-- Business Skeleton Loader -->
+            <div id="featured_business-skeleton" class="business-skeleton">
+                <!-- Skeleton cards -->
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                        <div class="skeleton-text price"></div>
+                    </div>
+                </div>
+                <!-- Répéter pour 3 autres cartes -->
+            </div>
+            
+            <!-- Business Grid avec "Voir plus" -->
+            <div id="featured_business-container" class="business-grid" style="display: none;"></div>
+        </section>
+
+        <!-- Professional Businesses Section -->
+        <section class="section-padding">
+            <div class="section-heading">
+                <h2>Professionnels certifiés</h2>
+                <a href="market.html" class="view-all-link">
+                    Voir plus
+                     
+                </a>
+            </div>
+            
+            <!-- Business Skeleton Loader -->
+            <div id="professional_business-skeleton" class="business-skeleton">
+                <!-- Skeleton cards -->
+                <div class="skeleton-card">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-text category"></div>
+                        <div class="skeleton-text title"></div>
+                        <div class="skeleton-text title-small"></div>
+                        <div class="skeleton-text meta"></div>
+                        <div class="skeleton-text price"></div>
+                    </div>
+                </div>
+                <!-- Répéter pour 3 autres cartes -->
+            </div>
+            
+            <!-- Business Grid avec "Voir plus" -->
+            <div id="professional_business-container" class="business-grid" style="display: none;"></div>
+        </section>
+    </div>
+    
+
+
+
+
+    <!-- Bottom Navigation -->
+    <ul class="bottom-menu">
+        <li>
+            <a href="home.html" class="active">
+                <i class="iconsax text-content" data-icon="home-2"></i>
+                <h6>Accueil</h6>
+            </a>
+        </li>
+        <li>
+            <a href="search.html">
+                <i class="iconsax text-content" data-icon="search-normal-1"></i>
+                <h6>Explore</h6>
+            </a>
+        </li>
+        <li>
+            <a href="create.html">
+                <i class="iconsax text-content" data-icon="add-square"></i>
+                <h6>Déposer</h6>
+            </a>
+        </li>
+        <li>
+            <a href="activity.html">
+                <i class="iconsax text-content" data-icon="driver-1"></i>
+                <h6>Suivi</h6>
+            </a>
+        </li>
+        
+        <li>
+            <a href="account.html">
+                <i class="iconsax text-content" data-icon="user-2"></i>
+                <h6>Compte</h6>
+            </a>
+        </li>
+    </ul>
+
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li class="active">
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+
+
+
+
+<script>
+    // Configuration
+    const CONFIG = {
+        AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+        BASE_URL: 'https://api.lecoinventes.com/images/',
+        API_URL: 'https://api.lecoinventes.com/'
+    };
+
+    class SearchManager {
+        constructor() {
+            this.searchInput = document.getElementById('search-input');
+            this.searchClear = document.getElementById('search-clear');
+            this.searchResultsSection = document.getElementById('search-results-section');
+            this.searchResultsGrid = document.getElementById('search-results-grid');
+            this.noSearchResults = document.getElementById('no-search-results');
+            this.searchResultsCount = document.getElementById('search-results-count');
+            this.searchSuggestions = document.getElementById('search-suggestions');
+            
+            this.searchDelay = 500;
+            this.searchTimeout = null;
+            this.allCategories = [];
+            this.currentSearchTerm = '';
+            this.currentSearchResults = [];
+            
+            this.init();
+        }
+        
+        init() {
+            this.bindEvents();
+            this.loadCategories();
+        }
+        
+        bindEvents() {
+            this.searchInput.addEventListener('input', (e) => {
+                this.handleSearchInput(e.target.value);
+            });
+            
+            this.searchClear.addEventListener('click', () => {
+                this.clearSearch();
+            });
+            
+            this.searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    this.performSearch(this.searchInput.value);
+                }
+            });
+            
+            this.searchSuggestions.addEventListener('click', (e) => {
+                if (e.target.classList.contains('suggestion-tag')) {
+                    const searchTerm = e.target.dataset.search;
+                    this.searchInput.value = searchTerm;
+                    this.performSearch(searchTerm);
+                }
+            });
+        }
+        
+        handleSearchInput(value) {
+            if (value.trim()) {
+                this.searchClear.classList.add('visible');
+            } else {
+                this.searchClear.classList.remove('visible');
+                this.clearSearch();
+            }
+            
+            clearTimeout(this.searchTimeout);
+            
+            if (value.trim().length >= 2) {
+                this.searchTimeout = setTimeout(() => {
+                    this.performSearch(value);
+                }, this.searchDelay);
+            }
+        }
+        
+        async performSearch(searchTerm) {
+            this.currentSearchTerm = searchTerm.trim();
+            
+            if (!this.currentSearchTerm) {
+                this.hideSearchResults();
+                return;
+            }
+            
+            this.showLoadingState();
+            
+            try {
+                const productResponse = await fetch(
+                    `${CONFIG.API_URL}get_listings.php?search=${encodeURIComponent(this.currentSearchTerm)}&limit=50`
+                );
+                const productData = await productResponse.json();
+                
+                const businessResponse = await fetch(
+                    `${CONFIG.API_URL}business.php?search=${encodeURIComponent(this.currentSearchTerm)}&limit=50`
+                );
+                const businessData = await businessResponse.json();
+                
+                let combinedResults = [];
+                
+                if (productData.success && productData.listings) {
+                    combinedResults = [
+                        ...combinedResults,
+                        ...productData.listings.map(item => ({
+                            ...item,
+                            type: 'product',
+                            relevance: this.calculateRelevance(item, this.currentSearchTerm)
+                        }))
+                    ];
+                }
+                
+                if (businessData.success && businessData.businesses) {
+                    combinedResults = [
+                        ...combinedResults,
+                        ...businessData.businesses.map(item => ({
+                            ...item,
+                            type: 'business',
+                            relevance: this.calculateRelevance(item, this.currentSearchTerm)
+                        }))
+                    ];
+                }
+                
+                this.currentSearchResults = combinedResults;
+                this.displaySearchResults(combinedResults);
+                
+            } catch (error) {
+                void ('Erreur lors de la recherche:', error);
+                this.showNoResults();
+            }
+        }
+        
+        calculateRelevance(item, searchTerm) {
+            const searchLower = searchTerm.toLowerCase();
+            let score = 0;
+            
+            const title = item.title || item.business_name || '';
+            if (title.toLowerCase().includes(searchLower)) {
+                score += 10;
+            }
+            
+            const category = item.category_name || item.business_type_display || '';
+            if (category.toLowerCase().includes(searchLower)) {
+                score += 5;
+            }
+            
+            const description = item.description || item.short_description || '';
+            if (description.toLowerCase().includes(searchLower)) {
+                score += 3;
+            }
+            
+            if (item.transactions_count > 10) score += 2;
+            if (item.views_count > 100) score += 1;
+            if (item.reputation_score > 80) score += 2;
+            
+            return score;
+        }
+        
+        displaySearchResults(results) {
+            this.searchResultsGrid.innerHTML = '';
+            
+            if (results.length === 0) {
+                this.showNoResults();
+                return;
+            }
+            
+            const countText = results.length === 1 ? '1 résultat' : `${results.length} résultats`;
+            this.searchResultsCount.textContent = countText;
+            
+            results.sort((a, b) => b.relevance - a.relevance);
+            
+            results.forEach(item => {
+                if (item.type === 'product') {
+                    const card = listingsManager.createListingCard(item, 'search');
+                    this.searchResultsGrid.appendChild(card);
+                } else {
+                    const card = listingsManager.createBusinessCard(item, 'search');
+                    this.searchResultsGrid.appendChild(card);
+                }
+            });
+            
+            this.showSearchResults();
+        }
+        
+        async loadCategories() {
+            try {
+                const response = await fetch(`${CONFIG.API_URL}get_categories.php`);
+                const data = await response.json();
+                
+                if (data.success && data.categories) {
+                    this.allCategories = data.categories;
+                }
+            } catch (error) {
+                void ('Erreur chargement catégories:', error);
+            }
+        }
+        
+        showLoadingState() {
+            this.searchResultsSection.style.display = 'block';
+            this.noSearchResults.style.display = 'none';
+            this.searchResultsGrid.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                    <i class="iconsax" icon-name="search-favorite-1" style="font-size: 40px; color: rgba(var(--content-color), 0.5); margin-bottom: 20px;"></i>
+                    <p>Recherche en cours...</p>
+                </div>
+            `;
+        }
+        
+        showSearchResults() {
+            this.searchResultsSection.style.display = 'block';
+            this.noSearchResults.style.display = 'none';
+            
+            document.querySelectorAll('.section-padding').forEach(section => {
+                section.style.display = 'none';
+            });
+        }
+        
+        hideSearchResults() {
+            this.searchResultsSection.style.display = 'none';
+            
+            document.querySelectorAll('.section-padding').forEach(section => {
+                section.style.display = 'block';
+            });
+        }
+        
+        showNoResults() {
+            this.searchResultsSection.style.display = 'block';
+            this.searchResultsGrid.innerHTML = '';
+            this.noSearchResults.style.display = 'block';
+            this.searchResultsCount.textContent = '0 résultat';
+            
+            const suggestions = this.getSearchSuggestions(this.currentSearchTerm);
+            this.updateSearchSuggestions(suggestions);
+        }
+        
+        getSearchSuggestions(searchTerm) {
+            const commonSearches = [
+                'Téléphone portable',
+                'Meuble salon',
+                'Vêtements femme',
+                'Électronique',
+                'Voiture occasion',
+                'Immobilier',
+                'Informatique',
+                'Électroménager'
+            ];
+            
+            if (!searchTerm) return commonSearches;
+            
+            return commonSearches.filter(term => 
+                term.toLowerCase().includes(searchTerm.toLowerCase())
+            ).slice(0, 4);
+        }
+        
+        updateSearchSuggestions(suggestions) {
+            this.searchSuggestions.innerHTML = '';
+            
+            suggestions.forEach(suggestion => {
+                const tag = document.createElement('span');
+                tag.className = 'suggestion-tag';
+                tag.textContent = suggestion;
+                tag.dataset.search = suggestion;
+                this.searchSuggestions.appendChild(tag);
+            });
+        }
+        
+        clearSearch() {
+            this.searchInput.value = '';
+            this.searchClear.classList.remove('visible');
+            this.hideSearchResults();
+            this.currentSearchTerm = '';
+            this.currentSearchResults = [];
+        }
+    }
+
+    class ListingsManager {
+        constructor() {
+            this.apiUrl = CONFIG.API_URL + 'get_listings.php';
+            this.businessApiUrl = CONFIG.API_URL + 'business.php';
+            this.favoriteApiUrl = CONFIG.API_URL + 'toggle_favorite.php';
+            this.imageBaseUrl = CONFIG.BASE_URL;
+            this.authStorageKey = CONFIG.AUTH_STORAGE_KEY;
+            
+            this.listingsTypes = [
+                'daily_selection',
+                'flash_sale',
+                'recommended',
+                'new_arrivals',
+                'most_favorited'
+            ];
+            
+            this.businessTypes = [
+                'verified',
+                'featured',
+                'professional'
+            ];
+            
+            this.loading = {};
+            this.currentUserUuid = null;
+            this.initUserUuid();
+            
+            this.favorites = JSON.parse(localStorage.getItem('product_favorites') || '[]');
+            this.likedBusinesses = JSON.parse(localStorage.getItem('likedBusinesses') || '[]');
+        }
+
+        initUserUuid() {
+            try {
+                const authData = JSON.parse(localStorage.getItem(this.authStorageKey) || '{}');
+                if (authData.user && authData.user.uuid) {
+                    this.currentUserUuid = authData.user.uuid;
+                } else if (authData.auth && authData.auth.user && authData.auth.user.uuid) {
+                    this.currentUserUuid = authData.auth.user.uuid;
+                }
+            } catch (error) {}
+        }
+
+        async init() {
+            this.showExistingContent();
+            
+            await this.loadRecommended();
+            await this.loadDailySelection();
+            await this.loadFlashSale();
+            await this.loadNewArrivals();
+            await this.loadMostFavorited();
+            
+            await this.loadVerifiedBusinesses();
+            await this.loadFeaturedBusinesses();
+            await this.loadProfessionalBusinesses();
+
+            // NOTE : SearchManager (recherche par mots-clés classique) n'est plus
+            // instancié -- la barre de recherche est désormais entièrement pilotée
+            // par SIRA (voir assets/js/ai.js), câblée en HTML via runInlineSearch()/
+            // clearInlineSearch(). La classe SearchManager reste définie plus bas
+            // mais n'est plus utilisée.
+        }
+
+        showExistingContent() {
+            const containers = {
+                'daily_selection': document.getElementById('daily_selection-container'),
+                'flash_sale': document.getElementById('flash_sale-container'),
+                'recommended': document.getElementById('recommended-container'),
+                'new_arrivals': document.getElementById('new_arrivals-container'),
+                'most_favorited': document.getElementById('most_favorited-container'),
+                'verified_business': document.getElementById('verified_business-container'),
+                'featured_business': document.getElementById('featured_business-container'),
+                'professional_business': document.getElementById('professional_business-container')
+            };
+
+            Object.keys(containers).forEach(type => {
+                const container = containers[type];
+                if (container && container.innerHTML.trim() !== '') {
+                    const skeleton = document.getElementById(`${type}-skeleton`);
+                    if (skeleton) skeleton.style.display = 'none';
+                    container.style.display = type.includes('business') ? 'grid' : 'grid';
+                }
+            });
+        }
+
+        async loadDailySelection() {
+            await this.loadListings('daily_selection', 20, 'most_viewed');
+        }
+
+        async loadFlashSale() {
+            await this.loadListings('flash_sale', 20, 'expiring_soon');
+        }
+
+        async loadRecommended() {
+            /* lcv-reco-v1 : section personnalisée (achats, consultations, favoris) + annonces et DEME boostés */
+            if (this.loading['recommended']) return;
+            this.loading['recommended'] = true;
+            try {
+                const geo = await this.recoGeo();
+                const q = new URLSearchParams({ type: 'recommended', limit: 20 });
+                const city = this.recoUserField('city'), region = this.recoUserField('region');
+                if (city) q.set('user_city', city);
+                if (region) q.set('user_region', region);
+                const hq = new URLSearchParams({ action: 'helpers', type: 'top_rated', sponsored: 1, limit: 3 });
+                if (geo) { hq.set('lat', geo.lat); hq.set('lng', geo.lng); }
+                const ctl = new AbortController();
+                const timer = setTimeout(() => ctl.abort(), 6000);
+                const [lr, hr] = await Promise.all([
+                    fetch(`${this.apiUrl}?${q.toString()}`, { signal: ctl.signal }).then(r => r.json()).catch(() => null),
+                    fetch(`${CONFIG.API_URL}services.php?${hq.toString()}`, { signal: ctl.signal }).then(r => r.json()).catch(() => null)
+                ]);
+                clearTimeout(timer);
+                const listings = (lr && lr.success && lr.listings) ? lr.listings : [];
+                const helpers = (hr && hr.success && hr.helpers) ? hr.helpers.filter(h => h.is_sponsored).slice(0, 2) : [];
+                if (!listings.length && !helpers.length) { this.showNoContentMessage('recommended'); return; }
+                const withFav = await Promise.all(listings.map(async l => ({ ...l, isFavorite: await this.checkIfFavorite(l.uuid || l.listing_uuid) })));
+                this.displayRecommended(withFav, helpers, !!(lr && lr.personalized));
+            } catch (e) {
+                const c = this.getContainerByType('recommended');
+                if (c && c.innerHTML.trim() === '') this.showNoContentMessage('recommended');
+            } finally {
+                this.loading['recommended'] = false;
+                this.hideSkeleton('recommended');
+            }
+        }
+
+        recoUserField(field) {
+            try {
+                const a = JSON.parse(localStorage.getItem(this.authStorageKey) || '{}');
+                const u = a.user || (a.auth && a.auth.user) || {};
+                return String(u[field] || u['location_' + field] || '').trim();
+            } catch (e) { return ''; }
+        }
+
+        recoGeo() {
+            return new Promise(resolve => {
+                if (!window.LcvGeo || !window.LcvGeo.silent) return resolve(null);
+                let done = false;
+                const t = setTimeout(() => { if (!done) { done = true; resolve(null); } }, 1500);
+                try { window.LcvGeo.silent(g => { if (done) return; done = true; clearTimeout(t); resolve(g || null); }); }
+                catch (e) { if (!done) { done = true; clearTimeout(t); resolve(null); } }
+            });
+        }
+
+        displayRecommended(listings, helpers, personalized) {
+            const container = this.getContainerByType('recommended');
+            if (!container) return;
+            container.innerHTML = '';
+            const cards = listings.slice(0, 20).map(l => this.createListingCard(l, 'recommended'));
+            const hcards = helpers.map(h => LcvCard.createHelper(h, { imageBase: this.imageBaseUrl }));
+            // DEME boostés : intercalés (3e et 9e position), sans jamais se suivre
+            const slots = [2, 8];
+            hcards.forEach((hc, i) => { const at = Math.min(slots[i] !== undefined ? slots[i] : cards.length, cards.length); cards.splice(at + i, 0, hc); });
+            cards.forEach(c => container.appendChild(c));
+            container.appendChild(this.createViewMoreCard('item.html', 'Voir plus d\'annonces'));
+            const sub = document.getElementById('recommended-sub');
+            if (sub) { sub.hidden = !personalized; }
+            this.showContainer(container);
+        }
+
+        async loadNewArrivals() {
+            await this.loadListings('new_arrivals', 20, 'newest');
+        }
+
+        async loadMostFavorited() {
+            await this.loadListings('most_favorited', 20, 'most_favorited');
+        }
+
+        async loadListings(type, limit = 20, queryType = 'daily_selection') {
+            if (this.loading[type]) return;
+            
+            this.loading[type] = true;
+            
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                
+                const response = await fetch(`${this.apiUrl}?type=${queryType}&limit=${limit}`, {
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                const data = await response.json();
+                
+                if (data.success && data.listings && data.listings.length > 0) {
+                    const listingsWithFavorites = await Promise.all(
+                        data.listings.map(async listing => {
+                            const isFavorite = await this.checkIfFavorite(listing.uuid || listing.listing_uuid);
+                            return { ...listing, isFavorite };
+                        })
+                    );
+                    this.displayListings(type, listingsWithFavorites);
+                } else {
+                    this.showNoContentMessage(type);
+                }
+                
+            } catch (error) {
+                const container = this.getContainerByType(type);
+                if (container && container.innerHTML.trim() === '') {
+                    this.showNoContentMessage(type);
+                }
+            } finally {
+                this.loading[type] = false;
+                this.hideSkeleton(type);
+            }
+        }
+
+        async loadVerifiedBusinesses() {
+            await this.loadBusinesses('verified', 4);
+        }
+
+        async loadFeaturedBusinesses() {
+            await this.loadBusinesses('featured', 4);
+        }
+
+        async loadProfessionalBusinesses() {
+            await this.loadBusinesses('professional', 4);
+        }
+
+        async loadBusinesses(type, limit = 4) {
+            if (this.loading[`business_${type}`]) return;
+            
+            this.loading[`business_${type}`] = true;
+            
+            try {
+                const response = await fetch(`${this.businessApiUrl}?type=${type}&limit=${limit}`);
+                const data = await response.json();
+                
+                if (data.success && data.businesses && data.businesses.length > 0) {
+                    this.displayBusinesses(type, data.businesses);
+                } else {
+                    this.showNoBusinessMessage(type);
+                }
+                
+            } catch (error) {
+                const container = this.getBusinessContainerByType(type);
+                if (container && container.innerHTML.trim() === '') {
+                    this.showNoBusinessMessage(type);
+                }
+            } finally {
+                this.loading[`business_${type}`] = false;
+                this.hideBusinessSkeleton(type);
+            }
+        }
+
+        displayListings(type, listings) {
+            const container = this.getContainerByType(type);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const displayListings = listings.slice(0, 20);
+            
+            displayListings.forEach((listing) => {
+                const card = this.createListingCard(listing, type);
+                container.appendChild(card);
+            });
+            
+            const viewMoreCard = this.createViewMoreCard('item.html', 'Voir plus d\'annonces');
+            container.appendChild(viewMoreCard);
+            
+            this.showContainer(container);
+        }
+
+        displayBusinesses(type, businesses) {
+            const container = this.getBusinessContainerByType(type);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const displayBusinesses = businesses.slice(0, 4);
+            
+            displayBusinesses.forEach((business) => {
+                const card = this.createBusinessCard(business, type);
+                container.appendChild(card);
+            });
+            
+            const viewMoreCard = this.createViewMoreCard('market.html', 'Voir plus de boutiques');
+            container.appendChild(viewMoreCard);
+            
+            this.showContainer(container);
+        }
+
+        createListingCard(listing, type) {
+            return LcvCard.create(listing, {
+                type: type,
+                imageBase: this.imageBaseUrl,
+                isFavorite: !!listing.isFavorite
+            });
+        }
+
+        createBusinessCard(business, type) {
+            const businessUuid = business.uuid || business.business_uuid;
+            const businessUrl = `shop.html?uuid=${businessUuid}`;
+            
+            // CORRECTION INSPIRÉE DU SCRIPT FONCTIONNEL : Utiliser les mêmes champs
+            let logoUrl = business.display_image || business.business_logo || business.profile_picture_url || business.image_url;
+            let hasLogo = false;
+            
+            if (logoUrl && logoUrl !== 'null' && logoUrl.trim() !== '') {
+                // Vérifier si c'est déjà une URL complète (comme placeholder.com)
+                if (logoUrl.startsWith('https://via.placeholder.com')) {
+                    hasLogo = true;
+                } else if (!logoUrl.startsWith('http') && !logoUrl.startsWith('data:')) {
+                    // Si ce n'est pas une URL complète, construire l'URL avec BASE_URL
+                    const cleanImagePath = logoUrl.startsWith('/') ? logoUrl.substring(1) : logoUrl;
+                    logoUrl = this.imageBaseUrl + cleanImagePath;
+                    hasLogo = true;
+                } else {
+                    // Si c'est déjà une URL http/https ou data: URL
+                    hasLogo = true;
+                }
+            }
+            
+            const rating = business.average_rating || 0;
+            const reviewCount = business.reviews_count || 0;
+            const listingsCount = business.listings_count || 0;
+            const transactionsCount = business.completed_transactions || 0;
+            const reputationScore = business.reputation_score || 0;
+            const location = business.location_display || '';
+            
+            const isLiked = this.likedBusinesses.includes(businessUuid);
+            
+            let badgeText = '';
+            let badgeClass = 'business-badge';
+            
+            if (business.is_certified) {
+                badgeText = 'CERTIFIÉ';
+                badgeClass += ' certified';
+                } else if (business.verified_business) {
+                badgeText = 'VÉRIFIÉ';
+                badgeClass += ' verified';
+            } else if (business.is_professional) {
+                badgeText = 'PRO';
+                badgeClass += ' professional';
+            } else if (reputationScore > 80) {
+                badgeText = 'PREMIUM';
+                badgeClass += ' premium';
+            }
+            
+            const badgeHtml = badgeText ? `<span class="${badgeClass}">${badgeText}</span>` : '';
+            
+            let businessTypeClass = 'business-type-other';
+            let businessTypeText = business.business_type_display || 'Autre';
+            
+            if (business.business_type) {
+                switch(business.business_type.toLowerCase()) {
+                    case 'sarl':
+                        businessTypeClass = 'business-type-sarl';
+                        businessTypeText = business.business_type_display || 'SARL';
+                        break;
+                    case 'ngo':
+                        businessTypeClass = 'business-type-ngo';
+                        businessTypeText = business.business_type_display || 'ONG';
+                        break;
+                    case 'individual':
+                        businessTypeClass = 'business-type-individual';
+                        businessTypeText = business.business_type_display || 'Indépendant';
+                        break;
+                    default:
+                        businessTypeClass = 'business-type-other';
+                }
+            }
+            
+            const businessCard = document.createElement('div');
+            businessCard.className = 'business-card';
+            
+            businessCard.innerHTML = `
+                <div class="business-image">
+                    ${hasLogo ? `
+                        <img src="${logoUrl}" 
+                             alt="${this.escapeHtml(business.business_name)}"
+                             loading="lazy"
+                             onerror="this.parentElement.innerHTML='<div class=no-image><i class=iconsax icon-name=building-1></i></div>'">
+                    ` : `
+                        <div class="no-image">
+                            <i class="iconsax" icon-name="building-3"></i>
+                        </div>
+                    `}
+                    
+                    ${badgeHtml}
+                    
+                    <div class="business-actions">
+                        <button class="action-btn btn-like ${isLiked ? 'favorited' : ''}" 
+                                data-business-uuid="${businessUuid}" 
+                                title="${isLiked ? 'Retirer des favoris' : 'Ajouter aux favoris'}">
+                            <i class="iconsax" icon-name="${isLiked ? 'heart-tag' : 'heart-add'}"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="business-details">
+                    <span class="business-category">${this.escapeHtml(businessTypeText)}</span>
+                    <a href="${businessUrl}" class="business-title">${this.escapeHtml(business.business_name || 'Entreprise')}</a>
+                    
+                    ${business.short_description ? `
+                        <p class="business-description">${this.escapeHtml(business.short_description)}</p>
+                    ` : ''}
+                    
+                    <div class="business-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">${listingsCount}</div>
+                            <div class="stat-label">Annonces</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${transactionsCount}</div>
+                            <div class="stat-label">Ventes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${reputationScore}</div>
+                            <div class="stat-label">Score</div>
+                        </div>
+                    </div>
+                    
+                    <div class="business-meta">
+                        <div class="business-rating">
+                            ${rating > 0 ? `
+                                <div class="rating-stars">
+                                    ${this.generateStars(rating)}
+                                </div>
+                                <span class="rating-value">${rating.toFixed(1)}</span>
+                                ${reviewCount > 0 ? `<span class="rating-count">(${reviewCount})</span>` : ''}
+                            ` : '<span class="rating-count">Aucun avis</span>'}
+                        </div>
+                        ${location ? `
+                            <div class="business-location">
+                                <i class="iconsax" icon-name="location"></i>
+                                <span>${this.escapeHtml(location)}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="bottom-panel">
+                        <div class="price-container">
+                            <span class="business-type-badge ${businessTypeClass}">
+                                ${businessTypeText}
+                            </span>
+                        </div>
+                        <button class="view-button" data-business-uuid="${businessUuid}">
+                            <i class="iconsax" icon-name="eye"></i>
+                            Voir
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            const titleLink = businessCard.querySelector('.business-title');
+            const viewButton = businessCard.querySelector('.view-button');
+            const likeBtn = businessCard.querySelector('.btn-like');
+            
+            titleLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.location.href = businessUrl;
+            });
+            
+            viewButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.location.href = businessUrl;
+            });
+            
+            likeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.toggleBusinessLike(likeBtn, businessUuid);
+            });
+            
+            return businessCard;
+        }
+
+        createViewMoreCard(link, text) {
+            const viewMoreCard = document.createElement('a');
+            viewMoreCard.href = link;
+            viewMoreCard.className = 'view-more-card';
+            
+            viewMoreCard.innerHTML = `
+                <i class="iconsax view-more-icon" icon-name="arrow-right"></i>
+                <div class="view-more-text">${text}</div>
+                <div class="view-more-subtext">Cliquez pour découvrir plus</div>
+            `;
+            
+            return viewMoreCard;
+        }
+
+        async checkIfFavorite(listingUuid) {
+            if (this.currentUserUuid) {
+                try {
+                    const response = await fetch(
+                        `${this.favoriteApiUrl}?user_uuid=${this.currentUserUuid}&listing_uuid=${listingUuid}&action=check`
+                    );
+                    const data = await response.json();
+                    if (data.success) {
+                        return data.is_favorite;
+                    }
+                } catch (error) {
+                    void ('Erreur vérification favoris:', error);
+                }
+            }
+            
+            return this.favorites.includes(listingUuid);
+        }
+
+        async toggleFavorite(element, listingUuid) {
+            const icon = element.querySelector('i');
+            const isCurrentlyFavorite = icon.getAttribute('icon-name') === 'heart-tag';
+            
+            element.style.transform = 'scale(1.2)';
+            
+            if (isCurrentlyFavorite) {
+                await this.removeFavorite(listingUuid);
+                icon.setAttribute('icon-name', 'heart-add');
+                element.classList.remove('favorited');
+                element.title = 'Ajouter aux favoris';
+            } else {
+                await this.addFavorite(listingUuid);
+                icon.setAttribute('icon-name', 'heart-tag');
+                element.classList.add('favorited');
+                element.title = 'Retirer des favoris';
+            }
+            
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        async addFavorite(listingUuid) {
+            if (this.currentUserUuid) {
+                try {
+                    const response = await fetch(this.favoriteApiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            user_uuid: this.currentUserUuid,
+                            listing_uuid: listingUuid,
+                            action: 'add'
+                        })
+                    });
+                    const data = await response.json();
+                    if (!data.success) {
+                        void ('Erreur API:', data.message);
+                    }
+                } catch (error) {
+                    void ('Erreur ajout favori:', error);
+                }
+            } else {
+                if (!this.favorites.includes(listingUuid)) {
+                    this.favorites.push(listingUuid);
+                    localStorage.setItem('product_favorites', JSON.stringify(this.favorites));
+                }
+            }
+        }
+
+        async removeFavorite(listingUuid) {
+            if (this.currentUserUuid) {
+                try {
+                    const response = await fetch(this.favoriteApiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            user_uuid: this.currentUserUuid,
+                            listing_uuid: listingUuid,
+                            action: 'remove'
+                        })
+                    });
+                    const data = await response.json();
+                    if (!data.success) {
+                        void ('Erreur API:', data.message);
+                    }
+                } catch (error) {
+                    void ('Erreur suppression favori:', error);
+                }
+            } else {
+                this.favorites = this.favorites.filter(id => id !== listingUuid);
+                localStorage.setItem('product_favorites', JSON.stringify(this.favorites));
+            }
+        }
+
+        toggleBusinessLike(element, businessUuid) {
+            const icon = element.querySelector('i');
+            const isCurrentlyLiked = icon.getAttribute('icon-name') === 'heart-tag';
+            
+            element.style.transform = 'scale(1.2)';
+            
+            if (isCurrentlyLiked) {
+                icon.setAttribute('icon-name', 'heart-add');
+                element.classList.remove('favorited');
+                element.title = 'Ajouter aux favoris';
+                
+                this.likedBusinesses = this.likedBusinesses.filter(id => id !== businessUuid);
+                localStorage.setItem('likedBusinesses', JSON.stringify(this.likedBusinesses));
+            } else {
+                icon.setAttribute('icon-name', 'heart-tag');
+                element.classList.add('favorited');
+                element.title = 'Retirer des favoris';
+                
+                if (!this.likedBusinesses.includes(businessUuid)) {
+                    this.likedBusinesses.push(businessUuid);
+                    localStorage.setItem('likedBusinesses', JSON.stringify(this.likedBusinesses));
+                }
+            }
+            
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let html = '';
+            
+            for (let i = 1; i <= 5; i++) {
+                // La bibliotheque n'a que "star" (pleine) et "star-slash" (barree) :
+                // une demi-etoile est rendue pleine, une etoile vide en etoile estompee.
+                if (i <= fullStars || (i === fullStars + 1 && hasHalfStar)) {
+                    html += '<i class="iconsax" icon-name="star"></i>';
+                } else {
+                    html += '<i class="iconsax" icon-name="star" style="opacity:.25"></i>';
+                }
+            }
+            
+            return html;
+        }
+
+        generateBadgeHtml(listing, type) {
+            if (listing.is_sponsored) { return `<span class="product-badge popular">${listing.boost_label || 'Sponsorisé'}</span>`; }
+let badgeText = '';
+            let badgeClass = 'product-badge';
+            
+            if (type === 'daily_selection') {
+                badgeText = 'TOP VUES';
+                badgeClass += ' angle popular';
+            }
+            else if (type === 'flash_sale') {
+                const discount = listing.discount_percent || (listing.discount_type === 'PERCENTAGE' ? listing.discount_value : null);
+                if (discount && discount > 0) {
+                    badgeText = `-${Math.round(discount)}%`;
+                    badgeClass += ' discount';
+                } else {
+                    badgeText = 'FLASH';
+                    badgeClass += ' flash';
+                }
+                
+                if (listing.expires_at) {
+                    const expiresAt = new Date(listing.expires_at);
+                    const now = new Date();
+                    const hoursRemaining = Math.floor((expiresAt - now) / (1000 * 60 * 60));
+                    
+                    if (hoursRemaining < 24) {
+                        badgeText = 'Bientôt fini';
+                        badgeClass += ' expiring';
+                    }
+                }
+            }
+            else if (type === 'recommended') {
+                badgeText = 'RECOMMANDÉ';
+                badgeClass += ' popular';
+            }
+            else if (type === 'new_arrivals') {
+                badgeText = 'NOUVEAU';
+                badgeClass += ' popular';
+            }
+            else if (type === 'most_favorited') {
+                badgeText = 'POPULAIRE';
+                badgeClass += ' popular';
+            }
+            
+            return badgeText ? `<span class="${badgeClass}">${badgeText}</span>` : '';
+        }
+
+        getPriceDisplay(listing) {
+            let finalPrice = listing.price;
+            let originalPrice = null;
+            
+            if (listing.discount_type && listing.discount_value && listing.promotion_type) {
+                if (listing.discount_type === 'PERCENTAGE' && listing.price) {
+                    originalPrice = listing.price;
+                    finalPrice = listing.price * (1 - (listing.discount_value / 100));
+                } else if (listing.discount_type === 'FIXED' && listing.price) {
+                    originalPrice = listing.price;
+                    finalPrice = listing.price - listing.discount_value;
+                }
+            }
+            
+            if (finalPrice && finalPrice > 0) {
+                const formattedFinal = this.formatPrice(finalPrice, listing.currency);
+                
+                if (originalPrice && originalPrice > finalPrice) {
+                    const formattedOriginal = this.formatPrice(originalPrice, listing.currency);
+                    return `
+                        <span class="current-price">${formattedFinal}</span>
+                        <span class="original-price">${formattedOriginal}</span>
+                    `;
+                }
+                return `<span class="current-price">${formattedFinal}</span>`;
+            }
+            
+            if (listing.price_min && listing.price_max) {
+                const formattedMin = this.formatPrice(listing.price_min, listing.currency);
+                const formattedMax = this.formatPrice(listing.price_max, listing.currency);
+                return `<span class="price-range">${formattedMin} - ${formattedMax}</span>`;
+            }
+            
+            return '<span class="price-range">Prix sur demande</span>';
+        }
+
+        formatPrice(price, currency = 'FCFA') {
+            if (!price) return '';
+            const roundedPrice = Math.round(price);
+            return `${roundedPrice.toLocaleString('fr-FR', { useGrouping: true, minimumFractionDigits: 0 }).replace(/,/g, '.')} ${currency}`;
+        }
+
+        calculateRating(listing) {
+            const views = listing.views_count || 0;
+            const conv = listing.conversations_count || 0;
+            const trans = listing.transactions_count || 0;
+            const favoriteCount = listing.favorite_count || 0;
+            
+            let rating = 0.0;
+            
+            if (views > 100) rating += 0.0;
+            if (views > 500) rating += 0.0;
+            if (conv > 5) rating += 0.0;
+            if (trans > 0) rating += 0.0;
+            if (favoriteCount > 0) rating += (favoriteCount * 0.1);
+            
+            return Math.min(rating, 5);
+        }
+
+        showNoContentMessage(type) {
+            const container = this.getContainerByType(type);
+            if (!container) return;
+            
+            container.innerHTML = `
+                <div class="no-content-message">
+                    <i class="iconsax" icon-name="emoji-sad"></i>
+                    <h4>Aucun produit disponible</h4>
+                    <p>Il n'y a pas de produits disponibles dans cette catégorie pour le moment.</p>
+                </div>
+            `;
+            this.showContainer(container);
+        }
+
+        showNoBusinessMessage(type) {
+            const container = this.getBusinessContainerByType(type);
+            if (!container) return;
+            
+            container.innerHTML = `
+                <div class="no-content-message">
+                    <i class="iconsax" icon-name="building-3"></i>
+                    <h4>Aucune boutique disponible</h4>
+                    <p>Il n'y a pas de boutiques disponibles dans cette catégorie pour le moment.</p>
+                </div>
+            `;
+            this.showContainer(container);
+        }
+
+        escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        hideSkeleton(type) {
+            const skeleton = document.getElementById(`${type}-skeleton`);
+            if (skeleton) {
+                skeleton.style.opacity = '0';
+                setTimeout(() => {
+                    skeleton.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        hideBusinessSkeleton(type) {
+            const skeleton = document.getElementById(`${type}_business-skeleton`);
+            if (skeleton) {
+                skeleton.style.opacity = '0';
+                setTimeout(() => {
+                    skeleton.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        showContainer(container) {
+            if (container) {
+                container.style.display = 'grid';
+                container.style.opacity = '0';
+                setTimeout(() => {
+                    container.style.transition = 'opacity 0.3s ease';
+                    container.style.opacity = '1';
+                }, 10);
+            }
+        }
+
+        getContainerByType(type) {
+            const containers = {
+                'daily_selection': document.getElementById('daily_selection-container'),
+                'flash_sale': document.getElementById('flash_sale-container'),
+                'recommended': document.getElementById('recommended-container'),
+                'new_arrivals': document.getElementById('new_arrivals-container'),
+                'most_favorited': document.getElementById('most_favorited-container')
+            };
+            return containers[type];
+        }
+
+        getBusinessContainerByType(type) {
+            const containers = {
+                'verified': document.getElementById('verified_business-container'),
+                'featured': document.getElementById('featured_business-container'),
+                'professional': document.getElementById('professional_business-container')
+            };
+            return containers[type];
+        }
+    }
+
+
+    // ===== Hub DEME : raccourcis contextuels =====
+    class NeighborsHub {
+        constructor() {
+            this.profileUrl = CONFIG.API_URL + 'profile.php';
+            this.authKey = CONFIG.AUTH_STORAGE_KEY;
+        }
+
+        getToken() {
+            try {
+                const a = JSON.parse(localStorage.getItem(this.authKey) || '{}');
+                return (a.auth && a.auth.token) || null;
+            } catch (e) { return null; }
+        }
+
+        esc(v) {
+            return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        async init() {
+            if (!document.getElementById('neighbors-hub')) return;
+            const token = this.getToken();
+            if (!token) return; // visiteur : les tuiles renvoient vers la connexion
+
+            try {
+                const res = await fetch(this.profileUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ action: 'get_profile' })
+                });
+                const data = await res.json();
+                if (!data.success || !data.data) return;
+                this.render(data.data, data.profile_completion || null);
+            } catch (e) { /* le hub reste utilisable sans personnalisation */ }
+        }
+
+        render(user, completion) {
+            const helper = user.helper || {};
+            const isHelper = !!helper.is_helper;
+
+            // Tuile "DEME"
+            const hTile = document.getElementById('nh-helper');
+            if (isHelper) {
+                hTile.href = 'account.html?tab=helper';
+                hTile.classList.add('is-done');
+                document.getElementById('nh-helper-title').textContent = 'Mon profil DEME';
+                document.getElementById('nh-helper-hint').textContent = helper.is_available
+                    ? 'Disponible, gérer mes services'
+                    : 'Indisponible, modifier';
+            } else {
+                hTile.href = 'account.html?action=become_helper';
+            }
+
+            // Tuile "professionnel"
+            const pTile = document.getElementById('nh-pro');
+            if (user.is_professional) {
+                pTile.href = 'account.html?tab=info';
+                pTile.classList.add('is-done');
+                document.getElementById('nh-pro-title').textContent = 'Mon espace professionnel';
+                document.getElementById('nh-pro-hint').textContent = 'Gérer mon entreprise';
+            } else {
+                pTile.href = 'account.html?action=become_pro';
+            }
+
+            // Alertes
+            const alerts = [];
+            if (completion && typeof completion.percentage === 'number' && completion.percentage < 100) {
+                const missing = (completion.missing_fields || []).slice(0, 3).join(', ');
+                alerts.push({
+                    href: 'account.html?action=complete_profile',
+                    title: 'Profil complet à ' + completion.percentage + ' %',
+                    text: missing ? 'À renseigner : ' + missing + '. Un profil complet inspire confiance.' : 'Complétez votre profil pour inspirer confiance.',
+                    cta: 'Compléter',
+                    progress: completion.percentage
+                });
+            }
+            if (isHelper && (user.latitude == null || !user.neighborhood)) {
+                alerts.push({
+                    href: 'account.html?action=add_location',
+                    title: 'Indiquez votre quartier',
+                    text: 'Sans localisation, vous n\'apparaissez pas dans les recherches près de chez vous.',
+                    cta: 'Ajouter'
+                });
+            }
+            if (isHelper && !helper.is_available) {
+                alerts.push({
+                    href: 'account.html?tab=helper',
+                    title: 'Vous êtes indisponible',
+                    text: 'Les DEME ne peuvent pas vous contacter tant que vous restez indisponible.',
+                    cta: 'Réactiver'
+                });
+            }
+
+            const box = document.getElementById('nh-alerts');
+            box.innerHTML = alerts.slice(0, 2).map(a =>
+                '<a class="nh-alert" href="' + this.esc(a.href) + '">' +
+                  '<div class="nh-alert-body">' +
+                    '<p class="nh-alert-title">' + this.esc(a.title) + '</p>' +
+                    '<p class="nh-alert-text">' + this.esc(a.text) + '</p>' +
+                    (a.progress != null ? '<div class="nh-progress"><span style="width:' + Math.max(0, Math.min(100, a.progress)) + '%"></span></div>' : '') +
+                  '</div>' +
+                  '<span class="nh-alert-cta">' + this.esc(a.cta) + '</span>' +
+                '</a>'
+            ).join('');
+        }
+    }
+
+    // ===== Services DEME =====
+    class ServicesManager {
+        constructor() {
+            this.apiUrl = CONFIG.API_URL + 'services.php';
+            this.imageBaseUrl = CONFIG.BASE_URL;
+            this.currentCategory = '';
+            this.catsBox = document.getElementById('service-cats');
+            this.grid = document.getElementById('helpers-container');
+            this.skeleton = document.getElementById('helpers-skeleton');
+        }
+
+        async init() {
+            if (!this.grid) return;
+            await Promise.all([this.loadCategories(), this.loadHelpers()]);
+        }
+
+        async loadCategories() {
+            try {
+                const res = await fetch(this.apiUrl + '?action=categories');
+                const data = await res.json();
+                if (!data.success || !data.categories.length) { this.catsBox.style.display = 'none'; return; }
+                this.catsBox.innerHTML = '';
+                this.catsBox.appendChild(this.makeChip('', 'Tous', null));
+                data.categories.forEach(c => this.catsBox.appendChild(this.makeChip(c.slug, c.name, c.helpers_count)));
+            } catch (e) { this.catsBox.style.display = 'none'; }
+        }
+
+        makeChip(slug, name, count) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'service-cat-chip' + (slug === this.currentCategory ? ' active' : '');
+            b.dataset.slug = slug;
+            b.appendChild(document.createTextNode(name));
+            if (count) {
+                const sp = document.createElement('span');
+                sp.className = 'chip-count';
+                sp.textContent = count;
+                b.appendChild(sp);
+            }
+            b.addEventListener('click', () => {
+                this.currentCategory = slug;
+                this.catsBox.querySelectorAll('.service-cat-chip').forEach(x => x.classList.toggle('active', x.dataset.slug === slug));
+                this.loadHelpers();
+            });
+            return b;
+        }
+
+        async loadHelpers() {
+            try {
+                const pos = await this.lcvGeoPosition();
+                const q = new URLSearchParams({ action: 'helpers', type: pos ? 'nearby' : 'top_rated', limit: 8 });
+                if (pos) { q.set('lat', pos.lat); q.set('lng', pos.lng); }
+                if (this.currentCategory) q.set('category', this.currentCategory);
+                const more = document.querySelector('#services-section .view-all-link');
+                if (more) more.href = 'services.html' + (this.currentCategory ? '?category=' + encodeURIComponent(this.currentCategory) : '');
+                let res = await fetch(this.apiUrl + '?' + q.toString());
+                let data = await res.json();
+                if (pos && !(data.success && data.helpers && data.helpers.length)) {
+                    // Aucun prestataire localise : repli sur le classement par note
+                    q.set('type', 'top_rated'); q.delete('lat'); q.delete('lng');
+                    res = await fetch(this.apiUrl + '?' + q.toString());
+                    data = await res.json();
+                    this.setGeoUi(false, true);
+                } else {
+                    this.setGeoUi(!!pos, !pos);
+                }
+                this.grid.innerHTML = '';
+                if (data.success && data.helpers.length) {
+                    data.helpers.forEach(h => this.grid.appendChild(this.createCard(h)));
+                } else {
+                    this.grid.innerHTML = '<div class="no-content-message"><i class="iconsax" icon-name="user-2-search"></i><h4>Aucun DEME disponible</h4><p>Aucun prestataire dans cette catégorie pour le moment.</p></div>';
+                }
+            } catch (e) {
+                this.grid.innerHTML = '<div class="no-content-message"><h4>Chargement impossible</h4><p>Vérifiez votre connexion.</p></div>';
+            } finally {
+                if (this.skeleton) this.skeleton.style.display = 'none';
+                this.grid.style.display = 'grid';
+            }
+        }
+
+        esc(t) { const d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+        fmt(n) { return Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, '.'); }
+
+        imageUrl(u) {
+            if (!u) return '';
+            if (u.startsWith('http') || u.startsWith('data:')) return u;
+            return this.imageBaseUrl + (u.startsWith('/') ? u.substring(1) : u);
+        }
+
+        // Position de l'appareil (lecture silencieuse : aucune fenetre d'autorisation sans action de l'utilisateur)
+        lcvGeoPosition() {
+            return new Promise(resolve => {
+                if (!window.LcvGeo) return resolve(null);
+                let done = false;
+                const t = setTimeout(() => { if (!done) { done = true; resolve(null); } }, 2500);
+                try {
+                    window.LcvGeo.silent(g => { if (done) return; done = true; clearTimeout(t); resolve(g || null); });
+                } catch (e) { if (!done) { done = true; clearTimeout(t); resolve(null); } }
+            });
+        }
+
+        setGeoUi(located, askable) {
+            const title = document.getElementById('deme-title');
+            if (title) title.textContent = located ? 'DEME proches' : 'DEME les mieux notés';
+            const hint = document.getElementById('deme-geo-hint');
+            if (!hint) return;
+            hint.hidden = !(askable && window.LcvGeo);
+            const btn = document.getElementById('deme-geo-btn');
+            if (btn && !btn.dataset.bound) {
+                btn.dataset.bound = '1';
+                btn.addEventListener('click', () => {
+                    window.LcvGeo.request((g) => {
+                        if (g) { this.loadHelpers(); }
+                        else {
+                            const sp = hint.querySelector('span');
+                            if (sp) sp.textContent = 'Position indisponible : autorisez la localisation dans les réglages de votre navigateur ou de l\u2019application.';
+                        }
+                    });
+                });
+            }
+        }
+
+        createCard(h) {
+            const url = 'helper.html?id=' + encodeURIComponent(h.uuid);
+            const img = this.imageUrl(h.profile_picture_url);
+            const initial = (h.display_name || '?').charAt(0).toUpperCase();
+            const tags = (h.services || []).slice(0, 3).map(s => '<span class="helper-tag">' + this.esc(s.name) + '</span>').join('');
+            const more = (h.services || []).length > 3 ? '<span class="helper-tag">+' + (h.services.length - 3) + '</span>' : '';
+            let rate = 'Sur devis';
+            if (h.hourly_rate_min && h.hourly_rate_max && h.hourly_rate_max !== h.hourly_rate_min) rate = this.fmt(h.hourly_rate_min) + ' - ' + this.fmt(h.hourly_rate_max) + ' FCFA/h';
+            else if (h.hourly_rate_min || h.hourly_rate_max) rate = this.fmt(h.hourly_rate_min || h.hourly_rate_max) + ' FCFA/h';
+            const rating = h.average_rating > 0
+                ? '<span><i class="iconsax" icon-name="star"></i> ' + h.average_rating.toFixed(1) + ' (' + h.reviews_count + ')</span>'
+                : '<span>Nouveau</span>';
+            const card = document.createElement('div');
+            card.className = 'helper-card';
+            card.innerHTML =
+                '<div class="helper-top">' +
+                  '<div class="helper-avatar">' + (img ? '<img src="' + this.esc(img) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + this.esc(initial) + '</div>' +
+                  '<div style="min-width:0">' +
+                    '<div class="helper-name">' + this.esc(h.display_name) +
+                      '<span class="helper-badge ' + (h.is_available ? '' : 'off') + '">' + (h.is_available ? 'DISPONIBLE' : 'OCCUPÉ') + '</span></div>' +
+                    '<div class="helper-headline">' + this.esc(h.headline || '') + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="helper-tags">' + tags + more + '</div>' +
+                '<div class="helper-meta">' +
+                  '<div>' + rating + (h.location_display ? ' · ' + this.esc(h.location_display) : '') + (h.distance_km != null && window.LcvGeo ? ' · à ' + this.esc(window.LcvGeo.km(h.distance_km)) : '') + '</div>' +
+                  '<div class="helper-rate">' + this.esc(rate) + '</div>' +
+                '</div>' +
+                '<button class="view-button" type="button" style="align-self:stretch">Voir le profil</button>';
+            const go = () => { window.location.href = url; };
+            card.querySelector('.view-button').addEventListener('click', go);
+            card.querySelector('.helper-name').addEventListener('click', go);
+            return card;
+        }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        window.listingsManager = new ListingsManager();
+        listingsManager.init();
+        window.servicesManager = new ServicesManager();
+        servicesManager.init();
+        window.neighborsHub = new NeighborsHub();
+        neighborsHub.init();
+    });
+</script>
+
+    <!-- swiper js -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/custom-swiper.js"></script>
+
+    <!-- bootstrap js -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- iconsax icon -->
+    <script src="assets/js/iconsax-icon.js"></script>
+
+    <!-- template-setting js -->
+    <script src="assets/js/template-setting.js"></script>
+
+    <!-- range slider js -->
+    <script src="assets/js/range-slider.js"></script>
+
+    <!-- timer js -->
+    <script src="assets/js/timer.js"></script>
+
+    <!-- tap to tap js -->
+    <!-- add js -->
+    <script src="assets/js/connection.js"></script>
+    <script src="assets/js/internet.js"></script>
+    <script src="assets/js/header.js"></script>
+    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/bar.js"></script>
+    <script src="assets/js/version.js"></script>
+    <script src="assets/js/ai.js"></script>
+    <script src="assets/js/guide.js?v=2"></script>
+
+    <!-- script js -->
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/ads-manager.js"></script>
+    <script src="assets/js/categories-manager.js"></script>
+
+    <script src="assets/js/lcv-ads.js?v=1" defer></script>
+    <script src="assets/js/geo.js"></script>
+    <script src="assets/js/lcv-contacts.js?v=1" defer></script>
+</body>
+
+
+</html>

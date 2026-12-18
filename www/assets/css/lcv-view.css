@@ -1,0 +1,147 @@
+/* lcv-view.css : page detail d'une annonce (view.html).
+   Mise en page : fil d'Ariane, galerie + bloc d'achat sur 2 colonnes (bureau), barre d'actions fixe (mobile),
+   annonces similaires et autres annonces du vendeur. Toutes les regles sont limitees a body.lcv-view. */
+
+body.lcv-view {
+    --lv-bg: rgba(var(--white, 255, 255, 255), 1);
+    --lv-border: rgba(var(--border-color, 220, 223, 226), 1);
+    --lv-title: rgba(var(--title-color, 32, 35, 38), 1);
+    --lv-text: rgba(var(--content-color, 120, 120, 120), 1);
+    --lv-theme: rgba(var(--theme-color, 0, 49, 83), 1);
+}
+
+/* ---------- Colonne principale ---------- */
+body.lcv-view #content:not(.d-none) { display: flex; flex-direction: column; gap: 16px; }
+body.lcv-view .transaction-details-page { padding-top: 12px; }
+body.lcv-view .coupon-section {
+    background: var(--lv-bg);
+    border: 1px solid var(--lv-border);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+    animation: none;
+    overflow: visible;
+}
+body.lcv-view .coupon-section::before, body.lcv-view .coupon-section::after { display: none; }
+body.lcv-view .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--lv-border); }
+body.lcv-view .section-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--lv-title); flex: 1 1 auto; }
+body.lcv-view .section-icon { width: 34px; height: 34px; border-radius: 10px; font-size: 14px; }
+
+/* Ordre des blocs */
+body.lcv-view .lcv-crumbs { order: 0; }
+body.lcv-view .lcv-view-top { order: 1; }
+body.lcv-view #descriptionSection { order: 2; }
+body.lcv-view #moreDetailsSection { order: 3; }
+body.lcv-view #specsSection { order: 4; }
+body.lcv-view #locationSection { order: 5; }
+body.lcv-view #content > div:has(.lcv-ad-slot) { order: 6; padding: 0 !important; }
+body.lcv-view #sellerSection { order: 7; }
+body.lcv-view #lcvSimilar { order: 8; }
+body.lcv-view #lcvSellerMore { order: 9; }
+body.lcv-view #reviewsSection { order: 10; }
+body.lcv-view .safety-tips { order: 11; margin: 0 !important; }
+
+/* ---------- Fil d'Ariane ---------- */
+.lcv-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--lv-text, #777); line-height: 1.4; }
+.lcv-crumbs a { color: var(--lv-text, #777); text-decoration: none; }
+.lcv-crumbs a:hover { color: var(--lv-theme, #003153); text-decoration: underline; }
+.lcv-crumbs .sep { opacity: .5; }
+.lcv-crumbs .cur { color: var(--lv-title, #222); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Haut de page : galerie + bloc d'achat ---------- */
+.lcv-view-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .9fr); gap: 20px; align-items: start; }
+.lcv-view-top > .images-section, .lcv-view-top > .info-section { margin: 0 !important; min-width: 0; }
+@media (min-width: 992px) { .lcv-view-top > .info-section { position: sticky; top: 96px; } }
+@media (max-width: 991.98px) { .lcv-view-top { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+/* Galerie */
+body.lcv-view .images-section { padding: 14px; }
+body.lcv-view .main-image-container { position: relative; aspect-ratio: 4 / 3; min-height: 0; max-height: 560px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: rgba(var(--border-color, 220, 223, 226), .25); touch-action: pan-y; }
+body.lcv-view .main-image { width: 100% !important; height: 100% !important; max-height: none; object-fit: contain; border-radius: 0 !important; cursor: zoom-in; display: block; }
+body.lcv-view .image-nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--lv-border); background: rgba(var(--white, 255, 255, 255), .92); color: var(--lv-title); box-shadow: 0 1px 4px rgba(0, 0, 0, .15); align-items: center; justify-content: center; }
+body.lcv-view .image-nav:hover { background: var(--lv-theme); color: #fff; }
+body.lcv-view .image-counter { position: absolute; right: 12px; bottom: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 12px; font-weight: 600; }
+body.lcv-view .image-counter:empty { display: none; }
+body.lcv-view .thumbnails-container { display: flex; gap: 8px; margin: 12px 0 0; padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: thin; border: 0; }
+body.lcv-view .thumbnail { flex: 0 0 72px; width: 72px; height: 72px; padding: 0; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: .75; cursor: pointer; background: rgba(var(--border-color, 220, 223, 226), .25); transition: opacity .2s, border-color .2s; }
+body.lcv-view .thumbnail img { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.lcv-view .thumbnail:hover { opacity: 1; }
+body.lcv-view .thumbnail.active { opacity: 1; border-color: var(--lv-theme); }
+
+/* Bloc d'achat */
+body.lcv-view .info-section { padding: 20px; }
+body.lcv-view .info-section .product-title { font-size: 22px !important; line-height: 1.3; margin-bottom: 12px !important; color: var(--lv-title) !important; word-break: break-word; }
+body.lcv-view .info-section .price-section { margin-bottom: 12px !important; gap: 8px 12px !important; }
+body.lcv-view .info-section .current-price { font-size: 30px !important; line-height: 1.15; }
+body.lcv-view .meta-info { gap: 8px 16px !important; padding: 12px 0; margin: 12px 0 0 !important; border-top: 1px solid var(--lv-border); font-size: 13px; color: var(--lv-text); }
+body.lcv-view .meta-info .meta-item { display: inline-flex; align-items: center; gap: 6px; color: var(--lv-text); }
+
+.lcv-buy { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 0; }
+.lcv-buy button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--lv-theme); background: transparent; color: var(--lv-theme); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, transform .15s; }
+.lcv-buy button:hover { transform: translateY(-1px); }
+.lcv-buy .b-msg { grid-column: 1 / -1; background: var(--lv-theme); color: #fff; }
+.lcv-buy .b-msg:hover { filter: brightness(1.12); }
+.lcv-buy .b-offer:hover, .lcv-buy .b-fav:hover { background: rgba(var(--theme-color, 0, 49, 83), .08); }
+.lcv-buy .b-fav.is-on { border-color: rgba(var(--danger-color, 220, 53, 69), 1); color: rgba(var(--danger-color, 220, 53, 69), 1); }
+.lcv-buy .b-share { grid-column: 1 / -1; min-height: 40px; border-color: var(--lv-border); color: var(--lv-text); font-weight: 600; }
+body.is-jago .lcv-buy .b-msg { display: none; }
+body.is-jago .lcv-buy .b-offer { grid-column: 1 / -1; }
+
+.lcv-trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.lcv-trust li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--lv-border); font-size: 12px; font-weight: 600; color: var(--lv-title); background: rgba(var(--border-color, 220, 223, 226), .15); }
+.lcv-trust li.ok { color: rgb(var(--success-color, 40, 167, 69)); border-color: rgba(var(--success-color, 40, 167, 69), .4); background: rgba(var(--success-color, 40, 167, 69), .1); }
+.lcv-trust i { font-size: 11px; }
+
+/* ---------- Vendeur ---------- */
+body.lcv-view #sellerSection .seller-header { align-items: center; }
+body.lcv-view #sellerSection .seller-avatar { border: 2px solid var(--lv-border); background: rgba(var(--border-color, 220, 223, 226), .25); }
+body.lcv-view #sellerActions { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px !important; }
+body.lcv-view #sellerActions .seller-actions-extended { display: contents; }
+body.lcv-view #sellerActions .action-btn, body.lcv-view #sellerActions button { width: 100%; height: auto; min-height: 44px; padding: 10px 16px !important; border-radius: 10px !important; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+body.lcv-view .category-badge { background: rgba(var(--theme-color, 0, 49, 83), .08) !important; color: var(--lv-theme) !important; border: 1px solid rgba(var(--theme-color, 0, 49, 83), .2); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; }
+body.lcv-view #sellerActions .action-btn.report { background: rgba(var(--border-color, 220, 223, 226), .2) !important; color: var(--lv-text) !important; border: 1px solid var(--lv-border) !important; }
+
+/* ---------- Conseils de securite ---------- */
+@media (min-width: 768px) { body.lcv-view .safety-tips ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; } }
+
+/* ---------- Annonces similaires / du vendeur ---------- */
+.lcv-more-link { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--lv-theme); text-decoration: none; }
+.lcv-more-link:hover { text-decoration: underline; }
+.lcv-more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1199.98px) { .lcv-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767.98px) { .lcv-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.lcv-more-skel { height: 330px; border-radius: 12px; background: linear-gradient(90deg, rgba(var(--border-color, 220, 223, 226), .25), rgba(var(--border-color, 220, 223, 226), .08), rgba(var(--border-color, 220, 223, 226), .25)); background-size: 200% 100%; animation: lcvSk 1.3s linear infinite; }
+@keyframes lcvSk { to { background-position: -200% 0; } }
+
+/* ---------- Barre d'actions fixe ---------- */
+body.lcv-view .fixed-actions { background: var(--lv-bg); border-top: 1px solid var(--lv-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .1); padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); max-width: none; gap: 8px; }
+body.lcv-view .fixed-btn { border-radius: 10px; }
+@media (min-width: 992px) { body.lcv-view .fixed-actions { display: none !important; } }
+@media (max-width: 991.98px) { body.lcv-view .transaction-details-page { padding-bottom: 96px; } .lcv-buy { display: none; } }
+
+@media (max-width: 575.98px) {
+    body.lcv-view .coupon-section { padding: 14px; border-radius: 12px; }
+    body.lcv-view .info-section .product-title { font-size: 19px !important; }
+    body.lcv-view .info-section .current-price { font-size: 26px !important; }
+    body.lcv-view .thumbnail { flex-basis: 60px; width: 60px; height: 60px; }
+    body.lcv-view .image-nav { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .lcv-more-skel { animation: none; } .lcv-buy button { transition: none; } }
+
+/* Barre fixe : Favoris | Offre | Message (le signalement reste dans la section vendeur) */
+body.lcv-view #reportFixedBtn { display: none !important; }
+body.lcv-view .fixed-btn.message { background: var(--lv-theme); color: #fff; border: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; cursor: pointer; }
+body.is-jago .fixed-btn.message { display: none !important; }
+
+/* Mobile : marges, statistiques vendeur sur une ligne, barre fixe compacte */
+@media (max-width: 575.98px) {
+    body.lcv-view #content { padding: 0 10px; }
+    body.lcv-view .lcv-crumbs { padding: 2px 2px 0; }
+    body.lcv-view #sellerSection .seller-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+    body.lcv-view #sellerSection .stat-card { padding: 10px 4px !important; }
+    body.lcv-view #sellerSection .stat-label { font-size: 10px !important; line-height: 1.25; }
+    body.lcv-view #sellerSection .stat-value { font-size: 18px !important; }
+    body.lcv-view .fixed-btn { flex: 1 1 auto; min-width: 0; padding: 12px 6px; font-size: 13px; white-space: nowrap; flex-direction: row; gap: 6px; }
+    body.lcv-view .fixed-btn i { font-size: 14px; }
+}

@@ -1,0 +1,3222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link rel="stylesheet" href="assets/css/chat-style.css">
+<style>
+    :root {
+  --theme-color: 0, 49, 83;
+  --title-color: 32, 35, 38;
+  --content-color: 153, 153, 153;
+  --secondary-color: 124, 185, 232;
+}
+.dispute-header {
+    background: linear-gradient(135deg, rgb(var(--theme-color)) 0%, rgba(var(--theme-color), 0.8) 100%);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid rgba(var(--theme-color), 0.2);
+    padding: 15px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(var(--theme-color), 0.08);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: white;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+.user-info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(var(--theme-color), 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dispute-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.dispute-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.status-PENDING { 
+    background: rgba(var(--secondary-color), 0.15); 
+    color: rgb(var(--secondary-color)); 
+    border: 1px solid rgba(var(--secondary-color), 0.3); 
+}
+.status-IN_REVIEW { 
+    background: rgba(23, 162, 184, 0.15); 
+    color: #17a2b8; 
+    border: 1px solid rgba(23, 162, 184, 0.3); 
+}
+.status-RESOLVED { 
+    background: rgba(40, 167, 69, 0.15); 
+    color: #28a745; 
+    border: 1px solid rgba(40, 167, 69, 0.3); 
+}
+.status-CANCELLED { 
+    background: rgba(var(--content-color), 0.15); 
+    color: rgb(var(--content-color)); 
+    border: 1px solid rgba(var(--content-color), 0.3); 
+}
+.status-RESOLVED_FAVOR_BUYER, .status-RESOLVED_FAVOR_SELLER {
+    background: rgba(40, 167, 69, 0.15); 
+    color: #28a745; 
+    border: 1px solid rgba(40, 167, 69, 0.3); 
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.header-action-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+    width: 44px;
+    height: 44px;
+}
+
+.header-action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.dispute-info-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px;
+    border: 1px solid rgba(var(--theme-color), 0.2);
+    box-shadow: 0 4px 12px rgba(var(--theme-color), 0.08);
+    margin-top: 80px;
+}
+
+.dispute-info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(var(--theme-color), 0.2);
+}
+
+.dispute-info-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.dispute-info-label {
+    font-weight: 600;
+    color: rgb(var(--title-color));
+    font-size: 14px;
+}
+
+.dispute-info-value {
+    color: rgb(var(--title-color));
+    text-align: right;
+    font-size: 14px;
+}
+
+.dispute-message {
+    background: white;
+    border: 1px solid rgba(var(--theme-color), 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px;
+    box-shadow: 0 4px 12px rgba(var(--theme-color), 0.08);
+    border-left: 4px solid rgb(var(--secondary-color));
+}
+
+.evidence-preview {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px;
+    border: 1px solid rgba(var(--theme-color), 0.2);
+    box-shadow: 0 4px 12px rgba(var(--theme-color), 0.08);
+}
+
+.evidence-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: rgba(var(--theme-color), 0.05);
+    border: 2px solid rgba(var(--theme-color), 0.2);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.evidence-item:hover {
+    background: white;
+    border-color: rgb(var(--theme-color));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(var(--theme-color), 0.08);
+}
+
+.evidence-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(var(--theme-color));
+    color: white;
+    border-radius: 10px;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+.evidence-details {
+    flex: 1;
+}
+
+.evidence-name {
+    font-weight: 600;
+    color: rgb(var(--title-color));
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.evidence-type {
+    font-size: 13px;
+    color: rgb(var(--content-color));
+}
+
+.resolution-actions {
+    background: rgba(var(--theme-color), 0.05);
+    border: 1px solid rgba(var(--theme-color), 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px;
+    box-shadow: 0 4px 12px rgba(var(--theme-color), 0.08);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.action-buttons .btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action-buttons .btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.action-buttons .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    background: #218838;
+}
+
+.action-buttons .btn-secondary {
+    background: rgb(var(--content-color));
+    color: white;
+}
+
+.action-buttons .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(var(--content-color), 0.3);
+    background: rgba(var(--content-color), 0.8);
+}
+
+/* Upload de fichiers - Design amélioré */
+.file-upload-area {
+    border: 2px dashed rgba(var(--theme-color), 0.2);
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: rgba(var(--theme-color), 0.05);
+}
+
+.file-upload-area:hover {
+    border-color: rgb(var(--theme-color));
+    background: rgba(var(--theme-color), 0.1);
+}
+
+.file-upload-area.active {
+    border-color: #28a745;
+    background: rgba(40, 167, 69, 0.05);
+}
+
+.file-preview .file-item {
+    background: white;
+    border: 2px solid rgba(var(--theme-color), 0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.file-preview .file-name {
+    font-weight: 600;
+    color: rgb(var(--title-color));
+    font-size: 14px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-preview .file-size {
+    font-size: 12px;
+    color: rgb(var(--content-color));
+    margin: 0 10px;
+}
+
+.file-preview .file-remove {
+    background: #dc3545;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.file-preview .file-remove:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* Zone de saisie */
+.input-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid rgba(var(--theme-color), 0.2);
+    padding: 15px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 -4px 20px rgba(var(--theme-color), 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.attachment-btn {
+    background: rgba(var(--theme-color), 0.05);
+    border: none;
+    font-size: 20px;
+    color: rgb(var(--theme-color));
+    cursor: pointer;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+    width: 50px;
+    height: 50px;
+}
+
+.attachment-btn:hover {
+    background: rgba(var(--theme-color), 0.1);
+    color: rgb(var(--theme-color));
+    transform: rotate(15deg);
+}
+
+.message-input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 2px solid rgba(var(--theme-color), 0.2);
+    border-radius: 25px;
+    font-size: 14px;
+    font-family: inherit;
+    background: rgba(var(--theme-color), 0.05);
+    transition: all 0.3s;
+    min-height: 50px;
+    max-height: 120px;
+    resize: none;
+}
+
+.message-input:focus {
+    outline: none;
+    border-color: rgb(var(--theme-color));
+    background: white;
+    box-shadow: 0 0 0 4px rgba(var(--theme-color), 0.1);
+}
+
+.send-btn {
+    background: rgb(var(--theme-color));
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(var(--theme-color), 0.3);
+}
+
+.send-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(var(--theme-color), 0.4);
+    background: rgba(var(--theme-color), 0.9);
+}
+
+.send-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.send-btn:disabled {
+    background: rgb(var(--content-color));
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Modals */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(var(--theme-color), 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-container {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(var(--theme-color), 0.2);
+    animation: modal-slide-up 0.3s ease-out;
+}
+
+@keyframes modal-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(var(--theme-color), 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    color: rgb(var(--title-color));
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgb(var(--title-color));
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: rgb(var(--content-color));
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.modal-close:hover {
+    background: rgba(var(--theme-color), 0.1);
+    color: rgb(var(--title-color));
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(var(--theme-color), 0.2);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    background: white;
+    border-radius: 0 0 16px 16px;
+}
+
+.modal-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.modal-btn.cancel {
+    background: rgb(var(--content-color));
+    color: white;
+}
+
+.modal-btn.cancel:hover {
+    background: rgba(var(--content-color), 0.8);
+    transform: translateY(-2px);
+}
+
+.modal-btn.confirm {
+    background: rgb(var(--theme-color));
+    color: white;
+}
+
+.modal-btn.confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(var(--theme-color), 0.3);
+    background: rgba(var(--theme-color), 0.9);
+}
+
+.modal-btn.success {
+    background: #28a745;
+    color: white;
+}
+
+.modal-btn.success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    background: #218838;
+}
+
+@media (max-width: 768px) {
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .dispute-info-card,
+    .evidence-preview,
+    .dispute-message,
+    .resolution-actions {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    .modal-container {
+        max-width: 100%;
+    }
+}
+
+/* Toast notifications */
+.success-toast, .error-toast, .info-toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: white;
+    color: rgb(var(--title-color));
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(var(--theme-color), 0.15);
+    z-index: 9999;
+    max-width: 300px;
+}
+
+.success-toast {
+    border-left: 4px solid #28a745;
+}
+
+.error-toast {
+    border-left: 4px solid #dc3545;
+}
+
+.info-toast {
+    border-left: 4px solid rgb(var(--secondary-color));
+}
+
+/* Zone de chat */
+.chat-detail-page {
+    padding: 15px 15px 100px;
+    min-height: 100vh;
+    background: #f8f9fa;
+}
+
+.chat-container {
+    padding-top: 20px;
+    padding-bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.date-separator {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.date-separator::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--theme-color), 0.2), transparent);
+}
+
+.date-label {
+    background: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: rgb(var(--content-color));
+    position: relative;
+    display: inline-block;
+    border: 1px solid rgba(var(--theme-color), 0.2);
+    box-shadow: 0 2px 6px rgba(var(--theme-color), 0.05);
+}
+
+.message-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+    animation: messageAppear 0.3s ease-out;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-container.sender {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.message-container.receiver {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.message-bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(var(--theme-color), 0.08);
+    word-wrap: break-word;
+    animation: bubbleAppear 0.3s ease-out;
+}
+
+@keyframes bubbleAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.message-container.sender .message-bubble {
+    background: rgb(var(--theme-color));
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message-container.receiver .message-bubble {
+    background: white;
+    color: rgb(var(--title-color));
+    border: 1px solid rgba(var(--theme-color), 0.2);
+    border-bottom-left-radius: 4px;
+}
+
+.message-time {
+    font-size: 11px;
+    color: rgb(var(--content-color));
+    margin-top: 4px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.message-container.sender .message-time {
+    text-align: right;
+}
+
+.message-container.receiver .message-time {
+    text-align: left;
+}
+
+.message-read {
+    color: rgb(var(--secondary-color));
+    font-size: 10px;
+}
+
+/* Message système */
+.system-message {
+    background: white;
+    border: 1px solid rgba(var(--theme-color), 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    width: 90%;
+    margin: 20px auto;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(var(--theme-color), 0.08);
+    animation: systemMessageAppear 0.4s ease-out;
+}
+
+@keyframes systemMessageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.system-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(var(--theme-color), 0.2);
+}
+
+.system-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgb(var(--title-color));
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+</style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="chat-header dispute-header">
+        <button aria-label="Retour" class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        
+        <div class="user-info">
+            <div class="user-avatar" id="disputeIcon">
+                <i class="fas fa-balance-scale"></i>
+            </div>
+            <div class="user-details">
+                <div class="user-name">
+                    <span id="disputeTitle">Litige</span>
+                    <span class="dispute-badge" id="disputeId">#...</span>
+                </div>
+                <div class="user-status" id="disputeStatus">
+                    <span class="dispute-status" id="statusBadge">Chargement...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-actions">
+            <button class="header-action-btn" onclick="viewDisputeDetails()" title="Détails">
+                <i class="fas fa-info-circle"></i>
+            </button>
+            <button class="header-action-btn" onclick="showDisputeOptions()" title="Options">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Informations du litige -->
+    <div class="dispute-info-card" id="disputeInfo" style="display: none;">
+        <div class="dispute-info-item">
+            <span class="dispute-info-label">Transaction</span>
+            <span class="dispute-info-value" id="transactionRef">Chargement...</span>
+        </div>
+        <div class="dispute-info-item">
+            <span class="dispute-info-label">Type</span>
+            <span class="dispute-info-value" id="disputeCategory">Chargement...</span>
+        </div>
+        <div class="dispute-info-item">
+            <span class="dispute-info-label">Ouvert le</span>
+            <span class="dispute-info-value" id="openedDate">Chargement...</span>
+        </div>
+        <div class="dispute-info-item" id="resolvedDateContainer" style="display: none;">
+            <span class="dispute-info-label">Résolu le</span>
+            <span class="dispute-info-value" id="resolvedDate">-</span>
+        </div>
+    </div>
+    
+    <!-- Zone de chat -->
+    <main class="chat-detail-page">
+        <div class="custom-container">
+            <!-- Messages système -->
+            <div class="dispute-message" id="disputeMessage" style="display: none;">
+                <div style="padding: 15px;">
+                    <h5 style="margin-bottom: 10px; color: #856404;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Détails du litige
+                    </h5>
+                    <p style="margin-bottom: 10px; color: #856404;" id="disputeReason"></p>
+                    
+                    <div class="evidence-preview" id="evidencePreview" style="display: none;">
+                        <h6 style="margin-bottom: 10px; color: #495057;">
+                            <i class="fas fa-paperclip"></i>
+                            Preuves fournies
+                        </h6>
+                        <div id="evidenceList">
+                            <!-- Les preuves seront ajoutées dynamiquement -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Actions de résolution (si admin OU initiateur avec transaction) -->
+<div class="resolution-actions" id="resolutionActions" style="display: none;">
+    <h5 style="margin-bottom: 15px; color: #155724;">
+        <i class="fas fa-gavel"></i>
+        Actions de résolution
+    </h5>
+    <p style="color: #155724; margin-bottom: 15px;">
+        En tant qu'administrateur, vous pouvez résoudre ce litige.
+    </p>
+    <div class="action-buttons">
+        <button class="btn btn-success" onclick="resolveDispute('RESOLVED_FAVOR_BUYER')">
+            <i class="fas fa-user-check"></i>
+            En faveur de l'acheteur
+        </button>
+        <button class="btn btn-success" onclick="resolveDispute('RESOLVED_FAVOR_SELLER')">
+            <i class="fas fa-user-tie"></i>
+            En faveur du vendeur
+        </button>
+        <button class="btn btn-secondary" onclick="resolveDispute('CANCELLED')">
+            <i class="fas fa-times"></i>
+            Annuler le litige
+        </button>
+    </div>
+</div>
+            
+            <!-- Messages -->
+            <div class="chat-container" id="chatContainer">
+                <div class="date-separator">
+                    <span class="date-label">Chargement...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Zone de saisie (seulement si litige actif) -->
+    <div class="input-container" id="inputContainer" style="display: none;">
+        <div class="input-wrapper">
+            <button class="attachment-btn" onclick="attachFile()" title="Ajouter un fichier">
+                <i class="fas fa-paperclip"></i>
+            </button>
+            
+            <textarea class="message-input" id="messageInput" 
+                placeholder="Écrivez votre message..." 
+                oninput="autoResize(this)"
+                onkeydown="handleKeyPress(event)"></textarea>
+            
+            <button class="send-btn" id="sendButton" onclick="sendMessage()" disabled title="Envoyer">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+        <div class="file-preview" id="filePreview" style="display: none;">
+            <div class="file-item">
+                <span class="file-name" id="fileName"></span>
+                <span class="file-size" id="fileSize"></span>
+                <button aria-label="Retirer la pièce jointe" class="file-remove" onclick="removeAttachment()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de détails du litige -->
+    <div id="disputeDetailsModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header" style="background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%); color: white;">
+                <h3 class="modal-title">
+                    <i class="fas fa-balance-scale"></i>
+                    Détails du litige
+                </h3>
+                <button class="modal-close" onclick="closeModal('disputeDetailsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="dispute-info-card" style="margin: 0; padding: 0; border: none; box-shadow: none;">
+                    <div class="dispute-info-item">
+                        <span class="dispute-info-label">ID du litige</span>
+                        <span class="dispute-info-value" id="modalDisputeId">-</span>
+                    </div>
+                    <div class="dispute-info-item">
+                        <span class="dispute-info-label">Statut</span>
+                        <span class="dispute-info-value">
+                            <span class="dispute-status" id="modalStatus">-</span>
+                        </span>
+                    </div>
+                    <div class="dispute-info-item">
+                        <span class="dispute-info-label">Transaction</span>
+                        <span class="dispute-info-value" id="modalTransactionId">-</span>
+                    </div>
+                    <div class="dispute-info-item">
+                        <span class="dispute-info-label">Type</span>
+                        <span class="dispute-info-value" id="modalDisputeCategory">-</span>
+                    </div>
+                    <div class="dispute-info-item">
+                        <span class="dispute-info-label">Ouvert par</span>
+                        <span class="dispute-info-value" id="modalOpenedBy">-</span>
+                    </div>
+                    <div class="dispute-info-item">
+                        <span class="dispute-info-label">Date d'ouverture</span>
+                        <span class="dispute-info-value" id="modalOpenedDate">-</span>
+                    </div>
+                    <div class="dispute-info-item" id="modalResolvedContainer" style="display: none;">
+                        <span class="dispute-info-label">Résolu par</span>
+                        <span class="dispute-info-value" id="modalResolvedBy">-</span>
+                    </div>
+                    <div class="dispute-info-item" id="modalResolvedDateContainer" style="display: none;">
+                        <span class="dispute-info-label">Date de résolution</span>
+                        <span class="dispute-info-value" id="modalResolvedDate">-</span>
+                    </div>
+                </div>
+                
+                <div class="dispute-message" style="margin-top: 20px; margin-left: 0; margin-right: 0;">
+                    <h5 style="margin-bottom: 10px; color: #856404;">
+                        <i class="fas fa-comment"></i>
+                        Raison du litige
+                    </h5>
+                    <p id="modalDisputeReason" style="color: #856404;">-</p>
+                </div>
+                
+                <div class="evidence-preview" id="modalEvidencePreview" style="display: none; margin-top: 20px; margin-left: 0; margin-right: 0;">
+                    <h5 style="margin-bottom: 10px; color: #495057;">
+                        <i class="fas fa-paperclip"></i>
+                        Preuves fournies
+                    </h5>
+                    <div id="modalEvidenceList">
+                        <!-- Les preuves seront ajoutées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('disputeDetailsModal')">
+                    <i class="fas fa-times"></i>
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal d'options -->
+    <div id="optionsModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-cog"></i>
+                    Options
+                </h3>
+                <button class="modal-close" onclick="closeModal('optionsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="transaction-options">
+                    <button class="transaction-option" onclick="viewDisputeDetails()" style="width: 100%; text-align: left; padding: 16px; border: none; background: white; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s; border: 2px solid #e9ecef;">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">Détails du litige</div>
+                            <div style="font-size: 13px; color: #6c757d;">Voir les informations détaillées</div>
+                        </div>
+                    </button>
+                    
+                    <button class="transaction-option" onclick="attachEvidence()" style="width: 100%; text-align: left; padding: 16px; border: none; background: white; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s; border: 2px solid #e9ecef;">
+                        <i class="fas fa-paperclip"></i>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">Ajouter une preuve</div>
+                            <div style="font-size: 13px; color: #6c757d;">Envoyer un fichier comme preuve</div>
+                        </div>
+                    </button>
+                    
+                    <button class="transaction-option" id="cancelDisputeOption" style="display: none; width: 100%; text-align: left; padding: 16px; border: none; background: white; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s; border: 2px solid #e9ecef;" onclick="cancelDispute()">
+                        <i class="fas fa-ban"></i>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">Annuler le litige</div>
+                            <div style="font-size: 13px; color: #6c757d;">Retirer la demande de litige</div>
+                        </div>
+                    </button>
+                    
+                    <button class="transaction-option" onclick="exportChat()" style="width: 100%; text-align: left; padding: 16px; border: none; background: white; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s; border: 2px solid #e9ecef;">
+                        <i class="fas fa-download"></i>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">Exporter la conversation</div>
+                            <div style="font-size: 13px; color: #6c757d;">Télécharger l'historique des messages</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('optionsModal')">
+                    <i class="fas fa-times"></i>
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal d'ajout de preuve -->
+    <div id="addEvidenceModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-paperclip"></i>
+                    Ajouter une preuve
+                </h3>
+                <button class="modal-close" onclick="closeModal('addEvidenceModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info" style="background: #e7f3ff; border: 1px solid #b3d7ff; color: #0066cc; padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+                    <i class="fas fa-info-circle"></i>
+                    Vous pouvez ajouter des images, PDF, ou autres documents pour appuyer votre réclamation.
+                    Taille maximale: 5MB.
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label class="form-label" style="font-weight: 600; color: #212529; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-file-alt"></i>
+                        Description de la preuve
+                    </label>
+                    <textarea class="form-control" id="evidenceDescription" 
+                        placeholder="Décrivez ce que montre cette preuve..."
+                        style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; min-height: 80px; resize: vertical; font-family: inherit;"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" style="font-weight: 600; color: #212529; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-upload"></i>
+                        Fichier
+                    </label>
+                    <div class="file-upload-area" id="fileUploadArea" onclick="document.getElementById('evidenceFile').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 48px; color: #6c757d; margin-bottom: 15px;"></i>
+                        <p style="margin-bottom: 10px; color: #6c757d;">Glissez-déposez un fichier ici ou</p>
+                        <button class="btn btn-primary btn-sm" type="button" style="background: #5A6268; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                            <i class="fas fa-folder-open"></i>
+                            Parcourir les fichiers
+                        </button>
+                        <input type="file" id="evidenceFile" style="display: none;" onchange="handleFileSelect(event)">
+                    </div>
+                    <div class="file-preview" id="uploadPreview" style="display: none; margin-top: 15px;">
+                        <div class="file-item">
+                            <span class="file-name" id="uploadFileName"></span>
+                            <span class="file-size" id="uploadFileSize"></span>
+                            <button aria-label="Retirer la pièce jointe" class="file-remove" onclick="clearUpload()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal('addEvidenceModal')">
+                    <i class="fas fa-times"></i>
+                    Annuler
+                </button>
+                <button class="modal-btn confirm" id="submitEvidenceBtn" onclick="submitEvidence()" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                    Ajouter la preuve
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de chargement -->
+    <div id="loadingModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container" style="max-width: 300px; text-align: center;">
+            <div class="modal-body">
+                <i class="fas fa-spinner fa-spin" style="font-size: 48px; color: #dc3545; margin-bottom: 20px;"></i>
+                <p class="modal-message" id="loadingMessage">Chargement...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+<script src="assets/js/iconsax-icon.js"></script>
+<script>
+// ============================================================================
+// CONFIGURATION
+// ============================================================================
+const CONFIG = {
+    API_URL: 'https://api.lecoinventes.com/dispute_api.php',
+    AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+    BASE_URL: 'https://api.lecoinventes.com/uploads/',
+    MESSAGES_PER_PAGE: 50,
+    POLLING_INTERVAL: 5000,
+    MAX_RETRIES: 3,
+    RETRY_DELAY: 1000
+};
+
+// ============================================================================
+// ÉTAT DE L'APPLICATION
+// ============================================================================
+const AppState = {
+    userUuid: null,
+    userRole: null,
+    disputeUuid: null,
+    dispute: null,
+    messages: [],
+    isLoading: false,
+    isSending: false,
+    currentPage: 1,
+    hasMoreMessages: true,
+    lastMessageId: null,
+    pollingInterval: null,
+    retryCount: 0,
+    activeModal: null,
+    fileAttachment: null,
+    isAdmin: false,
+    tempFile: null
+};
+
+// ============================================================================
+// STYLES INTÉGRÉS
+// ============================================================================
+const styles = `
+    /* Styles pour les notifications */
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideOut {
+        from {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+    }
+    
+    .success-toast {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: white;
+        color: #212529;
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        z-index: 9999;
+        border-left: 4px solid #28a745;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+    }
+    
+    .error-toast {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: white;
+        color: #212529;
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        z-index: 9999;
+        border-left: 4px solid #dc3545;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+    }
+    
+    .info-toast {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: white;
+        color: #212529;
+        padding: 15px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        z-index: 9999;
+        border-left: 4px solid #17a2b8;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+    }
+    
+    /* Modal de chargement */
+    .loading-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(5px);
+    }
+    
+    .loading-modal.active {
+        display: flex;
+    }
+    
+    .loading-container {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        min-width: 200px;
+    }
+    
+    .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #f8f9fa;
+        border-top: 4px solid #5A6268;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .loading-message {
+        color: #212529;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    
+    /* Styles pour les modals existants */
+    .modal-overlay.active {
+        display: flex !important;
+    }
+    
+    body.modal-open {
+        overflow: hidden;
+    }
+    
+    /* Styles pour les messages */
+    .message-attachments img {
+        max-width: 200px;
+        border-radius: 8px;
+        margin-bottom: 4px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .message-attachments img:hover {
+        transform: scale(1.02);
+    }
+    
+    .message-attachments a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #212529;
+        margin-bottom: 4px;
+        border: 1px solid #e9ecef;
+        transition: all 0.3s;
+    }
+    
+    .message-attachments a:hover {
+        background: #e9ecef;
+        border-color: #5A6268;
+    }
+    
+    /* Scroll personnalisé */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: #f8f9fa;
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: #5A6268;
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: #495057;
+    }
+    
+    /* Transition pour les modals */
+    .modal-slide-up {
+        animation: modal-slide-up 0.3s ease-out;
+    }
+    
+    @keyframes modal-slide-up {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+`;
+
+// Injecter les styles dans le document
+const styleSheet = document.createElement("style");
+styleSheet.textContent = styles;
+document.head.appendChild(styleSheet);
+
+// ============================================================================
+// GESTION DES MODALS
+// ============================================================================
+
+function openModal(modalId) {
+    // Fermer le modal actif s'il y en a un
+    if (AppState.activeModal && AppState.activeModal !== modalId) {
+        closeModal(AppState.activeModal);
+    }
+    
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.add('active');
+        AppState.activeModal = modalId;
+        document.body.classList.add('modal-open');
+        
+        setTimeout(() => {
+            const focusable = modal.querySelector('button, input, textarea, select');
+            if (focusable) focusable.focus();
+        }, 100);
+    }
+}
+
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.remove('active');
+        if (AppState.activeModal === modalId) {
+            AppState.activeModal = null;
+        }
+        
+        if (!AppState.activeModal) {
+            document.body.classList.remove('modal-open');
+        }
+    }
+}
+
+function closeAllModals() {
+    document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+        modal.classList.remove('active');
+    });
+    AppState.activeModal = null;
+    document.body.classList.remove('modal-open');
+}
+
+// Fermer les modals en cliquant en dehors
+document.addEventListener('click', (e) => {
+    if (AppState.activeModal && e.target.classList.contains('modal-overlay')) {
+        closeModal(AppState.activeModal);
+    }
+});
+
+// Fermer avec la touche Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && AppState.activeModal) {
+        closeModal(AppState.activeModal);
+    }
+});
+
+// ============================================================================
+// INITIALISATION
+// ============================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    initApplication();
+});
+
+function initApplication() {
+    try {
+        // Récupérer l'utilisateur
+        const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+        if (!authData.user || !authData.user.uuid) {
+            showError('Session expirée. Veuillez vous reconnecter.');
+            setTimeout(() => window.location.href = 'login.html', 3000);
+            return;
+        }
+        
+        AppState.userUuid = authData.user.uuid;
+        AppState.userRole = authData.user.role; // 'user' ou 'admin'
+        AppState.isAdmin = authData.user.role === 'admin';
+        
+        // Récupérer l'UUID du litige depuis l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        AppState.disputeUuid = urlParams.get('dispute');
+        
+        if (!AppState.disputeUuid) {
+            showError('Paramètre de litige manquant.');
+            setTimeout(() => window.location.href = 'inbox.html', 2000);
+            return;
+        }
+        
+        // Initialiser les événements
+        initEventListeners();
+        
+        // Créer le modal de chargement s'il n'existe pas
+        createLoadingModal();
+        
+        // Charger les données
+        loadDisputeData();
+        
+        // Démarrer le polling
+        startPolling();
+        
+    } catch (error) {
+        void ('Erreur d\'initialisation:', error);
+        showError('Impossible de charger le litige.');
+    }
+}
+
+function createLoadingModal() {
+    // Vérifier si le modal existe déjà
+    if (!document.getElementById('loadingModal')) {
+        const loadingModal = document.createElement('div');
+        loadingModal.id = 'loadingModal';
+        loadingModal.className = 'loading-modal';
+        loadingModal.innerHTML = `
+            <div class="loading-container">
+                <div class="loading-spinner"></div>
+                <div id="loadingMessage" class="loading-message">Chargement...</div>
+            </div>
+        `;
+        document.body.appendChild(loadingModal);
+    }
+}
+
+function initEventListeners() {
+    // Gestion de l'input de message
+    const messageInput = document.getElementById('messageInput');
+    const sendButton = document.getElementById('sendButton');
+    
+    if (messageInput && sendButton) {
+        messageInput.addEventListener('input', () => {
+            sendButton.disabled = messageInput.value.trim() === '' && !AppState.fileAttachment;
+        });
+        
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+    }
+    
+    // Gestion du glisser-déposer de fichiers
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    if (fileUploadArea) {
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#5A6268';
+            fileUploadArea.style.backgroundColor = '#f0f8ff';
+        });
+        
+        fileUploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#e9ecef';
+            fileUploadArea.style.backgroundColor = '#f8f9fa';
+        });
+        
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#e9ecef';
+            fileUploadArea.style.backgroundColor = '#f8f9fa';
+            
+            if (e.dataTransfer.files.length > 0) {
+                handleFileSelect({ target: { files: e.dataTransfer.files } });
+            }
+        });
+    }
+    
+    // Scroll pour charger plus de messages
+    window.addEventListener('scroll', handleScroll);
+    
+    // Bouton de retour
+    const backButton = document.getElementById('backButton');
+    if (backButton) {
+        backButton.addEventListener('click', goBack);
+    }
+    
+    // Bouton d'envoi
+    if (sendButton) {
+        sendButton.addEventListener('click', sendMessage);
+    }
+    
+    // Bouton de pièce jointe
+    const attachButton = document.getElementById('attachButton');
+    if (attachButton) {
+        attachButton.addEventListener('click', attachFile);
+    }
+    
+    // Bouton d'options
+    const optionsButton = document.getElementById('optionsButton');
+    if (optionsButton) {
+        optionsButton.addEventListener('click', showDisputeOptions);
+    }
+    
+    // Boutons de résolution pour admin
+    const resolveBuyerBtn = document.getElementById('resolveBuyerBtn');
+    const resolveSellerBtn = document.getElementById('resolveSellerBtn');
+    const cancelDisputeBtn = document.getElementById('cancelDisputeBtn');
+    
+    if (resolveBuyerBtn) resolveBuyerBtn.addEventListener('click', () => resolveDispute('RESOLVED_FAVOR_BUYER'));
+    if (resolveSellerBtn) resolveSellerBtn.addEventListener('click', () => resolveDispute('RESOLVED_FAVOR_SELLER'));
+    if (cancelDisputeBtn) cancelDisputeBtn.addEventListener('click', () => resolveDispute('CANCELLED'));
+    
+    // Bouton d'annulation pour l'initiateur
+    const cancelDisputeOption = document.getElementById('cancelDisputeOption');
+    if (cancelDisputeOption) {
+        cancelDisputeOption.addEventListener('click', cancelDispute);
+    }
+    
+    // Bouton de détails
+    const viewDetailsBtn = document.getElementById('viewDetailsBtn');
+    if (viewDetailsBtn) {
+        viewDetailsBtn.addEventListener('click', viewDisputeDetails);
+    }
+    
+    // Bouton d'export
+    const exportChatBtn = document.getElementById('exportChatBtn');
+    if (exportChatBtn) {
+        exportChatBtn.addEventListener('click', exportChat);
+    }
+    
+    // Bouton d'ajout de preuve
+    const addEvidenceBtn = document.getElementById('addEvidenceBtn');
+    if (addEvidenceBtn) {
+        addEvidenceBtn.addEventListener('click', attachEvidence);
+    }
+    
+    // Bouton de soumission de preuve
+    const submitEvidenceBtn = document.getElementById('submitEvidenceBtn');
+    if (submitEvidenceBtn) {
+        submitEvidenceBtn.addEventListener('click', submitEvidence);
+    }
+    
+    // Bouton d'annulation d'upload
+    const clearUploadBtn = document.getElementById('clearUploadBtn');
+    if (clearUploadBtn) {
+        clearUploadBtn.addEventListener('click', clearUpload);
+    }
+    
+    // Input de fichier pour preuve
+    const evidenceFile = document.getElementById('evidenceFile');
+    if (evidenceFile) {
+        evidenceFile.addEventListener('change', handleFileSelect);
+    }
+    
+    // Boutons de fermeture de modals
+    document.querySelectorAll('.modal-close, .modal-btn.cancel').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const modal = this.closest('.modal-overlay');
+            if (modal) closeModal(modal.id);
+        });
+    });
+}
+
+// ============================================================================
+// CHARGEMENT DES DONNÉES
+// ============================================================================
+async function loadDisputeData() {
+    try {
+        AppState.isLoading = true;
+        showLoading('Chargement du litige...');
+        
+        const data = await safeFetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'get_dispute_details',
+                user_uuid: AppState.userUuid,
+                dispute_uuid: AppState.disputeUuid
+            })
+        });
+        
+        if (data.success) {
+            // Mettre à jour l'état
+            AppState.dispute = data.data.dispute;
+            AppState.messages = data.data.messages || [];
+            
+            // Réinitialiser le compteur de réessais
+            AppState.retryCount = 0;
+            
+            // Mettre à jour l'interface
+            updateDisputeInterface();
+            displayMessages();
+            
+            // Récupérer le dernier message ID pour le polling
+            if (AppState.messages.length > 0) {
+                AppState.lastMessageId = AppState.messages[AppState.messages.length - 1].message_id;
+            }
+            
+            // Afficher ou cacher la zone de saisie selon le statut
+            updateInputVisibility();
+            
+        } else {
+            throw new Error(data.message || 'Erreur de chargement');
+        }
+    } catch (error) {
+        void ('Erreur chargement litige:', error);
+        
+        // Réessayer si le nombre de tentatives n'est pas dépassé
+        if (AppState.retryCount < CONFIG.MAX_RETRIES) {
+            AppState.retryCount++;
+            showError(`Tentative ${AppState.retryCount}/${CONFIG.MAX_RETRIES}: ${error.message}`);
+            setTimeout(() => {
+                loadDisputeData();
+            }, CONFIG.RETRY_DELAY * AppState.retryCount);
+        } else {
+            showError('Impossible de charger le litige. Veuillez réessayer plus tard.');
+        }
+    } finally {
+        AppState.isLoading = false;
+        hideLoading();
+        const messageInput = document.getElementById('messageInput');
+        if (messageInput) messageInput.disabled = false;
+    }
+}
+
+function updateDisputeInterface() {
+    const dispute = AppState.dispute;
+    if (!dispute) return;
+    
+    // Mettre à jour le header avec les UUID
+    const disputeTitle = document.getElementById('disputeTitle');
+    if (disputeTitle) disputeTitle.textContent = getDisputeCategoryText(dispute.dispute_category);
+    
+    const disputeId = document.getElementById('disputeId');
+    if (disputeId) disputeId.textContent = `#${dispute.uuid.substring(0, 8)}...`;
+    
+    // Mettre à jour le statut
+    const statusText = getDisputeStatusText(dispute.status);
+    const statusBadge = document.getElementById('statusBadge');
+    if (statusBadge) {
+        statusBadge.textContent = statusText;
+        statusBadge.className = `dispute-status status-${dispute.status}`;
+    }
+    
+    // Mettre à jour les informations avec les UUID
+    const disputeInfo = document.getElementById('disputeInfo');
+    if (disputeInfo) disputeInfo.style.display = 'block';
+    
+    const transactionRef = document.getElementById('transactionRef');
+    if (transactionRef) transactionRef.textContent = dispute.transaction_uuid ? `#${dispute.transaction_uuid.substring(0, 8)}...` : 'N/A';
+    
+    const disputeCategory = document.getElementById('disputeCategory');
+    if (disputeCategory) disputeCategory.textContent = getDisputeCategoryText(dispute.dispute_category);
+    
+    const openedDate = document.getElementById('openedDate');
+    if (openedDate) openedDate.textContent = formatDate(dispute.created_at);
+    
+    // Afficher la date de résolution si applicable
+    const resolvedDateContainer = document.getElementById('resolvedDateContainer');
+    if (resolvedDateContainer && dispute.resolved_at) {
+        resolvedDateContainer.style.display = 'flex';
+        const resolvedDate = document.getElementById('resolvedDate');
+        if (resolvedDate) resolvedDate.textContent = formatDate(dispute.resolved_at);
+    }
+    
+    // Afficher le message du litige
+    const disputeMessage = document.getElementById('disputeMessage');
+    if (disputeMessage) disputeMessage.style.display = 'block';
+    
+    const disputeReason = document.getElementById('disputeReason');
+    if (disputeReason) disputeReason.textContent = dispute.reason;
+    
+    // Afficher les preuves si disponibles
+    if (dispute.evidence_submitted && dispute.evidence_submitted.length > 0) {
+        displayEvidence(dispute.evidence_submitted, 'evidenceList');
+        const evidencePreview = document.getElementById('evidencePreview');
+        if (evidencePreview) evidencePreview.style.display = 'block';
+    }
+    
+    // Afficher les actions de résolution pour les admins
+    if (AppState.isAdmin && (dispute.status === 'PENDING' || dispute.status === 'IN_REVIEW')) {
+        const resolutionActions = document.getElementById('resolutionActions');
+        if (resolutionActions) resolutionActions.style.display = 'block';
+    }
+    
+    // Activer l'option d'annulation pour l'initiateur
+    if (dispute.initiator_uuid === AppState.userUuid && dispute.status === 'PENDING') {
+        const cancelDisputeOption = document.getElementById('cancelDisputeOption');
+        if (cancelDisputeOption) cancelDisputeOption.style.display = 'block';
+    }
+    
+    // Mettre à jour le modal de détails
+    updateDisputeDetailsModal();
+}
+
+function updateDisputeDetailsModal() {
+    const dispute = AppState.dispute;
+    if (!dispute) return;
+    
+    // Informations de base avec les UUID
+    const modalDisputeId = document.getElementById('modalDisputeId');
+    if (modalDisputeId) modalDisputeId.textContent = `#${dispute.uuid.substring(0, 8)}...`;
+    
+    const modalTransactionId = document.getElementById('modalTransactionId');
+    if (modalTransactionId) modalTransactionId.textContent = dispute.transaction_uuid ? `#${dispute.transaction_uuid.substring(0, 8)}...` : 'N/A';
+    
+    const modalDisputeCategory = document.getElementById('modalDisputeCategory');
+    if (modalDisputeCategory) modalDisputeCategory.textContent = getDisputeCategoryText(dispute.dispute_category);
+    
+    const modalOpenedBy = document.getElementById('modalOpenedBy');
+    if (modalOpenedBy) modalOpenedBy.textContent = dispute.initiator_name || 'Utilisateur';
+    
+    const modalOpenedDate = document.getElementById('modalOpenedDate');
+    if (modalOpenedDate) modalOpenedDate.textContent = formatDate(dispute.created_at);
+    
+    const modalDisputeReason = document.getElementById('modalDisputeReason');
+    if (modalDisputeReason) modalDisputeReason.textContent = dispute.reason;
+    
+    // Statut
+    const statusElement = document.getElementById('modalStatus');
+    if (statusElement) {
+        statusElement.textContent = getDisputeStatusText(dispute.status);
+        statusElement.className = `dispute-status status-${dispute.status}`;
+    }
+    
+    // Informations de résolution
+    if (dispute.resolved_by || dispute.resolved_at) {
+        const modalResolvedContainer = document.getElementById('modalResolvedContainer');
+        if (modalResolvedContainer) modalResolvedContainer.style.display = 'flex';
+        
+        const modalResolvedBy = document.getElementById('modalResolvedBy');
+        if (modalResolvedBy) modalResolvedBy.textContent = dispute.resolved_by_name || 'Administrateur';
+        
+        const modalResolvedDateContainer = document.getElementById('modalResolvedDateContainer');
+        if (modalResolvedDateContainer) modalResolvedDateContainer.style.display = 'flex';
+        
+        const modalResolvedDate = document.getElementById('modalResolvedDate');
+        if (modalResolvedDate) modalResolvedDate.textContent = formatDate(dispute.resolved_at);
+    }
+    
+    // Preuves
+    if (dispute.evidence_submitted && dispute.evidence_submitted.length > 0) {
+        displayEvidence(dispute.evidence_submitted, 'modalEvidenceList');
+        const modalEvidencePreview = document.getElementById('modalEvidencePreview');
+        if (modalEvidencePreview) modalEvidencePreview.style.display = 'block';
+    }
+}
+
+function displayEvidence(evidenceList, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container || !evidenceList || !Array.isArray(evidenceList)) return;
+    
+    container.innerHTML = '';
+    
+    evidenceList.forEach((evidence, index) => {
+        if (!evidence) return;
+        
+        const evidenceItem = document.createElement('div');
+        evidenceItem.className = 'evidence-item';
+        evidenceItem.onclick = () => viewEvidence(evidence);
+        evidenceItem.style.cursor = 'pointer';
+        evidenceItem.style.transition = 'all 0.3s';
+        
+        let icon = 'fas fa-file';
+        if (evidence.type === 'image') icon = 'fas fa-image';
+        if (evidence.type === 'pdf') icon = 'fas fa-file-pdf';
+        if (evidence.type === 'video') icon = 'fas fa-video';
+        
+        evidenceItem.innerHTML = `
+            <div class="evidence-icon" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: #5A6268; color: white; border-radius: 10px; margin-right: 15px; font-size: 20px;">
+                <i class="${icon}"></i>
+            </div>
+            <div class="evidence-details" style="flex: 1;">
+                <div class="evidence-name" style="font-weight: 600; color: #212529; font-size: 15px; margin-bottom: 4px;">${evidence.name || 'Preuve ' + (index + 1)}</div>
+                <div class="evidence-type" style="font-size: 13px; color: #6c757d;">${evidence.description || evidence.type || 'Fichier'}</div>
+            </div>
+        `;
+        
+        container.appendChild(evidenceItem);
+    });
+}
+
+function viewEvidence(evidence) {
+    if (!evidence || !evidence.url) {
+        showInfo('Aucun lien disponible pour cette preuve.');
+        return;
+    }
+    
+    try {
+        // Si c'est une URL relative, ajouter le BASE_URL
+        const url = evidence.url.startsWith('http') ? evidence.url : CONFIG.BASE_URL + evidence.url;
+        window.open(url, '_blank');
+    } catch (error) {
+        void ('Erreur ouverture preuve:', error);
+        showInfo('Impossible d\'ouvrir la preuve.');
+    }
+}
+
+function updateInputVisibility() {
+    const dispute = AppState.dispute;
+    if (!dispute) return;
+    
+    // Afficher la zone de saisie seulement si le litige est actif
+    const isActive = dispute.status === 'PENDING' || dispute.status === 'IN_REVIEW';
+    const isParticipant = dispute.initiator_uuid === AppState.userUuid || 
+                        (dispute.other_party_uuid && dispute.other_party_uuid === AppState.userUuid) ||
+                        AppState.isAdmin;
+    
+    const inputContainer = document.getElementById('inputContainer');
+    if (inputContainer && isActive && isParticipant) {
+        inputContainer.style.display = 'block';
+    }
+}
+
+// ============================================================================
+// GESTION DES MESSAGES
+// ============================================================================
+function cleanMessageData(messages) {
+    if (!messages || !Array.isArray(messages)) return [];
+    
+    return messages.map(message => {
+        // S'assurer que les attachments sont toujours un tableau
+        if (message.attachments && !Array.isArray(message.attachments)) {
+            message.attachments = [];
+        }
+        
+        // Nettoyer chaque attachment
+        if (message.attachments) {
+            message.attachments = message.attachments
+                .map(attachment => {
+                    if (!attachment) return null;
+                    return {
+                        url: attachment.url || '',
+                        name: attachment.name || 'Fichier joint',
+                        type: attachment.type || 'DOCUMENT'
+                    };
+                })
+                .filter(attachment => attachment && attachment.url); // Filtrer les attachments sans URL
+        }
+        
+        return {
+            ...message,
+            attachments: message.attachments || [],
+            content: message.content || '',
+            sender_uuid: message.sender_uuid || '',
+            message_type: message.message_type || 'TEXT'
+        };
+    });
+}
+
+function displayMessages() {
+    const container = document.getElementById('chatContainer');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    // NETTOYAGE DES DONNÉES
+    const cleanMessages = cleanMessageData(AppState.messages);
+    
+    if (cleanMessages.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 40px 20px;">
+                <i class="fas fa-comments" style="font-size: 48px; color: #e9ecef; margin-bottom: 16px;"></i>
+                <p style="color: #6c757d;">Aucun message pour le moment</p>
+                <p style="color: #6c757d; font-size: 14px;">Envoyez le premier message !</p>
+            </div>`;
+        return;
+    }
+    
+    // Grouper les messages par date
+    const groupedMessages = groupMessagesByDate(cleanMessages);
+    
+    // Afficher les groupes de messages
+    for (const [date, messages] of Object.entries(groupedMessages)) {
+        // Ajouter le séparateur de date
+        const dateElement = document.createElement('div');
+        dateElement.className = 'date-separator';
+        dateElement.innerHTML = `<span class="date-label">${formatDateLabel(date)}</span>`;
+        container.appendChild(dateElement);
+        
+        // Ajouter les messages du jour
+        messages.forEach(message => {
+            const messageElement = createMessageElement(message);
+            if (messageElement) {
+                container.appendChild(messageElement);
+            }
+        });
+    }
+    
+    // Scroll vers le bas pour voir les derniers messages
+    setTimeout(() => {
+        scrollToBottom();
+    }, 100);
+}
+
+function groupMessagesByDate(messages) {
+    if (!messages || !Array.isArray(messages)) return {};
+    
+    const groups = {};
+    
+    messages.forEach(message => {
+        if (!message || !message.created_at) return;
+        
+        try {
+            const date = new Date(message.created_at).toDateString();
+            if (!groups[date]) {
+                groups[date] = [];
+            }
+            groups[date].push(message);
+        } catch (error) {
+            void ('Erreur formatage date:', error, message.created_at);
+        }
+    });
+    
+    return groups;
+}
+
+function createMessageElement(message) {
+    if (!message) return null;
+    
+    const isSender = message.sender_uuid === AppState.userUuid;
+    const messageType = message.message_type || 'TEXT';
+    
+    if (messageType === 'SYSTEM' || messageType === 'EVIDENCE' || messageType === 'RESOLUTION') {
+        return createSystemMessageElement(message);
+    }
+    
+    const container = document.createElement('div');
+    container.className = `message-container ${isSender ? 'sender' : 'receiver'}`;
+    container.style.display = 'flex';
+    container.style.flexDirection = 'column';
+    container.style.maxWidth = '85%';
+    container.style.animation = 'messageAppear 0.3s ease-out';
+    container.style.alignSelf = isSender ? 'flex-end' : 'flex-start';
+    container.style.alignItems = isSender ? 'flex-end' : 'flex-start';
+    
+    // Bulle de message
+    const bubble = document.createElement('div');
+    bubble.className = 'message-bubble';
+    bubble.style.padding = '12px 16px';
+    bubble.style.borderRadius = '18px';
+    bubble.style.fontSize = '14px';
+    bubble.style.lineHeight = '1.4';
+    bubble.style.position = 'relative';
+    bubble.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
+    bubble.style.wordWrap = 'break-word';
+    bubble.style.animation = 'bubbleAppear 0.3s ease-out';
+    
+    if (isSender) {
+        bubble.style.background = '#5A6268';
+        bubble.style.color = 'white';
+        bubble.style.borderBottomRightRadius = '4px';
+    } else {
+        bubble.style.background = 'white';
+        bubble.style.color = '#212529';
+        bubble.style.border = '1px solid #e9ecef';
+        bubble.style.borderBottomLeftRadius = '4px';
+    }
+    
+    if (message.content) {
+        bubble.innerHTML = escapeHtml(message.content).replace(/\n/g, '<br>');
+    }
+    
+    // Images jointes
+    if (message.attachments && Array.isArray(message.attachments) && message.attachments.length > 0) {
+        const attachmentsContainer = document.createElement('div');
+        attachmentsContainer.className = 'message-attachments';
+        attachmentsContainer.style.marginTop = '8px';
+        
+        message.attachments.forEach(attachment => {
+            if (!attachment || !attachment.url) {
+                void ('Attachment mal formé:', attachment);
+                return;
+            }
+            
+            const url = attachment.url || '';
+            const isExternalUrl = url.startsWith('http');
+            
+            if (attachment.type === 'IMAGE') {
+                const img = document.createElement('img');
+                img.src = isExternalUrl ? url : CONFIG.BASE_URL + url;
+                img.alt = 'Image jointe';
+                img.style.maxWidth = '200px';
+                img.style.borderRadius = '8px';
+                img.style.marginBottom = '4px';
+                img.style.cursor = 'pointer';
+                img.onclick = () => window.open(img.src, '_blank');
+                attachmentsContainer.appendChild(img);
+            } else {
+                const fileLink = document.createElement('a');
+                fileLink.href = isExternalUrl ? url : CONFIG.BASE_URL + url;
+                fileLink.target = '_blank';
+                fileLink.style.display = 'flex';
+                fileLink.style.alignItems = 'center';
+                fileLink.style.gap = '8px';
+                fileLink.style.padding = '8px';
+                fileLink.style.background = '#f8f9fa';
+                fileLink.style.borderRadius = '8px';
+                fileLink.style.textDecoration = 'none';
+                fileLink.style.color = '#212529';
+                fileLink.style.marginBottom = '4px';
+                fileLink.style.border = '1px solid #e9ecef';
+                fileLink.innerHTML = `
+                    <i class="fas fa-file"></i>
+                    <span>${attachment.name || 'Fichier joint'}</span>
+                `;
+                attachmentsContainer.appendChild(fileLink);
+            }
+        });
+        
+        // N'ajouter le conteneur que s'il contient des éléments
+        if (attachmentsContainer.children.length > 0) {
+            bubble.appendChild(attachmentsContainer);
+        }
+    }
+    
+    // Temps
+    const time = document.createElement('div');
+    time.className = 'message-time';
+    time.style.fontSize = '11px';
+    time.style.color = '#adb5bd';
+    time.style.marginTop = '4px';
+    time.style.padding = '0 4px';
+    time.style.display = 'flex';
+    time.style.alignItems = 'center';
+    time.style.gap = '4px';
+    time.innerHTML = `
+        <i class="far fa-clock"></i>
+        ${formatMessageTime(message.created_at)}
+        ${isSender ? `<span class="message-read" style="color: #28a745; font-size: 10px;"><i class="fas fa-check${message.is_read ? '-double' : ''}"></i></span>` : ''}
+    `;
+    
+    container.appendChild(bubble);
+    container.appendChild(time);
+    
+    return container;
+}
+
+function createSystemMessageElement(message) {
+    if (!message) return null;
+    
+    const container = document.createElement('div');
+    container.className = 'system-message';
+    container.style.background = 'white';
+    container.style.border = '1px solid #e9ecef';
+    container.style.borderRadius = '16px';
+    container.style.padding = '20px';
+    container.style.width = '90%';
+    container.style.margin = '20px auto';
+    container.style.textAlign = 'center';
+    container.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+    container.style.animation = 'systemMessageAppear 0.4s ease-out';
+    
+    let content = '';
+    let icon = 'fas fa-info-circle';
+    let color = '#17a2b8';
+    
+    switch (message.message_type) {
+        case 'SYSTEM':
+            if (message.content && (message.content.includes('résolu') || message.content.includes('clôturé'))) {
+                icon = 'fas fa-check-circle';
+                color = '#28a745';
+            } else if (message.content && message.content.includes('annulé')) {
+                icon = 'fas fa-ban';
+                color = '#dc3545';
+            }
+            content = `
+                <div class="system-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e9ecef;">
+                    <h4 class="system-title" style="font-size: 15px; font-weight: 600; color: #212529; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <i class="${icon}" style="color:${color}"></i>
+                        Message système
+                    </h4>
+                </div>
+                <div class="system-content">
+                    <p style="color: #212529;">${escapeHtml(message.content || '')}</p>
+                </div>
+            `;
+            break;
+            
+        case 'EVIDENCE':
+            const safeEvidence = message.evidence || {};
+            const safeEvidenceName = safeEvidence.name || 'Preuve';
+            const safeEvidenceDescription = safeEvidence.description || 'Fichier';
+            const safeEvidenceUrl = safeEvidence.url || '';
+            
+            content = `
+                <div class="system-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e9ecef;">
+                    <h4 class="system-title" style="font-size: 15px; font-weight: 600; color: #212529; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-paperclip"></i>
+                        Preuve ajoutée
+                    </h4>
+                </div>
+                <div class="system-content">
+                    <p style="color: #212529;">${escapeHtml(message.content || '')}</p>
+                    ${safeEvidenceUrl ? `
+                        <div class="evidence-item" onclick="viewEvidence(${JSON.stringify(safeEvidence).replace(/"/g, '&quot;')})" style="margin-top: 10px; padding: 15px; background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 12px; cursor: pointer; display: flex; align-items: center; transition: all 0.3s;">
+                            <div class="evidence-icon" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: #5A6268; color: white; border-radius: 10px; margin-right: 15px; font-size: 20px;">
+                                <i class="fas fa-file"></i>
+                            </div>
+                            <div class="evidence-details" style="flex: 1;">
+                                <div class="evidence-name" style="font-weight: 600; color: #212529; font-size: 15px; margin-bottom: 4px;">${safeEvidenceName}</div>
+                                <div class="evidence-type" style="font-size: 13px; color: #6c757d;">${safeEvidenceDescription}</div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            break;
+            
+        case 'RESOLUTION':
+            content = `
+                <div class="system-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e9ecef;">
+                    <h4 class="system-title" style="font-size: 15px; font-weight: 600; color: #212529; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-gavel"></i>
+                        Décision de résolution
+                    </h4>
+                </div>
+                <div class="system-content">
+                    <p style="font-weight: 600; color: #28a745;">${escapeHtml(message.content || '')}</p>
+                    ${message.resolution_details ? `
+                        <p style="margin-top: 10px; color: #212529;">${escapeHtml(message.resolution_details)}</p>
+                    ` : ''}
+                </div>
+            `;
+            break;
+            
+        default:
+            content = `
+                <div class="system-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e9ecef;">
+                    <h4 class="system-title" style="font-size: 15px; font-weight: 600; color: #212529; margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <i class="${icon}" style="color:${color}"></i>
+                        Message système
+                    </h4>
+                </div>
+                <div class="system-content">
+                    <p style="color: #212529;">${escapeHtml(message.content || '')}</p>
+                </div>
+            `;
+    }
+    
+    const time = document.createElement('div');
+    time.className = 'message-time';
+    time.style.fontSize = '11px';
+    time.style.color = '#adb5bd';
+    time.style.marginTop = '10px';
+    time.style.display = 'flex';
+    time.style.alignItems = 'center';
+    time.style.gap = '4px';
+    time.style.justifyContent = 'center';
+    time.innerHTML = `<i class="far fa-clock"></i> ${formatMessageTime(message.created_at)}`;
+    
+    container.innerHTML = content;
+    container.appendChild(time);
+    
+    return container;
+}
+
+async function sendMessage() {
+    if (AppState.isSending) return;
+    
+    const input = document.getElementById('messageInput');
+    const content = input ? input.value.trim() : '';
+    
+    if (!content && !AppState.fileAttachment) return;
+    
+    try {
+        AppState.isSending = true;
+        const sendButton = document.getElementById('sendButton');
+        if (sendButton) {
+            sendButton.disabled = true;
+            sendButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        }
+        
+        const formData = new FormData();
+        formData.append('action', 'send_message');
+        formData.append('user_uuid', AppState.userUuid);
+        formData.append('dispute_uuid', AppState.disputeUuid);
+        formData.append('content', content || '');
+        formData.append('message_type', 'TEXT');
+        
+        if (AppState.fileAttachment) {
+            formData.append('attachment', AppState.fileAttachment.file);
+            formData.append('attachment_name', AppState.fileAttachment.name);
+            formData.append('attachment_type', AppState.fileAttachment.type);
+        }
+        
+        const data = await safeFetch(CONFIG.API_URL, {
+            method: 'POST',
+            body: formData
+        });
+        
+        if (data.success) {
+            // Ajouter le message localement
+            const newMessage = {
+                uuid: data.data.message_uuid,
+                sender_uuid: AppState.userUuid,
+                content: content,
+                message_type: 'TEXT',
+                attachments: AppState.fileAttachment ? [{
+                    name: AppState.fileAttachment.name,
+                    type: AppState.fileAttachment.type,
+                    url: data.data.attachment_url || ''
+                }] : [],
+                created_at: new Date().toISOString(),
+                is_sender: true,
+                is_read: false
+            };
+            
+            AppState.messages.push(newMessage);
+            
+            // Mettre à jour l'affichage
+            displayMessages();
+            
+            // Vider l'input et supprimer la pièce jointe
+            if (input) {
+                input.value = '';
+                input.style.height = 'auto';
+            }
+            removeAttachment();
+            if (sendButton) {
+                sendButton.disabled = true;
+                sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
+            }
+            
+            // Vérifier les nouvelles messages
+            await checkNewMessages();
+            
+            showSuccess('Message envoyé !');
+            
+        } else {
+            throw new Error(data.message);
+        }
+    } catch (error) {
+        void ('Erreur envoi message:', error);
+        showError('Impossible d\'envoyer le message.');
+    } finally {
+        AppState.isSending = false;
+        const sendButton = document.getElementById('sendButton');
+        if (sendButton) {
+            sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
+        }
+    }
+}
+
+function attachFile() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*,.pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.gif';
+    input.onchange = (e) => {
+        if (e.target.files.length > 0) {
+            const file = e.target.files[0];
+            if (file.size > 5 * 1024 * 1024) { // 5MB
+                showError('Le fichier est trop volumineux (max 5MB).');
+                return;
+            }
+            
+            AppState.fileAttachment = {
+                file: file,
+                name: file.name,
+                size: file.size,
+                type: file.type.startsWith('image/') ? 'IMAGE' : 'DOCUMENT'
+            };
+            
+            updateFilePreview();
+            
+            // Activer le bouton d'envoi
+            const sendButton = document.getElementById('sendButton');
+            if (sendButton) sendButton.disabled = false;
+        }
+    };
+    input.click();
+}
+
+function updateFilePreview() {
+    const preview = document.getElementById('filePreview');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    
+    if (preview && fileName && fileSize) {
+        if (AppState.fileAttachment) {
+            preview.style.display = 'block';
+            fileName.textContent = AppState.fileAttachment.name;
+            fileSize.textContent = formatFileSize(AppState.fileAttachment.size);
+        } else {
+            preview.style.display = 'none';
+        }
+    }
+}
+
+function removeAttachment() {
+    AppState.fileAttachment = null;
+    updateFilePreview();
+    const sendButton = document.getElementById('sendButton');
+    const messageInput = document.getElementById('messageInput');
+    if (sendButton && messageInput) {
+        sendButton.disabled = messageInput.value.trim() === '';
+    }
+}
+
+// ============================================================================
+// GESTION DES ÉVIDENCES
+// ============================================================================
+function attachEvidence() {
+    closeModal('optionsModal');
+    openModal('addEvidenceModal');
+}
+
+function handleFileSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    if (file.size > 5 * 1024 * 1024) { // 5MB
+        showError('Le fichier est trop volumineux (max 5MB).');
+        return;
+    }
+    
+    // Mettre à jour l'aperçu
+    const uploadPreview = document.getElementById('uploadPreview');
+    const uploadFileName = document.getElementById('uploadFileName');
+    const uploadFileSize = document.getElementById('uploadFileSize');
+    
+    if (uploadPreview) uploadPreview.style.display = 'block';
+    if (uploadFileName) uploadFileName.textContent = file.name;
+    if (uploadFileSize) uploadFileSize.textContent = formatFileSize(file.size);
+    
+    // Stocker le fichier dans un état temporaire
+    AppState.tempFile = file;
+    
+    // Activer le bouton de soumission
+    const submitEvidenceBtn = document.getElementById('submitEvidenceBtn');
+    if (submitEvidenceBtn) submitEvidenceBtn.disabled = false;
+}
+
+function clearUpload() {
+    const uploadPreview = document.getElementById('uploadPreview');
+    const evidenceFile = document.getElementById('evidenceFile');
+    
+    if (uploadPreview) uploadPreview.style.display = 'none';
+    if (evidenceFile) evidenceFile.value = '';
+    
+    AppState.tempFile = null;
+    
+    const submitEvidenceBtn = document.getElementById('submitEvidenceBtn');
+    if (submitEvidenceBtn) submitEvidenceBtn.disabled = true;
+}
+
+async function submitEvidence() {
+    if (!AppState.tempFile) {
+        showError('Veuillez sélectionner un fichier.');
+        return;
+    }
+    
+    const evidenceDescription = document.getElementById('evidenceDescription');
+    const description = evidenceDescription ? evidenceDescription.value.trim() : '';
+    const descriptionToSend = description || 'Preuve fournie';
+    
+    try {
+        showLoading('Ajout de la preuve...');
+        
+        const formData = new FormData();
+        formData.append('action', 'add_evidence');
+        formData.append('user_uuid', AppState.userUuid);
+        formData.append('dispute_uuid', AppState.disputeUuid);
+        formData.append('description', descriptionToSend);
+        formData.append('evidence_file', AppState.tempFile);
+        
+        const data = await safeFetch(CONFIG.API_URL, {
+            method: 'POST',
+            body: formData
+        });
+        
+        if (data.success) {
+            showSuccess('Preuve ajoutée avec succès !');
+            closeModal('addEvidenceModal');
+            
+            // Réinitialiser le formulaire
+            if (evidenceDescription) evidenceDescription.value = '';
+            clearUpload();
+            
+            // Recharger les données
+            setTimeout(() => {
+                loadDisputeData();
+            }, 1500);
+            
+        } else {
+            throw new Error(data.message || 'Erreur lors de l\'ajout de la preuve');
+        }
+    } catch (error) {
+        void ('Erreur ajout preuve:', error);
+        showError(error.message || 'Impossible d\'ajouter la preuve.');
+    } finally {
+        hideLoading();
+    }
+}
+
+// ============================================================================
+// RÉSOLUTION DES LITIGES PAR L'INITIATEUR
+// ============================================================================
+async function resolveDispute(decision) {
+    if (!confirm('Êtes-vous sûr de vouloir résoudre ce litige avec cette décision ?')) {
+        return;
+    }
+    
+    let resolutionDetails = '';
+    let resolutionText = '';
+    
+    switch (decision) {
+        case 'RESOLVED_FAVOR_BUYER':
+            resolutionText = 'En faveur de l\'acheteur';
+            resolutionDetails = prompt('Veuillez entrer les détails de la résolution (optionnel):', 
+                'Le litige a été résolu en faveur de l\'acheteur.');
+            break;
+        case 'RESOLVED_FAVOR_SELLER':
+            resolutionText = 'En faveur du vendeur';
+            resolutionDetails = prompt('Veuillez entrer les détails de la résolution (optionnel):', 
+                'Le litige a été résolu en faveur du vendeur.');
+            break;
+        case 'CANCELLED':
+            resolutionText = 'Litige annulé';
+            resolutionDetails = prompt('Veuillez entrer la raison de l\'annulation (optionnel):', 
+                'Le litige a été annulé par l\'initiateur.');
+            break;
+    }
+    
+    try {
+        showLoading('Résolution du litige...');
+        
+        const data = await safeFetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'resolve_dispute',
+                user_uuid: AppState.userUuid,
+                dispute_uuid: AppState.disputeUuid,
+                decision: decision,
+                resolution_details: resolutionDetails || '',
+                resolution_text: resolutionText
+            })
+        });
+        
+        if (data.success) {
+            showSuccess('Litige résolu avec succès !');
+            
+            // Recharger les données
+            setTimeout(() => {
+                loadDisputeData();
+            }, 1500);
+            
+        } else {
+            throw new Error(data.message);
+        }
+    } catch (error) {
+        void ('Erreur résolution litige:', error);
+        showError(error.message || 'Impossible de résoudre le litige.');
+    } finally {
+        hideLoading();
+    }
+}
+
+// ============================================================================
+// MISE À JOUR DE L'INTERFACE POUR L'INITIATEUR
+// ============================================================================
+function updateDisputeInterface() {
+    const dispute = AppState.dispute;
+    if (!dispute) return;
+    
+    // Mettre à jour le header avec les UUID
+    const disputeTitle = document.getElementById('disputeTitle');
+    if (disputeTitle) disputeTitle.textContent = getDisputeCategoryText(dispute.dispute_category);
+    
+    const disputeId = document.getElementById('disputeId');
+    if (disputeId) disputeId.textContent = `#${dispute.uuid.substring(0, 8)}...`;
+    
+    // Mettre à jour le statut
+    const statusText = getDisputeStatusText(dispute.status);
+    const statusBadge = document.getElementById('statusBadge');
+    if (statusBadge) {
+        statusBadge.textContent = statusText;
+        statusBadge.className = `dispute-status status-${dispute.status}`;
+    }
+    
+    // Mettre à jour les informations avec les UUID
+    const disputeInfo = document.getElementById('disputeInfo');
+    if (disputeInfo) disputeInfo.style.display = 'block';
+    
+    const transactionRef = document.getElementById('transactionRef');
+    if (transactionRef) transactionRef.textContent = dispute.transaction_uuid ? `#${dispute.transaction_uuid.substring(0, 8)}...` : 'N/A';
+    
+    const disputeCategory = document.getElementById('disputeCategory');
+    if (disputeCategory) disputeCategory.textContent = getDisputeCategoryText(dispute.dispute_category);
+    
+    const openedDate = document.getElementById('openedDate');
+    if (openedDate) openedDate.textContent = formatDate(dispute.created_at);
+    
+    // Afficher la date de résolution si applicable
+    const resolvedDateContainer = document.getElementById('resolvedDateContainer');
+    if (resolvedDateContainer && dispute.resolved_at) {
+        resolvedDateContainer.style.display = 'flex';
+        const resolvedDate = document.getElementById('resolvedDate');
+        if (resolvedDate) resolvedDate.textContent = formatDate(dispute.resolved_at);
+    }
+    
+    // Afficher le message du litige
+    const disputeMessage = document.getElementById('disputeMessage');
+    if (disputeMessage) disputeMessage.style.display = 'block';
+    
+    const disputeReason = document.getElementById('disputeReason');
+    if (disputeReason) disputeReason.textContent = dispute.reason;
+    
+    // Afficher les preuves si disponibles
+    if (dispute.evidence_submitted && dispute.evidence_submitted.length > 0) {
+        displayEvidence(dispute.evidence_submitted, 'evidenceList');
+        const evidencePreview = document.getElementById('evidencePreview');
+        if (evidencePreview) evidencePreview.style.display = 'block';
+    }
+    
+    // Afficher les actions de résolution pour les admins
+    if (AppState.isAdmin && (dispute.status === 'PENDING' || dispute.status === 'IN_REVIEW')) {
+        const resolutionActions = document.getElementById('resolutionActions');
+        if (resolutionActions) resolutionActions.style.display = 'block';
+    }
+    
+    // Afficher les actions de résolution pour l'initiateur SI le litige a une transaction
+    const isInitiator = dispute.initiator_uuid === AppState.userUuid;
+    const hasTransaction = dispute.transaction_uuid !== null && dispute.transaction_uuid !== undefined;
+    const isActiveDispute = dispute.status === 'PENDING' || dispute.status === 'IN_REVIEW';
+    
+    if (isInitiator && hasTransaction && isActiveDispute) {
+        const resolutionActions = document.getElementById('resolutionActions');
+        if (resolutionActions) {
+            resolutionActions.style.display = 'block';
+            
+            // Mettre à jour le titre et le message pour l'initiateur
+            const title = resolutionActions.querySelector('h5');
+            const message = resolutionActions.querySelector('p');
+            
+            if (title) {
+                title.innerHTML = '<i class="fas fa-gavel"></i> Résoudre le litige';
+                title.style.color = '#856404';
+            }
+            
+            if (message) {
+                message.textContent = 'En tant qu\'initiateur du litige, vous pouvez le résoudre.';
+                message.style.color = '#856404';
+            }
+            
+            // Personnaliser les boutons selon le rôle
+            const buttons = resolutionActions.querySelectorAll('.btn');
+            const userRole = dispute.user_role || 'USER'; // BUYER ou SELLER
+            
+            if (userRole === 'BUYER') {
+                // L'initiateur est l'acheteur
+                buttons[0].innerHTML = '<i class="fas fa-user-check"></i> En ma faveur (acheteur)';
+                buttons[0].onclick = () => resolveDispute('RESOLVED_FAVOR_BUYER');
+                
+                buttons[1].innerHTML = '<i class="fas fa-user-tie"></i> En faveur du vendeur';
+                buttons[1].onclick = () => resolveDispute('RESOLVED_FAVOR_SELLER');
+            } else if (userRole === 'SELLER') {
+                // L'initiateur est le vendeur
+                buttons[0].innerHTML = '<i class="fas fa-user-check"></i> En faveur de l\'acheteur';
+                buttons[0].onclick = () => resolveDispute('RESOLVED_FAVOR_BUYER');
+                
+                buttons[1].innerHTML = '<i class="fas fa-user-tie"></i> En ma faveur (vendeur)';
+                buttons[1].onclick = () => resolveDispute('RESOLVED_FAVOR_SELLER');
+            }
+            
+            buttons[2].innerHTML = '<i class="fas fa-times"></i> Annuler le litige';
+            buttons[2].onclick = () => resolveDispute('CANCELLED');
+        }
+    }
+    
+    // Activer l'option d'annulation pour l'initiateur
+    if (dispute.initiator_uuid === AppState.userUuid && dispute.status === 'PENDING') {
+        const cancelDisputeOption = document.getElementById('cancelDisputeOption');
+        if (cancelDisputeOption) cancelDisputeOption.style.display = 'block';
+    }
+    
+    // Mettre à jour le modal de détails
+    updateDisputeDetailsModal();
+}
+
+// ============================================================================
+// FONCTIONS UTILITAIRES SUPPLEMENTAIRES
+// ============================================================================
+function getDisputeStatusText(status) {
+    const statusMap = {
+        'PENDING': 'En attente',
+        'IN_REVIEW': 'En cours d\'examen',
+        'RESOLVED': 'Résolu',
+        'CANCELLED': 'Annulé',
+        'RESOLVED_FAVOR_BUYER': 'Résolu (acheteur)',
+        'RESOLVED_FAVOR_SELLER': 'Résolu (vendeur)',
+        'ESCALATED': 'Escaladé'
+    };
+    
+    return statusMap[status] || status;
+}
+
+function getDisputeCategoryText(category) {
+    const categoryMap = {
+        'NON_DELIVERED': 'Non livré',
+        'DEFECTIVE': 'Produit défectueux',
+        'FRAUD': 'Fraude',
+        'MISREPRESENTATION': 'Fausse représentation',
+        'OTHER': 'Autre'
+    };
+    
+    return categoryMap[category] || category;
+}
+
+async function cancelDispute() {
+    if (!confirm('Êtes-vous sûr de vouloir annuler ce litige ?')) {
+        return;
+    }
+    
+    const reason = prompt('Veuillez entrer la raison de l\'annulation (optionnel):');
+    
+    try {
+        showLoading('Annulation du litige...');
+        
+        const data = await safeFetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'cancel_dispute',
+                user_uuid: AppState.userUuid,
+                dispute_uuid: AppState.disputeUuid,
+                reason: reason || ''
+            })
+        });
+        
+        if (data.success) {
+            showSuccess('Litige annulé avec succès !');
+            
+            // Recharger les données
+            setTimeout(() => {
+                loadDisputeData();
+            }, 1500);
+            
+        } else {
+            throw new Error(data.message);
+        }
+    } catch (error) {
+        void ('Erreur annulation litige:', error);
+        showError(error.message || 'Impossible d\'annuler le litige.');
+    } finally {
+        hideLoading();
+    }
+}
+
+// ============================================================================
+// FONCTIONS UTILITAIRES
+// ============================================================================
+function formatDate(dateString) {
+    if (!dateString) return '-';
+    try {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) return '-';
+        return date.toLocaleDateString('fr-FR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    } catch (error) {
+        void ('Erreur formatage date:', error);
+        return '-';
+    }
+}
+
+function formatDateLabel(dateString) {
+    try {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) return dateString;
+        
+        const today = new Date();
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
+        
+        if (date.toDateString() === today.toDateString()) {
+            return 'Aujourd\'hui';
+        } else if (date.toDateString() === yesterday.toDateString()) {
+            return 'Hier';
+        } else {
+            return date.toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+        }
+    } catch (error) {
+        void ('Erreur formatage date label:', error);
+        return dateString;
+    }
+}
+
+function formatMessageTime(dateString) {
+    if (!dateString) return 'Date inconnue';
+    
+    try {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) return 'Date inconnue';
+        
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        
+        if (diffMins < 1) return 'À l\'instant';
+        if (diffMins < 60) return `Il y a ${diffMins} min`;
+        if (diffHours < 24) return date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        
+        return date.toLocaleDateString('fr-FR', { 
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    } catch (error) {
+        void ('Erreur formatage heure message:', error);
+        return 'Date inconnue';
+    }
+}
+
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function getDisputeStatusText(status) {
+    const statusMap = {
+        'PENDING': 'En attente',
+        'IN_REVIEW': 'En cours d\'examen',
+        'RESOLVED': 'Résolu',
+        'CANCELLED': 'Annulé',
+        'RESOLVED_FAVOR_BUYER': 'Résolu (acheteur)',
+        'RESOLVED_FAVOR_SELLER': 'Résolu (vendeur)'
+    };
+    
+    return statusMap[status] || status;
+}
+
+function getDisputeCategoryText(category) {
+    const categoryMap = {
+        'NON_DELIVERED': 'Non livré',
+        'DEFECTIVE': 'Produit défectueux',
+        'FRAUD': 'Fraude',
+        'MISREPRESENTATION': 'Fausse représentation',
+        'OTHER': 'Autre'
+    };
+    
+    return categoryMap[category] || category;
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function goBack() {
+    window.history.back();
+}
+
+function viewDisputeDetails() {
+    closeModal('optionsModal');
+    updateDisputeDetailsModal();
+    openModal('disputeDetailsModal');
+}
+
+function showDisputeOptions() {
+    openModal('optionsModal');
+}
+
+async function exportChat() {
+    try {
+        showLoading('Génération de l\'export...');
+        
+        const data = await safeFetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'export_chat',
+                user_uuid: AppState.userUuid,
+                dispute_uuid: AppState.disputeUuid
+            })
+        });
+        
+        if (data.success && data.data.export_url) {
+            // Télécharger le fichier
+            const link = document.createElement('a');
+            link.href = data.data.export_url;
+            link.download = `litige-${AppState.dispute ? AppState.dispute.uuid.substring(0, 8) : 'unknown'}-${new Date().toISOString().split('T')[0]}.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showSuccess('Conversation exportée avec succès !');
+        } else {
+            throw new Error(data.message || 'Erreur lors de l\'export');
+        }
+    } catch (error) {
+        void ('Erreur export chat:', error);
+        showError(error.message || 'Impossible d\'exporter la conversation.');
+    } finally {
+        hideLoading();
+        closeModal('optionsModal');
+    }
+}
+
+// ============================================================================
+// POLLING ET CHARGEMENT ASYNCHRONE
+// ============================================================================
+function startPolling() {
+    if (AppState.pollingInterval) {
+        clearInterval(AppState.pollingInterval);
+    }
+    
+    AppState.pollingInterval = setInterval(async () => {
+        await checkNewMessages();
+    }, CONFIG.POLLING_INTERVAL);
+}
+
+async function checkNewMessages() {
+    if (AppState.isLoading || !AppState.lastMessageId) return;
+    
+    try {
+        const data = await safeFetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'get_new_messages',
+                user_uuid: AppState.userUuid,
+                dispute_uuid: AppState.disputeUuid,
+                last_message_id: AppState.lastMessageId
+            })
+        });
+        
+        if (data.success && data.data.messages && data.data.messages.length > 0) {
+            // Ajouter les nouveaux messages
+            const cleanMessages = cleanMessageData(data.data.messages);
+            cleanMessages.forEach(msg => {
+                AppState.messages.push(msg);
+            });
+            
+            // Mettre à jour le dernier message ID
+            const lastMsg = cleanMessages[cleanMessages.length - 1];
+            if (lastMsg && lastMsg.message_id) {
+                AppState.lastMessageId = lastMsg.message_id;
+            }
+            
+            // Mettre à jour l'affichage
+            displayMessages();
+            
+            // Mettre à jour les informations de litige si besoin
+            if (data.data.dispute_update) {
+                AppState.dispute = { ...AppState.dispute, ...data.data.dispute_update };
+                updateDisputeInterface();
+            }
+            
+            // Scroll vers le bas si l'utilisateur est en bas
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            
+            if (documentHeight - (scrollPosition + windowHeight) < 100) {
+                scrollToBottom();
+            }
+        }
+    } catch (error) {
+        void ('Erreur polling:', error);
+    }
+}
+
+function handleScroll() {
+    if (window.scrollY === 0 && AppState.hasMoreMessages && !AppState.isLoading) {
+        loadMoreMessages();
+    }
+}
+
+async function loadMoreMessages() {
+    if (AppState.isLoading || !AppState.hasMoreMessages) return;
+    
+    try {
+        AppState.isLoading = true;
+        AppState.currentPage++;
+        
+        showLoading('Chargement des messages...');
+        
+        const data = await safeFetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'get_messages',
+                user_uuid: AppState.userUuid,
+                dispute_uuid: AppState.disputeUuid,
+                page: AppState.currentPage,
+                limit: CONFIG.MESSAGES_PER_PAGE
+            })
+        });
+        
+        hideLoading();
+        
+        if (data.success) {
+            const cleanMessages = cleanMessageData(data.data.messages || []);
+            
+            if (cleanMessages.length > 0) {
+                // Sauvegarder la position de scroll
+                const firstMessage = document.querySelector('.message-container');
+                const scrollPosition = firstMessage ? firstMessage.offsetTop : 0;
+                
+                // Ajouter les anciens messages au début
+                AppState.messages = [...cleanMessages, ...AppState.messages];
+                
+                // Mettre à jour l'affichage
+                displayMessages();
+                
+                // Restaurer la position de scroll
+                window.scrollTo(0, scrollPosition);
+                
+                // Mettre à jour le statut
+                AppState.hasMoreMessages = data.data.has_more;
+            } else {
+                AppState.hasMoreMessages = false;
+            }
+        } else {
+            AppState.hasMoreMessages = false;
+            throw new Error(data.message || 'Erreur de chargement');
+        }
+    } catch (error) {
+        void ('Erreur chargement messages:', error);
+        showError('Impossible de charger plus de messages.');
+    } finally {
+        AppState.isLoading = false;
+        hideLoading();
+    }
+}
+
+function scrollToBottom() {
+    window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'smooth'
+    });
+}
+
+// ============================================================================
+// GESTION DES ERREURS FETCH
+// ============================================================================
+async function safeFetch(url, options) {
+    try {
+        const response = await fetch(url, options);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        return await response.json();
+    } catch (error) {
+        void ('Fetch error:', error);
+        if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+            showError('Impossible de se connecter au serveur. Vérifiez votre connexion internet.');
+        } else {
+            showError('Une erreur est survenue. Veuillez réessayer.');
+        }
+        throw error;
+    }
+}
+
+// ============================================================================
+// NOTIFICATIONS ET CHARGEMENT
+// ============================================================================
+function showSuccess(message, duration = 3000) {
+    const toast = document.createElement('div');
+    toast.className = 'success-toast';
+    toast.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-check-circle" style="color: #28a745; font-size: 20px;"></i>
+            <span>${escapeHtml(message)}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.animation = 'slideOut 0.3s ease-out forwards';
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }, duration);
+}
+
+function showError(message, duration = 4000) {
+    const toast = document.createElement('div');
+    toast.className = 'error-toast';
+    toast.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-exclamation-circle" style="color: #dc3545; font-size: 20px;"></i>
+            <span>${escapeHtml(message)}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.animation = 'slideOut 0.3s ease-out forwards';
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }, duration);
+}
+
+function showInfo(message, duration = 3000) {
+    const toast = document.createElement('div');
+    toast.className = 'info-toast';
+    toast.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-info-circle" style="color: #17a2b8; font-size: 20px;"></i>
+            <span>${escapeHtml(message)}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.animation = 'slideOut 0.3s ease-out forwards';
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }, duration);
+}
+
+function showLoading(message) {
+    const loadingModal = document.getElementById('loadingModal');
+    const loadingMessage = document.getElementById('loadingMessage');
+    
+    if (loadingMessage) loadingMessage.textContent = message || 'Chargement...';
+    if (loadingModal) loadingModal.classList.add('active');
+}
+
+function hideLoading() {
+    const loadingModal = document.getElementById('loadingModal');
+    if (loadingModal) loadingModal.classList.remove('active');
+}
+
+// ============================================================================
+// NETTOYAGE
+// ============================================================================
+window.addEventListener('beforeunload', () => {
+    if (AppState.pollingInterval) {
+        clearInterval(AppState.pollingInterval);
+    }
+    closeAllModals();
+});
+</script>
+</body>
+</html>

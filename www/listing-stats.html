@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#003153">
+    <meta name="description" content="Statistiques de vos annonces - Le Coin Ventes">
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <title>Statistiques de mes annonces</title>
+    <style>
+        :root { --p: #003153; --o: #FF6600; --ok: #1e9e4a; --bad: #dc3545; --bg: #f5f6f8; --bd: #e0e0e0; --tx: #333; --mu: #666; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body.lcv-stats { font-family: 'Br Hendrix', sans-serif; background: #fff; color: var(--tx); min-height: 100vh; }
+        .topbar { background: var(--p); color: #fff; padding: 15px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+        .topbar-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+        .brand img { width: 35px; height: 35px; object-fit: contain; }
+        .back { color: rgba(255,255,255,.85); text-decoration: none; font-size: 14px; }
+        .shell { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+        .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+        .head h1 { font-size: 22px; color: var(--p); line-height: 1.25; word-break: break-word; }
+        .head p { font-size: 13px; color: var(--mu); margin-top: 4px; }
+        .seg { display: inline-flex; background: #fff; border: 1px solid var(--bd); border-radius: 10px; overflow: hidden; }
+        .seg button { border: 0; background: transparent; padding: 8px 14px; font-size: 13px; font-weight: 600; color: var(--mu); cursor: pointer; }
+        .seg button.on { background: var(--p); color: #fff; }
+        .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+        @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+        .kpi { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+        .kpi small { display: block; font-size: 12px; color: var(--mu); margin-bottom: 6px; }
+        .kpi strong { font-size: 24px; color: var(--p); line-height: 1; }
+        .kpi .delta { display: block; font-size: 11px; margin-top: 6px; color: var(--mu); }
+        .kpi .delta.up { color: var(--ok); }
+        .kpi .delta.down { color: var(--bad); }
+        .card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+        .card h2 { font-size: 15px; color: var(--p); margin-bottom: 12px; }
+        .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--mu); margin-bottom: 6px; }
+        .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+        .chart { width: 100%; height: 220px; display: block; }
+        .bars .bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 8px 0; }
+        .bars .bar-row span:first-child { width: 80px; color: var(--mu); }
+        .bars .track { flex: 1; height: 10px; border-radius: 6px; background: #eef1f4; overflow: hidden; }
+        .bars .fill { height: 100%; background: var(--p); border-radius: 6px; }
+        .bars .bar-row b { width: 70px; text-align: right; color: var(--p); }
+        .tips { list-style: none; }
+        .tips li { font-size: 13px; line-height: 1.5; padding: 10px 12px; border-radius: 10px; background: #fff7e6; border: 1px solid #ffe2b0; color: #6b4300; margin-bottom: 8px; }
+        .tips li a { color: var(--p); font-weight: 700; }
+        .tips li.good { background: #eaf7ef; border-color: #bfe5cd; color: #1d5b34; }
+        .item { display: block; text-decoration: none; color: var(--tx); background: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+        .item-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+        .item h3 { font-size: 15px; color: var(--p); line-height: 1.3; word-break: break-word; }
+        .item .st { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #eef3f7; color: var(--p); white-space: nowrap; }
+        .item .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; text-align: center; }
+        .item .nums div { background: var(--bg); border-radius: 10px; padding: 8px 4px; }
+        .item .nums b { display: block; font-size: 17px; color: var(--p); }
+        .item .nums small { font-size: 11px; color: var(--mu); }
+        .empty { text-align: center; background: #fff; border-radius: 14px; padding: 40px 20px; color: var(--mu); line-height: 1.6; }
+        .empty b { display: block; color: var(--p); font-size: 17px; margin-bottom: 6px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 18px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; border: 1px solid var(--o); background: var(--o); color: #fff; margin-top: 14px; }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 20px); background: var(--bad); color: #fff; padding: 12px 20px; border-radius: 8px; opacity: 0; transition: all .3s; z-index: 1000; max-width: 92vw; font-size: 14px; }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .sk { height: 110px; border-radius: 14px; background: linear-gradient(90deg, #eceff2 25%, #f6f7f9 37%, #eceff2 63%); background-size: 400% 100%; animation: sk 1.3s infinite; margin-bottom: 12px; }
+        @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+        .note { font-size: 12px; color: var(--mu); line-height: 1.5; margin-top: 10px; }
+    </style>
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+<body class="lcv-stats">
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="home.html"><img src="assets/images/logo-t.png" alt="Le Coin Ventes"><span>Le Coin Ventes</span></a>
+        <a class="back" href="catalog.html">&larr; Mes annonces</a>
+    </div>
+</header>
+
+<main class="shell">
+    <div class="head">
+        <div>
+            <h1 id="title">Statistiques de mes annonces</h1>
+            <p id="subtitle">Vues, contacts, favoris et partages de vos annonces.</p>
+        </div>
+        <div class="seg" id="seg" role="group" aria-label="Période">
+            <button type="button" data-d="7">7 jours</button>
+            <button type="button" data-d="30" class="on">30 jours</button>
+            <button type="button" data-d="90">90 jours</button>
+        </div>
+    </div>
+    <div id="root"><div class="sk"></div><div class="sk"></div></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    var API = 'https://api.lecoinventes.com/listing_stats.php';
+    var AUTH_KEY = 'lecoinventes_auth_v2';
+    var uuid = new URLSearchParams(location.search).get('id') || '';
+    var days = 30;
+
+    function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function token() { try { var a = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}'); return (a.auth && a.auth.token) || a.token || ''; } catch (e) { return ''; } }
+    function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.className = 'toast show'; setTimeout(function () { t.className = 'toast'; }, 3200); }
+    function n(v) { return Number(v || 0).toLocaleString('fr-FR'); }
+    function fmt(v) { return Math.round(v).toLocaleString('fr-FR') + ' FCFA'; }
+    var STATUS = { ACTIVE: 'En ligne', PENDING_MODERATION: 'En vérification', SOLD: 'Vendue', EXPIRED: 'Expirée', SUSPENDED: 'Suspendue', DRAFT: 'Brouillon', REJECTED: 'Refusée', ARCHIVED: 'Archivée' };
+
+    async function call(body) {
+        var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() }, body: JSON.stringify(body) });
+        var d; try { d = await r.json(); } catch (e) { d = { success: false, message: 'Réponse inattendue du serveur.' }; }
+        if (d && d.data && d.data.code === 'AUTH_REQUIRED') { toast('Session expirée. Veuillez vous reconnecter.'); setTimeout(function () { location.href = 'login.html'; }, 1600); d.__auth = true; }
+        return d;
+    }
+
+    function delta(cur, prev) {
+        if (!prev && !cur) return '<span class="delta">Pas de donnée sur la période précédente</span>';
+        if (!prev) return '<span class="delta up">Nouveau sur la période</span>';
+        var p = Math.round((cur - prev) * 100 / prev);
+        return '<span class="delta ' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '+' : '') + p + ' % par rapport à la période précédente</span>';
+    }
+
+    function chart(series) {
+        var W = 640, H = 220, L = 34, R = 10, T = 12, B = 26;
+        var max = 1; series.forEach(function (r) { max = Math.max(max, r.views, r.contacts, r.favorites); });
+        var step = max <= 5 ? 1 : Math.ceil(max / 4);
+        var top = Math.ceil(max / step) * step;
+        var x = function (i) { return L + (series.length > 1 ? i * (W - L - R) / (series.length - 1) : 0); };
+        var y = function (v) { return T + (H - T - B) * (1 - v / top); };
+        var g = '';
+        for (var v = 0; v <= top; v += step) { g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e6e9ed"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" font-size="10" fill="#777" text-anchor="end">' + v + '</text>'; }
+        var every = Math.max(1, Math.ceil(series.length / 6));
+        series.forEach(function (r, i) { if (i % every === 0 || i === series.length - 1) { var d = r.date.split('-'); g += '<text x="' + x(i) + '" y="' + (H - 8) + '" font-size="10" fill="#777" text-anchor="middle">' + d[2] + '/' + d[1] + '</text>'; } });
+        function line(key, color, dash) {
+            var pts = series.map(function (r, i) { return x(i) + ',' + y(r[key]); }).join(' ');
+            return '<polyline fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" ' + (dash ? 'stroke-dasharray="6 4"' : '') + ' points="' + pts + '"/>';
+        }
+        return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Courbe des vues, contacts et favoris par jour">' + g + line('views', '#003153') + line('contacts', '#FF6600') + line('favorites', '#1e9e4a', true) + '</svg>';
+    }
+
+    function tips(d) {
+        var t = d.totals, out = [];
+        var age = (Date.now() - new Date(String(d.listing.created_at).replace(' ', 'T')).getTime()) / 86400000;
+        if (d.listing.status !== 'ACTIVE') out.push('<li>Cette annonce n\'est pas en ligne (' + esc(STATUS[d.listing.status] || d.listing.status) + '), elle ne reçoit plus de visites.</li>');
+        else if (t.views < 10 && age > 3) out.push('<li>Peu de visites. Ajoutez des photos nettes, un titre précis et pensez à <a href="boosts.html">mettre l\'annonce en avant</a>.</li>');
+        else if (t.views >= 20 && t.contacts === 0) out.push('<li>Beaucoup de visites mais aucun contact : revoyez le prix, la description ou les photos.</li>');
+        else if (t.views >= 10 && t.contact_rate >= 5) out.push('<li class="good">Bon taux de contact (' + t.contact_rate + ' %) : l\'annonce convainc ses visiteurs. Répondez vite pour conclure.</li>');
+        if (t.favorites_now >= 3 && t.contacts === 0) out.push('<li>Plusieurs personnes ont gardé cette annonce en favori sans vous contacter : une petite baisse de prix peut les décider.</li>');
+        return out.length ? '<div class="card"><h2>Conseils</h2><ul class="tips">' + out.join('') + '</ul></div>' : '';
+    }
+
+    function renderDetail(d) {
+        document.getElementById('title').textContent = d.listing.title;
+        document.getElementById('subtitle').textContent = (STATUS[d.listing.status] || d.listing.status) + (d.listing.price != null ? ' · ' + fmt(d.listing.price) : '') + ' · ' + n(d.listing.views_lifetime) + ' vue(s) depuis la publication';
+        var t = d.totals, pv = d.previous, pl = d.platforms || {}, tot = 0;
+        Object.keys(pl).forEach(function (k) { tot += pl[k]; });
+        var names = { WEB: 'Web', ANDROID: 'Android', IOS: 'iPhone' };
+        var bars = Object.keys(pl).length ? Object.keys(pl).map(function (k) { return '<div class="bar-row"><span>' + (names[k] || k) + '</span><div class="track"><div class="fill" style="width:' + (tot ? Math.round(pl[k] * 100 / tot) : 0) + '%"></div></div><b>' + n(pl[k]) + '</b></div>'; }).join('') : '<div class="note">Aucune visite sur la période.</div>';
+        document.getElementById('root').innerHTML =
+            '<div class="kpis">' +
+            '<div class="kpi"><small>Vues</small><strong>' + n(t.views) + '</strong>' + delta(t.views, pv.views) + '</div>' +
+            '<div class="kpi"><small>Contacts (appel, message)</small><strong>' + n(t.contacts) + '</strong>' + delta(t.contacts, pv.contacts) + '</div>' +
+            '<div class="kpi"><small>Ajouts aux favoris</small><strong>' + n(t.favorites) + '</strong><span class="delta">' + n(t.favorites_now) + ' au total</span></div>' +
+            '<div class="kpi"><small>Partages</small><strong>' + n(t.shares) + '</strong><span class="delta">Taux de contact : ' + t.contact_rate + ' %</span></div></div>' +
+            '<div class="card"><h2>Évolution par jour</h2><div class="legend"><span><i style="background:#003153"></i>Vues</span><span><i style="background:#FF6600"></i>Contacts</span><span><i style="background:#1e9e4a"></i>Favoris</span></div>' + chart(d.series) +
+            '<div class="note">Une vue est comptée une fois par visiteur et par jour. Vos propres visites ne sont pas comptées.</div></div>' +
+            '<div class="card bars"><h2>Origine des vues</h2>' + bars + '</div>' + tips(d) +
+            '<a class="btn" href="listing-stats.html" style="margin-top:0;background:#fff;color:#003153;border-color:#003153">Toutes mes annonces</a>';
+    }
+
+    function renderOverview(d) {
+        var t = d.totals;
+        var html = '<div class="kpis">' +
+            '<div class="kpi"><small>Vues</small><strong>' + n(t.views) + '</strong></div>' +
+            '<div class="kpi"><small>Contacts</small><strong>' + n(t.contacts) + '</strong></div>' +
+            '<div class="kpi"><small>Favoris (total)</small><strong>' + n(t.favorites) + '</strong></div>' +
+            '<div class="kpi"><small>Partages</small><strong>' + n(t.shares) + '</strong></div></div>';
+        if (!d.listings.length) {
+            html += '<div class="empty"><b>Aucune annonce pour le moment</b>Publiez votre première annonce pour suivre ses visites ici.<br><a class="btn" href="create.html">Publier une annonce</a></div>';
+        } else {
+            html += d.listings.map(function (l) {
+                return '<a class="item" href="listing-stats.html?id=' + encodeURIComponent(l.uuid) + '"><div class="item-top"><h3>' + esc(l.title) + '</h3><span class="st">' + esc(STATUS[l.status] || l.status) + '</span></div>' +
+                    '<div class="nums"><div><b>' + n(l.views) + '</b><small>Vues</small></div><div><b>' + n(l.contacts) + '</b><small>Contacts</small></div><div><b>' + n(l.favorites) + '</b><small>Favoris</small></div><div><b>' + n(l.shares) + '</b><small>Partages</small></div></div></a>';
+            }).join('');
+        }
+        document.getElementById('root').innerHTML = html;
+    }
+
+    async function load() {
+        if (!token()) { toast('Connectez-vous pour voir vos statistiques.'); setTimeout(function () { location.href = 'login.html'; }, 1500); return; }
+        document.getElementById('root').innerHTML = '<div class="sk"></div><div class="sk"></div>';
+        try {
+            var d = await call(uuid ? { action: 'get', listing_uuid: uuid, days: days } : { action: 'get', days: days });
+            if (d.__auth) return;
+            if (!d.success) { document.getElementById('root').innerHTML = '<div class="empty"><b>Statistiques indisponibles</b>' + esc(d.message || '') + '<br><a class="btn" href="listing-stats.html">Toutes mes annonces</a></div>'; return; }
+            if (uuid) renderDetail(d.data); else renderOverview(d.data);
+        } catch (e) { document.getElementById('root').innerHTML = '<div class="empty"><b>Erreur réseau</b>Vérifiez votre connexion puis réessayez.</div>'; }
+    }
+
+    document.querySelectorAll('#seg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            days = parseInt(b.getAttribute('data-d'), 10);
+            document.querySelectorAll('#seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+            load();
+        });
+    });
+    load();
+</script>
+</body>
+</html>

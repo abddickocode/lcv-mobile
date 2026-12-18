@@ -1,0 +1,49 @@
+# Compilation et envoi iOS vers App Store Connect (Codemagic, Mac dans le cloud).
+# Secrets a renseigner dans Codemagic (jamais dans ce fichier) :
+#   - Integration App Store Connect nommee : LCV_ASC (cle API .p8, Key ID, Issuer ID)
+#   - Groupe de variables "lcv_ios" (securisees) :
+#       CERTIFICATE_PRIVATE_KEY            cle privee RSA pour le certificat de distribution
+#       GOOGLE_SERVICE_INFO_PLIST_B64      GoogleService-Info.plist encode en base64
+workflows:
+  ios-appstore:
+    name: LCV iOS App Store
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: LCV_ASC
+    environment:
+      xcode: latest
+      node: 22
+      groups:
+        - lcv_ios
+      vars:
+        BUNDLE_ID: "com.lecoinventes.app"
+    scripts:
+      - name: Dependances npm
+        script: npm ci
+      - name: Fichier Firebase iOS
+        script: |
+          echo "$GOOGLE_SERVICE_INFO_PLIST_B64" | base64 --decode > ios/App/App/GoogleService-Info.plist
+          test -s ios/App/App/GoogleService-Info.plist
+      - name: Synchroniser Capacitor
+        script: npx cap sync ios
+      - name: Notifications en production
+        script: /usr/libexec/PlistBuddy -c "Set :aps-environment production" ios/App/App/App.entitlements
+      - name: Numero de build
+        script: perl -pi -e "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" ios/App/App.xcodeproj/project.pbxproj
+      - name: Signature de l'application
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Compiler l'IPA
+        script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false

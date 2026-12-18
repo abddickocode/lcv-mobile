@@ -1,0 +1,80 @@
+/* Header mobile unifie : valeurs de home.html, limitees au header pour neutraliser les surcharges de chaque page */
+header.header {
+    --box-bg: 238, 246, 255;
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 30px 0 15px;
+    display: flex;
+    justify-content: space-between;
+    background: rgb(255, 255, 255);
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    z-index: 2;
+}
+header.header .custom-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 calc(15px + (20 - 15) * ((100vw - 320px) / (1920 - 320)));
+}
+header.header .head-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+header.header .head-content a.sidebar-btn,
+header.header .head-content a.header-icon-wrapper {
+    width: calc(36px + (48 - 36) * ((100vw - 320px) / (1920 - 320)));
+    height: calc(36px + (48 - 36) * ((100vw - 320px) / (1920 - 320)));
+    padding: 10px;
+    background-color: rgba(var(--box-bg), 1);
+    border: none;
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+header.header .head-content a.sidebar-btn { min-width: 44px; width: 44px; }
+header.header .head-content a.header-icon-wrapper { padding: 0; }
+header.header .head-content a.logo-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(36px + (48 - 36) * ((100vw - 320px) / (1920 - 320)));
+    height: calc(36px + (48 - 36) * ((100vw - 320px) / (1920 - 320)));
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    z-index: 1;
+}
+header.header .head-content a.logo-wrapper .logo-img { height: 60px; width: auto; max-width: 100%; }
+
+/* Verrous : police, interligne et pastilles identiques a home quel que soit le style de la page */
+header.header {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.4;
+}
+header.header .message-dot,
+header.header .notification-dot {
+    position: static;
+    width: 0;
+    height: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}

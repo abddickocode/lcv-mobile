@@ -1,0 +1,316 @@
+/*
+ * LCV - page Profil (account.html) - presentation v2
+ * Cartes sobres, bleu marine et blanc, aucun degrade, aucune bande de couleur, mode nuit coherent.
+ * Charge APRES le style inline de la page. Retirer le <link> pour revenir a l'ancien rendu.
+ */
+.profile-page {
+  --pf-card: var(--lcv-card, #ffffff);
+  --pf-soft: var(--lcv-soft, #f4f6f9);
+  --pf-line: var(--lcv-line, #e4e9ef);
+  --pf-ink: rgb(var(--title-color, 32 35 38));
+  --pf-sub: rgb(var(--content-color, 120 128 140));
+  --pf-accent: var(--lcv-accent, #003153);
+  --pf-radius: 18px;
+  background: transparent !important;
+  min-height: 0 !important;
+  padding: 14px 0 120px 0 !important;
+}
+body.dark .profile-page { --pf-sub: #9fb0c6; --pf-ink: #f2f6fb; }
+.profile-page .custom-container { max-width: 760px; margin: 0 auto; padding: 0 14px; }
+@media (min-width: 992px) { .profile-page .custom-container { max-width: 980px; } }
+
+/* ---------- suppression du style coupon ---------- */
+.profile-page .coupon-left, .profile-page .coupon-right { display: none !important; }
+.profile-page .coupon-discount { display: none !important; }
+.profile-page .coupon-discount::after { display: none !important; }
+
+.profile-page :is(.profile-coupon-box, .wallet-coupon-box, .subscription-coupon-box, .info-coupon-card, .security-coupon-card, .deactivation-coupon-card, .transaction-coupon-card) {
+  display: block !important;
+  background: var(--pf-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pf-line) !important;
+  border-radius: var(--pf-radius) !important;
+  box-shadow: var(--lcv-shadow-sm, 0 2px 10px rgba(0,18,46,.06)) !important;
+  margin: 0 0 14px 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  animation: none !important;
+  transform: none !important;
+}
+.profile-page :is(.info-coupon-card, .transaction-coupon-card):hover { transform: none !important; box-shadow: var(--lcv-shadow, 0 8px 24px rgba(0,18,46,.08)) !important; }
+.profile-page :is(.profile-coupon-box, .wallet-coupon-box, .subscription-coupon-box, .info-coupon-card, .security-coupon-card, .deactivation-coupon-card, .transaction-coupon-card) .coupon-details {
+  width: 100% !important; padding: 18px !important; background: transparent !important;
+}
+
+/* ---------- en-tetes de carte ---------- */
+.profile-page .info-coupon-card .coupon-header,
+.profile-page .security-coupon-card .coupon-header,
+.profile-page .deactivation-coupon-card .deactivation-header {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 14px 0 !important;
+  padding-bottom: 12px; border-bottom: 1px solid var(--pf-line);
+}
+.profile-page .info-coupon-card .coupon-header h3,
+.profile-page .security-coupon-card .coupon-header h3,
+.profile-page .deactivation-coupon-card .deactivation-header h3 {
+  margin: 0 !important; font-size: 16px !important; font-weight: 700 !important; color: var(--pf-ink) !important;
+}
+.profile-page .info-coupon-card .coupon-header .coupon-img,
+.profile-page .security-coupon-card .coupon-header .coupon-img,
+.profile-page .deactivation-coupon-card .deactivation-header .coupon-img,
+.profile-page .wallet-coupon-box .coupon-name .coupon-img,
+.profile-page .subscription-coupon-box .coupon-name .coupon-img {
+  width: 38px !important; height: 38px !important; min-width: 38px; border-radius: 12px !important;
+  background: rgba(var(--lcv-navy, 0 49 83), .08) !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important;
+  display: flex; align-items: center; justify-content: center;
+}
+body.dark .profile-page .coupon-img { background: rgba(124,185,232,.14) !important; }
+.profile-page .coupon-img i { font-size: 16px !important; color: var(--pf-accent) !important; }
+body.dark .profile-page .coupon-img i { color: #9cc8f5 !important; }
+
+/* ---------- carte identite ---------- */
+.profile-page .profile-coupon-box .coupon-details { padding: 20px 18px 16px !important; }
+.profile-page .profile-coupon-box .coupon-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px !important; }
+.profile-page .profile-avatar-wrapper { position: relative; flex: 0 0 auto; }
+.profile-page .profile-avatar {
+  width: 84px !important; height: 84px !important; border-radius: 50% !important;
+  background: var(--pf-accent) !important; background-image: none !important;
+  border: 3px solid var(--pf-card) !important; box-shadow: 0 0 0 2px var(--pf-line) !important;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff;
+  font-size: 28px; font-weight: 700;
+}
+body.dark .profile-page .profile-avatar { background: #1e4f87 !important; }
+.profile-page .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-page .avatar-fallback { color: #fff !important; font-weight: 700; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.profile-page .avatar-edit-btn {
+  position: absolute !important; right: -2px; bottom: -2px; width: 30px !important; height: 30px !important;
+  border-radius: 50% !important; background: var(--pf-card) !important; background-image: none !important;
+  border: 1px solid var(--pf-line) !important; box-shadow: var(--lcv-shadow-sm, 0 2px 8px rgba(0,0,0,.12));
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--pf-accent) !important;
+}
+.profile-page .avatar-edit-btn i { font-size: 13px; color: var(--pf-accent) !important; }
+body.dark .profile-page .avatar-edit-btn i { color: #9cc8f5 !important; }
+.profile-page .profile-coupon-box .coupon-info { min-width: 0; flex: 1; }
+.profile-page .profile-coupon-box .coupon-info h5 {
+  margin: 0 0 4px 0 !important; font-size: 20px !important; font-weight: 800 !important; color: var(--pf-ink) !important;
+  line-height: 1.2; overflow-wrap: anywhere;
+}
+.profile-page .profile-coupon-box .coupon-info p { margin: 0 0 3px 0 !important; font-size: 13px !important; color: var(--pf-sub) !important; display: flex; align-items: center; gap: 7px; }
+.profile-page .profile-coupon-box .coupon-info p i { color: var(--pf-sub) !important; font-size: 12px; width: 14px; text-align: center; }
+.profile-page .profile-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.profile-page .badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px !important; border-radius: 999px !important;
+  font-size: 11.5px !important; font-weight: 600 !important; background: var(--pf-soft) !important; background-image: none !important;
+  color: var(--pf-ink) !important; border: 1px solid var(--pf-line) !important; box-shadow: none !important;
+}
+.profile-page .badge i { font-size: 11px; color: var(--pf-accent); }
+body.dark .profile-page .badge i { color: #9cc8f5; }
+.profile-page .badge-certified, .profile-page .badge-verified, .profile-page .badge-premium, .profile-page .badge-professional, .profile-page .badge-business {
+  background: rgba(var(--lcv-navy, 0 49 83), .08) !important; color: var(--pf-accent) !important; border-color: rgba(var(--lcv-navy, 0 49 83), .18) !important;
+}
+body.dark .profile-page :is(.badge-certified, .badge-verified, .badge-premium, .badge-professional, .badge-business) { background: rgba(124,185,232,.14) !important; color: #b9d6f7 !important; border-color: rgba(124,185,232,.3) !important; }
+
+.profile-page .stats-grid {
+  display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 0 !important; margin: 0 !important;
+  border: 1px solid var(--pf-line); border-radius: 14px; overflow: hidden; background: var(--pf-soft);
+}
+.profile-page .stats-grid .stat-item { padding: 12px 6px !important; text-align: center; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.profile-page .stats-grid .stat-item + .stat-item { border-left: 1px solid var(--pf-line) !important; }
+.profile-page .stat-number { font-size: 18px !important; font-weight: 800 !important; color: var(--pf-ink) !important; line-height: 1.1; }
+.profile-page .stat-label { font-size: 11px !important; color: var(--pf-sub) !important; margin-top: 3px; }
+@media (max-width: 380px) { .profile-page .stats-grid { grid-template-columns: repeat(2, 1fr); } .profile-page .stats-grid .stat-item:nth-child(3) { border-left: 0 !important; } .profile-page .stats-grid .stat-item:nth-child(n+3) { border-top: 1px solid var(--pf-line); } }
+
+/* ---------- portefeuille ---------- */
+.profile-page .wallet-coupon-box { background: var(--pf-accent) !important; border-color: transparent !important; color: #fff; }
+body.dark .profile-page .wallet-coupon-box { background: #14304f !important; border-color: #24476f !important; }
+.profile-page .wallet-coupon-box .coupon-content { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.profile-page .wallet-coupon-box .coupon-name { display: flex; align-items: center; gap: 12px; }
+.profile-page .wallet-coupon-box .coupon-name .coupon-img { background: rgba(255,255,255,.14) !important; }
+.profile-page .wallet-coupon-box .coupon-name .coupon-img i { color: #fff !important; }
+.profile-page .wallet-coupon-box h5 { margin: 0 !important; font-size: 15px !important; color: #fff !important; font-weight: 700; }
+.profile-page .wallet-coupon-box h6 { margin: 2px 0 0 !important; font-size: 12px !important; color: rgba(255,255,255,.72) !important; font-weight: 400; }
+.profile-page .wallet-coupon-box .balance-display { text-align: right; }
+.profile-page .wallet-coupon-box .balance-display h3 { margin: 0 !important; font-size: 24px !important; font-weight: 800 !important; color: #fff !important; }
+.profile-page .wallet-coupon-box .balance-display p { margin: 2px 0 0 !important; font-size: 11.5px !important; color: rgba(255,255,255,.72) !important; }
+.profile-page .wallet-coupon-box .balance-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 14px; }
+.profile-page .wallet-coupon-box .balance-item { background: rgba(255,255,255,.1) !important; border-radius: 12px !important; padding: 9px 11px !important; border: 0 !important; }
+.profile-page .wallet-coupon-box .balance-item-value { color: #fff !important; font-weight: 700; font-size: 14px !important; }
+.profile-page .wallet-coupon-box .balance-item-label { color: rgba(255,255,255,.7) !important; font-size: 11px !important; }
+.profile-page .wallet-coupon-box .coupon-note { color: rgba(255,255,255,.8) !important; background: rgba(255,255,255,.08) !important; border: 0 !important; border-radius: 10px; }
+.profile-page .wallet-coupon-box .card-actions { display: flex; gap: 8px; margin-top: 14px !important; justify-content: stretch !important; flex-wrap: wrap; }
+.profile-page .wallet-coupon-box .card-actions .btn-action { flex: 1 1 140px; justify-content: center; background: #fff !important; color: var(--pf-accent) !important; border: 0 !important; }
+.profile-page .wallet-coupon-box .card-actions .btn-action.btn-primary { background: rgba(255,255,255,.14) !important; color: #fff !important; }
+.profile-page .wallet-coupon-box .card-actions .btn-action i { color: inherit !important; }
+
+/* ---------- abonnement ---------- */
+.profile-page .subscription-coupon-box .subscription-display h3 { color: var(--pf-ink) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.profile-page .subscription-coupon-box .coupon-note { background: var(--pf-soft) !important; color: var(--pf-sub) !important; border: 1px solid var(--pf-line) !important; }
+
+/* ---------- onglets ---------- */
+.profile-page .tabs-section { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+.profile-page .tabs {
+  display: flex !important; gap: 8px; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 12px; margin: 0 0 6px !important;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; border: 0 !important; background: transparent !important;
+  background: transparent !important;
+}
+.profile-page .tabs::-webkit-scrollbar { display: none; }
+.profile-page .tab-btn {
+  flex: 0 0 auto; scroll-snap-align: start; display: inline-flex !important; align-items: center; gap: 7px;
+  padding: 9px 15px !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 600 !important;
+  background: var(--pf-soft) !important; background-image: none !important; color: var(--pf-sub) !important; border: 1px solid var(--pf-line) !important;
+  box-shadow: none !important; white-space: nowrap; min-height: 40px;
+}
+.profile-page .tab-btn i { font-size: 13px; color: inherit !important; }
+.profile-page .tab-btn.active { background: var(--pf-accent) !important; color: #fff !important; border-color: var(--pf-accent) !important; }
+body.dark .profile-page .tab-btn.active { background: #1e4f87 !important; border-color: #1e4f87 !important; }
+.profile-page .tab-content { background: transparent !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; }
+.profile-page .cards-grid { display: grid !important; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 720px) { .profile-page .cards-grid { grid-template-columns: 1fr 1fr; } }
+.profile-page .cards-grid > * { margin: 0 !important; }
+
+/* ---------- lignes d'information ---------- */
+.profile-page .info-grid { display: block; }
+.profile-page .info-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 11px 0 !important; border-bottom: 1px solid var(--pf-line) !important; }
+.profile-page .info-row:last-child { border-bottom: 0 !important; }
+.profile-page .info-label { font-size: 13px !important; color: var(--pf-sub) !important; }
+.profile-page .info-value { font-size: 14px !important; font-weight: 600 !important; color: var(--pf-ink) !important; text-align: right; overflow-wrap: anywhere; }
+.profile-page .info-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- boutons ---------- */
+.profile-page .btn-action, .profile-page .action-buttons .btn-primary, .profile-page .action-buttons .btn-danger {
+  display: inline-flex !important; align-items: center; gap: 8px; justify-content: center; min-height: 42px;
+  padding: 10px 16px !important; border-radius: 12px !important; font-size: 13.5px !important; font-weight: 600 !important;
+  box-shadow: none !important; background-image: none !important; cursor: pointer; transition: opacity .15s;
+}
+.profile-page .btn-primary, .profile-page .btn-pay, .profile-page .btn-view { background: var(--pf-accent) !important; color: #fff !important; border: 1px solid var(--pf-accent) !important; }
+body.dark .profile-page :is(.btn-primary, .btn-pay, .btn-view) { background: #1e4f87 !important; border-color: #1e4f87 !important; }
+.profile-page .btn-wallet, .profile-page .btn-cash { background: var(--pf-soft) !important; color: var(--pf-ink) !important; border: 1px solid var(--pf-line) !important; }
+.profile-page .btn-danger { background: transparent !important; color: #c62828 !important; border: 1px solid rgba(198,40,40,.35) !important; }
+body.dark .profile-page .btn-danger { color: #ff8a8a !important; border-color: rgba(255,138,138,.4) !important; }
+.profile-page .btn-action:active, .profile-page .tab-btn:active { opacity: .85; }
+.profile-page .btn-icon { background: var(--pf-soft) !important; color: var(--pf-ink) !important; border: 1px solid var(--pf-line) !important; box-shadow: none !important; }
+
+/* ---------- formulaires ---------- */
+.profile-page .form-control, .modal-container .form-control {
+  background: var(--pf-soft) !important; color: var(--pf-ink) !important; border: 1px solid var(--pf-line) !important; border-radius: 12px !important;
+  min-height: 44px; padding: 10px 12px !important; font-size: 14px !important; box-shadow: none !important;
+}
+.profile-page .form-control:focus, .modal-container .form-control:focus { border-color: var(--pf-accent) !important; outline: 2px solid rgba(var(--lcv-electric, 30 123 255), .25); }
+.profile-page .form-label { font-size: 13px !important; font-weight: 600 !important; color: var(--pf-ink) !important; margin-bottom: 6px !important; }
+.profile-page .form-group { margin-bottom: 14px; }
+.profile-page .security-status, .profile-page .status-enabled, .profile-page .status-disabled { background-image: none !important; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 4px 10px; }
+.profile-page .status-enabled { background: rgba(var(--lcv-navy, 0 49 83), .1) !important; color: var(--pf-accent) !important; }
+.profile-page .status-disabled { background: var(--pf-soft) !important; color: var(--pf-sub) !important; }
+.profile-page .password-strength-bar { background: var(--pf-line) !important; border-radius: 6px; height: 6px; }
+
+/* ---------- etats vides, transactions ---------- */
+.profile-page .empty-state { background: var(--pf-soft) !important; border: 1px dashed var(--pf-line) !important; border-radius: 14px !important; padding: 26px 16px !important; text-align: center; color: var(--pf-sub) !important; }
+.profile-page .empty-state i { font-size: 26px !important; color: var(--pf-sub) !important; opacity: .7; }
+.profile-page .empty-state h4 { font-size: 15px !important; color: var(--pf-ink) !important; margin: 8px 0 4px !important; }
+.profile-page .empty-state p { font-size: 13px !important; margin: 0 !important; }
+.profile-page .transaction-coupon-card .coupon-details { padding: 14px !important; }
+.profile-page .transaction-coupon-card .amount-value { color: var(--pf-ink) !important; }
+.profile-page .transaction-coupon-card .badge { font-size: 11px !important; }
+
+/* ---------- pied de page d'actions ---------- */
+.profile-page .action-buttons { display: grid !important; grid-template-columns: 1fr; gap: 10px; margin-top: 22px !important; padding: 0 !important; background: transparent !important; position: static !important; }
+@media (min-width: 640px) { .profile-page .action-buttons { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- modales ---------- */
+.modal-container { background: var(--lcv-card, #fff) !important; color: rgb(var(--title-color, 32 35 38)) !important; border-radius: 22px !important; border: 1px solid var(--lcv-line, #e4e9ef) !important; box-shadow: 0 24px 60px rgba(0,18,46,.25) !important; }
+body.dark .modal-container { color: #f2f6fb !important; }
+.modal-container .modal-header, .modal-container .modal-footer { background: transparent !important; background-image: none !important; border-color: var(--lcv-line, #e4e9ef) !important; }
+.modal-container .modal-title { color: inherit !important; font-weight: 700; }
+.modal-container .modal-btn { border-radius: 12px !important; min-height: 42px; font-weight: 600; background-image: none !important; box-shadow: none !important; }
+.modal-container .modal-btn.primary { background: var(--lcv-accent, #003153) !important; color: #fff !important; border: 0 !important; }
+body.dark .modal-container .modal-btn.primary { background: #1e4f87 !important; }
+.modal-container .modal-btn.secondary { background: var(--lcv-soft, #f4f6f9) !important; color: inherit !important; border: 1px solid var(--lcv-line, #e4e9ef) !important; }
+
+/* ---------- nouveaux blocs (script lcv-profile.js) ---------- */
+.pf-card { background: var(--pf-card); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); padding: 16px; margin: 0 0 14px 0; box-shadow: var(--lcv-shadow-sm, 0 2px 10px rgba(0,18,46,.06)); }
+.pf-card h3 { font-size: 15px; font-weight: 700; color: var(--pf-ink); margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px; }
+.pf-card h3 i { color: var(--pf-accent); font-size: 14px; }
+body.dark .pf-card h3 i { color: #9cc8f5; }
+.pf-card p.pf-sub { margin: 0 0 12px 0; font-size: 13px; color: var(--pf-sub); line-height: 1.45; }
+.pf-meter { height: 8px; background: var(--pf-soft); border: 1px solid var(--pf-line); border-radius: 999px; overflow: hidden; }
+.pf-meter > span { display: block; height: 100%; background: var(--pf-accent); border-radius: 999px; transition: width .4s ease; }
+body.dark .pf-meter > span { background: #4a90e2; }
+.pf-meter-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.pf-meter-row strong { font-size: 22px; font-weight: 800; color: var(--pf-ink); }
+.pf-meter-row span { font-size: 12.5px; color: var(--pf-sub); }
+.pf-steps { list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; gap: 8px; }
+.pf-steps li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--pf-ink); }
+.pf-steps li .pf-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--pf-line); flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; }
+.pf-steps li.done { color: var(--pf-sub); }
+.pf-steps li.done .pf-dot { background: var(--pf-accent); border-color: var(--pf-accent); color: #fff; }
+body.dark .pf-steps li.done .pf-dot { background: #1e4f87; border-color: #1e4f87; }
+.pf-steps li button, .pf-steps li a { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--pf-accent); background: transparent; border: 0; padding: 6px 4px; cursor: pointer; text-decoration: none; }
+body.dark .pf-steps li button, body.dark .pf-steps li a { color: #9cc8f5; }
+.pf-list { list-style: none; margin: 0; padding: 0; }
+.pf-list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--pf-line); }
+.pf-list li:last-child { border-bottom: 0; }
+.pf-list .pf-ico { width: 36px; height: 36px; border-radius: 12px; background: rgba(var(--lcv-navy, 0 49 83), .08); color: var(--pf-accent); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+body.dark .pf-list .pf-ico { background: rgba(124,185,232,.14); color: #9cc8f5; }
+.pf-list .pf-txt { flex: 1; min-width: 0; }
+.pf-list .pf-txt b { display: block; font-size: 14px; color: var(--pf-ink); font-weight: 600; overflow-wrap: anywhere; }
+.pf-list .pf-txt small { display: block; font-size: 12px; color: var(--pf-sub); margin-top: 1px; }
+.pf-list .pf-go { color: var(--pf-sub); font-size: 12px; }
+.pf-list a.pf-row, .pf-list button.pf-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; background: transparent; border: 0; text-align: left; color: inherit; text-decoration: none; cursor: pointer; }
+.pf-mini { font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--pf-line); background: var(--pf-soft); color: var(--pf-ink); cursor: pointer; min-height: 34px; }
+.pf-note { margin: 10px 0 0 0; padding: 10px 12px; border-radius: 12px; background: var(--pf-soft); border: 1px solid var(--pf-line); font-size: 12.5px; line-height: 1.45; color: var(--pf-sub); }
+.pf-seg { display: inline-flex; border: 1px solid var(--pf-line); border-radius: 12px; overflow: hidden; background: var(--pf-soft); }
+.pf-seg button { border: 0; background: transparent; padding: 8px 14px; font-size: 13px; font-weight: 600; color: var(--pf-sub); cursor: pointer; min-height: 38px; }
+.pf-seg button.on { background: var(--pf-accent); color: #fff; }
+body.dark .pf-seg button.on { background: #1e4f87; }
+.pf-verified { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--pf-accent); }
+
+/* ---------- cartes qui demarraient invisibles (animation retiree) ---------- */
+.profile-page :is(.profile-coupon-box, .wallet-coupon-box, .subscription-coupon-box, .info-coupon-card, .security-coupon-card, .deactivation-coupon-card, .transaction-coupon-card) { opacity: 1 !important; }
+
+/* ---------- carte "Confiance du compte" (lcv-security.js) ---------- */
+.profile-page .lcvt, #lcvs-idcard {
+  background: var(--lcv-card, #fff) !important; border: 1px solid var(--lcv-line, #e4e9ef) !important; border-radius: 18px !important;
+  box-shadow: var(--lcv-shadow-sm, 0 2px 10px rgba(0,18,46,.06)); margin: 0 0 14px 0 !important; color: rgb(var(--title-color, 32 35 38)) !important;
+}
+body.dark #lcvs-idcard { color: #f2f6fb !important; }
+#lcvs-idcard .lcvt-ring .fg { stroke: var(--lcv-accent, #003153) !important; }
+body.dark #lcvs-idcard .lcvt-ring .fg { stroke: #4a90e2 !important; }
+#lcvs-idcard .lcvt-ring.full .fg { stroke: var(--lcv-accent, #003153) !important; }
+#lcvs-idcard .lcvt-ring .bg { stroke: var(--lcv-line, #e4e9ef) !important; }
+#lcvs-idcard .lcvt-head h4 { color: inherit !important; }
+#lcvs-idcard .lcvt-head p, #lcvs-idcard .lcvt-txt span { color: #6b7686 !important; }
+body.dark #lcvs-idcard :is(.lcvt-head p, .lcvt-txt span) { color: #9fb0c6 !important; }
+#lcvs-idcard .lcvt-txt b { color: inherit !important; }
+#lcvs-idcard .lcvt-lvl, #lcvs-idcard .lcvt-lvl.full { background: rgba(0,49,83,.08) !important; color: var(--lcv-accent, #003153) !important; }
+body.dark #lcvs-idcard :is(.lcvt-lvl, .lcvt-lvl.full) { background: rgba(124,185,232,.14) !important; color: #b9d6f7 !important; }
+#lcvs-idcard .lcvt-row { border-color: var(--lcv-line, #e4e9ef) !important; background: var(--lcv-soft, #f4f6f9); border-radius: 14px !important; }
+#lcvs-idcard .lcvt-ico, #lcvs-idcard .lcvt-row.ok .lcvt-ico, #lcvs-idcard .lcvt-row.wait .lcvt-ico { background: rgba(0,49,83,.1) !important; color: var(--lcv-accent, #003153) !important; }
+body.dark #lcvs-idcard :is(.lcvt-ico, .lcvt-row.ok .lcvt-ico, .lcvt-row.wait .lcvt-ico) { background: rgba(124,185,232,.14) !important; color: #9cc8f5 !important; }
+#lcvs-idcard .lcvt-act { background: var(--lcv-accent, #003153) !important; color: #fff !important; border-radius: 10px !important; }
+body.dark #lcvs-idcard .lcvt-act { background: #1e4f87 !important; }
+#lcvs-idcard .lcvt-act.ghost { background: transparent !important; color: var(--lcv-accent, #003153) !important; border: 1px solid var(--lcv-accent, #003153) !important; }
+body.dark #lcvs-idcard .lcvt-act.ghost { color: #9cc8f5 !important; border-color: #9cc8f5 !important; }
+#lcvs-idcard .lcvt-done { color: var(--lcv-accent, #003153) !important; }
+body.dark #lcvs-idcard .lcvt-done { color: #9cc8f5 !important; }
+
+/* ---------- corrections de mise en page mobile (priorite sur les media queries d'origine) ---------- */
+.profile-page .profile-coupon-box .coupon-details .coupon-header { flex-direction: row !important; text-align: left !important; gap: 16px !important; align-items: center !important; }
+.profile-page .profile-avatar-wrapper { width: 84px; height: 84px; }
+.profile-page .profile-coupon-box .coupon-details .stats-grid { grid-template-columns: repeat(4, 1fr) !important; }
+@media (max-width: 360px) { .profile-page .profile-coupon-box .coupon-details .stats-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+.profile-page .wallet-coupon-box .coupon-details .coupon-content,
+.profile-page .subscription-coupon-box .coupon-details .coupon-content { flex-direction: row !important; align-items: center !important; flex-wrap: wrap; gap: 12px !important; }
+.profile-page .wallet-coupon-box .coupon-details .balance-display { width: auto !important; text-align: right !important; margin-left: auto; }
+.profile-page .info-coupon-card .coupon-details .info-grid { display: block !important; gap: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.profile-page .info-coupon-card .coupon-details .info-row { align-items: center !important; padding: 11px 0 !important; border-bottom: 1px solid var(--pf-line) !important; }
+.profile-page .info-coupon-card .coupon-details .info-row:last-child { border-bottom: 0 !important; padding-bottom: 0 !important; }
+.profile-page .info-coupon-card .coupon-details .info-label, .profile-page .info-coupon-card .coupon-details .info-value { flex: 0 1 auto !important; }
+.profile-page .info-coupon-card .coupon-details .info-value { max-width: 62%; }
+.profile-page .info-coupon-card .coupon-details .coupon-header { margin: 0 0 6px 0 !important; }
+.profile-page .tab-btn { min-width: 0 !important; }
+.profile-page .action-buttons .btn-primary, .profile-page .action-buttons .btn-danger { width: 100% !important; }
+.profile-page .page-header { display: none; }
+.profile-page .profile-badges { flex-wrap: wrap !important; }
+.profile-page .stat-label { font-size: 10.5px !important; line-height: 1.2; overflow-wrap: anywhere; }
+.profile-page .wallet-coupon-box .balance-details { border: 0 !important; padding: 0 !important; margin-top: 14px !important; }
+.profile-page .wallet-coupon-box .coupon-details .coupon-note { margin-top: 12px; }

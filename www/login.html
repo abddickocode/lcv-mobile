@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIABLES COUPON ===== */
+        :root {
+            --theme-color: 0, 49, 83;
+            --title-color: 32, 35, 38;
+            --content-color: 153, 153, 153;
+            --secondary-color: 124, 185, 232;
+            --border-color: 220, 223, 226;
+            --light-color: 248, 249, 250;
+            --error-color: 239, 68, 68;
+            --success-color: 16, 185, 129;
+            --warning-color: 245, 158, 11;
+            --coupon-1: 153, 153, 153;
+            --coupon-2: 30, 60, 110;
+            --coupon-3: 173, 110, 51;
+            --coupon-4: 123, 51, 157;
+            
+            --primary-color: rgb(var(--theme-color));
+            --primary-light: rgba(var(--theme-color), 0.1);
+            --primary-dark: rgba(var(--theme-color), 0.8);
+            --dark-color: rgb(var(--title-color));
+            --text-color: rgb(var(--title-color));
+            --text-light: rgb(var(--content-color));
+            --box-bg: rgb(var(--light-color));
+            
+            --shadow-sm: 0px 2px 4px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0px 4px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0px 8px 16px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0px 16px 32px rgba(0, 0, 0, 0.16);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 420px;
+            overflow: hidden;
+            position: relative;
+            animation: couponEntry 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(var(--border-color), 0.5);
+        }
+
+        .logo-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, rgba(var(--coupon-2), 1) 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background: white;
+            padding: 0.75rem;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), rgba(var(--coupon-2), 1));
+            color: white;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: var(--radius-md);
+        }
+
+        .logo-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-header p {
+            opacity: 0.95;
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1;
+            max-width: 20rem;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        .form-container {
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(to right, rgba(var(--coupon-1), 0.1), rgba(var(--coupon-2), 0.1));
+            border-radius: var(--radius-lg);
+            border-left: 4px solid rgb(var(--coupon-2));
+        }
+
+        .form-header p {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== CORRECTION GROUPE DE FORMULAIRE ===== */
+        .form-group {
+            margin-bottom: 1.75rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 0.875rem;
+            padding-left: 0.5rem;
+            position: relative;
+        }
+
+        .form-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 4px;
+            height: 16px;
+            background: linear-gradient(to bottom, rgb(var(--coupon-2)), rgb(var(--coupon-4)));
+            border-radius: 2px;
+            transform: translateY(-50%);
+        }
+
+        .required::after {
+            content: ' *';
+            color: rgb(var(--error-color));
+            font-weight: bold;
+            margin-left: 2px;
+        }
+
+        /* ===== CORRECTION INPUT WRAPPER ===== */
+        .input-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            border: 2px solid rgba(var(--border-color), 0.8);
+            background: var(--box-bg);
+            transition: var(--transition);
+            overflow: visible; /* Changé de hidden à visible */
+        }
+
+        .input-wrapper:focus-within {
+            border-color: rgb(var(--coupon-2));
+            box-shadow: 0 0 0 4px rgba(var(--coupon-2), 0.15);
+            transform: translateY(-2px);
+        }
+
+        .input-wrapper.has-error {
+            border-color: rgb(var(--error-color));
+            box-shadow: 0 0 0 4px rgba(var(--error-color), 0.15);
+        }
+
+        .input-wrapper.has-success {
+            border-color: rgb(var(--success-color));
+            box-shadow: 0 0 0 4px rgba(var(--success-color), 0.15);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgb(var(--coupon-2));
+            z-index: 2;
+            font-size: 1.125rem;
+            transition: var(--transition);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--coupon-2), 0.1);
+            border-radius: var(--radius-sm);
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.5rem;
+            border: none;
+            background: transparent;
+            font-size: 0.9375rem;
+            transition: var(--transition);
+            font-family: inherit;
+            color: var(--text-color);
+            outline: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-input::placeholder {
+            color: rgba(var(--content-color), 0.7);
+            font-size: 0.875rem;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(var(--coupon-2), 0.1);
+            border: none;
+            color: rgb(var(--coupon-2));
+            cursor: pointer;
+            padding: 0.375rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            z-index: 2;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        /* ===== MESSAGES SOUS L'INPUT ===== */
+        .input-messages {
+            margin-top: 0.5rem;
+            position: relative;
+            min-height: 20px;
+        }
+
+        .input-hint {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #6B7280;
+            transition: all 0.3s ease;
+        }
+
+        .input-hint i {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .error-message {
+            color: rgb(var(--error-color));
+            font-size: 0.8125rem;
+            display: none;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid rgb(var(--error-color));
+            background: rgba(var(--error-color), 0.05);
+            font-weight: 500;
+            position: relative;
+            padding-left: 2.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .error-message::before {
+            content: '!';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .success-message {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #10b981;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+        }
+
+        /* ===== IDENTIFIER TYPE BADGE ===== */
+        .identifier-type-badge {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .identifier-type-badge.email {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .identifier-type-badge.phone {
+            background: rgba(59, 130, 246, 0.1);
+            color: #2563EB;
+        }
+
+        .identifier-type-badge.username {
+            background: rgba(139, 92, 246, 0.1);
+            color: #7C3AED;
+        }
+
+        /* ===== PASSWORD STRENGTH ===== */
+        .password-strength {
+            margin-top: 0.75rem;
+            background: rgba(var(--coupon-1), 0.05);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid rgb(var(--coupon-1));
+        }
+
+        .strength-meter {
+            height: 6px;
+            background: rgba(var(--border-color), 0.5);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.375rem;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .strength-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: right;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== FORM OPTIONS ===== */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(var(--coupon-1), 0.03);
+            border-radius: var(--radius-md);
+            border: 1px dashed rgba(var(--coupon-1), 0.3);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-color);
+            font-size: 0.875rem;
+            cursor: pointer;
+            user-select: none;
+            font-weight: 500;
+        }
+
+        .remember-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-sm);
+            border: 2px solid rgb(var(--coupon-2));
+            background: white;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            appearance: none;
+            -webkit-appearance: none;
+            flex-shrink: 0;
+        }
+
+        .remember-checkbox:checked {
+            background: rgb(var(--coupon-2));
+            border-color: rgb(var(--coupon-2));
+        }
+
+        .remember-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 0.875rem;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .forgot-link {
+            color: rgb(var(--coupon-2));
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 0.375rem 0.75rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .forgot-link:hover {
+            color: rgb(var(--coupon-4));
+            background: rgba(var(--coupon-4), 0.1);
+        }
+
+        /* ===== SUBMIT BUTTON ===== */
+        .submit-btn {
+            width: 100%;
+            padding: 1.125rem;
+            background: linear-gradient(135deg, rgb(var(--coupon-2)) 0%, var(--primary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(var(--coupon-2), 0.3);
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(var(--coupon-2), 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .submit-btn.loading {
+            color: transparent;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ===== SOCIAL LOGIN ===== */
+        .social-divider {
+            display: flex;
+            align-items: center;
+            margin: 2.5rem 0;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .social-divider::before,
+        .social-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(var(--coupon-1), 0.5), transparent);
+        }
+
+        .social-divider span {
+            padding: 0 1.5rem;
+            background: white;
+            color: rgb(var(--coupon-1));
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 2px solid rgba(var(--border-color), 0.8);
+            border-radius: var(--radius-lg);
+            background: white;
+            color: var(--text-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+            font-family: inherit;
+        }
+
+        .social-btn:hover {
+            border-color: rgb(var(--coupon-2));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--coupon-1), 0.1);
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            color: rgb(var(--coupon-2));
+            z-index: 1;
+        }
+
+        /* ===== SIGNUP SECTION ===== */
+        .signup-section {
+            text-align: center;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(to bottom, rgba(var(--coupon-1), 0.03), transparent);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .signup-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(var(--coupon-1), 0.3) 10px,
+                rgba(var(--coupon-1), 0.3) 20px
+            );
+        }
+
+        .signup-text {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .signup-link {
+            color: rgb(var(--coupon-2));
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.875rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(var(--coupon-2), 0.1);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(var(--coupon-2), 0.2);
+        }
+
+        .signup-link:hover {
+            color: rgb(var(--coupon-4));
+            background: rgba(var(--coupon-4), 0.15);
+            border-color: rgba(var(--coupon-4), 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(var(--coupon-2), 0.1);
+        }
+
+        .signup-link i {
+            transition: var(--transition);
+        }
+
+        .signup-link:hover i {
+            transform: translateX(4px);
+        }
+
+        /* ===== SECURITY BADGE ===== */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(var(--success-color), 0.05), rgba(var(--coupon-2), 0.05));
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(var(--success-color), 0.2);
+        }
+
+        .security-icon {
+            color: rgb(var(--success-color));
+            font-size: 1.25rem;
+            z-index: 1;
+        }
+
+        .security-text {
+            font-size: 0.8125rem;
+            color: rgb(var(--success-color));
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+
+        /* ===== MODALS ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(8px);
+            padding: 1rem;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(var(--border-color), 0.5);
+        }
+
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(to right, rgb(var(--coupon-2)), rgb(var(--coupon-4)));
+        }
+
+        .modal.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(var(--coupon-1), 0.1);
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            font-size: 1.125rem;
+            line-height: 1;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--text-color);
+            background: rgba(var(--coupon-1), 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: bounce 0.5s ease;
+        }
+
+        .modal-icon.success { color: rgb(var(--success-color)); }
+        .modal-icon.error { color: rgb(var(--error-color)); }
+        .modal-icon.warning { color: rgb(var(--warning-color)); }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, rgb(var(--coupon-2)), rgb(var(--coupon-4)));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-message {
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 0.9375rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: inherit;
+            min-width: 120px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, rgb(var(--coupon-2)) 0%, var(--primary-color) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(var(--coupon-2), 0.3);
+        }
+
+        .modal-btn.secondary {
+            background: white;
+            color: var(--text-color);
+            border: 2px solid rgba(var(--coupon-1), 0.5);
+            box-shadow: 0 2px 8px rgba(var(--coupon-1), 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(var(--border-color), 0.5);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(var(--border-color), 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, rgb(var(--coupon-2)), rgb(var(--coupon-4)));
+            border-radius: 3px;
+            animation: countdown 5s linear forwards;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes couponEntry {
+            0% { opacity: 0; transform: scale(0.9) rotateX(-10deg); }
+            100% { opacity: 1; transform: scale(1) rotateX(0); }
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes countdown {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        #identifierIcon.pulse {
+            animation: iconPulse 0.5s ease;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .login-container {
+                max-width: 100%;
+                border-radius: var(--radius-lg);
+            }
+
+            .logo-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .logo-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .forgot-link {
+                align-self: stretch;
+                text-align: center;
+            }
+
+            .modal {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+
+            .modal-btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+<body>
+    <main class="login-container" id="loginContainer">
+        <header class="logo-header">
+            <div class="logo" id="logoContainer">
+                <div class="logo-fallback">LCV</div>
+            </div>
+            <h1>LeCoinVentes</h1>
+            <p>Connectez-vous à votre espace personnel</p>
+        </header>
+
+        <section class="form-container" id="formContainer">
+            <div class="form-header">
+                <h2>Connexion</h2>
+                <p>Entrez vos identifiants pour accéder à votre compte</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <!-- Champ Identifiant Universel CORRIGÉ -->
+                <div class="form-group">
+                    <label for="identifier" class="form-label required">Identifiant</label>
+                    <div class="input-wrapper" id="identifierWrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-user" id="identifierIcon"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="identifier" 
+                            class="form-input" 
+                            placeholder="Email, n° ou nom d'utilisateur" 
+                            required 
+                            autocomplete="username"
+                            aria-describedby="identifierHint identifierError"
+                            aria-invalid="false"
+                            inputmode="text"
+                        >
+                    </div>
+                    <!-- Messages sous l'input -->
+                    <div class="input-messages">
+                        <span class="input-hint" id="identifierHint">
+                            <i class="fas fa-info-circle"></i>
+                            <span id="identifierHintText">Entrez votre email, téléphone ou nom d'utilisateur</span>
+                        </span>
+                        <div class="success-message" id="identifierSuccess" role="status">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="identifierType"></span>
+                        </div>
+                    </div>
+                    <div class="error-message" id="identifierError" role="alert"></div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="password" class="form-label required">Mot de passe</label>
+                    <div class="input-wrapper" id="passwordWrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-input" 
+                            placeholder="Minimum 5 caractères" 
+                            required 
+                            minlength="5"
+                            autocomplete="current-password"
+                            aria-describedby="passwordError passwordStrength"
+                            aria-invalid="false"
+                        >
+                        <button 
+                            type="button" 
+                            class="password-toggle" 
+                            id="togglePassword"
+                            aria-label="Afficher le mot de passe"
+                            aria-controls="password"
+                        >
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError" role="alert"></div>
+                    <div class="password-strength" id="passwordStrengthContainer" aria-live="polite">
+                        <div class="strength-meter">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText"></div>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input 
+                            type="checkbox" 
+                            id="remember" 
+                            class="remember-checkbox"
+                            aria-checked="false"
+                        >
+                        <span>Se souvenir de moi</span>
+                    </label>
+                    <a href="recovery.html" class="forgot-link" id="forgotPasswordLink">
+                        Mot de passe oublié ?
+                    </a>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn" id="submitBtn" aria-busy="false">
+                    <span id="btnText">Se connecter</span>
+                </button>
+
+                <!-- Security Badge -->
+                <div class="security-badge" aria-hidden="true">
+                    <i class="fas fa-shield-alt security-icon"></i>
+                    <span class="security-text">Connexion sécurisée SSL 256-bit</span>
+                </div>
+            </form>
+
+            <!-- Liens legaux -->
+            <p class="lcv-legal-links" style="text-align:center;margin:18px 0 0;font-size:13px;line-height:1.8;">
+                <a href="privacy.html" style="color:inherit;text-decoration:underline;">Politique de confidentialité</a>
+                &nbsp;-&nbsp;
+                <a href="terms.html" style="color:inherit;text-decoration:underline;">Conditions d'utilisation</a>
+                &nbsp;-&nbsp;
+                <a href="child-safety.html" style="color:inherit;text-decoration:underline;">Protection des enfants</a>
+            </p>
+
+            <!-- Signup Link -->
+            <div class="signup-section">
+                <p class="signup-text">Vous n'avez pas de compte ?</p>
+                <a href="register.html" class="signup-link" id="signupLink">
+                    <span>Créer un compte gratuit</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="signup-section">
+                <p class="signup-text">Retourner voir les annonces ?</p>
+                <a href="home.html" class="signup-link">
+                    <span>Retour</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal" role="dialog" aria-labelledby="successTitle" aria-modal="true" hidden>
+        <div class="modal">
+            <button class="modal-close" id="closeSuccessModal" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="modal-title" id="successTitle">Connexion réussie !</h2>
+            <p class="modal-message" id="successMessage">Redirection vers votre tableau de bord...</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="continueBtn">
+                    Continuer (<span id="countdown">5</span>)
+                </button>
+                <button class="modal-btn secondary" id="tutoBtn">
+                    Suivre le tutorial
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal-overlay" id="errorModal" role="dialog" aria-labelledby="errorTitle" aria-modal="true" hidden>
+        <div class="modal">
+            <button class="modal-close" id="closeErrorModal" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon error">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h2 class="modal-title" id="errorTitle">Échec de connexion</h2>
+            <div class="modal-message" id="errorMessage"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="retryBtn">Réessayer</button>
+                <button class="modal-btn secondary" id="signupModalBtn">S'inscrire</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warning Modal -->
+    <div class="modal-overlay" id="warningModal" role="dialog" aria-labelledby="warningTitle" aria-modal="true" hidden>
+        <div class="modal">
+            <button class="modal-close" id="closeWarningModal" aria-label="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon warning">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 class="modal-title" id="warningTitle"></h2>
+            <div class="modal-message" id="warningMessage"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="warningActionBtn"></button>
+                <button class="modal-btn secondary" id="warningCancelBtn">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // ============================================================================
+    // CONFIGURATION ET CONSTANTES
+    // ============================================================================
+    const CONFIG = {
+        API_URL: 'https://api.lecoinventes.com/login.php',
+        AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+        SESSION_STORAGE_KEY: 'lecoinventes_session',
+        MAX_LOGIN_ATTEMPTS: 5,
+        RATE_LIMIT_DELAY: 15000,
+        SESSION_CHECK_INTERVAL: 300000,
+        TOKEN_REFRESH_THRESHOLD: 86400,
+        REDIRECT_DELAY: 5000,
+        PASSWORD_MIN_LENGTH: 5,
+        MALI_COUNTRY_CODE: '223',
+        SECURITY_LEVELS: {
+            WEAK: { min: 0, max: 25, color: '#ef4444', text: 'Faible' },
+            FAIR: { min: 26, max: 50, color: '#f59e0b', text: 'Moyen' },
+            GOOD: { min: 51, max: 75, color: '#10b981', text: 'Bon' },
+            STRONG: { min: 76, max: 100, color: '#059669', text: 'Fort' }
+        }
+    };
+
+    // ============================================================================
+    // ÉTAT DE L'APPLICATION
+    // ============================================================================
+    let AppState = {
+        isLoading: false,
+        isAuthenticated: false,
+        loginAttempts: 0,
+        lastAttemptTime: 0,
+        sessionCheckTimer: null,
+        redirectTimer: null,
+        countdown: 5,
+        currentSession: null,
+        passwordVisible: false,
+        identifierType: null,
+        savedIdentifier: null
+    };
+
+    // ============================================================================
+    // ÉLÉMENTS DOM
+    // ============================================================================
+    const DOM = {
+        loginContainer: document.getElementById('loginContainer'),
+        formContainer: document.getElementById('formContainer'),
+        
+        loginForm: document.getElementById('loginForm'),
+        identifierInput: document.getElementById('identifier'),
+        passwordInput: document.getElementById('password'),
+        togglePassword: document.getElementById('togglePassword'),
+        rememberCheckbox: document.getElementById('remember'),
+        submitBtn: document.getElementById('submitBtn'),
+        btnText: document.getElementById('btnText'),
+        
+        identifierWrapper: document.getElementById('identifierWrapper'),
+        passwordWrapper: document.getElementById('passwordWrapper'),
+        identifierError: document.getElementById('identifierError'),
+        passwordError: document.getElementById('passwordError'),
+        identifierHint: document.getElementById('identifierHint'),
+        identifierHintText: document.getElementById('identifierHintText'),
+        identifierSuccess: document.getElementById('identifierSuccess'),
+        identifierTypeEl: document.getElementById('identifierType'),
+        identifierIcon: document.getElementById('identifierIcon'),
+        
+        strengthBar: document.getElementById('strengthBar'),
+        strengthText: document.getElementById('strengthText'),
+        passwordStrengthContainer: document.getElementById('passwordStrengthContainer'),
+        
+        forgotPasswordLink: document.getElementById('forgotPasswordLink'),
+        signupLink: document.getElementById('signupLink'),
+        
+        googleBtn: document.getElementById('googleBtn'),
+        appleBtn: document.getElementById('appleBtn'),
+        
+        successModal: document.getElementById('successModal'),
+        errorModal: document.getElementById('errorModal'),
+        warningModal: document.getElementById('warningModal'),
+        
+        successTitle: document.getElementById('successTitle'),
+        successMessage: document.getElementById('successMessage'),
+        errorTitle: document.getElementById('errorTitle'),
+        errorMessage: document.getElementById('errorMessage'),
+        warningTitle: document.getElementById('warningTitle'),
+        warningMessage: document.getElementById('warningMessage'),
+        
+        closeSuccessModal: document.getElementById('closeSuccessModal'),
+        closeErrorModal: document.getElementById('closeErrorModal'),
+        closeWarningModal: document.getElementById('closeWarningModal'),
+        continueBtn: document.getElementById('continueBtn'),
+        retryBtn: document.getElementById('retryBtn'),
+        signupModalBtn: document.getElementById('signupModalBtn'),
+        warningActionBtn: document.getElementById('warningActionBtn'),
+        warningCancelBtn: document.getElementById('warningCancelBtn'),
+        tutoBtn: document.getElementById('tutoBtn'),
+        
+        countdownElement: document.getElementById('countdown'),
+        logoContainer: document.getElementById('logoContainer')
+    };
+
+    // ============================================================================
+    // FONCTIONS UX POUR LE CHAMP IDENTIFIANT
+    // ============================================================================
+    function updateIdentifierIcon(type) {
+        if (!DOM.identifierIcon) return;
+        
+        DOM.identifierIcon.classList.remove('email', 'phone', 'username', 'pulse');
+        void DOM.identifierIcon.offsetWidth;
+        
+        const icons = {
+            'email': 'fa-envelope',
+            'phone': 'fa-mobile-alt',
+            'username': 'fa-user'
+        };
+        
+        DOM.identifierIcon.style.opacity = '0';
+        DOM.identifierIcon.style.transform = 'scale(0.5)';
+        
+        setTimeout(() => {
+            DOM.identifierIcon.className = 'fas ' + (icons[type] || 'fa-user');
+            DOM.identifierIcon.style.opacity = '1';
+            DOM.identifierIcon.style.transform = 'scale(1)';
+            DOM.identifierIcon.classList.add('pulse');
+        }, 150);
+        
+        setTimeout(() => {
+            DOM.identifierIcon.classList.remove('pulse');
+        }, 500);
+    }
+
+    function updateIdentifierBadge(type) {
+        // Supprimer l'ancien badge
+        const oldBadge = document.querySelector('.identifier-type-badge');
+        if (oldBadge) oldBadge.remove();
+        
+        if (!type || !DOM.identifierInput || !DOM.identifierInput.value.trim()) return;
+        
+        const badge = document.createElement('span');
+        badge.className = 'identifier-type-badge ' + type;
+        
+        const labels = { 'email': 'Email', 'phone': 'Téléphone', 'username': 'Pseudo' };
+        badge.textContent = labels[type] || '';
+        
+        // Ajouter le badge au wrapper
+        DOM.identifierWrapper.appendChild(badge);
+        
+        // Ajuster le padding de l'input
+        DOM.identifierInput.style.paddingRight = '80px';
+    }
+
+    function showIdentifierSuccess(type) {
+        if (!DOM.identifierSuccess || !DOM.identifierTypeEl) return;
+        
+        const messages = {
+            'email': 'Adresse email détectée',
+            'phone': 'Numéro de téléphone détecté',
+            'username': 'Nom d\'utilisateur détecté'
+        };
+        
+        DOM.identifierTypeEl.textContent = messages[type] || '';
+        DOM.identifierSuccess.classList.add('show');
+        DOM.identifierHint.style.display = 'none'; // Masquer le hint
+        
+        if (DOM.identifierWrapper) {
+            DOM.identifierWrapper.classList.add('identifier-detected');
+        }
+    }
+
+    function hideIdentifierSuccess() {
+        if (DOM.identifierSuccess) DOM.identifierSuccess.classList.remove('show');
+        if (DOM.identifierHint) DOM.identifierHint.style.display = 'flex'; // Réafficher le hint
+        if (DOM.identifierWrapper) DOM.identifierWrapper.classList.remove('identifier-detected');
+        
+        // Supprimer le badge
+        const badge = document.querySelector('.identifier-type-badge');
+        if (badge) badge.remove();
+        
+        // Réinitialiser le padding de l'input
+        if (DOM.identifierInput) DOM.identifierInput.style.paddingRight = '';
+    }
+
+    function validateIdentifierOnTheFly(value) {
+        if (!value.trim()) {
+            updateIdentifierIcon('username');
+            hideIdentifierSuccess();
+            return;
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phoneRegex = /^[\s\-\.]*(\+?223[\s\-\.]?)?0?([67]\d{7})[\s\-\.]*$/;
+        const cleaned = value.trim().replace(/[\s\-\.]/g, '');
+        
+        if (emailRegex.test(value.trim())) {
+            updateIdentifierIcon('email');
+            updateIdentifierBadge('email');
+            showIdentifierSuccess('email');
+            if (DOM.identifierInput) DOM.identifierInput.inputMode = 'email';
+        } else if (phoneRegex.test(cleaned)) {
+            updateIdentifierIcon('phone');
+            updateIdentifierBadge('phone');
+            showIdentifierSuccess('phone');
+            if (DOM.identifierInput) DOM.identifierInput.inputMode = 'tel';
+        } else if (value.length >= 3) {
+            updateIdentifierIcon('username');
+            updateIdentifierBadge('username');
+            showIdentifierSuccess('username');
+            if (DOM.identifierInput) DOM.identifierInput.inputMode = 'text';
+        }
+    }
+
+    function formatPhoneForAPI(phoneValue) {
+        const cleaned = phoneValue.replace(/[\s\-\.]/g, '');
+        
+        if (cleaned.startsWith('223') && cleaned.length === 11) {
+            return cleaned;
+        }
+        
+        const localNumber = cleaned.replace(/^(\+?223|0)/, '');
+        
+        if (localNumber.length === 8 && /^[67]/.test(localNumber)) {
+            return CONFIG.MALI_COUNTRY_CODE + localNumber;
+        }
+        
+        return cleaned;
+    }
+
+    function detectIdentifierType(value) {
+        if (!value.trim()) {
+            AppState.identifierType = null;
+            updateIdentifierIcon('username');
+            hideIdentifierSuccess();
+            return;
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phoneRegex = /^[\s\-\.]*(\+?223[\s\-\.]?)?0?([67]\d{7})[\s\-\.]*$/;
+        const cleaned = value.trim().replace(/[\s\-\.]/g, '');
+        
+        if (emailRegex.test(value.trim())) {
+            AppState.identifierType = 'email';
+        } else if (phoneRegex.test(cleaned)) {
+            AppState.identifierType = 'phone';
+        } else {
+            AppState.identifierType = 'username';
+        }
+        
+        validateIdentifierOnTheFly(value);
+    }
+
+    // ============================================================================
+    // INITIALISATION
+    // ============================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        initApplication();
+    });
+
+    function initApplication() {
+        try {
+            loadSavedCredentials();
+            checkExistingSession();
+            initEventListeners();
+            checkNetworkStatus();
+            loadLogo();
+        } catch (error) {
+            void ('Erreur d\'initialisation:', error);
+        }
+    }
+
+    function loadSavedCredentials() {
+        try {
+            const savedIdentifier = localStorage.getItem('lecoinventes_identifier');
+            const rememberMe = localStorage.getItem('lecoinventes_remember') === 'true';
+            
+            if (savedIdentifier && rememberMe && DOM.identifierInput) {
+                DOM.identifierInput.value = savedIdentifier;
+                DOM.rememberCheckbox.checked = true;
+                AppState.savedIdentifier = savedIdentifier;
+                detectIdentifierType(savedIdentifier);
+                
+                setTimeout(() => {
+                    if (DOM.passwordInput) DOM.passwordInput.focus();
+                }, 100);
+            } else if (DOM.identifierInput) {
+                setTimeout(() => {
+                    DOM.identifierInput.focus();
+                }, 300);
+            }
+        } catch (error) {
+            void ('Erreur chargement credentials:', error);
+        }
+    }
+
+    function checkExistingSession() {
+        try {
+            const authData = getAuthData();
+            if (!authData || !authData.auth || !authData.auth.token) {
+                return;
+            }
+
+            const tokenExpiry = authData.auth.expires_at * 1000;
+            if (tokenExpiry < Date.now()) {
+                clearAuthData();
+                return;
+            }
+
+            verifySession(authData);
+        } catch (error) {
+            clearAuthData();
+        }
+    }
+
+    function initEventListeners() {
+        if (DOM.loginForm) {
+            DOM.loginForm.addEventListener('submit', handleLoginSubmit);
+        }
+        
+        if (DOM.identifierInput) {
+            DOM.identifierInput.addEventListener('input', () => {
+                clearFieldError('identifier');
+                detectIdentifierType(DOM.identifierInput.value);
+            });
+            DOM.identifierInput.addEventListener('blur', () => {
+                detectIdentifierType(DOM.identifierInput.value);
+            });
+        }
+        
+        if (DOM.passwordInput) {
+            DOM.passwordInput.addEventListener('input', () => {
+                clearFieldError('password');
+                updatePasswordStrength(DOM.passwordInput.value);
+            });
+        }
+        
+        if (DOM.togglePassword) {
+            DOM.togglePassword.addEventListener('click', togglePasswordVisibility);
+        }
+        
+        if (DOM.googleBtn) DOM.googleBtn.addEventListener('click', () => handleSocialLogin('google'));
+        if (DOM.appleBtn) DOM.appleBtn.addEventListener('click', () => handleSocialLogin('apple'));
+        if (DOM.closeSuccessModal) DOM.closeSuccessModal.addEventListener('click', () => hideModal(DOM.successModal));
+        if (DOM.closeErrorModal) DOM.closeErrorModal.addEventListener('click', () => hideModal(DOM.errorModal));
+        if (DOM.closeWarningModal) DOM.closeWarningModal.addEventListener('click', () => hideModal(DOM.warningModal));
+        if (DOM.continueBtn) DOM.continueBtn.addEventListener('click', redirectToHome);
+        if (DOM.tutoBtn) DOM.tutoBtn.addEventListener('click', redirectToTuto);
+        if (DOM.retryBtn) DOM.retryBtn.addEventListener('click', retryLogin);
+        if (DOM.signupModalBtn) DOM.signupModalBtn.addEventListener('click', redirectToSignup);
+        if (DOM.warningCancelBtn) DOM.warningCancelBtn.addEventListener('click', () => hideModal(DOM.warningModal));
+        
+        document.addEventListener('keydown', handleKeyboardEvents);
+        
+        if (DOM.passwordInput) {
+            DOM.passwordInput.addEventListener('copy', (e) => e.preventDefault());
+            DOM.passwordInput.addEventListener('paste', (e) => e.preventDefault());
+            DOM.passwordInput.addEventListener('cut', (e) => e.preventDefault());
+        }
+    }
+
+    // ============================================================================
+    // GESTION DU FORMULAIRE
+    // ============================================================================
+    function handleLoginSubmit(e) {
+        e.preventDefault();
+        
+        if (AppState.isLoading) return;
+
+        if (!checkRateLimit()) {
+            const timeLeft = CONFIG.RATE_LIMIT_DELAY - (Date.now() - AppState.lastAttemptTime);
+            showErrorModal(
+                'Trop de tentatives',
+                'Veuillez patienter ' + Math.ceil(timeLeft / 1000) + ' secondes avant de réessayer.'
+            );
+            return;
+        }
+
+        saveCredentials();
+        startLoginProcess();
+    }
+
+    function showFieldError(field, message) {
+        if (field === 'identifier') {
+            if (DOM.identifierWrapper) DOM.identifierWrapper.classList.add('has-error');
+            if (DOM.identifierError) {
+                DOM.identifierError.textContent = message;
+                DOM.identifierError.classList.add('show');
+            }
+            if (DOM.identifierInput) DOM.identifierInput.setAttribute('aria-invalid', 'true');
+            setTimeout(() => { if (DOM.identifierInput) DOM.identifierInput.focus(); }, 100);
+        } else {
+            if (DOM.passwordWrapper) DOM.passwordWrapper.classList.add('has-error');
+            if (DOM.passwordError) {
+                DOM.passwordError.textContent = message;
+                DOM.passwordError.classList.add('show');
+            }
+            if (DOM.passwordInput) DOM.passwordInput.setAttribute('aria-invalid', 'true');
+            setTimeout(() => { if (DOM.passwordInput) DOM.passwordInput.focus(); }, 100);
+        }
+    }
+
+    function clearFieldError(field) {
+        if (field === 'identifier') {
+            if (DOM.identifierWrapper) DOM.identifierWrapper.classList.remove('has-error', 'has-success');
+            if (DOM.identifierError) DOM.identifierError.classList.remove('show');
+            if (DOM.identifierInput) DOM.identifierInput.setAttribute('aria-invalid', 'false');
+            hideIdentifierSuccess();
+            // Supprimer le badge d'erreur
+            const badge = document.querySelector('.identifier-type-badge');
+            if (badge) badge.remove();
+        } else {
+            if (DOM.passwordWrapper) DOM.passwordWrapper.classList.remove('has-error', 'has-success');
+            if (DOM.passwordError) DOM.passwordError.classList.remove('show');
+            if (DOM.passwordInput) DOM.passwordInput.setAttribute('aria-invalid', 'false');
+        }
+    }
+
+    function updatePasswordStrength(password) {
+        if (!DOM.strengthBar || !DOM.strengthText || !DOM.passwordStrengthContainer) return;
+        
+        let strength = 0;
+        if (password.length >= CONFIG.PASSWORD_MIN_LENGTH) strength += 25;
+        if (password.length >= 8) strength += 25;
+        if (/[A-Z]/.test(password)) strength += 25;
+        if (/[0-9]/.test(password)) strength += 15;
+        if (/[^A-Za-z0-9]/.test(password)) strength += 10;
+        
+        let levelConfig = CONFIG.SECURITY_LEVELS.WEAK;
+        if (strength >= CONFIG.SECURITY_LEVELS.STRONG.min) levelConfig = CONFIG.SECURITY_LEVELS.STRONG;
+        else if (strength >= CONFIG.SECURITY_LEVELS.GOOD.min) levelConfig = CONFIG.SECURITY_LEVELS.GOOD;
+        else if (strength >= CONFIG.SECURITY_LEVELS.FAIR.min) levelConfig = CONFIG.SECURITY_LEVELS.FAIR;
+        
+        DOM.strengthBar.style.width = strength + '%';
+        DOM.strengthBar.style.backgroundColor = levelConfig.color;
+        DOM.strengthText.textContent = levelConfig.text;
+        DOM.strengthText.style.color = levelConfig.color;
+        DOM.passwordStrengthContainer.style.display = password ? 'block' : 'none';
+    }
+
+    function togglePasswordVisibility() {
+        AppState.passwordVisible = !AppState.passwordVisible;
+        const type = AppState.passwordVisible ? 'text' : 'password';
+        const icon = AppState.passwordVisible ? 'fa-eye-slash' : 'fa-eye';
+        const label = AppState.passwordVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe';
+        
+        if (DOM.passwordInput) DOM.passwordInput.type = type;
+        if (DOM.togglePassword) {
+            DOM.togglePassword.innerHTML = '<i class="fas ' + icon + '"></i>';
+            DOM.togglePassword.setAttribute('aria-label', label);
+        }
+    }
+
+    function saveCredentials() {
+        if (!DOM.identifierInput || !DOM.rememberCheckbox) return;
+        const rememberMe = DOM.rememberCheckbox.checked;
+        
+        if (rememberMe) {
+            localStorage.setItem('lecoinventes_identifier', DOM.identifierInput.value.trim());
+            localStorage.setItem('lecoinventes_remember', 'true');
+        } else {
+            localStorage.removeItem('lecoinventes_identifier');
+            localStorage.removeItem('lecoinventes_remember');
+        }
+    }
+
+    // ============================================================================
+    // PROCESSUS DE CONNEXION
+    // ============================================================================
+    async function startLoginProcess() {
+        try {
+            AppState.isLoading = true;
+            AppState.loginAttempts++;
+            AppState.lastAttemptTime = Date.now();
+            
+            if (DOM.submitBtn) { DOM.submitBtn.classList.add('loading'); DOM.submitBtn.disabled = true; }
+            if (DOM.btnText) DOM.btnText.textContent = 'Connexion en cours...';
+            
+            let identifierValue = DOM.identifierInput ? DOM.identifierInput.value.trim() : '';
+            
+            if (AppState.identifierType === 'phone') {
+                identifierValue = formatPhoneForAPI(identifierValue);
+            }
+            
+            const formData = {
+                action: 'login',
+                identifier: identifierValue,
+                password: DOM.passwordInput ? DOM.passwordInput.value : '',
+                timestamp: Date.now(),
+                device_info: getDeviceInfo()
+            };
+            
+            if (AppState.identifierType === 'email') {
+                formData.email = identifierValue;
+            }
+            
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                handleLoginSuccess(data);
+            } else {
+                handleLoginError(data);
+            }
+            
+        } catch (error) {
+            handleNetworkError(error);
+        } finally {
+            AppState.isLoading = false;
+            if (DOM.submitBtn) { DOM.submitBtn.classList.remove('loading'); DOM.submitBtn.disabled = false; }
+            if (DOM.btnText) DOM.btnText.textContent = 'Se connecter';
+        }
+    }
+
+    function handleLoginSuccess(data) {
+        AppState.loginAttempts = 0;
+        saveAuthData(data.data);
+        showSuccessModal(data.message);
+        startSessionCheck();
+        startRedirectCountdown();
+    }
+
+    function handleLoginError(data) {
+        let title = 'Échec de connexion';
+        let message = data.message || 'Une erreur est survenue lors de la connexion.';
+        let showSignup = false;
+        let showSupport = false;
+        
+        if (data.message.includes('incorrect') || data.message.includes('non trouvé') || data.message.includes('Aucun compte')) {
+            title = 'Identifiants incorrects';
+            message = 'L\'identifiant ou le mot de passe que vous avez saisi est incorrect.';
+            showSignup = true;
+        } else if (data.message.includes('bloqué')) {
+            title = 'Compte bloqué';
+            message = 'Votre compte a été temporairement bloqué pour des raisons de sécurité.';
+            showSupport = true;
+        } else if (data.message.includes('suspendu')) {
+            title = 'Compte suspendu';
+            message = 'Votre compte a été suspendu. Contactez notre équipe de support.';
+            showSupport = true;
+        } else if (data.message.includes('vérifié')) {
+            title = 'Compte non vérifié';
+            message = 'Vous devez vérifier votre compte avant de vous connecter.';
+        } else if (data.message.includes('Trop de tentatives')) {
+            title = 'Trop de tentatives';
+            message = 'Veuillez patienter quelques minutes avant de réessayer.';
+        }
+        
+        if (showSignup) {
+            message += '<br><br>Vous n\'avez pas de compte ? <a href="register.html" style="color: #5A6268; font-weight: bold;">Inscrivez-vous gratuitement</a>';
+        }
+        
+        if (showSupport && data.support_link) {
+            message += '<br><br><a href="' + data.support_link + '" style="color: #5A6268; font-weight: bold;">Contacter le support technique</a>';
+        }
+        
+        if (data.remaining_attempts !== undefined && data.remaining_attempts <= 3) {
+            message += '<br><br><strong>' + data.remaining_attempts + ' tentative(s) restante(s)</strong>';
+            if (data.remaining_attempts <= 1) message += ' - Dernière tentative avant blocage temporaire';
+        }
+        
+        showErrorModal(title, message);
+    }
+
+    function handleNetworkError(error) {
+        let message = 'Impossible de se connecter au serveur. ';
+        message += !navigator.onLine ? 'Vérifiez votre connexion internet.' : 'Le serveur peut être temporairement indisponible.';
+        message += '<br><br>Veuillez réessayer dans quelques instants.';
+        showErrorModal('Erreur de connexion', message);
+    }
+
+    // ============================================================================
+    // GESTION DE L'AUTHENTIFICATION
+    // ============================================================================
+    function saveAuthData(authData) {
+        try {
+            const authInfo = {
+                user: authData.user,
+                auth: authData.auth,
+                timestamp: Date.now(),
+                version: '2.0'
+            };
+            
+            localStorage.setItem(CONFIG.AUTH_STORAGE_KEY, JSON.stringify(authInfo));
+            sessionStorage.setItem(CONFIG.SESSION_STORAGE_KEY, authData.auth.token);
+            
+            AppState.currentSession = authInfo;
+            AppState.isAuthenticated = true;
+        } catch (error) {
+            void ('Erreur sauvegarde auth:', error);
+        }
+    }
+
+    function getAuthData() {
+        try {
+            const data = localStorage.getItem(CONFIG.AUTH_STORAGE_KEY);
+            return data ? JSON.parse(data) : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function clearAuthData() {
+        try {
+            localStorage.removeItem(CONFIG.AUTH_STORAGE_KEY);
+            sessionStorage.removeItem(CONFIG.SESSION_STORAGE_KEY);
+            AppState.currentSession = null;
+            AppState.isAuthenticated = false;
+        } catch (error) {
+            void ('Erreur nettoyage auth:', error);
+        }
+    }
+
+    async function verifySession(authData) {
+        try {
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                body: JSON.stringify({ action: 'verify_token', token: authData.auth.token })
+            });
+            
+            const data = await response.json();
+            if (data.success && data.valid) {
+                window.location.href = 'home.html';
+            } else {
+                clearAuthData();
+            }
+        } catch (error) {
+            clearAuthData();
+        }
+    }
+
+    function startSessionCheck() {
+        if (AppState.sessionCheckTimer) clearInterval(AppState.sessionCheckTimer);
+        
+        AppState.sessionCheckTimer = setInterval(() => {
+            const authData = getAuthData();
+            if (authData && authData.auth && authData.auth.session_uuid) {
+                checkSessionStatus(authData.auth.session_uuid);
+            }
+        }, CONFIG.SESSION_CHECK_INTERVAL);
+    }
+
+    async function checkSessionStatus(sessionUuid) {
+        try {
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'check_session', session_uuid: sessionUuid })
+            });
+            
+            const data = await response.json();
+            if (!data.success || !data.valid) handleSessionExpired();
+        } catch (error) {
+            void ('Erreur vérification session:', error);
+        }
+    }
+
+    function handleSessionExpired() {
+        clearInterval(AppState.sessionCheckTimer);
+        clearAuthData();
+        showWarningModal('Session expirée', 'Votre session a expiré pour des raisons de sécurité. Veuillez vous reconnecter.', 'Se reconnecter', () => {
+            hideModal(DOM.warningModal);
+            window.location.reload();
+        });
+    }
+
+    // ============================================================================
+    // MODALS
+    // ============================================================================
+    function showSuccessModal(message) {
+        if (!DOM.successModal) return;
+        DOM.successTitle.textContent = 'Connexion réussie !';
+        DOM.successMessage.innerHTML = message || 'Redirection vers votre tableau de bord...';
+        if (DOM.countdownElement) DOM.countdownElement.textContent = '5';
+        showModal(DOM.successModal);
+        
+        const progressFill = DOM.successModal.querySelector('.progress-fill');
+        if (progressFill) {
+            progressFill.style.animation = 'none';
+            setTimeout(() => { progressFill.style.animation = 'countdown 5s linear forwards'; }, 10);
+        }
+    }
+
+    function showErrorModal(title, message) {
+        if (!DOM.errorModal) return;
+        DOM.errorTitle.textContent = title;
+        DOM.errorMessage.innerHTML = message;
+        showModal(DOM.errorModal);
+        setTimeout(() => { if (DOM.retryBtn) DOM.retryBtn.focus(); }, 100);
+    }
+
+    function showWarningModal(title, message, actionText, actionCallback) {
+        if (!DOM.warningModal) return;
+        DOM.warningTitle.textContent = title;
+        DOM.warningMessage.innerHTML = message;
+        if (DOM.warningActionBtn) {
+            DOM.warningActionBtn.textContent = actionText;
+            DOM.warningActionBtn.onclick = actionCallback;
+        }
+        showModal(DOM.warningModal);
+    }
+
+    function showModal(modal) {
+        if (!modal) return;
+        modal.removeAttribute('hidden');
+        modal.style.display = 'flex';
+        setTimeout(() => {
+            const modalContent = modal.querySelector('.modal');
+            if (modalContent) modalContent.classList.add('show');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideModal(modal) {
+        if (!modal) return;
+        const modalContent = modal.querySelector('.modal');
+        if (modalContent) modalContent.classList.remove('show');
+        setTimeout(() => {
+            modal.style.display = 'none';
+            modal.setAttribute('hidden', 'true');
+            document.body.style.overflow = '';
+        }, 300);
+    }
+
+    function startRedirectCountdown() {
+        AppState.countdown = 5;
+        if (DOM.countdownElement) DOM.countdownElement.textContent = AppState.countdown;
+        if (AppState.redirectTimer) clearInterval(AppState.redirectTimer);
+        
+        AppState.redirectTimer = setInterval(() => {
+            AppState.countdown--;
+            if (DOM.countdownElement) DOM.countdownElement.textContent = AppState.countdown;
+            if (AppState.countdown <= 0) {
+                clearInterval(AppState.redirectTimer);
+                redirectToHome();
+            }
+        }, 1000);
+    }
+
+    // ============================================================================
+    // REDIRECTIONS
+    // ============================================================================
+    function redirectToHome() {
+        if (AppState.redirectTimer) clearInterval(AppState.redirectTimer);
+        if (AppState.sessionCheckTimer) clearInterval(AppState.sessionCheckTimer);
+        window.location.href = 'home.html';
+    }
+
+    function redirectToSignup() { window.location.href = 'register.html'; }
+    function redirectToTuto() { window.location.href = 'tuto.html'; }
+
+    function retryLogin() {
+        hideModal(DOM.errorModal);
+        clearFieldError('identifier');
+        clearFieldError('password');
+        setTimeout(() => { if (DOM.identifierInput) DOM.identifierInput.focus(); }, 100);
+    }
+
+    // ============================================================================
+    // UTILITAIRES
+    // ============================================================================
+    function checkRateLimit() {
+        if (AppState.loginAttempts >= CONFIG.MAX_LOGIN_ATTEMPTS) {
+            const timeSinceLastAttempt = Date.now() - AppState.lastAttemptTime;
+            if (timeSinceLastAttempt < CONFIG.RATE_LIMIT_DELAY) return false;
+            else AppState.loginAttempts = 0;
+        }
+        return true;
+    }
+
+    function getDeviceInfo() {
+        return {
+            user_agent: navigator.userAgent,
+            language: navigator.language,
+            platform: navigator.platform,
+            screen_resolution: screen.width + 'x' + screen.height,
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            cookies_enabled: navigator.cookieEnabled,
+            online: navigator.onLine
+        };
+    }
+
+    function checkNetworkStatus() {
+        if (!navigator.onLine) {
+            showWarningModal('Hors ligne', 'Vous semblez être hors ligne. Certaines fonctionnalités peuvent être limitées.', 'Compris', () => hideModal(DOM.warningModal));
+        }
+    }
+
+    function loadLogo() {
+        const logoImg = new Image();
+        logoImg.src = 'assets/images/logo-t.png';
+        logoImg.onload = () => {
+            if (DOM.logoContainer) {
+                DOM.logoContainer.innerHTML = '';
+                DOM.logoContainer.appendChild(logoImg);
+                logoImg.style.width = '100%';
+                logoImg.style.height = '100%';
+                logoImg.style.objectFit = 'contain';
+            }
+        };
+    }
+
+    function handleSocialLogin(provider) {
+        showWarningModal('Connexion sociale', 'La connexion avec ' + provider + ' sera bientôt disponible.', 'Compris', () => hideModal(DOM.warningModal));
+    }
+
+    function handleKeyboardEvents(e) {
+        if (e.key === 'Escape') {
+            if (DOM.successModal && !DOM.successModal.hidden) hideModal(DOM.successModal);
+            else if (DOM.errorModal && !DOM.errorModal.hidden) hideModal(DOM.errorModal);
+            else if (DOM.warningModal && !DOM.warningModal.hidden) hideModal(DOM.warningModal);
+        }
+    }
+
+    // ============================================================================
+    // NETTOYAGE
+    // ============================================================================
+    window.addEventListener('beforeunload', () => {
+        if (AppState.sessionCheckTimer) clearInterval(AppState.sessionCheckTimer);
+        if (AppState.redirectTimer) clearInterval(AppState.redirectTimer);
+    });
+</script>
+</body>
+</html>

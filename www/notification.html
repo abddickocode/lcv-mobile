@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script src="assets/js/lcv-auth.js?v=2"></script>
+    <script src="assets/js/lcv-voice.js?v=2" defer></script>
+    <script src="assets/js/lcv-ui.js?v=1"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Coin Ventes">
+    <meta name="keywords" content="achat, vente, annonce">
+    <meta name="author" content="Le Coin Ventes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <title>Le Coin Ventes</title>
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <meta name="theme-color" content="#5A6268">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Le Coin Ventes">
+    <meta name="msapplication-TileImage" content="assets/images/favicon.png">
+    <meta name="msapplication-TileColor" content="#FFFFFF">
+
+    <!-- Font -->
+    <link rel="stylesheet" href="assets/css/br-hendrix.css">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/iconsax.css">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/lcv-vibe.css?v=5">
+    <script src="assets/js/lcv-vibe.js?v=6" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Styles inspirés des coupons */
+        .notifications-page {
+            padding: 15px 15px 100px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        .page-header {
+            margin-bottom: 20px;
+        }
+        
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #212529;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .page-title i {
+            color: #5A6268;
+            font-size: 24px;
+        }
+        
+        /* Coupon Style Notifications */
+        .coupon-notification-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.06);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: white;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .coupon-notification-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .coupon-notification-box.unread {
+            border-left: 4px solid;
+            background: linear-gradient(90deg, rgba(90, 98, 104, 0.05) 0%, rgba(255,255,255,1) 30%);
+        }
+        
+        .coupon-notification-box.unread .notification-priority-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .coupon-notification-box.read {
+            opacity: 0.9;
+            filter: grayscale(20%);
+        }
+        
+        .coupon-notification-left {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .coupon-notification-right {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .notification-priority-badge {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 15px 8px;
+            color: rgb(255, 255, 255);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+            min-width: 40px;
+        }
+        
+        .notification-priority-badge::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .notification-priority-badge.HIGH {
+            background-color: #dc3545;
+        }
+        
+        .notification-priority-badge.MEDIUM {
+            background-color: #ffc107;
+        }
+        
+        .notification-priority-badge.LOW {
+            background-color: #28a745;
+        }
+        
+        .notification-priority-badge.INFO {
+            background-color: #17a2b8;
+        }
+        
+        .coupon-notification-details {
+            width: calc(100% - 45px);
+            padding: 15px 15px 15px 20px;
+            margin-left: 40px;
+        }
+        
+        .coupon-notification-content {
+            padding: 5px 0 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .coupon-notification-header {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            flex: 1;
+        }
+        
+        .notification-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .notification-type-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .notification-type-title {
+            font-weight: 700;
+            color: #212529;
+            font-size: 16px;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        
+        .notification-preview {
+            font-size: 13px;
+            color: #6c757d;
+            line-height: 1.4;
+            margin-bottom: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .coupon-notification-meta {
+            margin: 12px 0;
+            padding: 12px 0;
+            border-bottom: 1px dashed #dee2e6;
+            color: rgba(108, 117, 125, 0.8);
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .notification-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #adb5bd;
+            font-size: 11px;
+        }
+        
+        .notification-time i {
+            font-size: 12px;
+        }
+        
+        .notification-status {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .notification-status.unread {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .coupon-notification-actions {
+            padding: 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification-action-btn {
+            padding: 6px 16px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            background: white;
+            color: #6c757d;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .notification-action-btn:hover {
+            border-color: #5A6268;
+            color: #5A6268;
+            background: #f8f9fa;
+        }
+        
+        .notification-action-btn.primary {
+            background: #5A6268;
+            border-color: #5A6268;
+            color: white;
+        }
+        
+        .notification-action-btn.primary:hover {
+            background: #495057;
+            border-color: #495057;
+        }
+        
+        .notification-action-btn i {
+            font-size: 14px;
+        }
+        
+        /* Statistiques en style coupon */
+        .stats-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.06);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            background: white;
+        }
+        
+        .stats-coupon-left {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+        }
+        
+        .stats-coupon-right {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+        }
+        
+        .stats-coupon-badge {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 15px 10px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-width: 45px;
+        }
+        
+        .stats-coupon-badge::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            transform: translateY(-50%);
+        }
+        
+        .stats-coupon-content {
+            width: calc(100% - 45px);
+            padding: 20px;
+            margin-left: 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .stats-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stats-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #212529;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        .stats-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        
+        .stats-divider {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, #dee2e6, transparent);
+        }
+        
+        /* Filtres en style coupon */
+        .filters-coupon-container {
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0px 2px 12px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+        
+        .filter-coupon-border {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .filter-tab {
+            padding: 10px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            background: white;
+            color: #6c757d;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .filter-tab:hover {
+            border-color: #5A6268;
+            color: #5A6268;
+            background: #f8f9fa;
+        }
+        
+        .filter-tab.active {
+            background: linear-gradient(135deg, #5A6268 0%, #343a40 100%);
+            border-color: #5A6268;
+            color: white;
+        }
+        
+        /* Actions rapides en style coupon */
+        .actions-coupon-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .action-coupon-box {
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0px 2px 12px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+        
+        .action-coupon-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+            border-color: #5A6268;
+        }
+        
+        .action-coupon-box::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #28a745, #20c997);
+        }
+        
+        .action-coupon-box.delete::before {
+            background: linear-gradient(to bottom, #dc3545, #fd7e14);
+        }
+        
+        .action-coupon-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+        
+        .action-coupon-box.delete .action-icon {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+        }
+        
+        .action-text {
+            flex: 1;
+        }
+        
+        .action-title {
+            font-weight: 700;
+            color: #212529;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        .action-description {
+            font-size: 11px;
+            color: #6c757d;
+        }
+        
+        /* Squelette de chargement en style coupon */
+        .skeleton-coupon-box {
+            position: relative;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.06);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: white;
+        }
+        
+        .skeleton-left {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            opacity: 0.1;
+        }
+        
+        .skeleton-right {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            opacity: 0.1;
+        }
+        
+        .skeleton-priority {
+            position: relative;
+            writing-mode: vertical-rl;
+            text-align: center;
+            padding: 15px 8px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            min-width: 40px;
+        }
+        
+        .skeleton-content {
+            width: calc(100% - 45px);
+            padding: 15px;
+            margin-left: 40px;
+        }
+        
+        .skeleton-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .skeleton-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        .skeleton-text {
+            flex: 1;
+        }
+        
+        .skeleton-line {
+            height: 12px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .skeleton-line.short {
+            width: 60%;
+        }
+        
+        .skeleton-meta {
+            height: 1px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            margin: 15px 0;
+            border-radius: 0;
+        }
+        
+        .skeleton-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .skeleton-btn {
+            flex: 1;
+            height: 34px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* État vide */
+        .empty-coupon-box {
+            position: relative;
+            display: flex;
+            height: 200px;
+            overflow: hidden;
+            box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.06);
+            border-radius: 12px;
+            background: white;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 15px;
+        }
+        
+        .empty-coupon-left {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            opacity: 0.1;
+        }
+        
+        .empty-coupon-right {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            height: 111%;
+            transform: translateY(-50%);
+            opacity: 0.1;
+        }
+        
+        .empty-state-content i {
+            font-size: 48px;
+            color: #e9ecef;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state-content h4 {
+            color: #212529;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .empty-state-content p {
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 25px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #5A6268 0%, #343a40 100%);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(90, 98, 104, 0.2);
+            color: white;
+        }
+        
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+        
+        .pagination {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .page-link {
+            min-width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .page-link:hover {
+            background: #f8f9fa;
+            border-color: #5A6268;
+            color: #5A6268;
+        }
+        
+        .page-link.active {
+            background: linear-gradient(135deg, #5A6268 0%, #343a40 100%);
+            border-color: #5A6268;
+            color: white;
+        }
+        
+        .page-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Modal de confirmation */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-container {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: modal-slide-up 0.3s ease-out;
+        }
+        
+        @keyframes modal-slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #212529;
+            margin: 0;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .modal-close:hover {
+            background: #f8f9fa;
+            color: #212529;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-message {
+            color: #6c757d;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 100px;
+            background: white;
+            color: #6c757d;
+        }
+        
+        .modal-btn.cancel:hover {
+            border-color: #6c757d;
+            background: #6c757d;
+            color: white;
+        }
+        
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, #5A6268 0%, #343a40 100%);
+            border-color: #5A6268;
+            color: white;
+        }
+        
+        .modal-btn.confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(90, 98, 104, 0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .notifications-page {
+                padding: 12px 12px 90px;
+            }
+            
+            .actions-coupon-container {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .coupon-notification-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .coupon-notification-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            
+            .notification-action-btn {
+                justify-content: center;
+            }
+            
+            .modal-container {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .coupon-notification-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 8px;
+            }
+            
+            .notification-type-info {
+                width: 100%;
+            }
+            
+            .stats-coupon-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .stats-divider {
+                width: 60%;
+                height: 1px;
+                margin: 5px 0;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/modal-fix.css">
+    <link rel="stylesheet" href="assets/css/header-mobile.css">
+    <link rel="stylesheet" href="assets/css/lcv-polish.css?v=2">
+</head>
+
+<body>
+    <!-- header start -->
+<header class="header">
+    <div class="custom-container">
+        <div class="head-content d-flex align-items-center justify-content-between">
+    <!-- Bouton sidebar à gauche -->
+    <a href="#sidebar" class="sidebar-btn" data-bs-toggle="offcanvas" style="min-width: 44px;">
+        <i class="iconsax" data-icon="text-align-left"></i>
+    </a>
+
+    <!-- Logo -->
+    <a href="home.html" class="logo-wrapper">
+        <img class="img-fluid logo-img" src="assets/images/logo-t.png" alt="Logo" style="height: 60px; width: auto;">
+    </a>
+
+    <!-- Boutons à droite avec largeur fixe -->
+    <div class="d-flex align-items-center gap-3" style="min-width: 120px; justify-content: flex-end;">
+        <a href="pay.html" class="header-icon-wrapper">
+            <i class="iconsax icon-btn" data-icon="wallet-1"></i>
+        </a>
+        <a href="inbox.html" class="header-icon-wrapper message-wrapper position-relative">
+            <i class="iconsax icon-btn" data-icon="message-text"></i>
+            <span class="message-dot"></span>
+        </a>
+        <a href="notification.html" class="header-icon-wrapper notification-wrapper position-relative">
+            <i class="iconsax icon-btn notification-bing" data-icon="bell-2"></i>
+            <span class="notification-dot"></span>
+        </a>
+    </div>
+</div>
+    </div>
+</header>
+
+<!-- sidebar starts -->
+<div class="offcanvas sidebar-offcanvas offcanvas-start" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header sidebar-header">
+        <div class="sidebar-logo">
+            <img class="img-fluid logo" src="assets/images/logo-t.png" alt="logo">
+        </div>
+    </div>
+    <div class="offcanvas-body">
+        <!-- Profil dynamique -->
+        <div id="profileSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+        
+        <ul class="link-section switch-section">
+            <li>
+                <a href="home.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="home-2"></i>
+                    <h3>Feed</h3>
+                </a>
+            </li>
+            <li>
+                <a href="group.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="folder-2"></i>
+                    <h3>Categories</h3>
+                </a>
+            </li>
+            <li>
+                <a href="services.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>DEME</h3>
+                </a>
+            </li>
+            <li>
+                <a href="jago.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="shop"></i>
+                    <h3>JAGO</h3>
+                </a>
+            </li>
+            <li>
+                <a href="activity.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mes activités</h3>
+                </a>
+            </li>
+            <li>
+                <a href="history.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="money-change"></i>
+                    <h3>Mon Historique</h3>
+                </a>
+            </li>
+            <li>
+                <a href="catalog.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="box"></i>
+                    <h3>Mes annonces</h3>
+                </a>
+            </li>
+            <li>
+                <a href="wishlist.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="heart"></i>
+                    <h3>Mes favoris</h3>
+                </a>
+            </li>
+            <li>
+                <a href="account.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="user-1"></i>
+                    <h3>Profil</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="inbox.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="messages-1"></i>
+                    <h3>Inbox</h3>
+                </a>
+            </li>
+            <li>
+                <a href="contact.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="24hr-service"></i>
+                    <h3>Contact</h3>
+                </a>
+            </li>
+            <li>
+                <a href="about.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="question-message"></i>
+                    <h3>A Propos</h3>
+                </a>
+            </li>
+
+            <li>
+                <a href="logout.html" class="pages">
+                    <i class="iconsax sidebar-icon icon" data-icon="logout-2"></i>
+                    <h3>Se déconnecter</h3>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Section bas dynamique -->
+        <div class="bottom-sidebar" id="bottomSection">
+            <!-- Contenu chargé dynamiquement par JavaScript -->
+        </div>
+    </div>
+</div>
+<!-- sidebar end -->
+
+<!-- header end -->
+
+    <!-- Main Content -->
+    <main class="notifications-page">
+        <div class="custom-container">
+            <!-- Titre -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-bell"></i>
+                    Mes notifications
+                </h1>
+            </div>
+            
+            <!-- Statistiques -->
+            <div class="stats-coupon-box">
+                <svg class="stats-coupon-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M0,50 Q10,45 20,50 T40,50 T60,50 T80,50 T100,50 V0 H0 Z" fill="#fff"/>
+                    <path d="M0,50 Q10,55 20,50 T40,50 T60,50 T80,50 T100,50 V100 H0 Z" fill="#fff"/>
+                </svg>
+                <svg class="stats-coupon-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M100,50 Q90,45 80,50 T60,50 T40,50 T20,50 T0,50 V0 H100 Z" fill="#fff"/>
+                    <path d="M100,50 Q90,55 80,50 T60,50 T40,50 T20,50 T0,50 V100 H100 Z" fill="#fff"/>
+                </svg>
+                <div class="stats-coupon-badge">STATS</div>
+                <div class="stats-coupon-content">
+                    <div class="stats-item">
+                        <div class="stats-number" id="totalNotifications">0</div>
+                        <div class="stats-label">Total</div>
+                    </div>
+                    <div class="stats-divider"></div>
+                    <div class="stats-item">
+                        <div class="stats-number" id="unreadNotifications">0</div>
+                        <div class="stats-label">Non lues</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Actions rapides -->
+            <div class="actions-coupon-container">
+                <div class="action-coupon-box" onclick="markAllAsRead()">
+                    <div class="action-coupon-content">
+                        <div class="action-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="action-text">
+                            <div class="action-title">Tout marquer comme lu</div>
+                            <div class="action-description">Marquer toutes les notifications comme lues</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-coupon-box delete" onclick="deleteAllRead()">
+                    <div class="action-coupon-content">
+                        <div class="action-icon">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <div class="action-text">
+                            <div class="action-title">Supprimer les lues</div>
+                            <div class="action-description">Nettoyer les notifications lues</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filtres -->
+            <div class="filters-coupon-container">
+                <div class="filter-coupon-border"></div>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">Toutes</button>
+                    <button class="filter-tab" data-filter="unread">Non lues</button>
+                    <button class="filter-tab" data-filter="read">Lues</button>
+                    <button class="filter-tab" data-filter="HIGH">Haute priorité</button>
+                    <button class="filter-tab" data-filter="MEDIUM">Normale</button>
+                    <button class="filter-tab" data-filter="LOW">Basse</button>
+                </div>
+            </div>
+            
+            <!-- Squelette de chargement -->
+            <div id="notificationsSkeleton" style="display: none;">
+                <div class="skeleton-coupon-box">
+                    <svg class="skeleton-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M0,50 Q10,45 20,50 T40,50 T60,50 T80,50 T100,50 V0 H0 Z" fill="#f0f0f0"/>
+                        <path d="M0,50 Q10,55 20,50 T40,50 T60,50 T80,50 T100,50 V100 H0 Z" fill="#f0f0f0"/>
+                    </svg>
+                    <svg class="skeleton-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M100,50 Q90,45 80,50 T60,50 T40,50 T20,50 T0,50 V0 H100 Z" fill="#f0f0f0"/>
+                        <path d="M100,50 Q90,55 80,50 T60,50 T40,50 T20,50 T0,50 V100 H100 Z" fill="#f0f0f0"/>
+                    </svg>
+                    <div class="skeleton-priority"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-header">
+                            <div class="skeleton-icon"></div>
+                            <div class="skeleton-text">
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line short"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-meta"></div>
+                        <div class="skeleton-actions">
+                            <div class="skeleton-btn"></div>
+                            <div class="skeleton-btn"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skeleton-coupon-box">
+                    <svg class="skeleton-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M0,50 Q10,45 20,50 T40,50 T60,50 T80,50 T100,50 V0 H0 Z" fill="#f0f0f0"/>
+                        <path d="M0,50 Q10,55 20,50 T40,50 T60,50 T80,50 T100,50 V100 H0 Z" fill="#f0f0f0"/>
+                    </svg>
+                    <svg class="skeleton-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M100,50 Q90,45 80,50 T60,50 T40,50 T20,50 T0,50 V0 H100 Z" fill="#f0f0f0"/>
+                        <path d="M100,50 Q90,55 80,50 T60,50 T40,50 T20,50 T0,50 V100 H100 Z" fill="#f0f0f0"/>
+                    </svg>
+                    <div class="skeleton-priority"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton-header">
+                            <div class="skeleton-icon"></div>
+                            <div class="skeleton-text">
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line short"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-meta"></div>
+                        <div class="skeleton-actions">
+                            <div class="skeleton-btn"></div>
+                            <div class="skeleton-btn"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lcv-ad-slot" data-placement="INBOX_PAGE"></div>
+            <!-- Container des notifications -->
+            <div id="notificationsContainer" style="display: none;">
+                <div id="notificationsList">
+                    <!-- Les notifications seront chargées ici -->
+                </div>
+                
+                <!-- État vide -->
+                <div id="emptyState" class="empty-coupon-box" style="display: none;">
+                    <svg class="empty-coupon-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M0,50 Q10,45 20,50 T40,50 T60,50 T80,50 T100,50 V0 H0 Z" fill="#f8f9fa"/>
+                        <path d="M0,50 Q10,55 20,50 T40,50 T60,50 T80,50 T100,50 V100 H0 Z" fill="#f8f9fa"/>
+                    </svg>
+                    <svg class="empty-coupon-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M100,50 Q90,45 80,50 T60,50 T40,50 T20,50 T0,50 V0 H100 Z" fill="#f8f9fa"/>
+                        <path d="M100,50 Q90,55 80,50 T60,50 T40,50 T20,50 T0,50 V100 H100 Z" fill="#f8f9fa"/>
+                    </svg>
+                    <div class="empty-state-content">
+                        <i class="fas fa-bell-slash"></i>
+                        <h4>Aucune notification</h4>
+                        <p>Vous n'avez pas encore de notifications<br>ou aucune notification ne correspond à ces filtres.</p>
+                        <a href="home.html" class="btn">
+                            <i class="fas fa-home"></i>
+                            Retour à l'accueil
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div id="paginationContainer" class="pagination-container" style="display: none;">
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de confirmation -->
+    <div id="confirmationModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Confirmation</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message" id="modalMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="closeModal()">Annuler</button>
+                <button class="modal-btn confirm" id="modalConfirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <ul class="bottom-menu">
+        <li>
+            <a href="home.html">
+                <i class="iconsax text-content" data-icon="home-2"></i>
+                <h6>Accueil</h6>
+            </a>
+        </li>
+        <li>
+            <a href="search.html">
+                <i class="iconsax text-content" data-icon="search-normal-1"></i>
+                <h6>Explore</h6>
+            </a>
+        </li>
+        <li>
+            <a href="create.html">
+                <i class="iconsax text-content" data-icon="add-square"></i>
+                <h6>Déposer</h6>
+            </a>
+        </li>
+        <li>
+            <a href="activity.html">
+                <i class="iconsax text-content" data-icon="driver-1"></i>
+                <h6>Suivi</h6>
+            </a>
+        </li>
+        
+        <li>
+            <a href="account.html">
+                <i class="iconsax text-content" data-icon="user-2"></i>
+                <h6>Compte</h6>
+            </a>
+        </li>
+    </ul>
+
+
+
+
+    <!-- Scripts -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/iconsax-icon.js"></script>
+    <script src="assets/js/template-setting.js"></script>
+<!-- add js -->
+    <script src="assets/js/connection.js"></script>
+    <script src="assets/js/internet.js"></script>
+    <script src="assets/js/header.js"></script>
+
+<script>
+    // Configuration
+    const CONFIG = {
+        API_URL: 'https://api.lecoinventes.com/get_notification.php',
+        AUTH_STORAGE_KEY: 'lecoinventes_auth_v2',
+        ITEMS_PER_PAGE: 20
+    };
+
+    // État de l'application
+    const AppState = {
+        userUuid: null,
+        currentFilter: 'all',
+        currentPage: 1,
+        totalPages: 1,
+        totalNotifications: 0,
+        unreadNotifications: 0,
+        notifications: [],
+        isLoading: false,
+        markAsReadOnView: true,
+        selectedNotification: null,
+        selectedAction: null
+    };
+
+    // Mapping des types de notifications avec FontAwesome et couleurs
+    const NOTIFICATION_TYPES = {
+        'NEW_MESSAGE': { 
+            icon: 'fa-solid fa-message', 
+            color: '#2196F3',
+            title: 'Nouveau message' 
+        },
+        'TRANSACTION_UPDATE': { 
+            icon: 'fa-solid fa-receipt', 
+            color: '#4CAF50',
+            title: 'Transaction' 
+        },
+        'PAYMENT_FAILURE': { 
+            icon: 'fa-solid fa-circle-xmark', 
+            color: '#F44336',
+            title: 'Paiement échoué' 
+        },
+        'OFF_PLATFORM_PAYMENT': { 
+            icon: 'fa-solid fa-money-bill-transfer', 
+            color: '#FF9800',
+            title: 'Paiement hors plateforme' 
+        },
+        'LISTING_STATUS_UPDATE': { 
+            icon: 'fa-solid fa-newspaper', 
+            color: '#9C27B0',
+            title: 'Annonce' 
+        },
+        'ACCOUNT_SECURITY': { 
+            icon: 'fa-solid fa-shield', 
+            color: '#3F51B5',
+            title: 'Sécurité' 
+        },
+        'REFERRAL': { 
+            icon: 'fa-solid fa-user-plus', 
+            color: '#00BCD4',
+            title: 'Parrainage' 
+        },
+        'CERTIFICATION': { 
+            icon: 'fa-solid fa-certificate', 
+            color: '#FFC107',
+            title: 'Certification' 
+        },
+        'DISPUTE': { 
+            icon: 'fa-solid fa-triangle-exclamation', 
+            color: '#FF5722',
+            title: 'Litige' 
+        },
+        'SUPPORT': { 
+            icon: 'fa-solid fa-headset', 
+            color: '#795548',
+            title: 'Support' 
+        },
+        'MODERATION': { 
+            icon: 'fa-solid fa-user-shield', 
+            color: '#607D8B',
+            title: 'Modération' 
+        },
+        'FRAUD_ALERT': { 
+            icon: 'fa-solid fa-skull-crossbones', 
+            color: '#D32F2F',
+            title: 'Alerte fraude' 
+        },
+        'NEW_PRODUCT': { 
+            icon: 'fa-solid fa-box', 
+            color: '#009688',
+            title: 'Nouveau produit' 
+        },
+        'PROMOTION': { 
+            icon: 'fa-solid fa-percent', 
+            color: '#E91E63',
+            title: 'Promotion' 
+        },
+        'SEARCH_ALERT': { 
+            icon: 'fa-solid fa-magnifying-glass', 
+            color: '#673AB7',
+            title: 'Recherche' 
+        },
+        'PRICE_ALERT': { 
+            icon: 'fa-solid fa-tag', 
+            color: '#FF9800',
+            title: 'Alerte prix' 
+        },
+        'PROMOTION_EXPIRY': { 
+            icon: 'fa-solid fa-hourglass-end', 
+            color: '#F44336',
+            title: 'Promotion expirée' 
+        },
+        'CUSTOM': { 
+            icon: 'fa-solid fa-bell', 
+            color: '#9E9E9E',
+            title: 'Notification' 
+        },
+        'OTHER': { 
+            icon: 'fa-solid fa-circle-info', 
+            color: '#757575',
+            title: 'Notification' 
+        }
+    };
+
+    // Initialiser l'application
+    document.addEventListener('DOMContentLoaded', () => {
+        initApplication();
+    });
+
+    function initApplication() {
+        try {
+            // Récupérer l'utilisateur
+            const authData = JSON.parse(localStorage.getItem(CONFIG.AUTH_STORAGE_KEY) || '{}');
+            if (!authData.user || !authData.user.uuid) {
+                showError('Session expirée', 'Veuillez vous reconnecter.');
+                setTimeout(() => window.location.href = 'login.html', 3000);
+                return;
+            }
+            
+            AppState.userUuid = authData.user.uuid;
+            
+            // Initialiser les événements
+            initEventListeners();
+            
+            // Charger les notifications
+            loadNotifications();
+            
+            // Configurer le polling pour les nouvelles notifications
+            setupPolling();
+            
+        } catch (error) {
+            void ('Erreur d\'initialisation:', error);
+            showError('Erreur', 'Impossible de charger l\'application.');
+        }
+    }
+
+    function initEventListeners() {
+        // Filtres
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                if (AppState.currentFilter === filter) return;
+                
+                // Mettre à jour l'état
+                AppState.currentFilter = filter;
+                AppState.currentPage = 1;
+                
+                // Mettre à jour l'interface
+                document.querySelectorAll('[data-filter]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.filter === filter);
+                });
+                
+                // Recharger
+                loadNotifications();
+            });
+        });
+        
+        // Modal
+        document.getElementById('modalConfirmBtn').addEventListener('click', handleModalConfirm);
+    }
+
+    function setupPolling() {
+        // Poller toutes les 30 secondes pour les nouvelles notifications
+        setInterval(() => {
+            if (AppState.userUuid && !AppState.isLoading) {
+                updateNotificationCount();
+            }
+        }, 30000);
+    }
+
+    async function updateNotificationCount() {
+        try {
+            const response = await fetch(
+                `${CONFIG.API_URL}?action=count&user_uuid=${encodeURIComponent(AppState.userUuid)}`
+            );
+            
+            if (!response.ok) return;
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                const newCount = data.count || 0;
+                
+                // Mettre à jour le badge
+                updateNotificationBadge(newCount);
+                
+                // Si le nombre a changé et qu'on est sur "toutes" ou "non lues", recharger
+                if (newCount !== AppState.unreadNotifications && 
+                    (AppState.currentFilter === 'all' || AppState.currentFilter === 'unread')) {
+                    loadNotifications();
+                }
+            }
+        } catch (error) {
+            void ('Erreur mise à jour compteur:', error);
+        }
+    }
+
+    function updateNotificationBadge(count) {
+        AppState.unreadNotifications = count;
+        
+        // Mettre à jour le badge dans l'en-tête
+        const badge = document.getElementById('notificationCountBadge');
+        if (badge) {
+            if (count > 0) {
+                badge.textContent = count > 99 ? '99+' : count;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        
+        // Mettre à jour les statistiques
+        const unreadElement = document.getElementById('unreadNotifications');
+        if (unreadElement) {
+            unreadElement.textContent = count;
+        }
+    }
+
+    async function loadNotifications() {
+        if (AppState.isLoading) return;
+        
+        try {
+            AppState.isLoading = true;
+            
+            // Afficher le squelette
+            const skeleton = document.getElementById('notificationsSkeleton');
+            const container = document.getElementById('notificationsContainer');
+            
+            if (skeleton) skeleton.style.display = 'block';
+            if (container) container.style.display = 'none';
+            
+            // Construire l'URL avec les paramètres
+            let url = `${CONFIG.API_URL}?action=get&user_uuid=${encodeURIComponent(AppState.userUuid)}`;
+            url += `&limit=${CONFIG.ITEMS_PER_PAGE}&offset=${(AppState.currentPage - 1) * CONFIG.ITEMS_PER_PAGE}`;
+            
+            // Ajouter le paramètre pour marquer comme lu à la vue
+            if (AppState.markAsReadOnView) {
+                url += '&mark_read_on_view=1';
+            }
+            
+            // Ajouter les filtres
+            if (AppState.currentFilter === 'unread') {
+                url += '&unread_only=1';
+            }
+            
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            
+            if (!response.ok) {
+                throw new Error('Erreur réseau: ' + response.status);
+            }
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                AppState.notifications = data.notifications || [];
+                AppState.totalNotifications = data.total || 0;
+                AppState.unreadNotifications = data.unread || 0;
+                AppState.totalPages = Math.ceil(data.total / CONFIG.ITEMS_PER_PAGE);
+                
+                // Filtrer par priorité si nécessaire
+                if (['HIGH', 'MEDIUM', 'LOW'].includes(AppState.currentFilter)) {
+                    AppState.notifications = AppState.notifications.filter(
+                        n => n.priority === AppState.currentFilter
+                    );
+                } else if (AppState.currentFilter === 'read') {
+                    AppState.notifications = AppState.notifications.filter(
+                        n => n.is_read == 1
+                    );
+                }
+                
+                displayNotifications();
+                updatePagination();
+                updateStats();
+            } else {
+                throw new Error(data.message || 'Erreur de chargement');
+            }
+        } catch (error) {
+            void ('Erreur chargement notifications:', error);
+            showError('Erreur', 'Impossible de charger vos notifications.');
+            showEmptyState();
+        } finally {
+            AppState.isLoading = false;
+            const skeleton = document.getElementById('notificationsSkeleton');
+            const container = document.getElementById('notificationsContainer');
+            
+            if (skeleton) skeleton.style.display = 'none';
+            if (container) container.style.display = 'block';
+        }
+    }
+
+    function displayNotifications() {
+        const container = document.getElementById('notificationsList');
+        if (!container) return;
+        
+        container.innerHTML = '';
+        
+        if (AppState.notifications.length === 0) {
+            showEmptyState();
+            return;
+        }
+        
+        const emptyState = document.getElementById('emptyState');
+        if (emptyState) emptyState.style.display = 'none';
+        
+        AppState.notifications.forEach(notification => {
+            const notificationElement = createNotificationElement(notification);
+            container.appendChild(notificationElement);
+        });
+    }
+
+    function createNotificationElement(notification) {
+        const typeInfo = NOTIFICATION_TYPES[notification.type] || NOTIFICATION_TYPES.OTHER;
+        const isUnread = notification.is_read == 0;
+        const priority = notification.priority || 'MEDIUM';
+        const borderColor = priority === 'HIGH' ? '#dc3545' : 
+                           priority === 'MEDIUM' ? '#ffc107' : '#28a745';
+        
+        const safeActionUrl = notification.action_url ? 
+            notification.action_url.replace(/'/g, "\\'").replace(/"/g, '&quot;') : '';
+        
+        const div = document.createElement('div');
+        div.className = `coupon-notification-box ${isUnread ? 'unread' : 'read'}`;
+        div.dataset.notificationId = notification.uuid;
+        div.style.borderLeftColor = isUnread ? borderColor : '#e9ecef';
+        
+        div.innerHTML = `
+            
+            
+            <div class="notification-priority-badge ${priority}">
+                ${priority}
+            </div>
+            <div class="coupon-notification-details">
+                <div class="coupon-notification-content">
+                    <div class="coupon-notification-header">
+                        <div class="notification-icon-wrapper" style="background: ${typeInfo.color}">
+                            <i class="${typeInfo.icon}"></i>
+                        </div>
+                        <div class="notification-type-info">
+                            <div class="notification-type-title">${escapeHtml(typeInfo.title)}</div>
+                            <p class="notification-preview">${escapeHtml(notification.content)}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="coupon-notification-meta">
+                    <div class="notification-time">
+                        <i class="fas fa-clock"></i>
+                        ${notification.formatted_date || formatDate(notification.created_at)} • 
+                        ${notification.formatted_time || formatTime(notification.created_at)}
+                    </div>
+                    <div class="notification-status ${isUnread ? 'unread' : ''}">
+                        ${isUnread ? 'NON LU' : 'LU'}
+                    </div>
+                </div>
+                <div class="coupon-notification-actions">
+                    <div>
+                        ${notification.relative_time ? `
+                            <span class="notification-time">
+                                <i class="fas fa-history"></i>
+                                ${notification.relative_time}
+                            </span>
+                        ` : ''}
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        ${notification.action_url ? `
+                        <a href="${safeActionUrl}" class="notification-action-btn primary" onclick="handleNotificationAction('${notification.uuid}', '${escapeHtml(safeActionUrl)}'); return false;">
+                            <i class="fas fa-arrow-right"></i>
+                            Ouvrir
+                        </a>
+                        ` : ''}
+                        ${!isUnread ? `
+                        <button class="notification-action-btn" onclick="deleteNotification('${notification.uuid}')">
+                            <i class="fas fa-trash-alt"></i>
+                            Supprimer
+                        </button>
+                        ` : `
+                        <button class="notification-action-btn" onclick="markAsRead('${notification.uuid}')">
+                            <i class="fas fa-check-circle"></i>
+                            Marquer lu
+                        </button>
+                        `}
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Ajouter l'événement de clic sur toute la notification
+        div.addEventListener('click', (e) => {
+            // Ne pas déclencher si on clique sur un bouton d'action
+            if (e.target.closest('.notification-action-btn')) {
+                return;
+            }
+            
+            // Si non lue, marquer comme lu
+            if (isUnread && AppState.markAsReadOnView) {
+                markAsRead(notification.uuid);
+            }
+            
+            // Si une action URL est définie, ouvrir le lien
+            if (notification.action_url) {
+                window.location.href = notification.action_url;
+            }
+        });
+        
+        return div;
+    }
+
+    async function markAsRead(notificationUuid) {
+        try {
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'mark_read',
+                    user_uuid: AppState.userUuid,
+                    notification_uuid: notificationUuid
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // Mettre à jour l'interface localement
+                const notificationElement = document.querySelector(`[data-notification-id="${notificationUuid}"]`);
+                if (notificationElement) {
+                    notificationElement.classList.remove('unread');
+                    notificationElement.classList.add('read');
+                    notificationElement.style.borderLeftColor = '#e9ecef';
+                    
+                    // Mettre à jour le statut
+                    const statusElement = notificationElement.querySelector('.notification-status');
+                    if (statusElement) {
+                        statusElement.classList.remove('unread');
+                        statusElement.textContent = 'LU';
+                        statusElement.style.background = '#f8f9fa';
+                        statusElement.style.color = '#6c757d';
+                    }
+                    
+                    // Mettre à jour le bouton
+                    const markReadBtn = notificationElement.querySelector('button[onclick*="markAsRead"]');
+                    if (markReadBtn) {
+                        markReadBtn.outerHTML = `
+                            <button class="notification-action-btn" onclick="deleteNotification('${notificationUuid}')">
+                                <i class="fas fa-trash-alt"></i>
+                                Supprimer
+                            </button>
+                        `;
+                    }
+                }
+                
+                // Mettre à jour le compteur
+                AppState.unreadNotifications = Math.max(0, AppState.unreadNotifications - 1);
+                updateNotificationBadge(AppState.unreadNotifications);
+                
+                // Mettre à jour les statistiques
+                updateStats();
+                
+                // Recharger si on est sur le filtre "non lues"
+                if (AppState.currentFilter === 'unread') {
+                    loadNotifications();
+                }
+                
+                showToast('Notification marquée comme lue', 'success');
+                
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error) {
+            void ('Erreur marquer comme lu:', error);
+            showError('Erreur', error.message || 'Impossible de marquer la notification comme lue.');
+        }
+    }
+
+    async function markAllAsRead() {
+        try {
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'mark_all_read',
+                    user_uuid: AppState.userUuid
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // Mettre à jour toutes les notifications localement
+                document.querySelectorAll('.coupon-notification-box.unread').forEach(item => {
+                    item.classList.remove('unread');
+                    item.classList.add('read');
+                    item.style.borderLeftColor = '#e9ecef';
+                    
+                    const notificationUuid = item.dataset.notificationId;
+                    const statusElement = item.querySelector('.notification-status');
+                    if (statusElement) {
+                        statusElement.classList.remove('unread');
+                        statusElement.textContent = 'LU';
+                        statusElement.style.background = '#f8f9fa';
+                        statusElement.style.color = '#6c757d';
+                    }
+                    
+                    const markReadBtn = item.querySelector('button[onclick*="markAsRead"]');
+                    if (markReadBtn) {
+                        markReadBtn.outerHTML = `
+                            <button class="notification-action-btn" onclick="deleteNotification('${notificationUuid}')">
+                                <i class="fas fa-trash-alt"></i>
+                                Supprimer
+                            </button>
+                        `;
+                    }
+                });
+                
+                // Réinitialiser le compteur
+                AppState.unreadNotifications = 0;
+                updateNotificationBadge(0);
+                updateStats();
+                
+                // Recharger si on est sur le filtre "non lues"
+                if (AppState.currentFilter === 'unread') {
+                    loadNotifications();
+                }
+                
+                showToast(`${data.rows_affected} notification(s) marquée(s) comme lue(s)`, 'success');
+                
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error) {
+            void ('Erreur tout marquer comme lu:', error);
+            showError('Erreur', error.message || 'Impossible de marquer toutes les notifications comme lues.');
+        }
+    }
+
+    function deleteNotification(notificationUuid) {
+        AppState.selectedNotification = notificationUuid;
+        AppState.selectedAction = 'delete';
+        
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const confirmationModal = document.getElementById('confirmationModal');
+        
+        if (modalTitle) modalTitle.textContent = 'Supprimer la notification';
+        if (modalMessage) modalMessage.textContent = 'Êtes-vous sûr de vouloir supprimer cette notification ? Cette action peut être annulée depuis les archives.';
+        if (confirmationModal) confirmationModal.classList.add('active');
+    }
+
+    function deleteAllRead() {
+        AppState.selectedAction = 'delete_all_read';
+        
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const confirmationModal = document.getElementById('confirmationModal');
+        
+        if (modalTitle) modalTitle.textContent = 'Supprimer toutes les notifications lues';
+        if (modalMessage) modalMessage.textContent = 'Êtes-vous sûr de vouloir supprimer toutes les notifications lues ? Cette action peut être annulée depuis les archives.';
+        if (confirmationModal) confirmationModal.classList.add('active');
+    }
+
+    async function handleModalConfirm() {
+        try {
+            switch (AppState.selectedAction) {
+                case 'delete':
+                    await confirmDeleteNotification();
+                    break;
+                case 'delete_all_read':
+                    await confirmDeleteAllRead();
+                    break;
+                default:
+                    void ('Action non reconnue:', AppState.selectedAction);
+                    showError('Erreur', 'Action non reconnue');
+                    closeModal();
+            }
+        } catch (error) {
+            void ('Erreur dans handleModalConfirm:', error);
+            showError('Erreur', 'Une erreur est survenue');
+            closeModal();
+        }
+    }
+
+    async function confirmDeleteNotification() {
+        if (!AppState.selectedNotification) {
+            closeModal();
+            return;
+        }
+        
+        try {
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'delete',
+                    user_uuid: AppState.userUuid,
+                    notification_uuid: AppState.selectedNotification,
+                    permanent: false
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // Supprimer l'élément du DOM
+                const notificationElement = document.querySelector(`[data-notification-id="${AppState.selectedNotification}"]`);
+                if (notificationElement) {
+                    notificationElement.style.opacity = '0.5';
+                    notificationElement.style.pointerEvents = 'none';
+                    
+                    // Animation de suppression
+                    setTimeout(() => {
+                        notificationElement.remove();
+                        
+                        // Mettre à jour le compteur total
+                        AppState.totalNotifications = Math.max(0, AppState.totalNotifications - 1);
+                        
+                        // Si c'était une notification non lue, mettre à jour ce compteur aussi
+                        if (notificationElement.classList.contains('unread')) {
+                            AppState.unreadNotifications = Math.max(0, AppState.unreadNotifications - 1);
+                            updateNotificationBadge(AppState.unreadNotifications);
+                        }
+                        
+                        updateStats();
+                        
+                        // Si plus de notifications, afficher l'état vide
+                        const container = document.getElementById('notificationsList');
+                        if (container && container.children.length === 0) {
+                            showEmptyState();
+                        }
+                    }, 300);
+                }
+                
+                // Afficher un message de confirmation
+                showToast('Notification supprimée', 'success');
+                
+            } else {
+                throw new Error(data.message || 'Erreur lors de la suppression');
+            }
+            
+        } catch (error) {
+            void ('Erreur suppression notification:', error);
+            showError('Erreur', error.message || 'Impossible de supprimer la notification.');
+        } finally {
+            closeModal();
+        }
+    }
+
+    async function confirmDeleteAllRead() {
+        try {
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'delete_all_read',
+                    user_uuid: AppState.userUuid,
+                    permanent: false
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // Supprimer toutes les notifications lues du DOM
+                document.querySelectorAll('.coupon-notification-box.read').forEach(item => {
+                    item.style.opacity = '0.5';
+                    item.style.pointerEvents = 'none';
+                    
+                    setTimeout(() => {
+                        item.remove();
+                    }, 300);
+                });
+                
+                // Mettre à jour les statistiques
+                setTimeout(() => {
+                    const deletedCount = data.rows_affected || 0;
+                    AppState.totalNotifications = Math.max(0, AppState.totalNotifications - deletedCount);
+                    updateStats();
+                    
+                    // Si plus de notifications, afficher l'état vide
+                    const container = document.getElementById('notificationsList');
+                    if (container && container.children.length === 0) {
+                        showEmptyState();
+                    }
+                }, 500);
+                
+                // Afficher un message de confirmation
+                showToast(`${data.rows_affected} notification(s) supprimée(s)`, 'success');
+                
+            } else {
+                throw new Error(data.message || 'Erreur lors de la suppression');
+            }
+            
+        } catch (error) {
+            void ('Erreur suppression notifications lues:', error);
+            showError('Erreur', error.message || 'Impossible de supprimer les notifications lues.');
+        } finally {
+            closeModal();
+        }
+    }
+
+    function handleNotificationAction(notificationUuid, actionUrl) {
+        // D'abord marquer comme lu si nécessaire
+        const notificationElement = document.querySelector(`[data-notification-id="${notificationUuid}"]`);
+        if (notificationElement && notificationElement.classList.contains('unread')) {
+            markAsRead(notificationUuid);
+        }
+        
+        // Puis ouvrir l'URL
+        if (actionUrl && actionUrl !== 'undefined') {
+            window.location.href = actionUrl;
+        }
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return '';
+        try {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function formatTime(dateString) {
+        if (!dateString) return '';
+        try {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('fr-FR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function updateStats() {
+        const totalNotificationsElement = document.getElementById('totalNotifications');
+        const unreadNotificationsElement = document.getElementById('unreadNotifications');
+        
+        if (totalNotificationsElement) {
+            totalNotificationsElement.textContent = AppState.totalNotifications;
+        }
+        
+        if (unreadNotificationsElement) {
+            unreadNotificationsElement.textContent = AppState.unreadNotifications;
+        }
+    }
+
+    function showEmptyState() {
+        const emptyState = document.getElementById('emptyState');
+        const notificationsList = document.getElementById('notificationsList');
+        const paginationContainer = document.getElementById('paginationContainer');
+        
+        if (emptyState) emptyState.style.display = 'block';
+        if (notificationsList) notificationsList.innerHTML = '';
+        if (paginationContainer) paginationContainer.style.display = 'none';
+    }
+
+    function updatePagination() {
+        const container = document.getElementById('paginationContainer');
+        const pagination = document.getElementById('pagination');
+        
+        if (!container || !pagination) return;
+        
+        if (AppState.totalPages <= 1) {
+            container.style.display = 'none';
+            return;
+        }
+        
+        container.style.display = 'block';
+        let html = '';
+        
+        // Précédent
+        if (AppState.currentPage > 1) {
+            html += `<button class="page-link" onclick="changePage(${AppState.currentPage - 1})">&laquo;</button>`;
+        } else {
+            html += '<span class="page-link disabled">&laquo;</span>';
+        }
+        
+        // Pages
+        const maxVisiblePages = 5;
+        let startPage = Math.max(1, AppState.currentPage - Math.floor(maxVisiblePages / 2));
+        let endPage = Math.min(AppState.totalPages, startPage + maxVisiblePages - 1);
+        
+        if (endPage - startPage + 1 < maxVisiblePages) {
+            startPage = Math.max(1, endPage - maxVisiblePages + 1);
+        }
+        
+        for (let i = startPage; i <= endPage; i++) {
+            if (i === AppState.currentPage) {
+                html += `<span class="page-link active">${i}</span>`;
+            } else {
+                html += `<button class="page-link" onclick="changePage(${i})">${i}</button>`;
+            }
+        }
+        
+        // Suivant
+        if (AppState.currentPage < AppState.totalPages) {
+            html += `<button class="page-link" onclick="changePage(${AppState.currentPage + 1})">&raquo;</button>`;
+        } else {
+            html += '<span class="page-link disabled">&raquo;</span>';
+        }
+        
+        pagination.innerHTML = html;
+    }
+
+    function changePage(page) {
+        if (page < 1 || page > AppState.totalPages || page === AppState.currentPage) return;
+        
+        AppState.currentPage = page;
+        loadNotifications();
+        
+        // Scroll vers le haut
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function closeModal() {
+        const confirmationModal = document.getElementById('confirmationModal');
+        if (confirmationModal) {
+            confirmationModal.classList.remove('active');
+        }
+        AppState.selectedNotification = null;
+        AppState.selectedAction = null;
+    }
+
+    function showError(title, message) {
+        // Afficher une erreur dans une modal
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const confirmBtn = document.getElementById('modalConfirmBtn');
+        
+        if (confirmationModal && modalTitle && modalMessage && confirmBtn) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            confirmBtn.style.display = 'none';
+            confirmationModal.classList.add('active');
+            
+            // Rétablir le bouton de confirmation après la fermeture
+            setTimeout(() => {
+                confirmBtn.style.display = 'block';
+            }, 500);
+        } else {
+            // Fallback à alert si la modal n'existe pas
+            lcvAlert(message, { title: title });
+        }
+    }
+
+    function showToast(message, type = 'success') {
+        // Créer un toast temporaire
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        toast.style.cssText = `
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: ${type === 'success' ? '#28a745' : '#dc3545'};
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease;
+            font-weight: 600;
+            max-width: 90%;
+            text-align: center;
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // Supprimer après 3 secondes
+        setTimeout(() => {
+            toast.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    document.body.removeChild(toast);
+                }
+            }, 300);
+        }, 3000);
+    }
+
+    // Fonctions exposées globalement
+    window.markAsRead = markAsRead;
+    window.markAllAsRead = markAllAsRead;
+    window.deleteNotification = deleteNotification;
+    window.deleteAllRead = deleteAllRead;
+    window.handleNotificationAction = handleNotificationAction;
+    window.changePage = changePage;
+    window.closeModal = closeModal;
+</script>
+
+    <script src="assets/js/sidebar-menu.js"></script>
+    <script src="assets/js/lcv-ads.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+{
+ "version": 1,
+ "note": "Fichiers son : assets/audio/<langue>/<identifiant>.mp3 (mono, 64 kbit/s suffit). Un fichier manquant est lu par la voix du telephone si l'option est activee.",
+ "languages": {
+  "fr": {
+   "label": "Français",
+   "bcp47": "fr-FR",
+   "enabled": true,
+   "pages": {
+    "_default": [
+     "generic.intro",
+     "generic.menu"
+    ],
+    "home": [
+     "home.intro",
+     "home.search",
+     "home.categories",
+     "home.menu"
+    ],
+    "search": [
+     "search.intro",
+     "search.field",
+     "search.filters",
+     "search.results"
+    ],
+    "category": [
+     "category.intro",
+     "search.results"
+    ],
+    "view": [
+     "view.intro",
+     "view.photos",
+     "view.favorite",
+     "view.contact"
+    ],
+    "login": [
+     "login.intro",
+     "login.identifier",
+     "login.password",
+     "login.forgot"
+    ],
+    "register": [
+     "register.intro",
+     "register.phone"
+    ],
+    "create": [
+     "create.intro",
+     "create.photos",
+     "create.title",
+     "create.description",
+     "create.subscription"
+    ],
+    "chat": [
+     "chat.intro",
+     "chat.write",
+     "chat.offer",
+     "chat.safety"
+    ],
+    "inbox": [
+     "inbox.intro"
+    ],
+    "activity": [
+     "activity.intro"
+    ],
+    "deal": [
+     "deal.intro",
+     "deal.actions",
+     "deal.confirm"
+    ],
+    "pay": [
+     "pay.intro"
+    ],
+    "om-pay": [
+     "om-pay.intro",
+     "om-pay.phone",
+     "om-pay.wait"
+    ],
+    "topup": [
+     "topup.intro",
+     "topup.amount"
+    ],
+    "success": [
+     "success.intro",
+     "success.actions"
+    ],
+    "wishlist": [
+     "wishlist.intro"
+    ],
+    "catalog": [
+     "catalog.intro"
+    ],
+    "history": [
+     "history.intro"
+    ],
+    "notification": [
+     "notification.intro"
+    ],
+    "subscription": [
+     "subscription.intro"
+    ],
+    "account": [
+     "account.intro"
+    ],
+    "help": [
+     "help.intro"
+    ],
+    "voucher": [
+     "voucher.intro"
+    ]
+   },
+   "clips": {
+    "choice.intro": {
+     "text": "Bienvenue sur Le Coin Ventes. Voulez-vous utiliser l'application normalement, ou avec l'assistant vocal ? Avec l'assistant vocal, une voix vous explique chaque page. Touchez le gros bouton que vous préférez.",
+     "file": "fr/choice.intro.mp3"
+    },
+    "choice.voice_on": {
+     "text": "L'assistant vocal est activé. Sur chaque page, touchez le bouton haut-parleur en bas à gauche pour écouter comment faire.",
+     "file": "fr/choice.voice_on.mp3"
+    },
+    "settings.test": {
+     "text": "Voici un exemple de la voix de l'assistant. Si vous m'entendez bien, tout est prêt.",
+     "file": "fr/settings.test.mp3"
+    },
+    "generic.intro": {
+     "text": "Vous êtes sur une page de Le Coin Ventes. Utilisez le menu en haut pour changer de page, et la flèche pour revenir en arrière.",
+     "file": "fr/generic.intro.mp3"
+    },
+    "generic.menu": {
+     "text": "Pour ouvrir le menu, touchez les trois traits en haut de l'écran. Vous y trouvez vos annonces, vos messages et vos réglages.",
+     "file": "fr/generic.menu.mp3",
+     "target": "#mobileMenuToggle"
+    },
+    "home.intro": {
+     "text": "Voici l'accueil. Vous pouvez chercher une annonce, parcourir les catégories ou publier la vôtre.",
+     "file": "fr/home.intro.mp3"
+    },
+    "home.search": {
+     "text": "Pour chercher quelque chose, touchez la barre de recherche et écrivez par exemple : vélo, téléphone, maison.",
+     "file": "fr/home.search.mp3",
+     "target": "#search-clear"
+    },
+    "home.categories": {
+     "text": "Ici, les catégories. Touchez une catégorie pour voir toutes les annonces de ce type.",
+     "file": "fr/home.categories.mp3",
+     "target": "#categories-section"
+    },
+    "home.menu": {
+     "text": "Le menu vous donne accès à vos messages, vos favoris, vos transactions et à l'apparence de l'application.",
+     "file": "fr/home.menu.mp3",
+     "target": "#mobileMenuToggle"
+    },
+    "search.intro": {
+     "text": "Sur cette page, vous trouvez les annonces qui correspondent à votre recherche.",
+     "file": "fr/search.intro.mp3"
+    },
+    "search.field": {
+     "text": "Écrivez ici ce que vous cherchez. Des suggestions apparaissent pendant que vous écrivez. Touchez-en une pour y aller directement.",
+     "file": "fr/search.field.mp3",
+     "target": "#main-search-input"
+    },
+    "search.filters": {
+     "text": "Ce bouton ouvre les filtres : prix, état de l'article, ville. Il aide à trouver plus vite.",
+     "file": "fr/search.filters.mp3",
+     "target": "#filter-toggle-btn"
+    },
+    "search.results": {
+     "text": "Voici les résultats. Touchez une annonce pour voir les photos, le prix et le vendeur. Le cœur ajoute l'annonce à vos favoris.",
+     "file": "fr/search.results.mp3",
+     "target": "#listings-grid"
+    },
+    "category.intro": {
+     "text": "Vous voyez les annonces d'une seule catégorie. Utilisez les filtres pour réduire la liste.",
+     "file": "fr/category.intro.mp3"
+    },
+    "view.intro": {
+     "text": "Voici le détail de l'annonce : les photos, le prix, la description et le vendeur.",
+     "file": "fr/view.intro.mp3"
+    },
+    "view.photos": {
+     "text": "Faites glisser les photos avec le doigt pour les voir toutes.",
+     "file": "fr/view.photos.mp3",
+     "target": "#imagesSection"
+    },
+    "view.contact": {
+     "text": "Pour parler au vendeur, utilisez la messagerie de l'application. Par sécurité, ne donnez jamais votre numéro ou votre adresse : ces messages sont bloqués.",
+     "file": "fr/view.contact.mp3",
+     "target": "#sellerSection"
+    },
+    "view.favorite": {
+     "text": "Le cœur en haut garde cette annonce dans vos favoris pour la retrouver plus tard.",
+     "file": "fr/view.favorite.mp3",
+     "target": "#headerFavoriteBtn"
+    },
+    "login.intro": {
+     "text": "Voici la page de connexion. Entrez vos informations, puis touchez le bouton pour vous connecter.",
+     "file": "fr/login.intro.mp3"
+    },
+    "login.identifier": {
+     "text": "Dans cette case, écrivez votre adresse e-mail ou votre numéro de téléphone.",
+     "file": "fr/login.identifier.mp3",
+     "target": "#identifierWrapper"
+    },
+    "login.password": {
+     "text": "Ici, écrivez votre mot de passe. Personne ne doit le connaître, pas même un agent de Le Coin Ventes.",
+     "file": "fr/login.password.mp3",
+     "target": "#passwordWrapper"
+    },
+    "login.forgot": {
+     "text": "Si vous avez oublié votre mot de passe, touchez ce lien pour en choisir un nouveau.",
+     "file": "fr/login.forgot.mp3",
+     "target": "#forgotPasswordLink"
+    },
+    "register.intro": {
+     "text": "Pour créer votre compte, répondez aux questions étape par étape. La barre en haut montre où vous en êtes.",
+     "file": "fr/register.intro.mp3",
+     "target": "#progressContainer"
+    },
+    "register.phone": {
+     "text": "Donnez un vrai numéro de téléphone. Il sert à vérifier votre compte et à récupérer votre mot de passe.",
+     "file": "fr/register.phone.mp3",
+     "target": "#signupForm"
+    },
+    "create.intro": {
+     "text": "Ici, vous publiez une annonce. Remplissez les cases de haut en bas, puis touchez publier.",
+     "file": "fr/create.intro.mp3"
+    },
+    "create.photos": {
+     "text": "Commencez par ajouter des photos nettes, prises en pleine lumière. Une bonne photo aide à vendre plus vite.",
+     "file": "fr/create.photos.mp3",
+     "target": "#imageUploadBox"
+    },
+    "create.title": {
+     "text": "Écrivez un titre court et clair, par exemple : vélo adulte en bon état.",
+     "file": "fr/create.title.mp3",
+     "target": "#listingTitle"
+    },
+    "create.description": {
+     "text": "Décrivez l'article avec vos mots : état, taille, couleur. Ne mettez ni numéro de téléphone ni adresse dans l'annonce.",
+     "file": "fr/create.description.mp3",
+     "target": "#listingDescription"
+    },
+    "create.subscription": {
+     "text": "Cette zone montre votre abonnement et le nombre d'annonces qu'il vous reste.",
+     "file": "fr/create.subscription.mp3",
+     "target": "#subscriptionWrapper"
+    },
+    "chat.intro": {
+     "text": "Voici votre conversation avec l'autre personne. Écrivez votre message en bas, puis touchez envoyer.",
+     "file": "fr/chat.intro.mp3"
+    },
+    "chat.write": {
+     "text": "Écrivez ici votre message. Pour votre sécurité, les numéros de téléphone, les adresses e-mail et les liens sont refusés.",
+     "file": "fr/chat.write.mp3",
+     "target": "#messageInput"
+    },
+    "chat.offer": {
+     "text": "Pour proposer un prix, touchez ce bouton, puis écrivez le montant que vous proposez. L'autre personne peut accepter, refuser ou proposer un autre prix.",
+     "file": "fr/chat.offer.mp3",
+     "target": "#offerButton"
+    },
+    "chat.safety": {
+     "text": "Conseil de sécurité : de préférence, payez dans l'application pour être protégé. Ne donnez jamais votre code secret, ni les codes reçus par SMS.",
+     "file": "fr/chat.safety.mp3",
+     "target": "#securityAlert"
+    },
+    "inbox.intro": {
+     "text": "Ici, la liste de vos conversations. Touchez une conversation pour la rouvrir.",
+     "file": "fr/inbox.intro.mp3"
+    },
+    "activity.intro": {
+     "text": "Ici, vous suivez vos achats et vos ventes en cours, étape par étape.",
+     "file": "fr/activity.intro.mp3"
+    },
+    "deal.intro": {
+     "text": "Voici le suivi de votre transaction. Les étapes vous montrent ce qui est fait et ce qu'il reste à faire.",
+     "file": "fr/deal.intro.mp3",
+     "target": "#stepIndicator"
+    },
+    "deal.actions": {
+     "text": "En bas, les boutons vous disent quoi faire maintenant : payer, confirmer la réception, ou signaler un problème.",
+     "file": "fr/deal.actions.mp3",
+     "target": "#actionsSection"
+    },
+    "deal.confirm": {
+     "text": "Ne confirmez la réception que lorsque vous avez l'article en main et qu'il vous convient. La confirmation permet de libérer le paiement au vendeur.",
+     "file": "fr/deal.confirm.mp3",
+     "target": "#actionsSection"
+    },
+    "pay.intro": {
+     "text": "Ici, vous payez vos achats. Choisissez la transaction, puis le moyen de paiement.",
+     "file": "fr/pay.intro.mp3"
+    },
+    "om-pay.intro": {
+     "text": "Vous allez payer avec Orange Money. Vérifiez le montant et le nom du vendeur avant de continuer.",
+     "file": "fr/om-pay.intro.mp3"
+    },
+    "om-pay.phone": {
+     "text": "Écrivez le numéro Orange Money avec lequel vous payez, puis touchez le bouton de paiement.",
+     "file": "fr/om-pay.phone.mp3",
+     "target": "#omPhone"
+    },
+    "om-pay.wait": {
+     "text": "Après avoir touché le bouton, vous recevez une demande sur votre téléphone. Tapez votre code secret Orange Money sur le téléphone, pas dans l'application. Ne le donnez à personne.",
+     "file": "fr/om-pay.wait.mp3",
+     "target": "#payButton"
+    },
+    "topup.intro": {
+     "text": "Cette page sert à demander le retrait de votre solde vers votre compte Orange Money. Si les retraits sont suspendus, un message vous l'indique.",
+     "file": "fr/topup.intro.mp3"
+    },
+    "topup.amount": {
+     "text": "Écrivez le montant que vous voulez retirer, puis le numéro qui recevra l'argent. Relisez bien avant de valider.",
+     "file": "fr/topup.amount.mp3",
+     "target": "#amount"
+    },
+    "success.intro": {
+     "text": "Cette page vous dit si votre paiement est réussi, en attente ou échoué. S'il est en attente, la page se met à jour toute seule.",
+     "file": "fr/success.intro.mp3",
+     "target": "#detailList"
+    },
+    "success.actions": {
+     "text": "En bas, vous pouvez voir la transaction, partager le reçu ou revenir à l'accueil.",
+     "file": "fr/success.actions.mp3",
+     "target": "#actionButtons"
+    },
+    "wishlist.intro": {
+     "text": "Ici, vos annonces favorites. Touchez le cœur ou la corbeille pour en retirer une.",
+     "file": "fr/wishlist.intro.mp3"
+    },
+    "catalog.intro": {
+     "text": "Voici vos annonces. Vous pouvez les voir, les modifier ou les supprimer.",
+     "file": "fr/catalog.intro.mp3"
+    },
+    "history.intro": {
+     "text": "Voici l'historique de vos paiements et de vos reçus.",
+     "file": "fr/history.intro.mp3"
+    },
+    "notification.intro": {
+     "text": "Ici, toutes vos notifications : messages, offres et paiements.",
+     "file": "fr/notification.intro.mp3"
+    },
+    "subscription.intro": {
+     "text": "Ici, vous choisissez ou renouvelez votre abonnement pour publier des annonces.",
+     "file": "fr/subscription.intro.mp3"
+    },
+    "account.intro": {
+     "text": "Voici votre profil. Vous pouvez changer votre photo et vos informations.",
+     "file": "fr/account.intro.mp3"
+    },
+    "help.intro": {
+     "text": "Si vous avez un problème, écrivez à l'équipe depuis cette page. Une personne vous répondra.",
+     "file": "fr/help.intro.mp3"
+    },
+    "voucher.intro": {
+     "text": "Ici, le reçu de votre paiement. Gardez-le jusqu'à la fin de la transaction.",
+     "file": "fr/voucher.intro.mp3"
+    }
+   }
+  }
+ }
+}
